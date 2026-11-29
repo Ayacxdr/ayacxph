@@ -198,8 +198,22 @@
 
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-top"><span class="lightbox-brand">AYACX PH / VISOR</span><span id="lightbox-counter" aria-live="polite" aria-atomic="true"></span><button id="lightbox-close" class="icon-button" type="button" aria-label="Cerrar fotografía"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
-    <div class="lightbox-stage"><button id="lightbox-prev" class="viewer-nav icon-button" type="button" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><img id="lightbox-image" alt=""><button id="lightbox-next" class="viewer-nav icon-button" type="button" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-    <div class="lightbox-bottom"><div class="lightbox-info"><p id="lightbox-category" class="eyebrow"></p><h2 id="lightbox-title"></h2><p id="lightbox-dimensions" class="lightbox-dimensions" hidden></p></div><div class="lightbox-links"><a id="lightbox-original" class="viewer-original" target="_blank" rel="noopener noreferrer" hidden>Ver original<span class="sr-only"> (se abre en otra pestaña)</span></a><a id="lightbox-credit" target="_blank" rel="noopener noreferrer"></a></div></div>
+    <div class="lightbox-stage">
+      <button id="lightbox-prev" class="viewer-nav icon-button" type="button" aria-label="Fotografía anterior">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
+          <defs><linearGradient id="viewer-prev-glass" x1="8" y1="6" x2="14" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#cfdaeb" stop-opacity=".58"/><stop offset="1" stop-color="#f3f7ff" stop-opacity=".9"/></linearGradient></defs>
+          <path d="m14 6-6 6 6 6" stroke="url(#viewer-prev-glass)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <img id="lightbox-image" alt="" draggable="false">
+      <button id="lightbox-next" class="viewer-nav icon-button" type="button" aria-label="Fotografía siguiente">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
+          <defs><linearGradient id="viewer-next-glass" x1="10" y1="6" x2="16" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#cfdaeb" stop-opacity=".58"/><stop offset="1" stop-color="#f3f7ff" stop-opacity=".9"/></linearGradient></defs>
+          <path d="m10 6 6 6-6 6" stroke="url(#viewer-next-glass)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-bottom"><div class="lightbox-info"><p id="lightbox-category" class="eyebrow"></p><h2 id="lightbox-title"></h2><p id="lightbox-dimensions" class="lightbox-dimensions" hidden></p></div><div class="lightbox-links"><a id="lightbox-original" class="viewer-original" target="_blank" rel="noopener noreferrer" hidden><span class="viewer-original-label">Ver original</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></a><a id="lightbox-credit" target="_blank" rel="noopener noreferrer"></a></div></div>
   </dialog>
 
   <dialog id="studio-dialog" class="studio-dialog glass" aria-labelledby="studio-title">

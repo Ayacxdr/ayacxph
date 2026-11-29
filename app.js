@@ -334,6 +334,11 @@
       showImageDimensions(imageDimensions(photo) || imageDimensions({ width: image.naturalWidth, height: image.naturalHeight }));
     });
 
+    // Rapid mouse clicks should navigate, never select or drag the photo.
+    // Keep this scoped to the viewer so the rest of the page remains selectable.
+    lightbox?.addEventListener('selectstart', (event) => event.preventDefault());
+    $('lightbox-image')?.addEventListener('dragstart', (event) => event.preventDefault());
+
     function openPhoto(index, trigger) {
       if (!lightbox || !visiblePhotos[index]) return;
       lightboxPhotos = [...visiblePhotos];

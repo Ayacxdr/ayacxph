@@ -10,7 +10,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 - Galería con 34 retratos de Ayacx Ph organizados en nueve series, además de muestras identificadas en urbano, arquitectura, naturaleza y experimental.
 - Retratos como sección inicial; navegación por categorías sin un filtro que mezcle toda la colección.
 - Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
-- Visor de cristal translúcido que deja ver la galería detrás, con controles transparentes de marco plateado en todas las categorías. Conserva créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
+- Visor de cristal translúcido que deja ver la galería detrás, con controles sin marco y un relieve sutil en todas las categorías. Las áreas de clic permanecen fijas y la selección y el arrastre nativos están bloqueados dentro del visor para navegar rápidamente sin resaltar la foto. Conserva créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
 - Navegación en el orden **Inicio → Portafolio → Servicios → Mi visión**, con Servicios entre la galería y el texto personal.
 - Seis planes de fotografía con consulta directa por WhatsApp y experiencia desde 2020.
 - Diseño adaptable a móvil, tablet y escritorio.
