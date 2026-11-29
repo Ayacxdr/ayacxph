@@ -9,14 +9,15 @@
   <meta property="og:description" content="Fotografía, luz y perspectiva. Explora el universo visual de Ayacx Ph.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
-  <meta property="og:image" content="./assets/portrait-hero.jpg">
+  <meta property="og:image" content="./assets/cosmic-lens-hero.webp">
   <title>Ayacx Ph — Otra forma de mirar</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/portrait-hero.jpg" as="image">
+  <link rel="preload" href="./assets/cosmic-lens-hero.webp" as="image">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./effects.css">
   <link rel="stylesheet" href="./photo-glass.css">
   <link rel="stylesheet" href="./services.css">
+  <link rel="stylesheet" href="./cosmic-hero.css">
   <script src="./config.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./motion.js" defer></script>
@@ -53,24 +54,17 @@
           <span class="hero-signature">Una mirada propia.<br><strong>AYACX PH</strong></span>
         </div>
       </div>
-      <div class="hero-art" aria-label="Composición visual con retrato y arquitectura de demostración">
-        <div class="art-grid" aria-hidden="true"></div>
-        <div class="orbit orbit-one" aria-hidden="true"></div>
-        <div class="orbit orbit-two" aria-hidden="true"></div>
-        <div class="liquid-object" aria-hidden="true"><div class="liquid-fallback"></div><canvas id="liquid-canvas"></canvas></div>
-        <span class="art-note top-note">EL ARTE DE OBSERVAR</span>
-        <figure class="hero-frame portrait-frame glass" data-tilt>
-          <div class="photo-corner corner-tl" aria-hidden="true"></div><div class="photo-corner corner-br" aria-hidden="true"></div>
-          <img src="./assets/portrait-hero.jpg" alt="Retrato de demostración en blanco y negro, con una franja de luz sobre el rostro" width="900" height="1350" fetchpriority="high">
-          <figcaption><span>Entre luz y sombra</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor"/><circle cx="12" cy="12" r="4" stroke="currentColor"/><path d="M12 3v5m9 4h-5m-4 9v-5M3 12h5" stroke="currentColor"/></svg></figcaption>
+      <div class="hero-art cosmic-art" aria-label="Composición espacial inspirada en la fotografía">
+        <div class="cosmic-halo" aria-hidden="true"></div>
+        <svg class="cosmic-constellation" viewBox="0 0 600 660" fill="none" aria-hidden="true">
+          <path d="M48 194 95 90l88 39 104-81M470 485l74-63 24 105" stroke="currentColor" stroke-opacity=".14"/>
+          <g fill="currentColor"><circle cx="48" cy="194" r="1.5"/><circle cx="95" cy="90" r="2"/><circle cx="183" cy="129" r="1.5"/><circle cx="287" cy="48" r="1.5"/><circle cx="470" cy="485" r="1.5"/><circle cx="544" cy="422" r="2"/><circle cx="568" cy="527" r="1.5"/></g>
+        </svg>
+        <figure class="cosmic-scene" data-tilt>
+          <img class="cosmic-image" src="./assets/cosmic-lens-hero.webp" alt="Ilustración de un objetivo fotográfico suspendido entre estrellas, con un eclipse reflejado en el cristal y un anillo planetario plateado." width="1122" height="1402" fetchpriority="high" draggable="false">
+          <figcaption class="cosmic-caption"><span class="cosmic-caption-line" aria-hidden="true"></span><div><span>FOTOGRAFÍA / UNIVERSO</span><strong>La luz no tiene límites.</strong></div></figcaption>
         </figure>
-        <figure class="hero-frame architecture-frame glass" data-tilt>
-          <img src="./assets/architecture.jpg" alt="Fotografía de demostración de una fachada brutalista" width="1400" height="2100">
-          <figcaption>Perspectivas</figcaption>
-        </figure>
-        <div class="floating-label glass" data-tilt><span class="label-orbit" aria-hidden="true"></span><div><span>ENCUENTRA LO INVISIBLE</span><strong>En cada instante.</strong></div><span class="label-cross" aria-hidden="true">+</span></div>
-        <span class="art-note side-note">LUZ / SOMBRA / PERSPECTIVA</span>
-        <span class="hero-demo-note">Composición con imágenes de muestra</span>
+        <span class="cosmic-star cosmic-star-one" aria-hidden="true">✦</span><span class="cosmic-star cosmic-star-two" aria-hidden="true">✦</span>
       </div>
       <div class="hero-bottom"><span>PORTAFOLIO PERSONAL</span><a href="#portafolio" class="scroll-cue">Desliza para descubrir <span aria-hidden="true" class="scroll-line"></span></a><span>EN BLANCO Y NEGRO</span></div>
     </section>
@@ -101,7 +95,7 @@
     <section class="services section-shell" id="servicios" aria-labelledby="services-title">
       <div class="section-heading services-heading">
         <div class="reveal"><p class="eyebrow">SERVICIOS</p><h2 id="services-title">Tu historia.<br><span class="muted-heading">Otra mirada.</span></h2></div>
-        <div class="services-intro reveal"><span class="experience-label">FOTOGRAFÍA DESDE 2020</span><p>Retratos que expresan quién eres.<br>Momentos que merecen permanecer.</p></div>
+        <div class="services-intro reveal"><p>Retratos que expresan quién eres.<br>Momentos que merecen permanecer.</p></div>
       </div>
 
       <div class="service-group" aria-labelledby="portrait-services-title">
@@ -191,13 +185,13 @@
   <footer class="site-footer section-shell">
     <a href="#inicio" class="brand footer-brand">AYACX<span class="brand-ph">PH</span></a>
     <p>© 2026 Ayacx Ph · Una mirada propia.</p>
-    <div class="footer-links"><button type="button" id="studio-open">Mi estudio <span aria-hidden="true">+</span></button><a href="./credits.html">Créditos</a></div>
+    <div class="footer-links"><a href="./credits.html">Créditos</a></div>
   </footer>
 
   <button id="motion-toggle" class="motion-toggle glass" type="button" aria-pressed="true" title="Activar o pausar los efectos de movimiento"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg><span id="motion-label">Movimiento activado</span></button>
 
   <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
-    <div class="lightbox-top"><span class="lightbox-brand">AYACX PH / VISOR</span><span id="lightbox-counter" aria-live="polite" aria-atomic="true"></span><button id="lightbox-close" class="icon-button" type="button" aria-label="Cerrar fotografía"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="lightbox-top"><span class="lightbox-brand">AYACX PH</span><span id="lightbox-counter" aria-live="polite" aria-atomic="true"></span><button id="lightbox-close" class="icon-button" type="button" aria-label="Cerrar fotografía"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
     <div class="lightbox-stage">
       <button id="lightbox-prev" class="viewer-nav icon-button" type="button" aria-label="Fotografía anterior">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
@@ -216,16 +210,5 @@
     <div class="lightbox-bottom"><div class="lightbox-info"><p id="lightbox-category" class="eyebrow"></p><h2 id="lightbox-title"></h2><p id="lightbox-dimensions" class="lightbox-dimensions" hidden></p></div><div class="lightbox-links"><a id="lightbox-original" class="viewer-original" target="_blank" rel="noopener noreferrer" hidden><span class="viewer-original-label">Ver original</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></a><a id="lightbox-credit" target="_blank" rel="noopener noreferrer"></a></div></div>
   </dialog>
 
-  <dialog id="studio-dialog" class="studio-dialog glass" aria-labelledby="studio-title">
-    <div class="studio-top"><p class="eyebrow">ESPACIO PERSONAL</p><button id="studio-close" class="icon-button" type="button" aria-label="Cerrar mi estudio">×</button></div>
-    <h2 id="studio-title">Tu mirada.<br>Tus imágenes.</h2>
-    <p>Prueba tus fotografías en la galería. Se guardan solo en este navegador; no se publican ni se suben a GitHub.</p>
-    <label class="select-label" for="upload-category">Categoría</label>
-    <select id="upload-category"><option value="retrato">Retratos</option><option value="urbano">Urbano</option><option value="arquitectura">Arquitectura</option><option value="paisaje">Naturaleza</option><option value="abstracto">Experimental</option></select>
-    <div id="drop-zone" class="drop-zone"><span class="upload-symbol" aria-hidden="true">+</span><strong>Arrastra aquí tus fotografías</strong><span>JPG, PNG o WebP · Hasta 20 MB por imagen</span><label class="button button-light upload-label">Seleccionar imágenes<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple></label></div>
-    <p id="studio-status" class="studio-status" role="status" aria-live="polite"></p>
-    <div class="studio-bottom"><span id="local-count">0 fotos personales</span><button id="clear-local" type="button" class="text-button">Eliminar fotos locales</button></div>
-    <p class="studio-note">Para que todos vean tus fotos, añade los archivos al repositorio y actualiza <code>config.js</code>. La guía está en el README de GitHub.</p>
-  </dialog>
 </body>
 </html>

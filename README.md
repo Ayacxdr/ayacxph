@@ -4,25 +4,23 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Qué incluye
 
-- Portada editorial con fotografías flotantes, inclinación al cursor y superficies de cristal.
-- Auras plateadas, órbitas con reflejos y respuesta sutil de las tarjetas al puntero, sin ampliar ni recortar las fotografías.
-- Escultura animada de cromo líquido en WebGL; alternativa CSS automática cuando WebGL no está disponible.
+- Portada espacial con un objetivo fotográfico, eclipse, anillos planetarios y estrellas en negro y plata. La ilustración fue generada para AYACX PH; su procedencia está en `CREDITS.md`.
+- Flotación suave de la portada, destellos discretos e inclinación al cursor. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
 - Galería con 34 retratos de Ayacx Ph organizados en nueve series, además de muestras identificadas en urbano, arquitectura, naturaleza y experimental.
 - Retratos como sección inicial; navegación por categorías sin un filtro que mezcle toda la colección.
 - Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
-- Visor de cristal translúcido que deja ver la galería detrás, con controles sin marco y un relieve sutil en todas las categorías. Las áreas de clic permanecen fijas y la selección y el arrastre nativos están bloqueados dentro del visor para navegar rápidamente sin resaltar la foto. Conserva créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
+- Visor transparente con una composición compacta que da prioridad al tamaño de la fotografía completa. El recorrido y el contador se limitan a la serie de retratos abierta, o a la categoría seleccionada para las demás colecciones; al llegar al final se vuelve al inicio de ese mismo conjunto. Los controles no tienen marco y conservan un relieve sutil en todas las categorías. Las áreas de clic permanecen fijas y la selección y el arrastre nativos están bloqueados dentro del visor para navegar rápidamente sin resaltar la foto. Conserva créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
 - Navegación en el orden **Inicio → Portafolio → Servicios → Mi visión**, con Servicios entre la galería y el texto personal.
-- Seis planes de fotografía con consulta directa por WhatsApp y experiencia desde 2020.
+- Seis planes de fotografía con consulta directa por WhatsApp.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Botón para pausar movimiento y respeto a la preferencia del sistema de movimiento reducido.
-- **Mi estudio**: carga JPG, PNG y WebP, arrastrar/soltar y colección local persistente en IndexedDB.
 - Imágenes y tipografías servidas desde el mismo sitio. No hay analítica, rastreadores ni bibliotecas externas.
 
 ## Colección de retratos
 
 La sección **Retratos** publica las 34 fotografías aportadas por Ayacx Ph. Los JPEG de `assets/retratos/` son copias exactas de los archivos recibidos: entre 2047 y 2048 píxeles en su lado mayor, sin recompresión, reescalado ni edición de píxeles.
 
-Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería y del visor.
+Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería. El visor abre la fotografía elegida y recorre exclusivamente su serie, con contador propio y retorno circular dentro de esa misma serie.
 
 | Serie | Fotografías |
 | --- | ---: |
@@ -42,7 +40,7 @@ Las miniaturas conservan el tratamiento monocromático de la página y revelan e
 
 ## Fotografías de demostración
 
-Las otras categorías conservan cuatro fotografías y un render 3D de Unsplash. **No son obras de Ayacx Ph.** Están marcados como muestras, con créditos en el visor, `credits.html` y `CREDITS.md`. Las dos fotos de portada y el render de «Mi visión» también siguen identificados como muestras.
+Las otras categorías conservan cuatro fotografías y un render 3D de Unsplash. **No son obras de Ayacx Ph.** Están marcados como muestras, con créditos en el visor, `credits.html` y `CREDITS.md`. El render de «Mi visión» también se identifica como muestra. La portada utiliza una ilustración espacial generada para este proyecto, acreditada como tal.
 
 ## Publicar tus propias fotos
 
@@ -74,11 +72,11 @@ Las categorías válidas son `retrato`, `urbano`, `arquitectura`, `paisaje` y `a
 
 Para crear una serie de retratos, añade `{ id, title, description }` al arreglo `portraitSeries` de `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
-3. Cambia las imágenes de portada y de «Mi visión» en `index.html`, incluidos sus textos alternativos y sus avisos de muestra cuando corresponda.
+3. Si sustituyes la ilustración de portada o el render de «Mi visión», actualiza sus rutas, dimensiones, textos alternativos y créditos en `index.html` y `credits.html`.
 4. Actualiza los textos y las notas de las categorías que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
 5. Confirma los cambios en GitHub. Tu proveedor de alojamiento debe desplegar esa nueva versión para que los visitantes vean las fotografías.
 
-**Mi estudio no publica fotografías.** Sus cargas se guardan únicamente en ese navegador y origen. No se sincronizan con GitHub, otros dispositivos ni otros visitantes. Al borrar los datos del navegador se puede perder esa colección: conserva siempre los archivos originales. La recuperación de la clave `portfolioPhotos` de la plantilla anterior funciona solo cuando ambos sitios comparten el mismo origen; no elimina los datos antiguos.
+La página pública muestra únicamente la colección publicada en `config.js`. La antigua interfaz de cargas locales se retiró; esta versión no lee ni elimina los datos que pudieran conservar los navegadores de versiones anteriores.
 
 ## Servicios y tarifas
 
@@ -141,8 +139,11 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 | `index.html` | Estructura, portada, textos y secciones |
 | `styles.css` | Composición, efectos de cristal y estilos adaptables |
 | `config.js` | Fotografías y contacto |
-| `app.js` | Filtros, visor, menú y almacenamiento local |
-| `motion.js` | WebGL, movimiento, inclinación y animaciones de entrada |
+| `app.js` | Filtros, visor limitado por serie o categoría, menú y contacto |
+| `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
+| `cosmic-hero.css` | Portada espacial, flotación y destellos discretos |
+| `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |
+| `services.css` | Planes y disposición adaptable de Servicios |
 | `effects.js` / `effects.css` | Reflejos interactivos, flotación, auras y pausa de los efectos decorativos |
 | `assets/` | Fotos, icono y fuentes locales |
 | `credits.html` / `CREDITS.md` | Autores y fuentes de los recursos de demostración |
@@ -150,10 +151,10 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 ## Verificaciones realizadas
 
 - Sintaxis de los archivos JavaScript.
-- Carga de recursos y revisión visual en escritorio y viewport móvil de 390 px.
-- Filtros, navegación del visor, cierre con Escape, menú móvil y pausa de movimiento.
-- Importación de una imagen, persistencia tras recarga y eliminación de la imagen de prueba.
-- El navegador de revisión no ofrece WebGL: se comprobó la alternativa CSS. El shader WebGL está implementado, pero no se verificó su renderizado en ese entorno.
+- Carga de recursos y revisión visual de portada, fotografías verticales y horizontales en escritorio. Las reglas de móvil y pantallas de poca altura se revisaron en el código.
+- Filtros, navegación del visor por serie, cierre con Escape, retorno del foco y pausa de movimiento.
+- Recorrido de las nueve series y cuatro categorías: apertura intermedia, retorno al inicio y final, y conjuntos de una sola imagen.
+- La ilustración de portada y sus efectos se sirven como imagen y CSS; la portada no requiere WebGL.
 
 ## Créditos y licencias
 

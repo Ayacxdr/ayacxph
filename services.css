@@ -3,9 +3,7 @@
 .services::before{content:'';position:absolute;inset:100px -36px 20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 15%,#acbcd30b,transparent 64%)}
 .services-heading{margin-bottom:55px}
 .services-intro{max-width:360px;padding-bottom:7px}
-.experience-label{display:inline-flex;align-items:center;gap:10px;padding:7px 13px;border:1px solid #d3def035;border-radius:30px;background:linear-gradient(120deg,#ffffff0a,#ffffff01);font-size:.75rem;letter-spacing:.1em;color:#c6cdd8}
-.experience-label::before{content:'';width:16px;height:1px;background:#ccd9eb9c}
-.services-intro p{margin-top:17px;font-size:1rem;line-height:1.7;color:#a6adb8}
+.services-intro p{margin-top:0;font-size:1rem;line-height:1.7;color:#a6adb8}
 .service-group-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:25px}
 .service-group-heading h3{font-size:clamp(1.6rem,2.5vw,2.1rem);line-height:1.2;font-weight:400;letter-spacing:-.045em}
 .service-group-heading p{margin-top:9px;font-size:1rem;color:#a0a8b3}
@@ -68,9 +66,8 @@
   .services{padding-block:44px 64px}
   .services-heading{margin-bottom:36px}
   .services-intro{max-width:none;margin-top:24px}
-  .services-intro p{margin-top:14px}
-  .experience-label{font-size:.75rem;letter-spacing:.07em}
-  .service-group-heading{display:block;margin-bottom:23px}
+  .services-intro p{margin-top:0}
+    .service-group-heading{display:block;margin-bottom:23px}
   .service-group-heading h3{font-size:1.6rem}
   .service-type{display:block;margin-top:15px;font-size:.75rem}
   .service-plans{grid-template-columns:1fr;gap:18px}
