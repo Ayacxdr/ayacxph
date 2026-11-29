@@ -14,9 +14,11 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/portrait-hero.jpg" as="image">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./effects.css">
   <script src="./config.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./motion.js" defer></script>
+  <script src="./effects.js" defer></script>
 </head>
 <body data-motion="on">
   <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
@@ -73,11 +75,11 @@
     <div class="visual-ribbon" aria-hidden="true"><div class="ribbon-track"><span>LUZ</span><i>✦</i><span>SOMBRA</span><i>✦</i><span>PERSPECTIVA</span><i>✦</i><span>EMOCIÓN</span><i>✦</i><span>LUZ</span><i>✦</i><span>SOMBRA</span><i>✦</i><span>PERSPECTIVA</span><i>✦</i><span>EMOCIÓN</span><i>✦</i></div></div>
 
     <section class="portfolio section-shell" id="portafolio" aria-labelledby="portfolio-title">
-      <div class="section-heading reveal">
-        <div><p class="eyebrow">ARCHIVO VISUAL</p><h2 id="portfolio-title">Instantes que<br><span class="muted-heading">se quedan.</span></h2></div>
-        <p class="section-intro">Un diálogo entre lo que vemos<br>y lo que sentimos.<br><span class="sample-label" id="selection-label">Retratos por Ayacx Ph</span></p>
+      <div class="section-heading" id="retratos">
+        <div class="reveal"><p class="eyebrow">ARCHIVO VISUAL</p><h2 id="portfolio-title">Instantes que<br><span class="muted-heading">se quedan.</span></h2></div>
+        <p class="section-intro reveal">Un diálogo entre lo que vemos<br>y lo que sentimos.<br><span class="sample-label" id="selection-label">Retratos por Ayacx Ph</span></p>
       </div>
-      <div class="gallery-tools reveal" id="retratos">
+      <div class="gallery-tools reveal">
         <div class="filter-list" role="group" aria-label="Filtrar fotografías">
           <button class="filter is-active" type="button" data-filter="retrato" aria-pressed="true">Retratos</button>
           <button class="filter" type="button" data-filter="urbano" aria-pressed="false">Urbano</button>

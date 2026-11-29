@@ -1,0 +1,74 @@
+/* Silver light, depth and reflections. Photographs retain their authored crops. */
+.hero{isolation:isolate}
+.hero::before{content:'';position:absolute;inset:8% -2% 4% 38%;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 62% 33%,#c9d4e31b,transparent 52%),radial-gradient(ellipse at 32% 70%,#ffffff0e,transparent 58%);animation:fx-silver-drift 16s ease-in-out infinite;animation-play-state:paused}
+.hero .portrait-frame{animation:fx-portrait-float 8s ease-in-out infinite;animation-play-state:paused}
+.hero .architecture-frame{animation:fx-architecture-float 10s ease-in-out infinite;animation-play-state:paused}
+.hero .orbit{border-color:#ffffff18;border-top-color:#dce6f04d;animation-play-state:paused}
+.hero .orbit::before{content:'';position:absolute;top:50%;right:-3px;width:6px;height:6px;border-radius:50%;background:#d8e0eb;box-shadow:0 0 15px #cbd6eb88}
+.hero .orbit-one{animation:fx-orbit-one 29s linear infinite;animation-play-state:paused}
+.hero .orbit-two{animation:fx-orbit-two 37s linear infinite reverse;animation-play-state:paused}
+.hero .orbit-two::before{width:4px;height:4px;right:-2px;opacity:.75}
+.hero .art-grid{animation:fx-grid-breath 9s ease-in-out infinite;animation-play-state:paused}
+
+.nav-links,.floating-label,.vision-caption{background-image:radial-gradient(240px circle at var(--fx-x,50%) var(--fx-y,50%),rgba(255,255,255,var(--fx-glow,0)),transparent 74%),linear-gradient(130deg,#ffffff1d,#ffffff06 48%,#ffffff10)}
+.nav-links.fx-hover,.floating-label.fx-hover,.vision-caption.fx-hover{--fx-glow:.18}
+.hero-frame::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(280px circle at var(--fx-x,50%) var(--fx-y,50%),#ffffff24,transparent 70%);opacity:0;transition:opacity .5s ease}
+.hero-frame.fx-hover::after{opacity:.65}
+
+.photo-open{transition:transform .4s cubic-bezier(.2,.75,.2,1),border-color .4s ease,box-shadow .4s ease;transform-origin:50% 50%}
+.photo-open::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(360px circle at var(--fx-x,50%) var(--fx-y,50%),#ffffff1c,transparent 65%);box-shadow:inset 0 0 0 1px #e4eaf43d;opacity:0;transition:opacity .4s ease}
+.photo-open:focus-visible{border-color:#d7e1efaa;box-shadow:0 12px 35px #0006}
+.photo-open:focus-visible::before{opacity:.6}
+.view-label{transition:translate .35s ease,background .35s ease;translate:0 5px}
+.photo-open:is(:hover,:focus-visible) .view-label{translate:0 0;background:#1c1f25a6}
+@media(hover:hover) and (pointer:fine){
+  body[data-motion=on] .photo-open.fx-hover{transform:perspective(1200px) rotateX(var(--fx-tilt-x,0deg)) rotateY(var(--fx-tilt-y,0deg)) translateY(-3px);border-color:#d7e1ef88;box-shadow:0 18px 42px #0008,0 0 24px #ffffff09}
+  body[data-motion=on] .photo-open.fx-hover::before{opacity:.75}
+}
+
+.gallery-tools{position:relative}
+.gallery-tools::after{content:'';position:absolute;left:0;bottom:-1px;width:24%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#d9e4f199,transparent);animation:fx-light-line 8s ease-in-out infinite;animation-play-state:paused}
+.vision-art-grid::after{content:'';position:absolute;inset:-30% -50%;pointer-events:none;background:linear-gradient(110deg,transparent 39%,#ffffff0f 48%,#ffffff03 53%,transparent 62%);animation:fx-vision-light 12s ease-in-out infinite;animation-play-state:paused}
+.contact-glow{animation:fx-contact-glow 10s ease-in-out infinite;animation-play-state:paused}
+.contact .button-light{box-shadow:inset 0 2px 0 #fff,0 0 36px #ffffff0d}
+.lightbox[open]{animation:fx-viewer-in .32s cubic-bezier(.2,.75,.2,1) both}
+
+/* Run atmospheric effects only near their visible region. */
+.effects-ready[data-motion=on] .hero.effects-in-view::before,
+.effects-ready[data-motion=on] .hero.effects-in-view :is(.portrait-frame,.architecture-frame,.orbit,.art-grid),
+.effects-ready[data-motion=on] .gallery-tools.effects-in-view::after,
+.effects-ready[data-motion=on] .vision.effects-in-view .vision-art-grid::after,
+.effects-ready[data-motion=on] .contact.effects-in-view .contact-glow{animation-play-state:running}
+.effects-dormant *, .effects-dormant *::before,.effects-dormant *::after{animation-play-state:paused!important}
+.effects-ready .hero:not(.effects-in-view) .floating-label{animation-play-state:paused}
+.effects-ready .contact:not(.effects-in-view) .contact-decoration{animation-play-state:paused}
+body[data-motion=off] .lightbox[open]{animation:none;opacity:1;translate:none}
+body[data-motion=off] :is(.photo-open,.photo-open img,.view-label),
+body[data-motion=off] .photo-open::before,
+body[data-motion=off] .hero-frame::after{transition:none}
+body[data-motion=off] .photo-open{transform:none}
+body[data-motion=off] .view-label{translate:none}
+
+@keyframes fx-silver-drift{0%,100%{transform:translate3d(-14px,-10px,0);opacity:.7}50%{transform:translate3d(24px,18px,0);opacity:1}}
+@keyframes fx-portrait-float{0%,100%{translate:0 0}50%{translate:3px -10px}}
+@keyframes fx-architecture-float{0%,100%{translate:0 0}50%{translate:-5px 9px}}
+@keyframes fx-orbit-one{from{transform:rotateX(55deg) rotateZ(-30deg)}to{transform:rotateX(55deg) rotateZ(330deg)}}
+@keyframes fx-orbit-two{from{transform:rotateY(50deg) rotateZ(25deg)}to{transform:rotateY(50deg) rotateZ(385deg)}}
+@keyframes fx-grid-breath{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes fx-light-line{0%,100%{transform:translateX(0);opacity:.35}50%{transform:translateX(315%);opacity:1}}
+@keyframes fx-vision-light{0%,100%{transform:translateX(-15%);opacity:.35}50%{transform:translateX(15%);opacity:1}}
+@keyframes fx-contact-glow{0%,100%{scale:.96;opacity:.6}50%{scale:1.12;opacity:1}}
+@keyframes fx-viewer-in{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+
+@media(max-width:640px){
+  .hero::before{inset:38% 0 4%;background:radial-gradient(ellipse at 62% 40%,#c9d4e315,transparent 62%)}
+  .hero .portrait-frame,.hero .architecture-frame{animation-duration:11s}
+  .hero .orbit::before{box-shadow:0 0 10px #cbd6eb66}
+  .hero .orbit-two,.hero .art-grid{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero :is(.hero-frame,.orbit,.art-grid),.gallery-tools::after,.vision-art-grid::after,.contact-glow,.lightbox[open]{animation:none!important}
+  .photo-open{transform:none!important}
+  .view-label{translate:none}
+  .lightbox[open]{opacity:1;translate:none}
+}

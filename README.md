@@ -5,10 +5,11 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 ## Qué incluye
 
 - Portada editorial con fotografías flotantes, inclinación al cursor y superficies de cristal.
+- Auras plateadas, órbitas con reflejos y respuesta sutil de las tarjetas al puntero, sin ampliar ni recortar las fotografías.
 - Escultura animada de cromo líquido en WebGL; alternativa CSS automática cuando WebGL no está disponible.
 - Galería con 34 retratos de Ayacx Ph organizados en nueve series, además de muestras identificadas en urbano, arquitectura, naturaleza y experimental.
 - Retratos como sección inicial; navegación por categorías sin un filtro que mezcle toda la colección.
-- Acceso directo a la colección de retratos mediante `#retratos`.
+- Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
 - Visor con créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Botón para pausar movimiento y respeto a la preferencia del sistema de movimiento reducido.
@@ -118,12 +119,13 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 | `config.js` | Fotografías y contacto |
 | `app.js` | Filtros, visor, menú y almacenamiento local |
 | `motion.js` | WebGL, movimiento, inclinación y animaciones de entrada |
+| `effects.js` / `effects.css` | Reflejos interactivos, flotación, auras y pausa de los efectos decorativos |
 | `assets/` | Fotos, icono y fuentes locales |
 | `credits.html` / `CREDITS.md` | Autores y fuentes de los recursos de demostración |
 
 ## Verificaciones realizadas
 
-- Sintaxis de los tres archivos JavaScript.
+- Sintaxis de los archivos JavaScript.
 - Carga de recursos y revisión visual en escritorio y viewport móvil de 390 px.
 - Filtros, navegación del visor, cierre con Escape, menú móvil y pausa de movimiento.
 - Importación de una imagen, persistencia tras recarga y eliminación de la imagen de prueba.

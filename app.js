@@ -385,6 +385,35 @@
     };
     menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
     navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+
+    // Keep the menu aligned with the section being viewed, including #retratos.
+    const sectionNavigation = [...(navLinks?.querySelectorAll('a[href^="#"]') || []), document.querySelector('.nav-contact')]
+      .filter(Boolean)
+      .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
+      .filter(({ section }) => section);
+    let navigationFrame = 0;
+    const syncSectionNavigation = () => {
+      navigationFrame = 0;
+      const readingLine = Math.min(180, window.innerHeight * 0.25);
+      let current = sectionNavigation[0];
+      sectionNavigation.forEach((entry) => {
+        if (entry.section.getBoundingClientRect().top <= readingLine) current = entry;
+      });
+      sectionNavigation.forEach((entry) => {
+        const selected = entry === current;
+        entry.link.classList.toggle('nav-active', selected);
+        if (selected) entry.link.setAttribute('aria-current', 'location');
+        else entry.link.removeAttribute('aria-current');
+      });
+    };
+    const scheduleSectionNavigation = () => {
+      if (!navigationFrame) navigationFrame = requestAnimationFrame(syncSectionNavigation);
+    };
+    window.addEventListener('scroll', scheduleSectionNavigation, { passive: true });
+    window.addEventListener('resize', scheduleSectionNavigation, { passive: true });
+    window.addEventListener('hashchange', scheduleSectionNavigation);
+    document.addEventListener('gallery:render', scheduleSectionNavigation);
+    scheduleSectionNavigation();
     document.addEventListener('click', (event) => {
       if (menuToggle?.getAttribute('aria-expanded') === 'true' && !navLinks?.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
     });
