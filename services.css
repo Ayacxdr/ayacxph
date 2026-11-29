@@ -34,13 +34,6 @@
 .service-from + .service-price{margin-top:8px}
 .service-quote-note{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;margin-top:21px;padding-top:19px;border-top:1px solid #ffffff13;font-size:.875rem;line-height:1.7;color:#929eaf}
 .service-quote-note strong{font-weight:500;color:#cbd5e3}
-.service-signature{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:48px;padding:28px 0;border-block:1px solid var(--line)}
-.service-signature p{display:flex;flex-direction:column;gap:10px;line-height:1.5;font-size:1rem;color:#c8d0dd}
-.service-signature .eyebrow{font-size:.75rem;letter-spacing:.1em;color:#8f9cab}
-.service-signature p>span:last-child>span{display:inline-block;margin-inline:8px;color:#606b7c}
-.service-custom-link{display:flex;align-items:center;gap:25px;padding:12px 0;font-size:.9375rem;color:#c2cbd8;line-height:1.5}
-.service-custom-link>span{font-size:1.4rem;line-height:1;color:#a5b5c9}
-.service-custom-link:hover{color:#fff}
 .services + .vision{padding-top:0}
 @media(max-width:1050px){
   .service-card{padding:24px}
@@ -94,8 +87,5 @@
   .service-duration{font-size:.8125rem;padding:6px 10px}
   .service-from{margin-top:22px}
   .service-quote-note{grid-template-columns:1fr;gap:12px;margin-top:18px;padding-top:18px}
-  .service-signature{flex-direction:column;align-items:flex-start;gap:16px;margin-top:30px;padding-block:23px}
-  .service-custom-link{gap:20px;padding-block:8px}
-  .service-signature .eyebrow{font-size:.75rem;letter-spacing:.07em}
 }
 @media(prefers-reduced-motion:reduce){.service-button,.service-card::after{transition:none}}

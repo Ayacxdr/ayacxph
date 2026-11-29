@@ -12,7 +12,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 - Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
 - Visor de cristal translúcido que deja ver la galería detrás, con controles transparentes de marco plateado en todas las categorías. Conserva créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
 - Navegación en el orden **Inicio → Portafolio → Servicios → Mi visión**, con Servicios entre la galería y el texto personal.
-- Seis planes de fotografía con consulta directa por WhatsApp, experiencia desde 2020 y equipo indicado por el fotógrafo.
+- Seis planes de fotografía con consulta directa por WhatsApp y experiencia desde 2020.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Botón para pausar movimiento y respeto a la preferencia del sistema de movimiento reducido.
 - **Mi estudio**: carga JPG, PNG y WebP, arrastrar/soltar y colección local persistente en IndexedDB.
@@ -100,7 +100,7 @@ Incluyen dirección durante la sesión, selección y entrega digital. La locaci�
 
 Son propuestas comerciales orientativas para un fotógrafo, selección de momentos, edición de luz y color y entrega digital. La cotización final depende de la duración, ubicación y alcance. Hora adicional desde $75; traslados y necesidades especiales se cotizan por separado. Estas cantidades no equivalen a retoque detallado de cada retrato.
 
-La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostudiojasam.com/eventos) se utilizó como contraste local para las duraciones y el suplemento por hora; los planes ofrecidos aquí son una propuesta propia, con entregables diferentes. La experiencia desde 2020 y el equipo **Sony α7 V · 28–70 mm F2** proceden de los datos facilitados por el fotógrafo.
+La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostudiojasam.com/eventos) se utilizó como contraste local para las duraciones y el suplemento por hora; los planes ofrecidos aquí son una propuesta propia, con entregables diferentes. La experiencia desde 2020 procede de los datos facilitados por el fotógrafo.
 
 ## Contacto
 
