@@ -1,0 +1,549 @@
+/* Ayacx Ph — gallery, accessible image viewer and private browser collection. */
+(() => {
+  'use strict';
+
+  const boot = () => {
+    const $ = (id) => document.getElementById(id);
+    const gallery = $('gallery');
+    if (!gallery) return;
+
+    const config = window.AYACX_CONFIG || {};
+    const labels = {
+      retrato: 'Retrato',
+      urbano: 'Urbano',
+      arquitectura: 'Arquitectura',
+      paisaje: 'Paisaje',
+      abstracto: 'Abstracto',
+    };
+    const categoryOf = (value) => Object.hasOwn(labels, value) ? value : 'abstracto';
+    const demoPhotos = (Array.isArray(config.photos) ? config.photos : [])
+      .filter((photo) => photo && typeof photo.src === 'string')
+      .map((photo, index) => ({
+        ...photo,
+        id: String(photo.id || `sample-${index}`),
+        title: String(photo.title || 'Sin título'),
+        alt: String(photo.alt || photo.title || 'Fotografía de la colección'),
+        category: categoryOf(photo.category),
+        demo: photo.demo !== false,
+        local: false,
+      }));
+
+    let localPhotos = [];
+    let visiblePhotos = [];
+    let lightboxPhotos = [];
+    let currentFilter = 'all';
+    let activePhotoIndex = 0;
+    let lightboxFocus = null;
+    let studioFocus = null;
+    let busy = false;
+    let database = null;
+    const objectUrls = new Set();
+    const filters = [...document.querySelectorAll('button[data-filter]')];
+    const lightbox = $('lightbox');
+    const studio = $('studio-dialog');
+    const photoInput = $('photo-input');
+    const clearLocal = $('clear-local');
+    const dropZone = $('drop-zone');
+
+    const setText = (id, value) => {
+      const element = $(id);
+      if (element) element.textContent = value;
+    };
+    const status = (message) => setText('studio-status', message);
+    const node = (tag, className, text) => {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    };
+    const safeExternalUrl = (value) => {
+      if (typeof value !== 'string' || !value) return null;
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+      } catch { return null; }
+    };
+
+    function updateLocalCount() {
+      const count = localPhotos.length;
+      setText('local-count', `${count} ${count === 1 ? 'fotografía personal' : 'fotografías personales'}`);
+      if (clearLocal) clearLocal.disabled = busy || count === 0;
+    }
+
+    function renderGallery(announce = false) {
+      const allPhotos = [...localPhotos, ...demoPhotos];
+      visiblePhotos = allPhotos.filter((photo) => currentFilter === 'all' || photo.category === currentFilter);
+      const fragment = document.createDocumentFragment();
+
+      visiblePhotos.forEach((photo, index) => {
+        const article = node('article', `photo-card reveal${index === 0 || index === 3 ? ' wide' : ''}`);
+        article.dataset.category = photo.category;
+        const button = node('button', 'photo-open');
+        button.type = 'button';
+        button.setAttribute('aria-label', `Ver ${photo.title}${photo.demo ? ', imagen de demostración' : ''}`);
+        const image = node('img');
+        image.src = photo.src;
+        image.alt = photo.alt;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        if (photo.width && photo.height) {
+          image.width = photo.width;
+          image.height = photo.height;
+        }
+        image.addEventListener('error', () => {
+          article.classList.add('image-unavailable');
+          image.alt = `${photo.title}: no se pudo cargar la imagen`;
+        }, { once: true });
+        const overlay = node('span', 'photo-overlay');
+        overlay.append(node('span', 'view-label', 'Ver imagen'));
+        button.append(image, overlay);
+        button.addEventListener('click', () => openPhoto(index, button));
+        const caption = node('div', 'photo-caption');
+        const captionText = node('div');
+        captionText.append(node('h3', '', photo.title), node('p', '', labels[photo.category]));
+        caption.append(captionText, node('span', 'photo-mark', photo.demo ? 'Muestra' : 'Personal'));
+        article.append(button, caption);
+        fragment.append(article);
+      });
+
+      if (visiblePhotos.length === 0) {
+        const empty = node('div', 'gallery-empty');
+        empty.append(node('h3', '', 'Un espacio para otra mirada.'), node('p', '', 'Todavía no hay fotografías en esta categoría. Explora toda la colección o añade las tuyas desde Mi estudio.'));
+        fragment.append(empty);
+      }
+
+      gallery.replaceChildren(fragment);
+      const total = visiblePhotos.length;
+      const countText = `${total} ${total === 1 ? 'imagen' : 'imágenes'}`;
+      setText('photo-count', countText);
+      if (announce) {
+        setText('gallery-status', `${countText}${currentFilter === 'all' ? ' en la colección' : ` en ${labels[currentFilter].toLowerCase()}`}.`);
+      }
+      updateLocalCount();
+      document.dispatchEvent(new CustomEvent('gallery:render'));
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        const requestedFilter = button.dataset.filter;
+        if (requestedFilter !== 'all' && !Object.hasOwn(labels, requestedFilter)) return;
+        currentFilter = requestedFilter;
+        filters.forEach((filter) => {
+          const selected = filter === button;
+          filter.setAttribute('aria-pressed', String(selected));
+          filter.classList.toggle('is-active', selected);
+        });
+        renderGallery(true);
+      });
+      button.setAttribute('aria-pressed', String(button.dataset.filter === currentFilter));
+      button.classList.toggle('is-active', button.dataset.filter === currentFilter);
+    });
+
+    function updateModalState() {
+      document.body.classList.toggle('modal-open', Boolean(lightbox?.open || studio?.open));
+    }
+
+    function paintLightbox() {
+      const photo = lightboxPhotos[activePhotoIndex];
+      if (!photo) return;
+      const image = $('lightbox-image');
+      if (image) {
+        image.src = photo.src;
+        image.alt = photo.alt;
+      }
+      setText('lightbox-title', photo.title);
+      setText('lightbox-category', labels[photo.category]);
+      setText('lightbox-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
+      const credit = $('lightbox-credit');
+      if (credit) {
+        credit.textContent = photo.demo
+          ? `${photo.credit ? `${photo.credit} · ` : ''}Imagen de demostración`
+          : photo.local ? `Colección personal · ${photo.sessionOnly ? 'vista en esta sesión' : 'guardada en este navegador'}` : 'Ayacx Ph · Colección personal';
+        const url = safeExternalUrl(photo.creditUrl);
+        if (credit instanceof HTMLAnchorElement) {
+          if (url) {
+            credit.href = url;
+            credit.target = '_blank';
+            credit.rel = 'noopener noreferrer';
+          } else {
+            credit.removeAttribute('href');
+            credit.removeAttribute('target');
+          }
+        }
+      }
+      for (const id of ['lightbox-prev', 'lightbox-next']) {
+        if ($(id)) $(id).disabled = lightboxPhotos.length < 2;
+      }
+    }
+
+    function openPhoto(index, trigger) {
+      if (!lightbox || !visiblePhotos[index]) return;
+      lightboxPhotos = [...visiblePhotos];
+      activePhotoIndex = index;
+      lightboxFocus = trigger || document.activeElement;
+      paintLightbox();
+      if (!lightbox.open) lightbox.showModal();
+      updateModalState();
+      $('lightbox-close')?.focus();
+    }
+
+    function movePhoto(direction) {
+      if (lightboxPhotos.length < 2) return;
+      activePhotoIndex = (activePhotoIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+      paintLightbox();
+    }
+
+    $('lightbox-close')?.addEventListener('click', () => lightbox?.close());
+    $('lightbox-prev')?.addEventListener('click', () => movePhoto(-1));
+    $('lightbox-next')?.addEventListener('click', () => movePhoto(1));
+    lightbox?.addEventListener('close', () => {
+      lightboxPhotos = [];
+      updateModalState();
+      if (lightboxFocus?.isConnected) lightboxFocus.focus({ preventScroll: true });
+    });
+
+    function closeOnBackdrop(dialog) {
+      if (!dialog) return;
+      let pressedOnBackdrop = false;
+      dialog.addEventListener('pointerdown', (event) => {
+        pressedOnBackdrop = event.target === dialog;
+      });
+      dialog.addEventListener('click', (event) => {
+        if (pressedOnBackdrop && event.target === dialog) dialog.close();
+        pressedOnBackdrop = false;
+      });
+    }
+    closeOnBackdrop(lightbox);
+    closeOnBackdrop(studio);
+
+    const menuToggle = $('menu-toggle');
+    const navLinks = $('nav-links');
+    const setMenu = (open) => {
+      if (!menuToggle || !navLinks) return;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      navLinks.classList.toggle('is-open', open);
+      document.body.classList.toggle('menu-open', open);
+    };
+    menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+    navLinks?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', (event) => {
+      if (menuToggle?.getAttribute('aria-expanded') === 'true' && !navLinks?.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (lightbox?.open) {
+        if (event.key === 'ArrowRight') { event.preventDefault(); movePhoto(1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); movePhoto(-1); }
+      }
+      if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 641px)').addEventListener('change', (event) => {
+      if (event.matches) setMenu(false);
+    });
+
+    $('studio-open')?.addEventListener('click', (event) => {
+      if (!studio) return;
+      studioFocus = event.currentTarget;
+      studio.showModal();
+      updateModalState();
+    });
+    $('studio-close')?.addEventListener('click', () => studio?.close());
+    studio?.addEventListener('close', () => {
+      updateModalState();
+      if (studioFocus?.isConnected) studioFocus.focus({ preventScroll: true });
+    });
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) { reject(new Error('Almacenamiento no disponible')); return; }
+        const request = indexedDB.open('ayacx-ph-portfolio', 1);
+        request.onupgradeneeded = () => {
+          const db = request.result;
+          if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
+          if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+        };
+        request.onerror = () => reject(request.error || new Error('No se pudo abrir la colección'));
+        request.onblocked = () => reject(new Error('Cierra otras pestañas de Ayacx Ph y vuelve a intentarlo'));
+        request.onsuccess = () => {
+          const db = request.result;
+          db.onversionchange = () => db.close();
+          resolve(db);
+        };
+      });
+    }
+
+    function readStore(store, key) {
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(store, 'readonly');
+        const request = key === undefined ? transaction.objectStore(store).getAll() : transaction.objectStore(store).get(key);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    function saveRecords(records, migrated = false) {
+      return new Promise((resolve, reject) => {
+        const transaction = database.transaction(migrated ? ['photos', 'meta'] : ['photos'], 'readwrite');
+        records.forEach((record) => transaction.objectStore('photos').put(record));
+        if (migrated) transaction.objectStore('meta').put(true, 'legacy-migrated');
+        transaction.oncomplete = resolve;
+        transaction.onerror = () => reject(transaction.error || new Error('No se pudo guardar'));
+        transaction.onabort = () => reject(transaction.error || new Error('Se interrumpió el guardado'));
+      });
+    }
+
+    function materialize(record, sessionOnly = false) {
+      const src = URL.createObjectURL(record.blob);
+      objectUrls.add(src);
+      return {
+        id: record.id,
+        title: record.title || 'Sin título',
+        alt: record.title || 'Fotografía personal',
+        category: categoryOf(record.category),
+        src,
+        demo: false,
+        local: true,
+        sessionOnly,
+        createdAt: record.createdAt || 0,
+        width: record.width,
+        height: record.height,
+      };
+    }
+
+    function prepareImage(blob) {
+      return new Promise((resolve, reject) => {
+        const originalUrl = URL.createObjectURL(blob);
+        const image = new Image();
+        const release = () => URL.revokeObjectURL(originalUrl);
+        image.onerror = () => { release(); reject(new Error('No se pudo leer la fotografía')); };
+        image.onload = () => {
+          try {
+            const scale = Math.min(1, 1800 / Math.max(image.naturalWidth, image.naturalHeight));
+            const width = Math.max(1, Math.round(image.naturalWidth * scale));
+            const height = Math.max(1, Math.round(image.naturalHeight * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext('2d');
+            if (!context) throw new Error('No se pudo procesar la fotografía');
+            context.fillStyle = '#080a0b';
+            context.fillRect(0, 0, width, height);
+            context.drawImage(image, 0, 0, width, height);
+            release();
+            canvas.toBlob((result) => {
+              if (result) resolve({ blob: result, width, height });
+              else reject(new Error('No se pudo procesar la fotografía'));
+            }, 'image/jpeg', 0.88);
+          } catch (error) {
+            release();
+            reject(error);
+          }
+        };
+        image.src = originalUrl;
+      });
+    }
+
+    async function migrateLegacy() {
+      if (await readStore('meta', 'legacy-migrated')) return;
+      let legacy = [];
+      try {
+        const saved = localStorage.getItem('portfolioPhotos');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) legacy = parsed;
+        }
+      } catch {
+        status('No se pudieron leer las fotos de la versión anterior. Los datos originales siguen intactos.');
+        return;
+      }
+      const records = [];
+      let skipped = 0;
+      for (let index = 0; index < legacy.length; index += 1) {
+        const dataUrl = legacy[index];
+        if (typeof dataUrl !== 'string' || !/^data:image\/(?:jpeg|jpg|png|webp|gif|bmp|avif);base64,/i.test(dataUrl)) { skipped += 1; continue; }
+        try {
+          const blob = await (await fetch(dataUrl)).blob();
+          const image = await prepareImage(blob);
+          records.push({
+            id: `legacy-${index}`,
+            title: `Mi fotografía ${index + 1}`,
+            category: 'abstracto',
+            ...image,
+            createdAt: Date.now() + index,
+          });
+        } catch { skipped += 1; }
+      }
+      await saveRecords(records, true);
+      if (records.length || skipped) {
+        status(`${records.length ? `${records.length} ${records.length === 1 ? 'fotografía recuperada' : 'fotografías recuperadas'} de tu colección anterior.` : ''}${skipped ? ` ${skipped} no se pudieron importar; los datos originales siguen intactos.` : ''}`.trim());
+      }
+    }
+
+    const collectionReady = (async () => {
+      try {
+        database = await openDatabase();
+        await migrateLegacy();
+        const records = await readStore('photos');
+        localPhotos = records
+          .filter((record) => record && record.blob instanceof Blob)
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+          .map((record) => materialize(record));
+        renderGallery();
+      } catch {
+        status('No se pudo acceder al almacenamiento de este navegador. Las nuevas fotos solo estarán disponibles durante esta sesión.');
+        database = null;
+      }
+    })();
+
+    function setBusy(value) {
+      busy = value;
+      if (photoInput) photoInput.disabled = value;
+      if ($('upload-category')) $('upload-category').disabled = value;
+      dropZone?.classList.toggle('is-busy', value);
+      if (dropZone) dropZone.setAttribute('aria-busy', String(value));
+      updateLocalCount();
+    }
+
+    async function importFiles(fileList) {
+      if (busy) { status('Espera a que termine la importación actual.'); return; }
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      setBusy(true);
+      await collectionReady;
+      const records = [];
+      const rejected = [];
+      const category = categoryOf($('upload-category')?.value || 'abstracto');
+      try {
+        for (let index = 0; index < files.length; index += 1) {
+          const file = files[index];
+          const rasterType = /^(?:image\/jpeg|image\/png|image\/webp)$/i.test(file.type);
+          const rasterExtension = !file.type && /\.(?:jpe?g|png|webp)$/i.test(file.name);
+          if (!rasterType && !rasterExtension) { rejected.push(`${file.name}: usa JPG, PNG o WebP`); continue; }
+          if (file.size > 20 * 1024 * 1024) { rejected.push(`${file.name}: supera los 20 MB`); continue; }
+          if (!file.size) { rejected.push(`${file.name}: el archivo está vacío`); continue; }
+          status(`Preparando fotografía ${index + 1} de ${files.length}…`);
+          try {
+            const image = await prepareImage(file);
+            const id = globalThis.crypto?.randomUUID?.() || `photo-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            records.push({
+              id,
+              title: file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 100) || 'Sin título',
+              category,
+              ...image,
+              createdAt: Date.now() + index,
+            });
+          } catch { rejected.push(`${file.name}: no se pudo leer la imagen`); }
+        }
+
+        let saved = false;
+        if (records.length && database) {
+          try { await saveRecords(records); saved = true; }
+          catch { /* Keep a usable session preview when a browser quota is reached. */ }
+        }
+        if (records.length) {
+          localPhotos = [...records.map((record) => materialize(record, !saved)).reverse(), ...localPhotos];
+          currentFilter = 'all';
+          filters.forEach((filter) => {
+            const active = filter.dataset.filter === 'all';
+            filter.setAttribute('aria-pressed', String(active));
+            filter.classList.toggle('is-active', active);
+          });
+          renderGallery(true);
+        }
+        const importedMessage = records.length
+          ? `${records.length} ${records.length === 1 ? 'fotografía añadida' : 'fotografías añadidas'}. ${saved ? 'Guardadas solo en este navegador.' : 'No se pudieron guardar: están disponibles solo durante esta sesión. Conserva tus archivos originales.'}`
+          : 'No se añadieron fotografías.';
+        const rejectedMessage = rejected.length ? ` ${rejected.slice(0, 3).join('. ')}.${rejected.length > 3 ? ` Hay ${rejected.length - 3} archivos adicionales no compatibles.` : ''}` : '';
+        status(importedMessage + rejectedMessage);
+      } finally {
+        if (photoInput) photoInput.value = '';
+        setBusy(false);
+      }
+    }
+
+    photoInput?.addEventListener('change', (event) => importFiles(event.target.files));
+    if (dropZone) {
+      let dragDepth = 0;
+      dropZone.addEventListener('dragenter', (event) => {
+        event.preventDefault();
+        dragDepth += 1;
+        dropZone.classList.add('is-dragging');
+      });
+      dropZone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy';
+      });
+      dropZone.addEventListener('dragleave', (event) => {
+        event.preventDefault();
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (!dragDepth) dropZone.classList.remove('is-dragging');
+      });
+      dropZone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        dragDepth = 0;
+        dropZone.classList.remove('is-dragging');
+        if (event.dataTransfer?.files.length) importFiles(event.dataTransfer.files);
+      });
+    }
+
+    clearLocal?.addEventListener('click', async () => {
+      if (busy || !localPhotos.length) return;
+      if (!window.confirm('¿Quitar las fotografías personales de este navegador? Las imágenes de muestra y tus archivos originales se conservarán.')) return;
+      setBusy(true);
+      try {
+        if (database) {
+          await new Promise((resolve, reject) => {
+            const transaction = database.transaction('photos', 'readwrite');
+            transaction.objectStore('photos').clear();
+            transaction.oncomplete = resolve;
+            transaction.onerror = () => reject(transaction.error);
+            transaction.onabort = () => reject(transaction.error);
+          });
+        }
+        localPhotos.forEach((photo) => { URL.revokeObjectURL(photo.src); objectUrls.delete(photo.src); });
+        localPhotos = [];
+        renderGallery(true);
+        status('Se quitaron las fotografías personales de esta colección. Tus archivos originales se conservan.');
+      } catch { status('No se pudo borrar la colección. Tus fotografías siguen disponibles.'); }
+      finally { setBusy(false); }
+    });
+
+    const contact = config.contact || {};
+    const contactLink = $('contact-link');
+    if (contactLink && typeof contact.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
+      contactLink.href = `mailto:${encodeURIComponent(contact.email).replace('%40', '@')}`;
+      contactLink.textContent = 'Escríbeme';
+      contactLink.removeAttribute('target');
+    } else if (contactLink && typeof contact.instagram === 'string' && contact.instagram.trim()) {
+      const value = contact.instagram.trim();
+      let instagram = null;
+      if (/^@?[a-zA-Z0-9_.]+$/.test(value)) instagram = `https://www.instagram.com/${value.replace(/^@/, '')}/`;
+      else {
+        try {
+          const url = new URL(value);
+          if (url.protocol === 'https:' && /^(www\.)?instagram\.com$/.test(url.hostname)) instagram = url.href;
+        } catch { /* Leave the verified fallback link untouched. */ }
+      }
+      if (instagram) {
+        contactLink.href = instagram;
+        contactLink.textContent = 'Hablemos en Instagram';
+        contactLink.target = '_blank';
+        contactLink.rel = 'noopener noreferrer';
+      }
+    }
+
+    window.addEventListener('pagehide', (event) => {
+      if (event.persisted) return;
+      objectUrls.forEach((url) => URL.revokeObjectURL(url));
+      objectUrls.clear();
+    });
+
+    renderGallery();
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+})();

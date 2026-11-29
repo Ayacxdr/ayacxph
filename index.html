@@ -1,1312 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Portafolio</title>
-
-    <!-- =========================================================
-         FUENTES
-         ========================================================= -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-
-
-    <!-- =========================================================
-         ESTILOS
-         ========================================================= -->
-    <style>
-
-        /* =====================================================
-           1. COLORES PRINCIPALES
-           Cambia estos valores para modificar toda la página
-           ===================================================== */
-
-        :root {
-            --azul: #FF8133;
-            --blanco: #ffffff;
-            --cafe: #8b6f55;
-            --cafe-oscuro: #5c4635;
-            --negro: #171717;
-            --gris: #77716a;
-
-            --borde: rgba(92, 70, 53, 0.18);
-            --transparente: rgba(255, 255, 255, 0.35);
-        }
-
-
-        /* =====================================================
-           2. CONFIGURACIÓN GENERAL
-           ===================================================== */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: "DM Sans", sans-serif;
-            background: var(--crema);
-            color: var(--negro);
-            line-height: 1.6;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        button {
-            font-family: inherit;
-        }
-
-
-        /* =====================================================
-           3. BARRA DE NAVEGACIÓN
-           ===================================================== */
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-
-            background: rgba(245, 241, 233, 0.82);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-
-            border-bottom: 1px solid var(--borde);
-        }
-
-        .nav {
-            max-width: 1250px;
-            margin: auto;
-
-            height: 76px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            padding: 0 30px;
-        }
-
-        /* Nombre / logo */
-
-        .logo {
-            font-family: "Playfair Display", serif;
-            font-size: 25px;
-            letter-spacing: 1px;
-        }
-
-        .logo span {
-            color: var(--cafe);
-        }
-
-
-        /* Menú */
-
-        .menu {
-            display: flex;
-            gap: 35px;
-            list-style: none;
-        }
-
-        .menu a {
-            font-size: 14px;
-            color: var(--negro);
-
-            position: relative;
-
-            transition: 0.3s ease;
-        }
-
-        .menu a::after {
-            content: "";
-
-            position: absolute;
-            left: 0;
-            bottom: -7px;
-
-            width: 0;
-            height: 1px;
-
-            background: var(--cafe);
-
-            transition: 0.3s ease;
-        }
-
-        .menu a:hover {
-            color: var(--cafe);
-        }
-
-        .menu a:hover::after {
-            width: 100%;
-        }
-
-
-        /* =====================================================
-           4. SECCIONES
-           ===================================================== */
-
-        section {
-            max-width: 1250px;
-            margin: auto;
-            padding: 120px 30px;
-        }
-
-
-        /* =====================================================
-           5. INICIO
-           ===================================================== */
-
-        #inicio {
-            min-height: 100vh;
-
-            display: flex;
-            align-items: center;
-
-            padding-top: 130px;
-        }
-
-        .hero {
-            max-width: 800px;
-        }
-
-        .small-title {
-            color: var(--cafe);
-            font-size: 13px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-family: "Playfair Display", serif;
-
-            font-size: clamp(55px, 8vw, 105px);
-            font-weight: 400;
-
-            line-height: 0.98;
-
-            margin-bottom: 30px;
-        }
-
-        .hero h1 span {
-            color: var(--cafe);
-        }
-
-        .hero p {
-            max-width: 550px;
-
-            color: var(--gris);
-
-            font-size: 17px;
-            font-weight: 300;
-
-            margin-bottom: 35px;
-        }
-
-
-        /* =====================================================
-           6. BOTONES
-           ===================================================== */
-
-        .button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-
-            padding: 13px 25px;
-
-            border: 1px solid rgba(92, 70, 53, 0.3);
-            border-radius: 100px;
-
-            background: rgba(255, 255, 255, 0.35);
-
-            color: var(--negro);
-
-            font-size: 14px;
-
-            backdrop-filter: blur(10px);
-
-            transition: 0.3s ease;
-
-            cursor: pointer;
-        }
-
-        .button:hover {
-            background: var(--cafe);
-            border-color: var(--cafe);
-            color: white;
-
-            transform: translateY(-2px);
-        }
-
-
-        /* =====================================================
-           7. TÍTULOS DE SECCIÓN
-           ===================================================== */
-
-        .section-header {
-            display: flex;
-            align-items: end;
-            justify-content: space-between;
-
-            margin-bottom: 45px;
-        }
-
-        .section-title {
-            font-family: "Playfair Display", serif;
-
-            font-size: clamp(40px, 5vw, 65px);
-            font-weight: 400;
-
-            line-height: 1;
-        }
-
-        .section-description {
-            max-width: 350px;
-
-            color: var(--gris);
-            font-size: 14px;
-        }
-
-
-        /* =====================================================
-           8. PORTAFOLIO
-           ===================================================== */
-
-        .portfolio-tools {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            margin-bottom: 25px;
-        }
-
-        .photo-counter {
-            color: var(--gris);
-            font-size: 13px;
-        }
-
-        /* Zona para arrastrar fotos */
-
-        .drop-zone {
-            border: 1px dashed rgba(92, 70, 53, 0.3);
-
-            border-radius: 15px;
-
-            padding: 22px;
-
-            text-align: center;
-
-            color: var(--gris);
-
-            background: rgba(255,255,255,0.2);
-
-            margin-bottom: 25px;
-
-            transition: 0.3s ease;
-        }
-
-        .drop-zone.active {
-            background: rgba(139,111,85,0.12);
-            border-color: var(--cafe);
-        }
-
-        .drop-zone p {
-            font-size: 13px;
-        }
-
-
-        /* =====================================================
-           CUADRÍCULA 3 x 3
-           ===================================================== */
-
-        .gallery {
-            display: grid;
-
-            grid-template-columns: repeat(3, 1fr);
-
-            gap: 12px;
-        }
-
-        .gallery-item {
-            position: relative;
-
-            aspect-ratio: 1 / 1;
-
-            overflow: hidden;
-
-            background: #e9e2d7;
-
-            border: 1px solid rgba(92, 70, 53, 0.12);
-
-            cursor: pointer;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: cover;
-
-            display: block;
-
-            transition: transform 0.6s cubic-bezier(.2,.7,.2,1);
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.035);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-
-            inset: 0;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            background: rgba(0,0,0,0.15);
-
-            opacity: 0;
-
-            transition: 0.3s ease;
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay span {
-            padding: 10px 18px;
-
-            border: 1px solid rgba(255,255,255,0.5);
-            border-radius: 100px;
-
-            color: white;
-
-            background: rgba(255,255,255,0.1);
-
-            backdrop-filter: blur(10px);
-
-            font-size: 12px;
-        }
-
-
-        /* =====================================================
-           9. SERVICIOS
-           ===================================================== */
-
-        .services {
-            display: grid;
-
-            grid-template-columns: repeat(3, 1fr);
-
-            gap: 15px;
-        }
-
-        .service {
-            padding: 35px;
-
-            min-height: 230px;
-
-            border: 1px solid var(--borde);
-
-            background: rgba(255,255,255,0.3);
-
-            transition: 0.3s ease;
-        }
-
-        .service:hover {
-            transform: translateY(-5px);
-
-            background: rgba(255,255,255,0.6);
-        }
-
-        .service-number {
-            color: var(--cafe);
-
-            font-size: 12px;
-
-            margin-bottom: 35px;
-        }
-
-        .service h3 {
-            font-family: "Playfair Display", serif;
-
-            font-size: 28px;
-
-            font-weight: 400;
-
-            margin-bottom: 15px;
-        }
-
-        .service p {
-            color: var(--gris);
-
-            font-size: 14px;
-        }
-
-
-        /* =====================================================
-           10. QUIÉN SOY
-           ===================================================== */
-
-        .about {
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 80px;
-
-            align-items: center;
-        }
-
-        .about-image {
-            aspect-ratio: 4 / 5;
-
-            overflow: hidden;
-
-            background: #ddd5ca;
-        }
-
-        .about-image img {
-            width: 100%;
-            height: 100%;
-
-            object-fit: cover;
-        }
-
-        .about-text h2 {
-            font-family: "Playfair Display", serif;
-
-            font-size: 55px;
-
-            font-weight: 400;
-
-            line-height: 1.05;
-
-            margin-bottom: 25px;
-        }
-
-        .about-text p {
-            color: var(--gris);
-
-            max-width: 500px;
-
-            margin-bottom: 20px;
-        }
-
-
-        /* =====================================================
-           11. CONTACTO
-           ===================================================== */
-
-        .contact {
-            text-align: center;
-
-            padding-top: 150px;
-            padding-bottom: 150px;
-        }
-
-        .contact h2 {
-            font-family: "Playfair Display", serif;
-
-            font-size: clamp(50px, 8vw, 95px);
-
-            font-weight: 400;
-
-            line-height: 1;
-
-            margin-bottom: 25px;
-        }
-
-        .contact p {
-            color: var(--gris);
-
-            margin-bottom: 30px;
-        }
-
-
-        /* =====================================================
-           12. FOOTER
-           ===================================================== */
-
-        footer {
-            border-top: 1px solid var(--borde);
-
-            padding: 25px 30px;
-
-            color: var(--gris);
-
-            font-size: 12px;
-
-            display: flex;
-            justify-content: space-between;
-
-            max-width: 1250px;
-
-            margin: auto;
-        }
-
-
-        /* =====================================================
-           13. VISOR DE IMAGEN
-           ===================================================== */
-
-        .lightbox {
-            position: fixed;
-
-            inset: 0;
-
-            z-index: 3000;
-
-            background: rgba(15, 13, 11, 0.88);
-
-            backdrop-filter: blur(15px);
-
-            display: none;
-
-            align-items: center;
-            justify-content: center;
-
-            padding: 30px;
-        }
-
-        .lightbox.active {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: 95vw;
-            max-height: 90vh;
-
-            object-fit: contain;
-
-            border: 1px solid rgba(255,255,255,0.2);
-
-            box-shadow: 0 30px 100px rgba(0,0,0,0.4);
-        }
-
-        .close-lightbox {
-            position: fixed;
-
-            top: 25px;
-            right: 30px;
-
-            width: 45px;
-            height: 45px;
-
-            border-radius: 50%;
-
-            border: 1px solid rgba(255,255,255,0.3);
-
-            background: rgba(255,255,255,0.08);
-
-            color: white;
-
-            font-size: 22px;
-
-            cursor: pointer;
-        }
-
-
-        /* =====================================================
-           14. RESPONSIVE
-           ===================================================== */
-
-        @media (max-width: 800px) {
-
-            .menu {
-                gap: 15px;
-            }
-
-            .menu a {
-                font-size: 12px;
-            }
-
-            .logo {
-                font-size: 20px;
-            }
-
-            section {
-                padding: 90px 20px;
-            }
-
-            .gallery {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .services {
-                grid-template-columns: 1fr;
-            }
-
-            .about {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .section-header {
-                display: block;
-            }
-
-            .section-description {
-                margin-top: 20px;
-            }
-
-            footer {
-                flex-direction: column;
-                gap: 10px;
-            }
-        }
-
-
-        @media (max-width: 550px) {
-
-            .nav {
-                padding: 0 15px;
-            }
-
-            .menu {
-                gap: 10px;
-            }
-
-            .menu a:nth-child(3),
-            .menu a:nth-child(4) {
-                display: none;
-            }
-
-            .gallery {
-                grid-template-columns: 1fr 1fr;
-                gap: 6px;
-            }
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Ayacx Ph. Una mirada propia a la luz, la sombra y las historias que merecen una imagen. Portafolio personal de fotografía.">
+  <meta property="og:title" content="Ayacx Ph — Otra forma de mirar">
+  <meta property="og:description" content="Fotografía, luz y perspectiva. Explora el universo visual de Ayacx Ph.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:image" content="./assets/portrait-hero.jpg">
+  <title>Ayacx Ph — Otra forma de mirar</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/portrait-hero.jpg" as="image">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./motion.js" defer></script>
 </head>
+<body data-motion="on">
+  <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ayacx Ph, inicio">
+        <svg class="brand-symbol" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 31 19 5l15 26M11 21h16M9 33l22-26M27 7h7v7" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+        <span>AYACX<span class="brand-ph">PH</span></span>
+      </a>
+      <div class="nav-links glass" id="nav-links">
+        <a class="nav-active" href="#inicio">Inicio</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#vision">Mi visión</a>
+      </div>
+      <a class="nav-contact" href="#contacto">Conectemos <span class="tiny-star" aria-hidden="true">✦</span></a>
+      <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span></button>
+    </nav>
+  </header>
 
-
-<body>
-
-
-    <!-- =========================================================
-         NAVEGACIÓN
-         ========================================================= -->
-
-    <header>
-
-        <nav class="nav">
-
-            <!-- CAMBIA AQUÍ TU NOMBRE -->
-            <a href="#inicio" class="logo">
-                Tu<span>Nombre</span>
-            </a>
-
-            <ul class="menu">
-
-                <li>
-                    <a href="#inicio">Inicio</a>
-                </li>
-
-                <li>
-                    <a href="#portafolio">Portafolio</a>
-                </li>
-
-                <li>
-                    <a href="#servicios">Servicios</a>
-                </li>
-
-                <li>
-                    <a href="#quien-soy">Quién soy</a>
-                </li>
-
-                <li>
-                    <a href="#contacto">Contáctame</a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-    </header>
-
-
-
-    <!-- =========================================================
-         INICIO
-         ========================================================= -->
-
-    <section id="inicio">
-
-        <div class="hero">
-
-            <div class="small-title">
-                Estudio creativo
-            </div>
-
-            <!-- CAMBIA ESTE TÍTULO -->
-            <h1>
-                Momentos que
-                <span>permanecen.</span>
-            </h1>
-
-            <!-- CAMBIA ESTA DESCRIPCIÓN -->
-            <p>
-                Una mirada personal hacia los detalles, las personas
-                y aquellos momentos que merecen ser recordados.
-            </p>
-
-            <a href="#portafolio" class="button">
-                Ver portafolio
-            </a>
-
+  <main>
+    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow hero-eyebrow"><span class="line-mark" aria-hidden="true"></span> FOTOGRAFÍA & EXPRESIÓN VISUAL</div>
+        <h1 id="hero-title">OTRA<br><span class="outline-word">FORMA</span><br>DE MIRAR<span class="title-dot">.</span></h1>
+        <p class="hero-description">Luz. Sombra. Instinto.<br>Lo extraordinario empieza con una mirada diferente.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#portafolio">Explorar portafolio <span class="plus-icon" aria-hidden="true">+</span></a>
+          <span class="hero-signature">Una mirada propia.<br><strong>AYACX PH</strong></span>
         </div>
-
+      </div>
+      <div class="hero-art" aria-label="Composición visual con retrato y arquitectura de demostración">
+        <div class="art-grid" aria-hidden="true"></div>
+        <div class="orbit orbit-one" aria-hidden="true"></div>
+        <div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="liquid-object" aria-hidden="true"><div class="liquid-fallback"></div><canvas id="liquid-canvas"></canvas></div>
+        <span class="art-note top-note">EL ARTE DE OBSERVAR</span>
+        <figure class="hero-frame portrait-frame glass" data-tilt>
+          <div class="photo-corner corner-tl" aria-hidden="true"></div><div class="photo-corner corner-br" aria-hidden="true"></div>
+          <img src="./assets/portrait-hero.jpg" alt="Retrato de demostración en blanco y negro, con una franja de luz sobre el rostro" width="900" height="1350" fetchpriority="high">
+          <figcaption><span>Entre luz y sombra</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor"/><circle cx="12" cy="12" r="4" stroke="currentColor"/><path d="M12 3v5m9 4h-5m-4 9v-5M3 12h5" stroke="currentColor"/></svg></figcaption>
+        </figure>
+        <figure class="hero-frame architecture-frame glass" data-tilt>
+          <img src="./assets/architecture.jpg" alt="Fotografía de demostración de una fachada brutalista" width="1400" height="2100">
+          <figcaption>Perspectivas</figcaption>
+        </figure>
+        <div class="floating-label glass" data-tilt><span class="label-orbit" aria-hidden="true"></span><div><span>ENCUENTRA LO INVISIBLE</span><strong>En cada instante.</strong></div><span class="label-cross" aria-hidden="true">+</span></div>
+        <span class="art-note side-note">LUZ / SOMBRA / PERSPECTIVA</span>
+        <span class="hero-demo-note">Composición con imágenes de muestra</span>
+      </div>
+      <div class="hero-bottom"><span>PORTAFOLIO PERSONAL</span><a href="#portafolio" class="scroll-cue">Desliza para descubrir <span aria-hidden="true" class="scroll-line"></span></a><span>EN BLANCO Y NEGRO</span></div>
     </section>
 
+    <div class="visual-ribbon" aria-hidden="true"><div class="ribbon-track"><span>LUZ</span><i>✦</i><span>SOMBRA</span><i>✦</i><span>PERSPECTIVA</span><i>✦</i><span>EMOCIÓN</span><i>✦</i><span>LUZ</span><i>✦</i><span>SOMBRA</span><i>✦</i><span>PERSPECTIVA</span><i>✦</i><span>EMOCIÓN</span><i>✦</i></div></div>
 
-
-    <!-- =========================================================
-         PORTAFOLIO
-         ========================================================= -->
-
-    <section id="portafolio">
-
-        <div class="section-header">
-
-            <div>
-
-                <div class="small-title">
-                    Selección
-                </div>
-
-                <h2 class="section-title">
-                    Portafolio
-                </h2>
-
-            </div>
-
-            <p class="section-description">
-                Una selección de trabajos y momentos capturados
-                con una estética limpia y natural.
-            </p>
-
+    <section class="portfolio section-shell" id="portafolio" aria-labelledby="portfolio-title">
+      <div class="section-heading reveal">
+        <div><p class="eyebrow">ARCHIVO VISUAL</p><h2 id="portfolio-title">Instantes que<br><span class="muted-heading">se quedan.</span></h2></div>
+        <p class="section-intro">Un diálogo entre lo que vemos<br>y lo que sentimos.<br><span class="sample-label">Selección de demostración</span></p>
+      </div>
+      <div class="gallery-tools reveal">
+        <div class="filter-list" role="group" aria-label="Filtrar fotografías">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todo</button>
+          <button class="filter" type="button" data-filter="retrato" aria-pressed="false">Retratos</button>
+          <button class="filter" type="button" data-filter="urbano" aria-pressed="false">Urbano</button>
+          <button class="filter" type="button" data-filter="arquitectura" aria-pressed="false">Arquitectura</button>
+          <button class="filter" type="button" data-filter="paisaje" aria-pressed="false">Naturaleza</button>
+          <button class="filter" type="button" data-filter="abstracto" aria-pressed="false">Experimental</button>
         </div>
-
-
-        <!-- HERRAMIENTAS -->
-
-        <div class="portfolio-tools">
-
-            <span class="photo-counter" id="photoCounter">
-                0 fotografías
-            </span>
-
-            <label class="button">
-
-                + Agregar fotografías
-
-                <input
-                    type="file"
-                    id="imageInput"
-                    accept="image/*"
-                    multiple
-                    hidden
-                >
-
-            </label>
-
-        </div>
-
-
-        <!-- ZONA PARA ARRASTRAR FOTOS -->
-
-        <div class="drop-zone" id="dropZone">
-
-            <p>
-                También puedes arrastrar y soltar tus fotografías aquí
-            </p>
-
-        </div>
-
-
-        <!-- GALERÍA -->
-
-        <div class="gallery" id="gallery"></div>
-
+        <span id="photo-count" class="photo-count">6 imágenes</span>
+      </div>
+      <p id="gallery-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="gallery" class="gallery"></div>
+      <noscript><p class="noscript-message">Activa JavaScript para usar los filtros y el visor. Puedes explorar estas imágenes de demostración:</p><div class="noscript-gallery"><img src="./assets/architecture.jpg" alt="Fachada geométrica"><img src="./assets/portrait.jpg" alt="Retrato con luz dramática"><img src="./assets/night.jpg" alt="Pasaje nocturno"></div></noscript>
+      <div class="gallery-footnote"><span>Imágenes de muestra · Sus autores aparecen en el visor.</span><a href="./credits.html">Ver créditos</a></div>
     </section>
 
-
-
-    <!-- =========================================================
-         SERVICIOS
-         ========================================================= -->
-
-    <section id="servicios">
-
-        <div class="section-header">
-
-            <div>
-
-                <div class="small-title">
-                    Propuesta
-                </div>
-
-                <h2 class="section-title">
-                    Servicios
-                </h2>
-
-            </div>
-
-        </div>
-
-
-        <div class="services">
-
-
-            <article class="service">
-
-                <div class="service-number">
-                    01
-                </div>
-
-                <h3>
-                    Sesiones
-                </h3>
-
-                <p>
-                    Experiencias pensadas para crear imágenes
-                    naturales, elegantes y auténticas.
-                </p>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-number">
-                    02
-                </div>
-
-                <h3>
-                    Retratos
-                </h3>
-
-                <p>
-                    Una propuesta visual enfocada en personalidad,
-                    expresión y pequeños detalles.
-                </p>
-
-            </article>
-
-
-            <article class="service">
-
-                <div class="service-number">
-                    03
-                </div>
-
-                <h3>
-                    Momentos
-                </h3>
-
-                <p>
-                    Una forma de conservar momentos importantes
-                    de manera natural y atemporal.
-                </p>
-
-            </article>
-
-
-        </div>
-
+    <section class="vision section-shell" id="vision" aria-labelledby="vision-title">
+      <div class="vision-art reveal" data-tilt>
+        <img src="./assets/abstract.jpg" alt="Exploración visual de muestra: ondas metálicas con reflejos plateados" loading="lazy" width="1600" height="900">
+        <div class="vision-art-grid" aria-hidden="true"></div>
+        <span class="vision-word" aria-hidden="true">SENTIR.</span>
+        <div class="vision-caption glass"><span>EL PUNTO DE VISTA LO CAMBIA TODO</span><span aria-hidden="true">✦</span></div>
+      </div>
+      <div class="vision-copy reveal">
+        <p class="eyebrow">MI VISIÓN</p>
+        <h2 id="vision-title">La luz cambia.<br><span class="muted-heading">La mirada<br>permanece.</span></h2>
+        <p>Ayacx Ph es un espacio para explorar lo que una imagen puede hacernos sentir. La tensión de una sombra. El ritmo de la ciudad. La belleza de un instante que casi pasa desapercibido.</p>
+        <p>Una búsqueda visual entre lo real y lo inesperado.</p>
+        <div class="vision-signature"><span class="signature-name">Ayacx Ph</span><span>FOTOGRAFÍA CON IDENTIDAD</span></div>
+      </div>
     </section>
 
-
-
-    <!-- =========================================================
-         QUIÉN SOY
-         ========================================================= -->
-
-    <section id="quien-soy">
-
-        <div class="about">
-
-            <div class="about-image">
-
-                <!--
-                    CAMBIA ESTA IMAGEN
-
-                    Puedes colocar aquí:
-
-                    images/perfil.jpg
-
-                    Ejemplo:
-
-                    <img src="images/perfil.jpg">
-                -->
-
-                <img
-                    src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=90"
-                    alt="Perfil"
-                >
-
-            </div>
-
-
-            <div class="about-text">
-
-                <div class="small-title">
-                    Sobre mí
-                </div>
-
-                <h2>
-                    Detrás de
-                    la mirada.
-                </h2>
-
-                <p>
-                    Soy una persona apasionada por crear imágenes
-                    que se sientan naturales, elegantes y cercanas.
-                </p>
-
-                <p>
-                    Cada proyecto tiene su propia personalidad.
-                    Mi objetivo es encontrarla y convertirla
-                    en algo que puedas conservar.
-                </p>
-
-            </div>
-
-        </div>
-
+    <section class="contact section-shell" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <p class="eyebrow reveal">NUEVAS PERSPECTIVAS. NUEVAS HISTORIAS.</p>
+      <h2 class="reveal" id="contact-title">Conecta con<br><span>mi universo.</span></h2>
+      <a id="contact-link" class="button button-light reveal" href="https://github.com/Ayacxdr" target="_blank" rel="noopener noreferrer">Encuéntrame en GitHub <span class="tiny-star" aria-hidden="true">✦</span></a>
+      <div class="contact-decoration" aria-hidden="true">✦</div>
     </section>
-
-
-
-    <!-- =========================================================
-         CONTACTO
-         ========================================================= -->
-
-    <section id="contacto" class="contact">
-
-        <div class="small-title">
-            Hablemos
-        </div>
-
-        <h2>
-            ¿Tienes una idea?
-        </h2>
-
-        <p>
-            Si tienes interés o buscas más información,
-            puedes escribirme.
-        </p>
-
-        <!-- CAMBIA EL ENLACE -->
-
-        <a
-            href="mailto:tuemail@email.com"
-            class="button"
-        >
-            Contáctame
-        </a>
-
-    </section>
-
-
-
-    <!-- =========================================================
-         FOOTER
-         ========================================================= -->
-
-    <footer>
-
-        <span>
-            © 2026 Tu Nombre
-        </span>
-
-        <span>
-            Estudio creativo
-        </span>
-
-    </footer>
-
-
-
-    <!-- =========================================================
-         VISOR DE FOTOGRAFÍAS
-         ========================================================= -->
-
-    <div class="lightbox" id="lightbox">
-
-        <button
-            class="close-lightbox"
-            id="closeLightbox"
-        >
-            ×
-        </button>
-
-        <img
-            id="lightboxImage"
-            src=""
-            alt="Fotografía ampliada"
-        >
-
-    </div>
-
-
-
-    <!-- =========================================================
-         JAVASCRIPT
-         ========================================================= -->
-
-    <script>
-
-        /* =====================================================
-           ELEMENTOS
-           ===================================================== */
-
-        const imageInput = document.getElementById("imageInput");
-
-        const gallery = document.getElementById("gallery");
-
-        const dropZone = document.getElementById("dropZone");
-
-        const photoCounter = document.getElementById("photoCounter");
-
-        const lightbox = document.getElementById("lightbox");
-
-        const lightboxImage = document.getElementById("lightboxImage");
-
-        const closeLightbox = document.getElementById("closeLightbox");
-
-
-        /* =====================================================
-           CARGAR FOTOS GUARDADAS
-           ===================================================== */
-
-        let photos = JSON.parse(
-            localStorage.getItem("portfolioPhotos") || "[]"
-        );
-
-
-        /* =====================================================
-           MOSTRAR FOTOS
-           ===================================================== */
-
-        function renderGallery() {
-
-            gallery.innerHTML = "";
-
-            photos.forEach((photo, index) => {
-
-                const item = document.createElement("div");
-
-                item.className = "gallery-item";
-
-
-                const img = document.createElement("img");
-
-                img.src = photo;
-
-                img.alt = "Fotografía " + (index + 1);
-
-                img.loading = "lazy";
-
-
-                const overlay = document.createElement("div");
-
-                overlay.className = "gallery-overlay";
-
-
-                const text = document.createElement("span");
-
-                text.textContent = "Ver fotografía";
-
-
-                overlay.appendChild(text);
-
-
-                item.appendChild(img);
-
-                item.appendChild(overlay);
-
-
-                /* ABRIR FOTO */
-
-                item.addEventListener("click", () => {
-
-                    lightboxImage.src = photo;
-
-                    lightbox.classList.add("active");
-
-                });
-
-
-                gallery.appendChild(item);
-
-            });
-
-
-            /* CONTADOR */
-
-            photoCounter.textContent =
-                photos.length +
-                (photos.length === 1
-                    ? " fotografía"
-                    : " fotografías");
-
-
-            localStorage.setItem(
-                "portfolioPhotos",
-                JSON.stringify(photos)
-            );
-
-        }
-
-
-        /* =====================================================
-           PROCESAR IMÁGENES
-           ===================================================== */
-
-        function processImages(files) {
-
-            const imageFiles = [...files].filter(
-                file => file.type.startsWith("image/")
-            );
-
-
-            imageFiles.forEach(file => {
-
-                const reader = new FileReader();
-
-
-                reader.onload = event => {
-
-                    photos.push(event.target.result);
-
-                    renderGallery();
-
-                };
-
-
-                reader.readAsDataURL(file);
-
-            });
-
-        }
-
-
-        /* =====================================================
-           BOTÓN AGREGAR
-           ===================================================== */
-
-        imageInput.addEventListener("change", event => {
-
-            processImages(event.target.files);
-
-            imageInput.value = "";
-
-        });
-
-
-        /* =====================================================
-           DRAG & DROP
-           ===================================================== */
-
-        dropZone.addEventListener("dragover", event => {
-
-            event.preventDefault();
-
-            dropZone.classList.add("active");
-
-        });
-
-
-        dropZone.addEventListener("dragleave", () => {
-
-            dropZone.classList.remove("active");
-
-        });
-
-
-        dropZone.addEventListener("drop", event => {
-
-            event.preventDefault();
-
-            dropZone.classList.remove("active");
-
-            processImages(event.dataTransfer.files);
-
-        });
-
-
-        /* =====================================================
-           CERRAR VISOR
-           ===================================================== */
-
-        closeLightbox.addEventListener("click", () => {
-
-            lightbox.classList.remove("active");
-
-            lightboxImage.src = "";
-
-        });
-
-
-        /* Cerrar haciendo clic fuera de la imagen */
-
-        lightbox.addEventListener("click", event => {
-
-            if (event.target === lightbox) {
-
-                lightbox.classList.remove("active");
-
-                lightboxImage.src = "";
-
-            }
-
-        });
-
-
-        /* =====================================================
-           ESC PARA CERRAR
-           ===================================================== */
-
-        document.addEventListener("keydown", event => {
-
-            if (event.key === "Escape") {
-
-                lightbox.classList.remove("active");
-
-            }
-
-        });
-
-
-        /* =====================================================
-           INICIAR
-           ===================================================== */
-
-        renderGallery();
-
-    </script>
-
-
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a href="#inicio" class="brand footer-brand">AYACX<span class="brand-ph">PH</span></a>
+    <p>© 2026 Ayacx Ph · Una mirada propia.</p>
+    <div class="footer-links"><button type="button" id="studio-open">Mi estudio <span aria-hidden="true">+</span></button><a href="https://github.com/Ayacxdr/ayacxph" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./credits.html">Créditos</a></div>
+  </footer>
+
+  <button id="motion-toggle" class="motion-toggle glass" type="button" aria-pressed="true" title="Activar o pausar los efectos de movimiento"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg><span id="motion-label">Movimiento activado</span></button>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-top"><span class="lightbox-brand">AYACX PH / VISOR</span><span id="lightbox-counter"></span><button id="lightbox-close" class="icon-button" type="button" aria-label="Cerrar fotografía">×</button></div>
+    <div class="lightbox-stage"><button id="lightbox-prev" class="viewer-nav icon-button" type="button" aria-label="Fotografía anterior">‹</button><img id="lightbox-image" alt=""><button id="lightbox-next" class="viewer-nav icon-button" type="button" aria-label="Fotografía siguiente">›</button></div>
+    <div class="lightbox-bottom"><div><p id="lightbox-category" class="eyebrow"></p><h2 id="lightbox-title"></h2></div><a id="lightbox-credit" target="_blank" rel="noopener noreferrer"></a></div>
+  </dialog>
+
+  <dialog id="studio-dialog" class="studio-dialog glass" aria-labelledby="studio-title">
+    <div class="studio-top"><p class="eyebrow">ESPACIO PERSONAL</p><button id="studio-close" class="icon-button" type="button" aria-label="Cerrar mi estudio">×</button></div>
+    <h2 id="studio-title">Tu mirada.<br>Tus imágenes.</h2>
+    <p>Prueba tus fotografías en la galería. Se guardan solo en este navegador; no se publican ni se suben a GitHub.</p>
+    <label class="select-label" for="upload-category">Categoría</label>
+    <select id="upload-category"><option value="retrato">Retratos</option><option value="urbano">Urbano</option><option value="arquitectura">Arquitectura</option><option value="paisaje">Naturaleza</option><option value="abstracto">Experimental</option></select>
+    <div id="drop-zone" class="drop-zone"><span class="upload-symbol" aria-hidden="true">+</span><strong>Arrastra aquí tus fotografías</strong><span>JPG, PNG o WebP · Hasta 20 MB por imagen</span><label class="button button-light upload-label">Seleccionar imágenes<input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple></label></div>
+    <p id="studio-status" class="studio-status" role="status" aria-live="polite"></p>
+    <div class="studio-bottom"><span id="local-count">0 fotos personales</span><button id="clear-local" type="button" class="text-button">Eliminar fotos locales</button></div>
+    <p class="studio-note">Para que todos vean tus fotos, añade los archivos al repositorio y actualiza <code>config.js</code>. La guía está en el README de GitHub.</p>
+  </dialog>
 </body>
 </html>
