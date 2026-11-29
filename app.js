@@ -16,7 +16,8 @@
       abstracto: 'Abstracto',
     };
     const categoryOf = (value) => Object.hasOwn(labels, value) ? value : 'abstracto';
-    const demoPhotos = (Array.isArray(config.photos) ? config.photos : [])
+    const categoryTitles = { retrato: 'Retratos', urbano: 'Urbano', arquitectura: 'Arquitectura', paisaje: 'Naturaleza', abstracto: 'Experimental' };
+    const publishedPhotos = (Array.isArray(config.photos) ? config.photos : [])
       .filter((photo) => photo && typeof photo.src === 'string')
       .map((photo, index) => ({
         ...photo,
@@ -27,11 +28,22 @@
         demo: photo.demo !== false,
         local: false,
       }));
+    const portraitSeries = new Map();
+    (Array.isArray(config.portraitSeries) ? config.portraitSeries : []).forEach((series) => {
+      if (!series || typeof series.id !== 'string' || !series.id.trim() || portraitSeries.has(series.id.trim())) return;
+      const id = series.id.trim();
+      portraitSeries.set(id, {
+        id,
+        title: typeof series.title === 'string' && series.title.trim() ? series.title.trim() : 'Serie de retratos',
+        description: typeof series.description === 'string' ? series.description.trim() : '',
+      });
+    });
+    const fallbackSeries = { id: null, title: 'Retratos personales', description: 'Una colección personal, abierta a nuevas miradas.' };
 
     let localPhotos = [];
     let visiblePhotos = [];
     let lightboxPhotos = [];
-    let currentFilter = window.location.hash === '#retratos' ? 'retrato' : 'all';
+    let currentFilter = 'retrato';
     let activePhotoIndex = 0;
     let lightboxFocus = null;
     let studioFocus = null;
@@ -84,6 +96,28 @@
       const [x, y] = [Number(match[1]), Number(match[2])];
       return x >= 0 && x <= 100 && y >= 0 && y <= 100 ? `${x}% ${y}%` : null;
     };
+    const seriesFor = (photo) => !photo.local && typeof photo.series === 'string' ? portraitSeries.get(photo.series.trim()) || fallbackSeries : fallbackSeries;
+    const layoutFor = (photo) => {
+      if (photo.layout === 'portrait' || photo.layout === 'landscape') return photo.layout;
+      const dimensions = !photo.demo && imageDimensions(photo);
+      return dimensions ? dimensions.width > dimensions.height ? 'landscape' : 'portrait' : null;
+    };
+    const frameRatioFor = (photo) => {
+      const dimensions = imageDimensions(photo);
+      return safeFrameRatio(photo.frameRatio) || (layoutFor(photo) === 'landscape' && dimensions ? safeFrameRatio(dimensions.width / dimensions.height) : null);
+    };
+
+    function groupPortraits(photos) {
+      const grouped = new Map();
+      photos.forEach((photo) => {
+        const series = seriesFor(photo);
+        if (!grouped.has(series.id)) grouped.set(series.id, { ...series, photos: [] });
+        grouped.get(series.id).photos.push(photo);
+      });
+      const groups = [...portraitSeries.keys()].filter((id) => grouped.has(id)).map((id) => grouped.get(id));
+      if (grouped.has(null)) groups.push(grouped.get(null));
+      return groups;
+    }
 
     function syncFilterButtons() {
       filters.forEach((button) => {
@@ -113,20 +147,15 @@
       if (clearLocal) clearLocal.disabled = busy || count === 0;
     }
 
-    function renderGallery(announce = false) {
-      const allPhotos = [...localPhotos, ...demoPhotos];
-      visiblePhotos = allPhotos.filter((photo) => currentFilter === 'all' || photo.category === currentFilter);
-      const fragment = document.createDocumentFragment();
-
-      visiblePhotos.forEach((photo, index) => {
-        const layout = photo.layout === 'portrait' || photo.layout === 'landscape' ? photo.layout : null;
-        const article = node('article', `photo-card reveal${layout ? ` photo-card--${layout}` : ''}`);
+    function createPhotoCard(photo, index, headingTag = 'h3') {
+        const layout = layoutFor(photo);
+        const article = node('article', `photo-card reveal${layout ? ` photo-card--${layout}` : ''}${!photo.demo ? ' photo-card--authored' : ''}`);
         article.dataset.category = photo.category;
         const button = node('button', 'photo-open');
         button.type = 'button';
         button.setAttribute('aria-label', `Ver ${photo.title}${photo.demo ? ', imagen de demostración' : ''}`);
         const dimensions = imageDimensions(photo);
-        const ratio = safeFrameRatio(photo.frameRatio) || (layout === 'landscape' && dimensions ? safeFrameRatio(dimensions.width / dimensions.height) : null);
+        const ratio = frameRatioFor(photo);
         if (ratio) button.style.aspectRatio = String(ratio);
         const image = node('img');
         image.src = photo.src;
@@ -149,24 +178,72 @@
         button.addEventListener('click', () => openPhoto(index, button));
         const caption = node('div', 'photo-caption');
         const captionText = node('div');
-        captionText.append(node('h3', '', photo.title), node('p', '', labels[photo.category]));
+        captionText.append(node(headingTag, '', photo.title), node('p', '', labels[photo.category]));
         caption.append(captionText, node('span', 'photo-mark', photo.demo ? 'Muestra' : 'Personal'));
         article.append(button, caption);
-        fragment.append(article);
-      });
+        return article;
+    }
+
+    function createPortraitSeries(group, groupIndex, firstPhotoIndex) {
+      const section = node('section', 'portrait-series');
+      const titleId = `portrait-series-title-${groupIndex + 1}`;
+      section.setAttribute('aria-labelledby', titleId);
+      const header = node('div', 'portrait-series-header reveal');
+      const index = node('span', 'series-index', String(groupIndex + 1).padStart(2, '0'));
+      index.setAttribute('aria-hidden', 'true');
+      const text = node('div', 'series-heading');
+      const title = node('h3', 'series-title', group.title);
+      title.id = titleId;
+      text.append(title);
+      if (group.description) text.append(node('p', 'series-description', group.description));
+      const count = group.photos.length;
+      header.append(index, text, node('span', 'series-count', `${count} ${count === 1 ? 'retrato' : 'retratos'}`));
+      section.append(header);
+
+      // Consecutive rows keep DOM, keyboard and visual reading order identical.
+      for (let start = 0; start < group.photos.length; start += 3) {
+        const rowPhotos = group.photos.slice(start, start + 3);
+        const orientations = new Set(rowPhotos.map((photo) => layoutFor(photo) || 'portrait'));
+        const mixed = orientations.size > 1;
+        const row = node('div', `portrait-series-grid${rowPhotos.length === 2 ? ' portrait-series-grid--pair' : ''}${mixed ? ' portrait-series-grid--mixed' : ''}`);
+        if (mixed) row.style.setProperty('--series-columns', rowPhotos.map((photo) => `${frameRatioFor(photo) || 0.8}fr`).join(' '));
+        rowPhotos.forEach((photo, indexInRow) => row.append(createPhotoCard(photo, firstPhotoIndex + start + indexInRow, 'h4')));
+        section.append(row);
+      }
+      return section;
+    }
+
+    function renderGallery(announce = false) {
+      const categoryPhotos = [...localPhotos, ...publishedPhotos].filter((photo) => photo.category === currentFilter);
+      const groups = currentFilter === 'retrato' ? groupPortraits(categoryPhotos) : [];
+      visiblePhotos = currentFilter === 'retrato' ? groups.flatMap((group) => group.photos) : categoryPhotos;
+      const fragment = document.createDocumentFragment();
+      gallery.classList.toggle('gallery--series', currentFilter === 'retrato');
+      if (currentFilter === 'retrato') {
+        let firstPhotoIndex = 0;
+        groups.forEach((group, groupIndex) => {
+          fragment.append(createPortraitSeries(group, groupIndex, firstPhotoIndex));
+          firstPhotoIndex += group.photos.length;
+        });
+      } else {
+        visiblePhotos.forEach((photo, index) => fragment.append(createPhotoCard(photo, index)));
+      }
 
       if (visiblePhotos.length === 0) {
         const empty = node('div', 'gallery-empty');
-        empty.append(node('h3', '', 'Un espacio para otra mirada.'), node('p', '', 'Todavía no hay fotografías en esta categoría. Explora toda la colección o añade las tuyas desde Mi estudio.'));
+        empty.append(node('h3', '', 'Un espacio para otra mirada.'), node('p', '', 'Todavía no hay fotografías en esta categoría. Explora otra categoría o añade las tuyas desde Mi estudio.'));
         fragment.append(empty);
       }
 
       gallery.replaceChildren(fragment);
       const total = visiblePhotos.length;
-      const countText = `${total} ${total === 1 ? 'imagen' : 'imágenes'}`;
+      const countText = `${total} ${currentFilter === 'retrato' ? total === 1 ? 'retrato' : 'retratos' : total === 1 ? 'imagen' : 'imágenes'}`;
       setText('photo-count', countText);
+      setText('selection-label', currentFilter === 'retrato' ? 'Retratos por Ayacx Ph' : `${categoryTitles[currentFilter]} · Selección visual`);
       if (announce) {
-        setText('gallery-status', `${countText}${currentFilter === 'all' ? ' en la colección' : ` en ${labels[currentFilter].toLowerCase()}`}.`);
+        setText('gallery-status', currentFilter === 'retrato'
+          ? `${countText} en ${groups.length} ${groups.length === 1 ? 'serie' : 'series'}.`
+          : `${countText} en ${categoryTitles[currentFilter].toLowerCase()}.`);
       }
       updateLocalCount();
       document.dispatchEvent(new CustomEvent('gallery:render'));
@@ -175,7 +252,7 @@
     filters.forEach((button) => {
       button.addEventListener('click', () => {
         const requestedFilter = button.dataset.filter;
-        if (requestedFilter !== 'all' && !Object.hasOwn(labels, requestedFilter)) return;
+        if (!Object.hasOwn(labels, requestedFilter)) return;
         currentFilter = requestedFilter;
         syncFilterButtons();
         updateFilterHash();
@@ -207,7 +284,7 @@
         image.alt = photo.alt;
       }
       setText('lightbox-title', photo.title);
-      setText('lightbox-category', labels[photo.category]);
+      setText('lightbox-category', photo.category === 'retrato' ? `Retratos · ${seriesFor(photo).title}` : categoryTitles[photo.category]);
       setText('lightbox-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
       showImageDimensions(imageDimensions(photo));
       const originalLink = $('lightbox-original');
@@ -526,7 +603,7 @@
         }
         if (records.length) {
           localPhotos = [...records.map((record) => materialize(record, !saved)).reverse(), ...localPhotos];
-          currentFilter = 'all';
+          currentFilter = category;
           syncFilterButtons();
           updateFilterHash();
           renderGallery(true);

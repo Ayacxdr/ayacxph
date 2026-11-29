@@ -6,7 +6,8 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 - Portada editorial con fotografías flotantes, inclinación al cursor y superficies de cristal.
 - Escultura animada de cromo líquido en WebGL; alternativa CSS automática cuando WebGL no está disponible.
-- Galería con 20 retratos de Ayacx Ph, además de muestras identificadas en urbano, arquitectura, naturaleza y experimental.
+- Galería con 34 retratos de Ayacx Ph organizados en nueve series, además de muestras identificadas en urbano, arquitectura, naturaleza y experimental.
+- Retratos como sección inicial; navegación por categorías sin un filtro que mezcle toda la colección.
 - Acceso directo a la colección de retratos mediante `#retratos`.
 - Visor con créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
 - Diseño adaptable a móvil, tablet y escritorio.
@@ -16,11 +17,25 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Colección de retratos
 
-La sección **Retratos** publica las 20 fotografías aportadas por Ayacx Ph. Los JPEG de `assets/retratos/` son copias exactas de los archivos recibidos: entre 2047 y 2048 píxeles en su lado mayor, sin recompresión, reescalado ni edición de píxeles.
+La sección **Retratos** publica las 34 fotografías aportadas por Ayacx Ph. Los JPEG de `assets/retratos/` son copias exactas de los archivos recibidos: entre 2047 y 2048 píxeles en su lado mayor, sin recompresión, reescalado ni edición de píxeles.
 
-Cada miniatura tiene un encuadre propio mediante `frameRatio` y `objectPosition`, con la mirada cerca del tercio superior y espacio hacia la dirección de la mirada cuando la toma lo permite. La imagen de cuerpo entero DSC03144 conserva su proporción para mantener los pies y la perspectiva del pasillo. Los encuadres solo afectan a la presentación en la galería; el visor muestra la imagen completa en su color original y **Ver original** abre el JPEG a su resolución disponible.
+Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería y del visor.
 
-Las miniaturas conservan el tratamiento monocromático de la página y revelan el color al pasar el cursor o al recibir foco de teclado. Las tomas horizontales ocupan más ancho para conservar la composición de grupo.
+| Serie | Fotografías |
+| --- | ---: |
+| Entre cristal y verde | 8 |
+| Piedra y rojo | 3 |
+| Luz de ventana | 3 |
+| Contraste blanco | 3 |
+| Pasillo claro | 3 |
+| Rojo en la luz | 3 |
+| Reflejos rojos | 3 |
+| Bajo el neón | 3 |
+| Luz urbana | 5 |
+
+Cada miniatura tiene un encuadre propio mediante `frameRatio` y `objectPosition`, con la mirada cerca del tercio superior y espacio hacia la dirección de la mirada cuando la toma lo permite. En las composiciones de grupo también se respetan los tercios verticales. Las tomas de cuerpo entero DSC03144 y DSC05285 conservan su proporción para mantener los pies; las imágenes sin margen para recortar mantienen su encuadre original. Los encuadres solo afectan a la presentación en la galería; el visor muestra la imagen completa en su color original y **Ver original** abre el JPEG a su resolución disponible.
+
+Las miniaturas conservan el tratamiento monocromático de la página y revelan el color al pasar el cursor o al recibir foco de teclado. Las fotografías mantienen su orden de lectura dentro de cada serie, también en móvil. El archivo recibido como `DSC02624 (1).jpg` se publica como `DSC02624-1.jpg`, conservando sus bytes originales.
 
 ## Fotografías de demostración
 
@@ -38,6 +53,7 @@ En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. S
   id: "retrato-ana",
   title: "Un instante de luz",
   category: "retrato",
+  series: "luz-de-ventana",
   src: "./assets/mi-fotografia.jpg",
   originalSrc: "./assets/mi-fotografia.jpg",
   width: 1365,
@@ -52,6 +68,8 @@ En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. S
 ```
 
 Las categorías válidas son `retrato`, `urbano`, `arquitectura`, `paisaje` y `abstracto`.
+
+Para crear una serie de retratos, añade `{ id, title, description }` al arreglo `portraitSeries` de `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
 3. Cambia las imágenes de portada y de «Mi visión» en `index.html`, incluidos sus textos alternativos y sus avisos de muestra cuando corresponda.
 4. Actualiza los textos y las notas de las categorías que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.

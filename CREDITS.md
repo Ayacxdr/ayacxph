@@ -2,7 +2,7 @@
 
 ## Retratos de Ayacx Ph
 
-La carpeta `assets/retratos/` contiene las 20 fotografías aportadas por Ayacx Ph y publicadas con su autorización en la categoría Retratos. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado. El encuadre y el tratamiento monocromático de las miniaturas se aplican mediante CSS; el visor muestra los originales completos y en color.
+La carpeta `assets/retratos/` contiene las 34 fotografías aportadas por Ayacx Ph y publicadas con su autorización en la categoría Retratos, organizadas en nueve series por escenario, luz, vestuario y composición. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado. El encuadre y el tratamiento monocromático de las miniaturas se aplican mediante CSS; el visor muestra los originales completos y en color. El archivo `DSC02624 (1).jpg` se publica con el nombre `DSC02624-1.jpg`, sin alterar su contenido.
 
 ## Recursos de demostración
 
