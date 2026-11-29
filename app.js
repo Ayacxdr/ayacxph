@@ -513,7 +513,12 @@
 
     const contact = config.contact || {};
     const contactLink = $('contact-link');
-    if (contactLink && typeof contact.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
+    const whatsapp = typeof contact.whatsapp === 'string' ? contact.whatsapp.trim() : '';
+    if (contactLink && /^[1-9]\d{7,14}$/.test(whatsapp)) {
+      contactLink.href = `https://wa.me/${whatsapp}`;
+      contactLink.target = '_blank';
+      contactLink.rel = 'noopener noreferrer';
+    } else if (contactLink && typeof contact.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
       contactLink.href = `mailto:${encodeURIComponent(contact.email).replace('%40', '@')}`;
       contactLink.textContent = 'Escríbeme';
       contactLink.removeAttribute('target');

@@ -48,19 +48,19 @@ Las categorías válidas son `retrato`, `urbano`, `arquitectura`, `paisaje` y `a
 
 ## Contacto
 
-El botón de contacto enlaza inicialmente al perfil verificado de GitHub `Ayacxdr`. No se ha inventado un correo ni una cuenta de Instagram.
+El botón **Contáctame** abre un chat de WhatsApp con el número **+593 939666272**. El enlace utiliza `https://wa.me/593939666272`, con el código de país y sin el cero inicial del número nacional. Abrir el enlace no envía ningún mensaje automáticamente.
 
 Para personalizarlo, edita `contact` en `config.js`:
 
 ```js
 contact: {
+  whatsapp: "593939666272", // Formato internacional: solo dígitos, sin + ni espacios.
   email: "",      // Introduce tu correo público de contacto.
-  instagram: "",  // Introduce tu usuario o URL real de Instagram.
-  github: "https://github.com/Ayacxdr"
+  instagram: ""   // Introduce tu usuario o URL real de Instagram.
 }
 ```
 
-Si defines un email, el botón abrirá el cliente de correo. Si no hay email y defines Instagram, abrirá Instagram. Si ambos campos quedan vacíos, se conserva el enlace al perfil de GitHub. No hay formulario ni servidor de recepción de mensajes.
+WhatsApp tiene prioridad. Si eliminas ese valor y defines un email, el botón abrirá el cliente de correo. Si no hay WhatsApp ni email y defines Instagram, abrirá Instagram. El HTML incluye el enlace directo a WhatsApp para que también funcione sin JavaScript: actualízalo junto con `config.js` si cambias el número. El enlace de GitHub se ha retirado del pie de página. No hay formulario ni servidor de recepción de mensajes.
 
 ## Ejecutar localmente
 

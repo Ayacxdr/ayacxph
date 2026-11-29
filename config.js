@@ -64,8 +64,8 @@ window.AYACX_CONFIG = {
     }
   ],
   "contact": {
+    "whatsapp": "593939666272",
     "email": "",
-    "instagram": "",
-    "github": "https://github.com/Ayacxdr"
+    "instagram": ""
   }
 };
