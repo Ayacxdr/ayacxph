@@ -1,6 +1,12 @@
-# Créditos de las imágenes de demostración
+# Créditos visuales
 
-Estas imágenes son contenido provisional de terceros para visualizar el diseño. No son fotografías de Ayacx Ph. Sustituirlas por fotografías propias antes de presentar el sitio como portafolio definitivo. El recurso abstract.jpg es un render 3D, no una fotografía.
+## Retratos de Ayacx Ph
+
+La carpeta `assets/retratos/` contiene las 20 fotografías aportadas por Ayacx Ph y publicadas con su autorización en la categoría Retratos. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado. El encuadre y el tratamiento monocromático de las miniaturas se aplican mediante CSS; el visor muestra los originales completos y en color.
+
+## Recursos de demostración
+
+Las siguientes imágenes de terceros permanecen en otras categorías, portada y «Mi visión», identificadas como muestras. No son fotografías de Ayacx Ph. El recurso abstract.jpg es un render 3D, no una fotografía.
 
 | Archivo | Autor | Fuente |
 | --- | --- | --- |

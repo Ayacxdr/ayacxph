@@ -6,24 +6,31 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 - Portada editorial con fotografías flotantes, inclinación al cursor y superficies de cristal.
 - Escultura animada de cromo líquido en WebGL; alternativa CSS automática cuando WebGL no está disponible.
-- Galería con filtros por retratos, urbano, arquitectura, naturaleza y experimental.
-- Visor con créditos, anterior/siguiente, flechas del teclado y cierre con Escape.
+- Galería con 20 retratos de Ayacx Ph, además de muestras identificadas en urbano, arquitectura, naturaleza y experimental.
+- Acceso directo a la colección de retratos mediante `#retratos`.
+- Visor con créditos, dimensiones originales, enlace **Ver original**, anterior/siguiente, flechas del teclado y cierre con Escape.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Botón para pausar movimiento y respeto a la preferencia del sistema de movimiento reducido.
 - **Mi estudio**: carga JPG, PNG y WebP, arrastrar/soltar y colección local persistente en IndexedDB.
 - Imágenes y tipografías servidas desde el mismo sitio. No hay analítica, rastreadores ni bibliotecas externas.
 
+## Colección de retratos
+
+La sección **Retratos** publica las 20 fotografías aportadas por Ayacx Ph. Los JPEG de `assets/retratos/` son copias exactas de los archivos recibidos: entre 2047 y 2048 píxeles en su lado mayor, sin recompresión, reescalado ni edición de píxeles.
+
+Cada miniatura tiene un encuadre propio mediante `frameRatio` y `objectPosition`, con la mirada cerca del tercio superior y espacio hacia la dirección de la mirada cuando la toma lo permite. La imagen de cuerpo entero DSC03144 conserva su proporción para mantener los pies y la perspectiva del pasillo. Los encuadres solo afectan a la presentación en la galería; el visor muestra la imagen completa en su color original y **Ver original** abre el JPEG a su resolución disponible.
+
+Las miniaturas conservan el tratamiento monocromático de la página y revelan el color al pasar el cursor o al recibir foco de teclado. Las tomas horizontales ocupan más ancho para conservar la composición de grupo.
+
 ## Fotografías de demostración
 
-Las imágenes iniciales son cinco fotografías y un render 3D de Unsplash. **No son obras de Ayacx Ph.** Están marcadas como muestras, con créditos en el visor, `credits.html` y `CREDITS.md`.
-
-Antes de presentar la galería como una colección propia, reemplázalas por tus fotografías. El render de la sección «Mi visión» y las dos fotos de portada también son muestras.
+Las otras categorías conservan cuatro fotografías y un render 3D de Unsplash. **No son obras de Ayacx Ph.** Están marcados como muestras, con créditos en el visor, `credits.html` y `CREDITS.md`. Las dos fotos de portada y el render de «Mi visión» también siguen identificados como muestras.
 
 ## Publicar tus propias fotos
 
 En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. Si trabajas con el proyecto de Sites, esos mismos archivos están en `dist/`.
 
-1. Copia tus imágenes a `assets/` (idealmente JPG/WebP optimizados de 1.400–2.000 píxeles en su lado mayor).
+1. Copia tus imágenes a `assets/`. Para conservar toda la calidad disponible, usa los originales sin recomprimir; la galería carga las imágenes de forma diferida.
 2. Edita el arreglo `photos` en `config.js`:
 
 ```js
@@ -32,6 +39,12 @@ En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. S
   title: "Un instante de luz",
   category: "retrato",
   src: "./assets/mi-fotografia.jpg",
+  originalSrc: "./assets/mi-fotografia.jpg",
+  width: 1365,
+  height: 2048,
+  layout: "portrait",
+  frameRatio: 0.8,
+  objectPosition: "50% 70%",
   alt: "Descripción breve y concreta de lo que aparece en la fotografía",
   credit: "Ayacx Ph",
   demo: false
@@ -41,7 +54,7 @@ En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. S
 Las categorías válidas son `retrato`, `urbano`, `arquitectura`, `paisaje` y `abstracto`.
 
 3. Cambia las imágenes de portada y de «Mi visión» en `index.html`, incluidos sus textos alternativos y sus avisos de muestra cuando corresponda.
-4. Cuando hayas sustituido todas las muestras, actualiza también los textos «Selección de demostración» y la nota al pie de la galería. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
+4. Actualiza los textos y las notas de las categorías que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
 5. Confirma los cambios en GitHub. Tu proveedor de alojamiento debe desplegar esa nueva versión para que los visitantes vean las fotografías.
 
 **Mi estudio no publica fotografías.** Sus cargas se guardan únicamente en ese navegador y origen. No se sincronizan con GitHub, otros dispositivos ni otros visitantes. Al borrar los datos del navegador se puede perder esa colección: conserva siempre los archivos originales. La recuperación de la clave `portfolioPhotos` de la plantilla anterior funciona solo cuando ambos sitios comparten el mismo origen; no elimina los datos antiguos.
@@ -102,4 +115,4 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 
 Consulta `CREDITS.md` para las imágenes. Las fuentes Space Grotesk y DM Sans se distribuyen bajo SIL Open Font License 1.1; sus licencias y fuentes originales están en `assets/fonts/`.
 
-La marca Ayacx Ph y las fotografías que se añadan posteriormente pertenecen a sus titulares. No se asigna una licencia de redistribución a futuras fotografías personales.
+La marca Ayacx Ph y las fotografías personales pertenecen a sus titulares. No se asigna una licencia de redistribución a los retratos publicados.

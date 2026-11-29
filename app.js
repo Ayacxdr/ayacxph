@@ -31,7 +31,7 @@
     let localPhotos = [];
     let visiblePhotos = [];
     let lightboxPhotos = [];
-    let currentFilter = 'all';
+    let currentFilter = window.location.hash === '#retratos' ? 'retrato' : 'all';
     let activePhotoIndex = 0;
     let lightboxFocus = null;
     let studioFocus = null;
@@ -63,6 +63,49 @@
         return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
       } catch { return null; }
     };
+    const safeOriginalUrl = (value) => {
+      if (typeof value !== 'string' || !value.trim()) return null;
+      try {
+        const url = new URL(value, document.baseURI);
+        if (!['http:', 'https:'].includes(url.protocol) || url.origin !== window.location.origin || url.username || url.password) return null;
+        return url.href;
+      } catch { return null; }
+    };
+    const imageDimensions = (photo) => {
+      const { width, height } = photo || {};
+      return Number.isInteger(width) && Number.isInteger(height) && width > 0 && height > 0 && width <= 100000 && height <= 100000
+        ? { width, height } : null;
+    };
+    const safeFrameRatio = (value) => typeof value === 'number' && Number.isFinite(value) && value >= 0.5 && value <= 3 ? value : null;
+    const safeObjectPosition = (value) => {
+      if (typeof value !== 'string') return null;
+      const match = value.trim().match(/^(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%$/);
+      if (!match) return null;
+      const [x, y] = [Number(match[1]), Number(match[2])];
+      return x >= 0 && x <= 100 && y >= 0 && y <= 100 ? `${x}% ${y}%` : null;
+    };
+
+    function syncFilterButtons() {
+      filters.forEach((button) => {
+        const selected = button.dataset.filter === currentFilter;
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('is-active', selected);
+      });
+    }
+
+    function updateFilterHash() {
+      const hash = currentFilter === 'retrato' ? '#retratos' : window.location.hash === '#retratos' ? '#portafolio' : null;
+      if (hash && hash !== window.location.hash) {
+        try { window.history.replaceState(window.history.state, '', hash); }
+        catch { /* Filtering remains usable when browser history is unavailable. */ }
+      }
+    }
+
+    function scrollToPortraits() {
+      requestAnimationFrame(() => {
+        ($('retratos') || $('portafolio'))?.scrollIntoView({ block: 'start', behavior: 'auto' });
+      });
+    }
 
     function updateLocalCount() {
       const count = localPhotos.length;
@@ -76,19 +119,25 @@
       const fragment = document.createDocumentFragment();
 
       visiblePhotos.forEach((photo, index) => {
-        const article = node('article', `photo-card reveal${index === 0 || index === 3 ? ' wide' : ''}`);
+        const layout = photo.layout === 'portrait' || photo.layout === 'landscape' ? photo.layout : null;
+        const article = node('article', `photo-card reveal${layout ? ` photo-card--${layout}` : ''}`);
         article.dataset.category = photo.category;
         const button = node('button', 'photo-open');
         button.type = 'button';
         button.setAttribute('aria-label', `Ver ${photo.title}${photo.demo ? ', imagen de demostración' : ''}`);
+        const dimensions = imageDimensions(photo);
+        const ratio = safeFrameRatio(photo.frameRatio) || (layout === 'landscape' && dimensions ? safeFrameRatio(dimensions.width / dimensions.height) : null);
+        if (ratio) button.style.aspectRatio = String(ratio);
         const image = node('img');
         image.src = photo.src;
         image.alt = photo.alt;
         image.loading = 'lazy';
         image.decoding = 'async';
-        if (photo.width && photo.height) {
-          image.width = photo.width;
-          image.height = photo.height;
+        const objectPosition = safeObjectPosition(photo.objectPosition);
+        if (objectPosition) image.style.objectPosition = objectPosition;
+        if (dimensions) {
+          image.width = dimensions.width;
+          image.height = dimensions.height;
         }
         image.addEventListener('error', () => {
           article.classList.add('image-unavailable');
@@ -128,15 +177,20 @@
         const requestedFilter = button.dataset.filter;
         if (requestedFilter !== 'all' && !Object.hasOwn(labels, requestedFilter)) return;
         currentFilter = requestedFilter;
-        filters.forEach((filter) => {
-          const selected = filter === button;
-          filter.setAttribute('aria-pressed', String(selected));
-          filter.classList.toggle('is-active', selected);
-        });
+        syncFilterButtons();
+        updateFilterHash();
         renderGallery(true);
       });
       button.setAttribute('aria-pressed', String(button.dataset.filter === currentFilter));
       button.classList.toggle('is-active', button.dataset.filter === currentFilter);
+    });
+
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash !== '#retratos') return;
+      currentFilter = 'retrato';
+      syncFilterButtons();
+      renderGallery(true);
+      scrollToPortraits();
     });
 
     function updateModalState() {
@@ -147,13 +201,26 @@
       const photo = lightboxPhotos[activePhotoIndex];
       if (!photo) return;
       const image = $('lightbox-image');
+      const originalUrl = safeOriginalUrl(photo.originalSrc);
       if (image) {
-        image.src = photo.src;
+        image.src = originalUrl || photo.src;
         image.alt = photo.alt;
       }
       setText('lightbox-title', photo.title);
       setText('lightbox-category', labels[photo.category]);
       setText('lightbox-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
+      showImageDimensions(imageDimensions(photo));
+      const originalLink = $('lightbox-original');
+      if (originalLink) {
+        originalLink.hidden = !originalUrl;
+        if (originalUrl) {
+          originalLink.href = originalUrl;
+          originalLink.setAttribute('aria-label', `Ver archivo original de ${photo.title} (se abre en otra pestaña)`);
+        } else {
+          originalLink.removeAttribute('href');
+          originalLink.removeAttribute('aria-label');
+        }
+      }
       const credit = $('lightbox-credit');
       if (credit) {
         credit.textContent = photo.demo
@@ -175,6 +242,20 @@
         if ($(id)) $(id).disabled = lightboxPhotos.length < 2;
       }
     }
+
+    function showImageDimensions(dimensions) {
+      const label = $('lightbox-dimensions');
+      if (!label) return;
+      label.hidden = !dimensions;
+      label.textContent = dimensions ? `${dimensions.width} × ${dimensions.height} px` : '';
+    }
+
+    $('lightbox-image')?.addEventListener('load', (event) => {
+      const photo = lightboxPhotos[activePhotoIndex];
+      if (!photo) return;
+      const image = event.currentTarget;
+      showImageDimensions(imageDimensions(photo) || imageDimensions({ width: image.naturalWidth, height: image.naturalHeight }));
+    });
 
     function openPhoto(index, trigger) {
       if (!lightbox || !visiblePhotos[index]) return;
@@ -446,11 +527,8 @@
         if (records.length) {
           localPhotos = [...records.map((record) => materialize(record, !saved)).reverse(), ...localPhotos];
           currentFilter = 'all';
-          filters.forEach((filter) => {
-            const active = filter.dataset.filter === 'all';
-            filter.setAttribute('aria-pressed', String(active));
-            filter.classList.toggle('is-active', active);
-          });
+          syncFilterButtons();
+          updateFilterHash();
           renderGallery(true);
         }
         const importedMessage = records.length
@@ -547,6 +625,7 @@
     });
 
     renderGallery();
+    if (window.location.hash === '#retratos') scrollToPortraits();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
