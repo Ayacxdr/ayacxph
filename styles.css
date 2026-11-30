@@ -1222,7 +1222,8 @@ img {
   grid-template-columns:1fr auto 1fr;
   align-items:center;
   gap:10px;
-  height:36px;
+  min-height:48px;
+  flex-shrink:0;
   color:#d1d9e6;
   font-size:10px;
   letter-spacing:.14em;
@@ -1243,14 +1244,13 @@ img {
   color:#fff;
   font-size:26px;
   line-height:1;
-  width:44px;
-  height:44px;
+  width:48px;
+  height:48px;
   text-shadow:0 6px 12px rgba(0,0,0,.6);
-  transition:transform .25s;
 }
 
 .viewer-close:hover {
-  transform:rotate(90deg);
+  background:radial-gradient(circle, rgba(224,239,255,.12), transparent 72%);
 }
 
 .viewer-stage {
@@ -1298,7 +1298,6 @@ img {
 
 .viewer-arrow:hover {
   opacity:1;
-  transform:scale(1.14);
 }
 
 .viewer-bottom {
