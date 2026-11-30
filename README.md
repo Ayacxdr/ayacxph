@@ -1,14 +1,14 @@
 # AYACX PH
 
-Portafolio de fotografía de Ayacx Ph. El sitio reúne 79 retratos en 19 series, 15 fotos de eventos en tres series, seis planes de fotografía y un espacio para creación audiovisual. La colección Muestras conserva las imágenes acreditadas del sitio anterior.
+Portafolio de fotografía de Ayacx Ph. El sitio reúne 79 retratos en 19 series, 15 fotos de eventos en cuatro series, seis planes de fotografía y un espacio para creación audiovisual. La colección Muestras conserva las imágenes acreditadas del sitio anterior.
 
 ## Colecciones y movimiento
 
-- `config.js` define el orden de las series, las rutas y los encuadres de las miniaturas. Las miniaturas son monocromas. El visor recorre las fotos en el orden de la galería y muestra cada JPEG completo con su color de origen. El campo opcional `spread` permite abrir una serie con un díptico o un tríptico.
-- `asset-manifest.json` documenta el SHA-256, el nombre original y las dimensiones de los 94 JPEG de Ayacx Ph.
-- Los enlaces `#retratos`, `#eventos`, `#filmes` y `#muestras` abren directamente sus colecciones. Retratos abre con tres series y permite desplegar las demás. Cada serie también admite un enlace directo mediante `#serie-<id>`. La navegación del visor admite teclado y gestos táctiles.
-- La portada muestra un monograma de titanio plegado. La cabecera y el pie usan su versión vectorial. `motion.js` genera las estrellas y aplica el ajuste de movimiento. Una galaxia en blanco y negro acompaña el texto de «Mi visión». Consulta [Créditos](CREDITS.md).
-- Los planes se editan en `index.html`. El contacto usa WhatsApp y admite correo o Instagram mediante `contact` en `config.js`.
+- En `config.js` cada serie marcada con `featured: true` aparece en la selección principal. El archivo completo se despliega bajo la selección.
+- El orden, los títulos, las proporciones y los puntos focales de las nueve fotos de la actualización proceden de `manifest.json` de la vista previa entregada. Las galerías utilizan 12 columnas, miniaturas en blanco y negro con transición a color y pies de foto superpuestos.
+- El visor muestra el JPEG completo en color, admite teclado y gestos táctiles y enlaza el original. `asset-manifest.json` registra las dimensiones y el SHA-256 de los 94 originales.
+- Los enlaces `#retratos`, `#eventos`, `#muestras` y `#filmes` abren la colección correspondiente. Cada serie admite un enlace `#serie-<id>`.
+- Los planes se editan en `index.html`. Los datos de contacto están en `config.js`.
 
 ## Desarrollo y despliegue
 

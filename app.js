@@ -3,9 +3,9 @@
 
   const $ = id => document.getElementById(id);
   const config = window.AYACX_CONFIG;
-  const gallery = $('gallery-content');
-  const lightbox = $('lightbox');
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const gallery = $('collections');
+  const lightbox = $('viewer');
+  const tabs = [...document.querySelectorAll('.tabs [data-category]')];
   const collections = {
     retratos: { label: 'Retratos', series: config.portraitSeries },
     eventos: { label: 'Eventos', series: config.eventSeries },
@@ -54,74 +54,44 @@
     } catch { return null; }
   }
 
-  function imageDimensions({ width, height }) {
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) return null;
-    return { width, height };
-  }
-
-  function createPhotoCard(series, index, inSpread) {
-    const { photos } = series;
-    const photo = photos[index];
-    const total = photos.length;
-    const card = node('article', 'photo-item');
-    const button = node('button', 'photo-trigger');
+  function createPhotoCard(series, photo, index) {
+    const wide = photo.layout === 'landscape';
+    const button = node('button', wide ? 'photo wide' : 'photo tall');
     button.type = 'button';
-    button.setAttribute('aria-label', `Abrir ${photo.title}${photo.demo ? ', imagen de demostración' : ''}`);
-    const frame = node('span', 'photo-frame');
+    button.style.setProperty('--ratio', String(photo.frameRatio));
+    button.style.setProperty('--pos', photo.objectPosition || 'center');
+    button.setAttribute('aria-label', 'Abrir ' + photo.title);
     const image = node('img');
     image.src = photo.src;
     image.alt = photo.alt;
-    image.loading = 'lazy';
+    const openingPair = series === collections[activeTab].series[0] && index < 2;
+    image.loading = openingPair ? 'eager' : 'lazy';
     image.decoding = 'async';
     image.draggable = false;
-    const dimensions = imageDimensions(photo);
-    if (dimensions) {
-      image.width = dimensions.width;
-      image.height = dimensions.height;
-    }
-    if (!inSpread && Number.isFinite(photo.frameRatio) && photo.frameRatio >= 0.5 && photo.frameRatio <= 3) {
-      frame.style.aspectRatio = photo.frameRatio;
-      frame.classList.add('photo-frame--cropped');
-    }
-    if (/^\d+(?:\.\d+)?% \d+(?:\.\d+)?%$/.test(photo.objectPosition)) {
-      image.style.objectPosition = photo.objectPosition;
-    }
-    const overlay = node('span', 'photo-overlay', 'Ver imagen ');
-    overlay.append(node('span', '', '↗'));
-    frame.append(image, overlay);
-    const number = value => String(value).padStart(2, '0');
-    const caption = photo.demo
-      ? `${photo.title} · Muestra`
-      : `AYACX PH · ${number(index + 1)} / ${number(total)}`;
-    button.append(frame, node('span', 'photo-caption', caption));
+    const caption = node('span', 'photo-label', photo.title);
+    const arrow = node('i', '', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    caption.append(arrow);
+    button.append(image, caption);
     button.addEventListener('click', () => openPhoto(series, index, button));
-    card.append(button);
-    return card;
+    return button;
   }
 
-  function createSeries(series, index) {
-    const section = node('section', 'photo-series');
-    section.id = `serie-${series.id}`;
+  function createSeries(series) {
+    const section = node('section', 'collection');
+    section.id = 'serie-' + series.id;
     section.setAttribute('aria-label', series.title);
-    const heading = node('div', 'series-heading');
+    const header = node('div', 'collection-title');
     const copy = node('div');
-    const line = node('div', 'series-title-line');
-    const number = node('span', 'series-number', String(index + 1).padStart(2, '0'));
-    number.setAttribute('aria-hidden', 'true');
-    line.append(number, node('h3', '', series.title));
-    copy.append(line);
-    if (series.description) copy.append(node('p', 'series-desc', series.description));
-    const total = series.photos.length;
-    heading.append(copy, node('span', 'series-count', total === 1 ? '1 foto' : `${total} fotos`));
-    const grid = node('div', 'photo-grid');
-    const spreadSize = { diptych: 2, triptych: 3 }[series.spread];
-    const spread = spreadSize <= total ? node('div', 'photo-spread photo-spread--' + series.spread) : null;
-    if (spread) grid.append(spread);
-    series.photos.forEach((photo, photoIndex) => {
-      const inSpread = spread && photoIndex < spreadSize;
-      (inSpread ? spread : grid).append(createPhotoCard(series, photoIndex, inSpread));
-    });
-    section.append(heading, grid);
+    const labels = { retratos: 'SERIE FOTOGRÁFICA', eventos: 'COLECCIÓN DE EVENTOS', muestras: 'MUESTRAS' };
+    copy.append(node('div', 'eyebrow', labels[activeTab]), node('h2', '', series.title));
+    if (series.description) copy.append(node('p', 'collection-desc', series.description));
+    const count = series.photos.length;
+    // The count and order are shared by the grid and the viewer.
+    header.append(copy, node('span', 'count', count === 1 ? '1 fotografía' : count + ' fotografías'));
+    const grid = node('div', 'grid');
+    series.photos.forEach((photo, index) => grid.append(createPhotoCard(series, photo, index)));
+    section.append(header, grid);
     return section;
   }
 
@@ -148,55 +118,31 @@
     if (!Object.hasOwn(collections, id) || id === activeTab) return;
     activeTab = id;
     const { label, series } = collections[id];
-    const total = series.reduce((count, group) => count + group.photos.length, 0);
-
     for (const button of tabs) {
-      const selected = button.dataset.tab === id;
-      button.classList.toggle('is-active', selected);
-      button.setAttribute('aria-selected', String(selected));
-      button.tabIndex = selected ? 0 : -1;
+      const selected = tabIds[button.dataset.category] === id;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
     }
 
     gallery.setAttribute('aria-label', label);
     if (id === 'filmes') {
       gallery.replaceChildren(createFilmsPanel());
     } else {
-      const sections = series.map(createSeries);
-      if (id === 'retratos' && sections.length > 3) {
-        const rest = sections.splice(3);
+      const selection = series.filter(group => group.featured || id === 'muestras');
+      gallery.replaceChildren(...selection.map(createSeries));
+      const other = series.filter(group => !selection.includes(group));
+      if (other.length) {
         const more = node('details', 'more-series');
-        more.append(node('summary', '', `Otras ${rest.length} series de retratos`), ...rest);
-        sections.push(more);
+        more.append(node('summary', '', 'Ver las demás series de ' + label.toLowerCase()), ...other.map(createSeries));
+        gallery.append(more);
       }
-      gallery.replaceChildren(...sections);
     }
-    const labels = {
-      retratos: `${total} retratos`,
-      eventos: `${total} fotografías`,
-      filmes: 'Creación audiovisual',
-      muestras: `${total} imágenes de demostración`,
-    };
-    setText('gallery-count', labels[id]);
-    setText('selection-label', id === 'retratos' ? 'Retratos por Ayacx Ph' : label);
-    if (updateHistory) history.replaceState(history.state, '', `#${id}`);
-    document.dispatchEvent(new Event('gallery:render'));
+    if (updateHistory) history.replaceState(history.state, '', '#' + id);
   }
 
-  for (const [index, button] of tabs.entries()) {
-    button.addEventListener('click', () => setTab(button.dataset.tab, true));
-    button.addEventListener('keydown', event => {
-      const targets = {
-        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
-        ArrowRight: (index + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1,
-      };
-      if (!Object.hasOwn(targets, event.key)) return;
-      event.preventDefault();
-      const target = tabs[targets[event.key]];
-      target.focus();
-      setTab(target.dataset.tab, true);
-    });
+  const tabIds = { retrato: 'retratos', evento: 'eventos' };
+  for (const button of tabs) {
+    button.addEventListener('click', () => setTab(tabIds[button.dataset.category], true));
   }
 
   function syncHash() {
@@ -236,10 +182,9 @@
       image.alt = photo.alt;
     }
     setText('viewer-title', photo.title);
-    setText('viewer-series', lightboxSeriesTitle);
-    setText('viewer-collection', lightboxCollection);
+    setText('viewer-series', lightboxSeriesTitle.toLocaleUpperCase('es'));
+    setText('viewer-category', lightboxCollection);
     setText('viewer-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
-    showImageDimensions(imageDimensions(photo));
     const originalLink = $('viewer-original');
     if (originalLink) {
       originalLink.hidden = !originalUrl;
@@ -272,20 +217,6 @@
       if ($(id)) $(id).disabled = lightboxPhotos.length < 2;
     }
   }
-
-  function showImageDimensions(dimensions) {
-    const label = $('viewer-dimensions');
-    if (!label) return;
-    label.hidden = !dimensions;
-    label.textContent = dimensions ? `${dimensions.width} × ${dimensions.height} px` : '';
-  }
-
-  $('viewer-image')?.addEventListener('load', (event) => {
-    const photo = lightboxPhotos[activePhotoIndex];
-    if (!photo) return;
-    const image = event.currentTarget;
-    showImageDimensions(imageDimensions(photo) || imageDimensions({ width: image.naturalWidth, height: image.naturalHeight }));
-  });
 
   // Rapid mouse clicks should navigate, never select or drag the photo.
   // Keep this scoped to the viewer so the rest of the page remains selectable.
@@ -367,7 +298,7 @@
   }
 
   let touchStart;
-  const swipeSurface = document.querySelector('.viewer-image-wrap');
+  const swipeSurface = document.querySelector('.viewer-media');
   swipeSurface.addEventListener('touchstart', event => {
     touchStart = event.touches.length === 1 ? event.touches[0] : null;
   }, { passive: true });
@@ -386,50 +317,24 @@
     movePhoto(event.key === 'ArrowRight' ? 1 : -1);
   });
 
-  const menuToggle = document.querySelector('.menu-toggle');
-  const nav = $('navigation');
-  const mobile = matchMedia('(max-width: 700px)');
-  function setMenu(open) {
-    nav.classList.toggle('menu-open', open);
-    menuToggle.setAttribute('aria-expanded', String(open));
+  const motionButton = $('motion-toggle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = false;
+  try { paused = localStorage.getItem('ayacx-motion') === 'off'; } catch { /* Optional storage. */ }
+  function paintMotion() {
+    const off = paused || reduced.matches;
+    document.documentElement.classList.toggle('motion-off', off);
+    motionButton.hidden = false;
+    motionButton.disabled = reduced.matches;
+    motionButton.setAttribute('aria-pressed', String(!off));
+    motionButton.textContent = off ? 'Movimiento pausado' : 'Movimiento activo';
   }
-  menuToggle.hidden = false;
-  nav.classList.add('menu-ready');
-  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') === 'false'));
-  nav.addEventListener('click', event => {
-    if (!event.target.closest('a')) return;
-    setMenu(false);
-    if (mobile.matches) menuToggle.focus();
+  motionButton.addEventListener('click', () => {
+    paused = !paused;
+    try { localStorage.setItem('ayacx-motion', paused ? 'off' : 'on'); } catch { /* Optional storage. */ }
+    paintMotion();
   });
-  document.addEventListener('click', event => {
-    if (!nav.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
-    setMenu(false);
-    menuToggle.focus();
-  });
-  mobile.addEventListener('change', () => setMenu(false));
-
-  const navLinks = [...nav.querySelectorAll('a')];
-  let navFrame = 0;
-  function updateNav() {
-    navFrame = 0;
-    let active = navLinks[0];
-    for (const link of navLinks) {
-      if ($(link.hash.slice(1)).getBoundingClientRect().top <= $('site-header').offsetHeight + 20) active = link;
-    }
-    for (const link of navLinks) {
-      link.classList.toggle('is-current', link === active);
-      if (link === active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  function scheduleNavUpdate() {
-    if (!navFrame) navFrame = requestAnimationFrame(updateNav);
-  }
-  addEventListener('scroll', scheduleNavUpdate, { passive: true });
-  addEventListener('resize', scheduleNavUpdate);
+  reduced.addEventListener('change', paintMotion);
+  paintMotion();
   syncHash();
-  updateNav();
 })();

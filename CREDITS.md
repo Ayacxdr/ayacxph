@@ -2,11 +2,11 @@
 
 ## Retratos y eventos de Ayacx Ph
 
-El portafolio incluye 79 retratos en 19 series y 15 fotografías de eventos en tres series. El manifiesto recoge el nombre original, las dimensiones y el SHA-256 de cada JPEG.
+El portafolio incluye 79 retratos en 19 series y 15 fotografías de eventos en cuatro series. El manifiesto recoge el nombre original, las dimensiones y el SHA-256 de cada JPEG.
 
-## Monograma de la portada
+## Monograma de la portada anterior
 
-La herramienta integrada de generación de imágenes creó el monograma de titanio de AYACX PH. La portada utiliza su versión WebP y la navegación utiliza una interpretación vectorial del pliegue.
+La herramienta integrada de generación de imágenes creó el monograma de titanio de AYACX PH. La versión anterior del sitio utilizaba su versión WebP. El icono del sitio conserva una interpretación vectorial del pliegue.
 
 > Logo-brand. Portada de AYACX PH, estudio de fotografía. Una única A mayúscula escultórica formada por una cinta ancha de titanio plegada sobre sí misma, con dos pies separados, una abertura triangular y un travesaño que dobla hacia delante. Volumen real, aristas pulidas, estrías de metal cepillado, frontal en tres cuartos leve. Un reflejo blanco fino recorre la cara izquierda y un contraluz dibuja el canto derecho. Fotografía de producto monocromática, contraste alto, sombras de grafito. Centrada y suspendida sobre fondo negro puro uniforme, sin suelo visible. Composición cuadrada, símbolo completo con margen de 12% en cada lado. Nada de palabras, letras adicionales, estrellas, planetas, insignias ni marcos.
 
