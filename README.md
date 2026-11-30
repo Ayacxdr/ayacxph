@@ -14,4 +14,4 @@ Portafolio de fotografía de Ayacx Ph. El sitio reúne 79 retratos en 19 series,
 
 Sirve el directorio del repositorio con un servidor HTTP estático. Por ejemplo, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`. Los archivos de producción se sirven directamente desde la raíz. El sitio funciona con HTML, CSS y JavaScript del navegador y no requiere instalación de paquetes ni compilación.
 
-En GitHub Pages, la fuente es la raíz de `Ayacxdr.github.io`. El repositorio incluye `.nojekyll` y `CNAME` para `www.ayacxph.com`. La configuración del dominio también se administra en **Settings → Pages**.
+En GitHub Pages, la fuente es la raíz de `Ayacxdr.github.io`. El repositorio incluye `.nojekyll` y `CNAME` para `ayacxph.com`. La configuración del dominio también se administra en **Settings → Pages**.
