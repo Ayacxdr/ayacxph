@@ -6,7 +6,7 @@ El portafolio incluye 79 retratos en 19 series y 15 fotografías de eventos en c
 
 ## Planeta de la portada
 
-La esfera, los anillos y el icono se dibujan con vectores. La portada anima el planeta y su luna con CSS.
+La portada dibuja la atmósfera, los anillos de polvo y la luna en Canvas. El icono y la versión estática son vectoriales.
 
 ## Galaxia de «Mi visión»
 
