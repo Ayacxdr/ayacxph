@@ -285,6 +285,8 @@
   $('viewer-prev')?.addEventListener('click', () => movePhoto(-1));
   $('viewer-next')?.addEventListener('click', () => movePhoto(1));
   lightbox?.addEventListener('close', () => {
+    // A new photo can open before the previous dialog's close event is delivered.
+    if (lightbox.open) return;
     lightboxPhotos = [];
     $('viewer-image').removeAttribute('src');
     updateModalState();

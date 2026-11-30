@@ -6,8 +6,8 @@
     const body = document.body;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const surfaceSelector = '.photo-frame,.navigation,.vision-caption,.vision-art,.plan';
-    const regions = document.querySelectorAll('.hero,.ribbon,.gallery-tools,.vision,.contact');
+    const surfaceSelector = '.photo-frame,.navigation,.plan';
+    const regions = document.querySelectorAll('.hero,.ribbon,.gallery-tools,.contact');
     let active = false;
     let current = null;
     let point = null;

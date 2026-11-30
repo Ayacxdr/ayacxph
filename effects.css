@@ -1,6 +1,5 @@
 /* Reflections and pointer response for the portfolio and cosmic scene. */
 .navigation,
-.vision-caption,
 .plan {
   background-image: radial-gradient(240px circle at var(--fx-x, 50%) var(--fx-y, 50%), rgb(255 255 255 / var(--fx-glow, 0)), transparent 74%);
 }
@@ -14,8 +13,7 @@
   object-fit: cover;
 }
 
-.photo-frame::after,
-.vision-art::after {
+.photo-frame::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -39,7 +37,7 @@
   }
 }
 
-.effects-ready :is(.hero, .ribbon, .vision, .contact):not(.effects-in-view) *,
+.effects-ready :is(.hero, .ribbon, .contact):not(.effects-in-view) *,
 .effects-dormant *,
 .effects-dormant *::before,
 .effects-dormant *::after {
@@ -87,30 +85,6 @@ main > section[id] {
   display: none;
 }
 
-.vision-art {
-  position: relative;
-  grid-column: 1 / -1;
-  width: min(100%, 23rem);
-  margin: 0 auto;
-}
-
-.vision-art img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.vision-art figcaption {
-  text-align: center;
-  padding: .7rem 0;
-  color: #a7afba;
-  font-size: .85rem;
-}
-
-.vision-art a {
-  text-decoration: underline;
-}
-
 .viewer-image-wrap {
   touch-action: pan-y pinch-zoom;
 }
@@ -144,7 +118,7 @@ main > section[id] {
     border-radius: 99px;
     padding: .5rem 1rem;
     color: inherit;
-    background: #131720;
+    background: #171717;
   }
 
   .navigation.menu-ready {
@@ -157,7 +131,7 @@ main > section[id] {
     position: absolute;
     top: 100%;
     right: 1rem;
-    background: #11151e;
+    background: #151515;
     border-radius: 1rem;
   }
 
