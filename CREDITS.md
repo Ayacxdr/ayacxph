@@ -4,6 +4,12 @@
 
 El portafolio incluye 79 retratos en 19 series y 15 fotografías de eventos en tres series. El manifiesto recoge el nombre original, las dimensiones y el SHA-256 de cada JPEG.
 
+## Monograma de la portada
+
+La herramienta integrada de generación de imágenes creó el monograma de titanio de AYACX PH. La portada utiliza su versión WebP y la navegación utiliza una interpretación vectorial del pliegue.
+
+> Logo-brand. Portada de AYACX PH, estudio de fotografía. Una única A mayúscula escultórica formada por una cinta ancha de titanio plegada sobre sí misma, con dos pies separados, una abertura triangular y un travesaño que dobla hacia delante. Volumen real, aristas pulidas, estrías de metal cepillado, frontal en tres cuartos leve. Un reflejo blanco fino recorre la cara izquierda y un contraluz dibuja el canto derecho. Fotografía de producto monocromática, contraste alto, sombras de grafito. Centrada y suspendida sobre fondo negro puro uniforme, sin suelo visible. Composición cuadrada, símbolo completo con margen de 12% en cada lado. Nada de palabras, letras adicionales, estrellas, planetas, insignias ni marcos.
+
 ## Galaxia de «Mi visión»
 
 La herramienta integrada de generación de imágenes creó `assets/galaxia.jpg` para Ayacx Ph. Se publica como JPEG monocromático de 1536 × 1024 píxeles.

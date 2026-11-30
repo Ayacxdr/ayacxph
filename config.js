@@ -7,22 +7,47 @@ window.AYACX_CONFIG = {
       description: "Dos miradas entre reflejos, vegetación y luz natural.",
       order: 1,
       category: "retratos",
+      spread: "diptych",
       photos: [
-        {"id":"dsc05285", "title":"Entre cristal y verde 01", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05285.jpg", "originalSrc":"./assets/retratos/DSC05285.jpg", "width":1474, "height":2048, "alt":"Entre cristal y verde: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"4f720643d489f3ff3e32fe038a4364c94e3b6ed43e39e4428bd5cc279e043f57", "frameRatio":0.7197265625, "objectPosition":"50% 50%", "layout":"portrait"},
-        {"id":"dsc05279", "title":"Entre cristal y verde 02", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05279.jpg", "originalSrc":"./assets/retratos/DSC05279.jpg", "width":2048, "height":1465, "alt":"Entre cristal y verde: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"11e66eb93cd34ebca5ed1b99b35376dfbb35555920acfb1cb2ebc1afaef1553b", "frameRatio":1.3979522184300341, "objectPosition":"50% 50%", "layout":"landscape"},
+        {"id":"dsc05294", "title":"Entre cristal y verde 01", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05294.jpg", "originalSrc":"./assets/retratos/DSC05294.jpg", "width":2048, "height":1491, "alt":"Dos personas posan junto al cristal de una fachada arbolada.", "credit":"Ayacx Ph", "demo":false, "sha256":"cae35900962fd753233a1c091fadae809533d190db2d852c7d0b9741224a9a14", "frameRatio":1.5, "objectPosition":"50% 0%", "layout":"landscape"},
+        {"id":"dsc05285", "title":"Entre cristal y verde 02", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05285.jpg", "originalSrc":"./assets/retratos/DSC05285.jpg", "width":1474, "height":2048, "alt":"Entre cristal y verde: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"4f720643d489f3ff3e32fe038a4364c94e3b6ed43e39e4428bd5cc279e043f57", "frameRatio":0.7197265625, "objectPosition":"50% 15%", "layout":"portrait"},
         {"id":"dsc05283", "title":"Entre cristal y verde 03", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05283.jpg", "originalSrc":"./assets/retratos/DSC05283.jpg", "width":2048, "height":1440, "alt":"Entre cristal y verde: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b2ec5ccdae6422fc92cd4c8067fd2b31a663c002193e9dbc7df07be3e7ac1608", "frameRatio":1.4222222222222223, "objectPosition":"50% 50%", "layout":"landscape"},
-        {"id":"dsc05284", "title":"Entre cristal y verde 04", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05284.jpg", "originalSrc":"./assets/retratos/DSC05284.jpg", "width":2048, "height":1566, "alt":"Entre cristal y verde: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"a5077a57e6276522c1718884ac62f6a8a5a62583c02a137b293d46fae58de04f", "frameRatio":1.3077905491698596, "objectPosition":"50% 50%", "layout":"landscape"},
-        {"id":"dsc05288", "title":"Entre cristal y verde 05", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05288.jpg", "originalSrc":"./assets/retratos/DSC05288.jpg", "width":1679, "height":2048, "alt":"Entre cristal y verde: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"0d4bd58053229615a45a601dcda7123960af787d1b5df1b140c20f5ca2b56dd2", "frameRatio":0.8, "objectPosition":"50% 50%", "layout":"portrait"},
-        {"id":"dsc05289", "title":"Entre cristal y verde 06", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05289.jpg", "originalSrc":"./assets/retratos/DSC05289.jpg", "width":1645, "height":2048, "alt":"Entre cristal y verde: fotografía 6 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"294355ea7a7c8fb62510050f782a0658edef55685b427f7542d6068b7c59b81c", "frameRatio":0.8, "objectPosition":"50% 50%", "layout":"portrait"},
-        {"id":"dsc05294", "title":"Entre cristal y verde 07", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05294.jpg", "originalSrc":"./assets/retratos/DSC05294.jpg", "width":2048, "height":1491, "alt":"Entre cristal y verde: fotografía 7 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"cae35900962fd753233a1c091fadae809533d190db2d852c7d0b9741224a9a14", "frameRatio":1.5, "objectPosition":"50% 0%", "layout":"landscape"},
-        {"id":"dsc05297", "title":"Entre cristal y verde 08", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05297.jpg", "originalSrc":"./assets/retratos/DSC05297.jpg", "width":1620, "height":2048, "alt":"Entre cristal y verde: fotografía 8 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"de5eb8315a2dd6417ad99b94385e143c13cc569d381887ee52c63bd7ed11b06b", "frameRatio":0.8, "objectPosition":"50% 0%", "layout":"portrait"}
+        {"id":"dsc05288", "title":"Entre cristal y verde 04", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05288.jpg", "originalSrc":"./assets/retratos/DSC05288.jpg", "width":1679, "height":2048, "alt":"Entre cristal y verde: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"0d4bd58053229615a45a601dcda7123960af787d1b5df1b140c20f5ca2b56dd2", "frameRatio":0.8, "objectPosition":"50% 50%", "layout":"portrait"},
+        {"id":"dsc05297", "title":"Entre cristal y verde 05", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05297.jpg", "originalSrc":"./assets/retratos/DSC05297.jpg", "width":1620, "height":2048, "alt":"Entre cristal y verde: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"de5eb8315a2dd6417ad99b94385e143c13cc569d381887ee52c63bd7ed11b06b", "frameRatio":0.8, "objectPosition":"50% 0%", "layout":"portrait"},
+        {"id":"dsc05284", "title":"Entre cristal y verde 06", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05284.jpg", "originalSrc":"./assets/retratos/DSC05284.jpg", "width":2048, "height":1566, "alt":"Entre cristal y verde: fotografía 6 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"a5077a57e6276522c1718884ac62f6a8a5a62583c02a137b293d46fae58de04f", "frameRatio":1.3077905491698596, "objectPosition":"50% 50%", "layout":"landscape"},
+        {"id":"dsc05289", "title":"Entre cristal y verde 07", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05289.jpg", "originalSrc":"./assets/retratos/DSC05289.jpg", "width":1645, "height":2048, "alt":"Entre cristal y verde: fotografía 7 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"294355ea7a7c8fb62510050f782a0658edef55685b427f7542d6068b7c59b81c", "frameRatio":0.8, "objectPosition":"50% 50%", "layout":"portrait"},
+        {"id":"dsc05279", "title":"Entre cristal y verde 08", "series":"cristal-y-verde", "category":"retrato", "src":"./assets/retratos/DSC05279.jpg", "originalSrc":"./assets/retratos/DSC05279.jpg", "width":2048, "height":1465, "alt":"Entre cristal y verde: fotografía 8 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"11e66eb93cd34ebca5ed1b99b35376dfbb35555920acfb1cb2ebc1afaef1553b", "frameRatio":1.3979522184300341, "objectPosition":"50% 50%", "layout":"landscape"}
+      ]
+    },
+    {
+      id: "lineas-de-luz",
+      title: "Líneas de luz",
+      description: "Escenarios nocturnos y contrastes eléctricos.",
+      order: 2,
+      category: "retratos",
+      spread: "triptych",
+      photos: [
+        {"id":"dsc02374", "title":"Líneas de luz 01", "series":"lineas-de-luz", "category":"retrato", "src":"./assets/retratos/DSC02374.jpg", "originalSrc":"./assets/retratos/DSC02374.jpg", "width":2048, "height":1494, "alt":"Retrato entre líneas de luz que cruzan el encuadre en diagonal.", "credit":"Ayacx Ph", "demo":false, "sha256":"625aebcae84b7c76e8c9c8b26998a54a899ca3081bf161bd081de01f3f037cb4"},
+        {"id":"dsc02368", "title":"Líneas de luz 02", "series":"lineas-de-luz", "category":"retrato", "src":"./assets/retratos/DSC02368.jpg", "originalSrc":"./assets/retratos/DSC02368.jpg", "width":1449, "height":2048, "alt":"Líneas de luz: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"af6a445a536a3632ab9b11b89f734264350fc790d27c2142160d765ec0c1a315", "objectPosition":"50% 32%"},
+        {"id":"dsc02373", "title":"Líneas de luz 03", "series":"lineas-de-luz", "category":"retrato", "src":"./assets/retratos/DSC02373.jpg", "originalSrc":"./assets/retratos/DSC02373.jpg", "width":1365, "height":2048, "alt":"Líneas de luz: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"055126e3e5e22eea6682506531e1a0f056bd05e827fe202eb4841e985be33fa2", "objectPosition":"50% 26%"}
+      ]
+    },
+    {
+      id: "ultima-luz",
+      title: "Última luz",
+      description: "La noche revela otra forma de mirar.",
+      order: 3,
+      category: "retratos",
+      photos: [
+        {"id":"dsc02222", "title":"Última luz 01", "series":"ultima-luz", "category":"retrato", "src":"./assets/retratos/DSC02222.jpg", "originalSrc":"./assets/retratos/DSC02222.jpg", "width":2048, "height":1424, "alt":"Última luz: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b5d18d90dc8f5e8462f210f89ee25bd78ac77c50e60c44e2090df9599be227ad"},
+        {"id":"dsc02228", "title":"Última luz 02", "series":"ultima-luz", "category":"retrato", "src":"./assets/retratos/DSC02228.jpg", "originalSrc":"./assets/retratos/DSC02228.jpg", "width":2048, "height":1883, "alt":"Última luz: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"45c4319d1ee1fe5eea06c3ceea347f3df51931b13a9618c5f1c596c6831c0317"}
       ]
     },
     {
       id: "complicidad",
       title: "Complicidad",
       description: "Gestos cotidianos, cercanía y miradas compartidas.",
-      order: 2,
+      order: 4,
       category: "retratos",
       photos: [
         {"id":"dsc02679", "title":"Complicidad 01", "series":"complicidad", "category":"retrato", "src":"./assets/retratos/DSC02679.jpg", "originalSrc":"./assets/retratos/DSC02679.jpg", "width":2048, "height":1621, "alt":"Complicidad: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"d88c21a9bb9c6ffa26c61065b513c4c345f0a40b19505f96035fc0746bd34f48"},
@@ -34,7 +59,7 @@ window.AYACX_CONFIG = {
       id: "entre-piedra-y-cielo",
       title: "Entre piedra y cielo",
       description: "El tiempo se detiene entre arquitectura y cielo abierto.",
-      order: 3,
+      order: 5,
       category: "retratos",
       photos: [
         {"id":"dsc03958", "title":"Entre piedra y cielo 01", "series":"entre-piedra-y-cielo", "category":"retrato", "src":"./assets/retratos/DSC03958.jpg", "originalSrc":"./assets/retratos/DSC03958.jpg", "width":1374, "height":2048, "alt":"Entre piedra y cielo: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"3cb59efb83f4deb726b29a0b3ad5c170f4bf2bcee71908722e2ff15d6db66782"},
@@ -46,7 +71,7 @@ window.AYACX_CONFIG = {
       id: "a-cielo-abierto",
       title: "A cielo abierto",
       description: "Luz diurna, carácter y espacio para ser.",
-      order: 4,
+      order: 6,
       category: "retratos",
       photos: [
         {"id":"dsc02530", "title":"A cielo abierto 01", "series":"a-cielo-abierto", "category":"retrato", "src":"./assets/retratos/DSC02530.jpg", "originalSrc":"./assets/retratos/DSC02530.jpg", "width":2047, "height":1365, "alt":"A cielo abierto: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"1b91a3237842857adeb6c4c3b96ac941d4957103bbdb9449ac9146582d046081"},
@@ -57,7 +82,7 @@ window.AYACX_CONFIG = {
       id: "luz-de-ventana",
       title: "Luz de ventana",
       description: "Sombras delicadas que dibujan una identidad.",
-      order: 5,
+      order: 7,
       category: "retratos",
       photos: [
         {"id":"dsc02546", "title":"Luz de ventana 01", "series":"luz-de-ventana", "category":"retrato", "src":"./assets/retratos/DSC02546.jpg", "originalSrc":"./assets/retratos/DSC02546.jpg", "width":1518, "height":2048, "alt":"Luz de ventana: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"c1c61a411ebcc8782e0639f102a7821e6d7bcf3ea8690c44371dc9df7989ae57", "frameRatio":1, "objectPosition":"50% 69%", "layout":"portrait"},
@@ -72,7 +97,7 @@ window.AYACX_CONFIG = {
       id: "umbral",
       title: "Umbral",
       description: "El contraste hace visible lo esencial.",
-      order: 6,
+      order: 8,
       category: "retratos",
       photos: [
         {"id":"dsc02520", "title":"Umbral 01", "series":"umbral", "category":"retrato", "src":"./assets/retratos/DSC02520.jpg", "originalSrc":"./assets/retratos/DSC02520.jpg", "width":2048, "height":1365, "alt":"Umbral: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"ce7bc7dee5036841006b5f1d1988f03624b368b80cb640ca19406da91f25527b"},
@@ -84,7 +109,7 @@ window.AYACX_CONFIG = {
       id: "contraste-blanco",
       title: "Contraste blanco",
       description: "Negro, blanco y una mirada que permanece.",
-      order: 7,
+      order: 9,
       category: "retratos",
       photos: [
         {"id":"dsc02622", "title":"Contraste blanco 01", "series":"contraste-blanco", "category":"retrato", "src":"./assets/retratos/DSC02622.jpg", "originalSrc":"./assets/retratos/DSC02622.jpg", "width":2048, "height":1438, "alt":"Contraste blanco: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"e929c882343a72fc299a7dd04d83106b3a7d9d42d7831fa068cb7081c873f163", "frameRatio":1.5, "objectPosition":"50% 100%", "layout":"landscape"},
@@ -96,7 +121,7 @@ window.AYACX_CONFIG = {
       id: "pasillo-claro",
       title: "Pasillo claro",
       description: "La geometría acompaña la presencia.",
-      order: 8,
+      order: 10,
       category: "retratos",
       photos: [
         {"id":"dsc03144", "title":"Pasillo claro 01", "series":"pasillo-claro", "category":"retrato", "src":"./assets/retratos/DSC03144.jpg", "originalSrc":"./assets/retratos/DSC03144.jpg", "width":1438, "height":2048, "alt":"Pasillo claro: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b7ba0752d66dbeb0d74094b326fa49a391efd054e4d9592539e23bfe1121fc0c", "frameRatio":0.7021484375, "objectPosition":"50% 50%", "layout":"portrait"},
@@ -108,7 +133,7 @@ window.AYACX_CONFIG = {
       id: "tarde-violeta",
       title: "Tarde violeta",
       description: "Los últimos reflejos del día sobre la ciudad.",
-      order: 9,
+      order: 11,
       category: "retratos",
       photos: [
         {"id":"dsc02721", "title":"Tarde violeta 01", "series":"tarde-violeta", "category":"retrato", "src":"./assets/retratos/DSC02721.jpg", "originalSrc":"./assets/retratos/DSC02721.jpg", "width":1568, "height":2048, "alt":"Tarde violeta: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"6158c5c6a33b9152b9bbd656a07f136755f49d8aab6f8caa7af40d42a8809464"},
@@ -125,7 +150,7 @@ window.AYACX_CONFIG = {
       id: "entre-palmas",
       title: "Entre palmas",
       description: "Luz suave y movimiento en un retrato urbano.",
-      order: 10,
+      order: 12,
       category: "retratos",
       photos: [
         {"id":"dsc02711", "title":"Entre palmas 01", "series":"entre-palmas", "category":"retrato", "src":"./assets/retratos/DSC02711.jpg", "originalSrc":"./assets/retratos/DSC02711.jpg", "width":1365, "height":2048, "alt":"Entre palmas: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"d692ab3f0beae00d60e27b1747bfdd1e1ecc47d2b6580e719a9a256851b924c9"},
@@ -141,21 +166,22 @@ window.AYACX_CONFIG = {
       id: "entre-trayectos",
       title: "Entre trayectos",
       description: "Una historia observada desde otro ángulo.",
-      order: 11,
+      order: 13,
       category: "retratos",
+      spread: "diptych",
       photos: [
-        {"id":"dsc02091", "title":"Entre trayectos 01", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02091.jpg", "originalSrc":"./assets/retratos/DSC02091.jpg", "width":2048, "height":1547, "alt":"Entre trayectos: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"f95c872881bb1b5c438cd5e506541301cb4fd4d6f2beaad7926531b681b12aff"},
-        {"id":"dsc02093", "title":"Entre trayectos 02", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02093.jpg", "originalSrc":"./assets/retratos/DSC02093.jpg", "width":2048, "height":1518, "alt":"Entre trayectos: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"7236c9f2efe4029883375af79f4923a5c570c427b40605dc22e82c1a1fd8f5d2"},
+        {"id":"dsc02097", "title":"Entre trayectos 01", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02097.jpg", "originalSrc":"./assets/retratos/DSC02097.jpg", "width":2048, "height":1545, "alt":"Retrato a través de la ventanilla de un auto.", "credit":"Ayacx Ph", "demo":false, "sha256":"246a8c56843db9b890345c9d398713ce333b50d8adcacaecf4520f10e2eb2009"},
+        {"id":"dsc02093", "title":"Entre trayectos 02", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02093.jpg", "originalSrc":"./assets/retratos/DSC02093.jpg", "width":2048, "height":1518, "alt":"Entre trayectos: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"7236c9f2efe4029883375af79f4923a5c570c427b40605dc22e82c1a1fd8f5d2", "objectPosition":"37% 50%"},
         {"id":"dsc02094", "title":"Entre trayectos 03", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02094.jpg", "originalSrc":"./assets/retratos/DSC02094.jpg", "width":2047, "height":1461, "alt":"Entre trayectos: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"ff1d42a2da2d5b46705ed4c76d594724987e310ea48dc24751b95c481dec7ad8"},
-        {"id":"dsc02096", "title":"Entre trayectos 04", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02096.jpg", "originalSrc":"./assets/retratos/DSC02096.jpg", "width":2048, "height":1483, "alt":"Entre trayectos: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b7446a05a6ef153184f6b3f66bacb04fb02a4b088af21c0c502924733951d3c0"},
-        {"id":"dsc02097", "title":"Entre trayectos 05", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02097.jpg", "originalSrc":"./assets/retratos/DSC02097.jpg", "width":2048, "height":1545, "alt":"Entre trayectos: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"246a8c56843db9b890345c9d398713ce333b50d8adcacaecf4520f10e2eb2009"}
+        {"id":"dsc02091", "title":"Entre trayectos 04", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02091.jpg", "originalSrc":"./assets/retratos/DSC02091.jpg", "width":2048, "height":1547, "alt":"Entre trayectos: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"f95c872881bb1b5c438cd5e506541301cb4fd4d6f2beaad7926531b681b12aff"},
+        {"id":"dsc02096", "title":"Entre trayectos 05", "series":"entre-trayectos", "category":"retrato", "src":"./assets/retratos/DSC02096.jpg", "originalSrc":"./assets/retratos/DSC02096.jpg", "width":2048, "height":1483, "alt":"Entre trayectos: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b7446a05a6ef153184f6b3f66bacb04fb02a4b088af21c0c502924733951d3c0"}
       ]
     },
     {
       id: "rojo-en-la-luz",
       title: "Rojo en la luz",
       description: "El color se abre paso entre líneas y reflejos.",
-      order: 12,
+      order: 14,
       category: "retratos",
       photos: [
         {"id":"dsc02689", "title":"Rojo en la luz 01", "series":"rojo-en-la-luz", "category":"retrato", "src":"./assets/retratos/DSC02689.jpg", "originalSrc":"./assets/retratos/DSC02689.jpg", "width":1352, "height":2048, "alt":"Rojo en la luz: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"4be5df11118f9bcc082886d7580d7d0d1108d421501a33eec4d85e4fd1348306", "frameRatio":0.75, "objectPosition":"50% 30%", "layout":"portrait"},
@@ -164,22 +190,10 @@ window.AYACX_CONFIG = {
       ]
     },
     {
-      id: "lineas-de-luz",
-      title: "Líneas de luz",
-      description: "Escenarios nocturnos y contrastes eléctricos.",
-      order: 13,
-      category: "retratos",
-      photos: [
-        {"id":"dsc02368", "title":"Líneas de luz 01", "series":"lineas-de-luz", "category":"retrato", "src":"./assets/retratos/DSC02368.jpg", "originalSrc":"./assets/retratos/DSC02368.jpg", "width":1449, "height":2048, "alt":"Líneas de luz: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"af6a445a536a3632ab9b11b89f734264350fc790d27c2142160d765ec0c1a315"},
-        {"id":"dsc02373", "title":"Líneas de luz 02", "series":"lineas-de-luz", "category":"retrato", "src":"./assets/retratos/DSC02373.jpg", "originalSrc":"./assets/retratos/DSC02373.jpg", "width":1365, "height":2048, "alt":"Líneas de luz: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"055126e3e5e22eea6682506531e1a0f056bd05e827fe202eb4841e985be33fa2"},
-        {"id":"dsc02374", "title":"Líneas de luz 03", "series":"lineas-de-luz", "category":"retrato", "src":"./assets/retratos/DSC02374.jpg", "originalSrc":"./assets/retratos/DSC02374.jpg", "width":2048, "height":1494, "alt":"Líneas de luz: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"625aebcae84b7c76e8c9c8b26998a54a899ca3081bf161bd081de01f3f037cb4"}
-      ]
-    },
-    {
       id: "reflejos-rojos",
       title: "Reflejos rojos",
       description: "La luz transforma los pequeños gestos.",
-      order: 14,
+      order: 15,
       category: "retratos",
       photos: [
         {"id":"dsc04979", "title":"Reflejos rojos 01", "series":"reflejos-rojos", "category":"retrato", "src":"./assets/retratos/DSC04979.jpg", "originalSrc":"./assets/retratos/DSC04979.jpg", "width":1624, "height":2048, "alt":"Reflejos rojos: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"290d5a778bdfb82cff2b27029b4621b61c985f4fe030a8ebd48b8a5f51c6c6e3", "frameRatio":0.8, "objectPosition":"50% 0%", "layout":"portrait"},
@@ -191,7 +205,7 @@ window.AYACX_CONFIG = {
       id: "bajo-el-neon",
       title: "Bajo el neón",
       description: "Actitud, sombras y una ciudad encendida.",
-      order: 15,
+      order: 16,
       category: "retratos",
       photos: [
         {"id":"dsc05124", "title":"Bajo el neón 01", "series":"bajo-el-neon", "category":"retrato", "src":"./assets/retratos/DSC05124.jpg", "originalSrc":"./assets/retratos/DSC05124.jpg", "width":1399, "height":2048, "alt":"Bajo el neón: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"5ea044cf6d5954ef53adb869499f54e8c02edaf10ac08317b529029ba2f159a9"},
@@ -205,7 +219,7 @@ window.AYACX_CONFIG = {
       id: "luz-urbana",
       title: "Luz urbana",
       description: "Un lenguaje propio entre el ritmo de la ciudad.",
-      order: 16,
+      order: 17,
       category: "retratos",
       photos: [
         {"id":"dsc05137", "title":"Luz urbana 01", "series":"luz-urbana", "category":"retrato", "src":"./assets/retratos/DSC05137.jpg", "originalSrc":"./assets/retratos/DSC05137.jpg", "width":1424, "height":2047, "alt":"Luz urbana: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b2cd04b3d8d2470f796d8e1045a17afa8bae640ee2d6590ac38d9a76460f04d9", "frameRatio":0.6956521739130435, "objectPosition":"50% 50%", "layout":"portrait"},
@@ -216,28 +230,18 @@ window.AYACX_CONFIG = {
       ]
     },
     {
-      id: "ultima-luz",
-      title: "Última luz",
-      description: "La noche revela otra forma de mirar.",
-      order: 17,
-      category: "retratos",
-      photos: [
-        {"id":"dsc02222", "title":"Última luz 01", "series":"ultima-luz", "category":"retrato", "src":"./assets/retratos/DSC02222.jpg", "originalSrc":"./assets/retratos/DSC02222.jpg", "width":2048, "height":1424, "alt":"Última luz: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"b5d18d90dc8f5e8462f210f89ee25bd78ac77c50e60c44e2090df9599be227ad"},
-        {"id":"dsc02228", "title":"Última luz 02", "series":"ultima-luz", "category":"retrato", "src":"./assets/retratos/DSC02228.jpg", "originalSrc":"./assets/retratos/DSC02228.jpg", "width":2048, "height":1883, "alt":"Última luz: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"45c4319d1ee1fe5eea06c3ceea347f3df51931b13a9618c5f1c596c6831c0317"}
-      ]
-    },
-    {
       id: "piedra-y-calma",
       title: "Piedra y calma",
       description: "La pausa, el gesto y la arquitectura.",
       order: 18,
       category: "retratos",
+      spread: "diptych",
       photos: [
-        {"id":"dsc03082", "title":"Piedra y calma 01", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03082.jpg", "originalSrc":"./assets/retratos/DSC03082.jpg", "width":2048, "height":1727, "alt":"Piedra y calma: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"321189a70d392ad1fb38dd39f964ae016bfa222c885f413a0b2bb161c3ed6861"},
-        {"id":"dsc03084", "title":"Piedra y calma 02", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03084.jpg", "originalSrc":"./assets/retratos/DSC03084.jpg", "width":1569, "height":2048, "alt":"Piedra y calma: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"f447181e11452bc7e6b172c38e3e6d0b26b02c7b27eff8d71daeb7afd85f5f4a"},
-        {"id":"dsc03085", "title":"Piedra y calma 03", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03085.jpg", "originalSrc":"./assets/retratos/DSC03085.jpg", "width":2047, "height":1604, "alt":"Piedra y calma: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"d3fd2e318053b6e8e388701b71ec11d51c3f858b08204dfbf4428aca228e42b1"},
-        {"id":"dsc03086", "title":"Piedra y calma 04", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03086.jpg", "originalSrc":"./assets/retratos/DSC03086.jpg", "width":2048, "height":1639, "alt":"Piedra y calma: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"2492ff9966d72dd7853dbef18a92304434aa67afd86c149507c2f0a0f67d293e"},
-        {"id":"dsc03164", "title":"Piedra y calma 05", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03164.jpg", "originalSrc":"./assets/retratos/DSC03164.jpg", "width":1365, "height":2048, "alt":"Piedra y calma: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"a42a583daf622b9c4e0d2af869bda0e89757b3c112e27a7084854f08c8f3fe67"}
+        {"id":"dsc03085", "title":"Piedra y calma 01", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03085.jpg", "originalSrc":"./assets/retratos/DSC03085.jpg", "width":2047, "height":1604, "alt":"Retrato contra una pared de piedra, con una mano junto al rostro.", "credit":"Ayacx Ph", "demo":false, "sha256":"d3fd2e318053b6e8e388701b71ec11d51c3f858b08204dfbf4428aca228e42b1"},
+        {"id":"dsc03164", "title":"Piedra y calma 02", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03164.jpg", "originalSrc":"./assets/retratos/DSC03164.jpg", "width":1365, "height":2048, "alt":"Piedra y calma: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"a42a583daf622b9c4e0d2af869bda0e89757b3c112e27a7084854f08c8f3fe67"},
+        {"id":"dsc03084", "title":"Piedra y calma 03", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03084.jpg", "originalSrc":"./assets/retratos/DSC03084.jpg", "width":1569, "height":2048, "alt":"Piedra y calma: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"f447181e11452bc7e6b172c38e3e6d0b26b02c7b27eff8d71daeb7afd85f5f4a"},
+        {"id":"dsc03082", "title":"Piedra y calma 04", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03082.jpg", "originalSrc":"./assets/retratos/DSC03082.jpg", "width":2048, "height":1727, "alt":"Piedra y calma: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"321189a70d392ad1fb38dd39f964ae016bfa222c885f413a0b2bb161c3ed6861"},
+        {"id":"dsc03086", "title":"Piedra y calma 05", "series":"piedra-y-calma", "category":"retrato", "src":"./assets/retratos/DSC03086.jpg", "originalSrc":"./assets/retratos/DSC03086.jpg", "width":2048, "height":1639, "alt":"Piedra y calma: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"2492ff9966d72dd7853dbef18a92304434aa67afd86c149507c2f0a0f67d293e"}
       ]
     },
     {
@@ -259,14 +263,15 @@ window.AYACX_CONFIG = {
       description: "La emoción colectiva que merece permanecer.",
       order: 1,
       category: "eventos",
+      spread: "triptych",
       photos: [
-        {"id":"dsc04522", "title":"Voces de un encuentro 01", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04522.jpg", "originalSrc":"./assets/eventos/DSC04522.jpg", "width":1954, "height":2048, "alt":"Voces de un encuentro: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"ce2b5125424c3d9de285f69b6c0b75e14a4ca09905d063eb5fd25fee33c6ba1f"},
-        {"id":"dsc04523", "title":"Voces de un encuentro 02", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04523.jpg", "originalSrc":"./assets/eventos/DSC04523.jpg", "width":1787, "height":2048, "alt":"Voces de un encuentro: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"4246b65ac045829ac350107575ee1dee7ace6d1bbb217df8feda97a163f39a10"},
-        {"id":"dsc04529", "title":"Voces de un encuentro 03", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04529.jpg", "originalSrc":"./assets/eventos/DSC04529.jpg", "width":1811, "height":2048, "alt":"Voces de un encuentro: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"0787a9d13af649ae787a208016db3426e282a5a1accda53857d9b7e1e022301b"},
-        {"id":"dsc04567", "title":"Voces de un encuentro 04", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04567.jpg", "originalSrc":"./assets/eventos/DSC04567.jpg", "width":1781, "height":2048, "alt":"Voces de un encuentro: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"11a04fdd495160db7151a51fc2f8dca70c714ac8334cb4d811fb0f78c13378af"},
-        {"id":"dsc04571", "title":"Voces de un encuentro 05", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04571.jpg", "originalSrc":"./assets/eventos/DSC04571.jpg", "width":1629, "height":2047, "alt":"Voces de un encuentro: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"5d3ef5e90378c3cf2f1e3a0c72a3af5472de87af02a6e4c3e67db9d2f5e18cc3"},
-        {"id":"dsc04573", "title":"Voces de un encuentro 06", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04573.jpg", "originalSrc":"./assets/eventos/DSC04573.jpg", "width":2048, "height":1545, "alt":"Voces de un encuentro: fotografía 6 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"585d4c3e2305d3aa1f1dc5b2a2cdd3d6d5607db57aff615bb6c7fb8fc0382f53"},
-        {"id":"dsc04866", "title":"Voces de un encuentro 07", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04866.jpg", "originalSrc":"./assets/eventos/DSC04866.jpg", "width":2048, "height":1339, "alt":"Voces de un encuentro: fotografía 7 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"6c06d3d68d2d33129cc2ae1e76b00138911c43c2179938a7cfc344402392aa2d"},
+        {"id":"dsc04866", "title":"Voces de un encuentro 01", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04866.jpg", "originalSrc":"./assets/eventos/DSC04866.jpg", "width":2048, "height":1339, "alt":"Vista general del coro reunido sobre el escenario.", "credit":"Ayacx Ph", "demo":false, "sha256":"6c06d3d68d2d33129cc2ae1e76b00138911c43c2179938a7cfc344402392aa2d"},
+        {"id":"dsc04573", "title":"Voces de un encuentro 02", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04573.jpg", "originalSrc":"./assets/eventos/DSC04573.jpg", "width":2048, "height":1545, "alt":"Voces de un encuentro: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"585d4c3e2305d3aa1f1dc5b2a2cdd3d6d5607db57aff615bb6c7fb8fc0382f53"},
+        {"id":"dsc04522", "title":"Voces de un encuentro 03", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04522.jpg", "originalSrc":"./assets/eventos/DSC04522.jpg", "width":1954, "height":2048, "alt":"Voces de un encuentro: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"ce2b5125424c3d9de285f69b6c0b75e14a4ca09905d063eb5fd25fee33c6ba1f", "objectPosition":"45% 34%"},
+        {"id":"dsc04529", "title":"Voces de un encuentro 04", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04529.jpg", "originalSrc":"./assets/eventos/DSC04529.jpg", "width":1811, "height":2048, "alt":"Voces de un encuentro: fotografía 4 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"0787a9d13af649ae787a208016db3426e282a5a1accda53857d9b7e1e022301b"},
+        {"id":"dsc04567", "title":"Voces de un encuentro 05", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04567.jpg", "originalSrc":"./assets/eventos/DSC04567.jpg", "width":1781, "height":2048, "alt":"Voces de un encuentro: fotografía 5 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"11a04fdd495160db7151a51fc2f8dca70c714ac8334cb4d811fb0f78c13378af"},
+        {"id":"dsc04571", "title":"Voces de un encuentro 06", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04571.jpg", "originalSrc":"./assets/eventos/DSC04571.jpg", "width":1629, "height":2047, "alt":"Voces de un encuentro: fotografía 6 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"5d3ef5e90378c3cf2f1e3a0c72a3af5472de87af02a6e4c3e67db9d2f5e18cc3"},
+        {"id":"dsc04523", "title":"Voces de un encuentro 07", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04523.jpg", "originalSrc":"./assets/eventos/DSC04523.jpg", "width":1787, "height":2048, "alt":"Voces de un encuentro: fotografía 7 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"4246b65ac045829ac350107575ee1dee7ace6d1bbb217df8feda97a163f39a10"},
         {"id":"dsc04874", "title":"Voces de un encuentro 08", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04874.jpg", "originalSrc":"./assets/eventos/DSC04874.jpg", "width":2047, "height":1358, "alt":"Voces de un encuentro: fotografía 8 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"8db733778e6263950b1fdd53b0615144d8f46c6d691b1e6c4f4f5bf9a776c5bf"},
         {"id":"dsc04876", "title":"Voces de un encuentro 09", "series":"voces-de-un-encuentro", "category":"evento", "src":"./assets/eventos/DSC04876.jpg", "originalSrc":"./assets/eventos/DSC04876.jpg", "width":2048, "height":1365, "alt":"Voces de un encuentro: fotografía 9 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"f2fa06072c52012a21f8ec69111db34cb65362d330358dd912496db1b0261dd0"}
       ]
@@ -289,10 +294,11 @@ window.AYACX_CONFIG = {
       description: "La luz, el color y los detalles de una celebración.",
       order: 3,
       category: "eventos",
+      spread: "triptych",
       photos: [
-        {"id":"coctel-juanfe-fondo-negro", "title":"Brindis 01", "series":"brindis", "category":"evento", "src":"./assets/eventos/Coctel-Juanfe-Fondo-Negro.jpg", "originalSrc":"./assets/eventos/Coctel-Juanfe-Fondo-Negro.jpg", "width":1390, "height":1132, "alt":"Brindis: fotografía 1 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"8a007311c4d9721baef3d6194c6557dda687562b729506e1c42b42c32e85794f"},
-        {"id":"dsc01808", "title":"Brindis 02", "series":"brindis", "category":"evento", "src":"./assets/eventos/DSC01808.jpg", "originalSrc":"./assets/eventos/DSC01808.jpg", "width":2048, "height":1323, "alt":"Brindis: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"d39cf9a74b5d7e8ef2910df097c0912e85f899145df15de194142554fcf07ba6"},
-        {"id":"margarita", "title":"Brindis 03", "series":"brindis", "category":"evento", "src":"./assets/eventos/Margarita.jpg", "originalSrc":"./assets/eventos/Margarita.jpg", "width":1402, "height":1122, "alt":"Brindis: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"d253e85f52e892a7621fbdc9cb52d1ede98f7cb58a87981dffdad3edb272336f"}
+        {"id":"dsc01808", "title":"Brindis 01", "series":"brindis", "category":"evento", "src":"./assets/eventos/DSC01808.jpg", "originalSrc":"./assets/eventos/DSC01808.jpg", "width":2048, "height":1323, "alt":"Dos copas bajo las letras luminosas de un rótulo.", "credit":"Ayacx Ph", "demo":false, "sha256":"d39cf9a74b5d7e8ef2910df097c0912e85f899145df15de194142554fcf07ba6"},
+        {"id":"coctel-juanfe-fondo-negro", "title":"Brindis 02", "series":"brindis", "category":"evento", "src":"./assets/eventos/Coctel-Juanfe-Fondo-Negro.jpg", "originalSrc":"./assets/eventos/Coctel-Juanfe-Fondo-Negro.jpg", "width":1390, "height":1132, "alt":"Brindis: fotografía 2 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"8a007311c4d9721baef3d6194c6557dda687562b729506e1c42b42c32e85794f", "objectPosition":"50% 56%"},
+        {"id":"margarita", "title":"Brindis 03", "series":"brindis", "category":"evento", "src":"./assets/eventos/Margarita.jpg", "originalSrc":"./assets/eventos/Margarita.jpg", "width":1402, "height":1122, "alt":"Brindis: fotografía 3 de la serie de Ayacx Ph.", "credit":"Ayacx Ph", "demo":false, "sha256":"d253e85f52e892a7621fbdc9cb52d1ede98f7cb58a87981dffdad3edb272336f", "objectPosition":"50% 50%"}
       ]
     }
   ],

@@ -64,7 +64,7 @@
   transform: translateY(0);
 }
 
-main > section[id] {
+main > section[id], .photo-series[id] {
   scroll-margin-top: 95px;
 }
 
@@ -108,7 +108,7 @@ main > section[id] {
 }
 
 @media (max-width: 700px) {
-  main > section[id] {
+  main > section[id], .photo-series[id] {
     scroll-margin-top: 86px;
   }
 

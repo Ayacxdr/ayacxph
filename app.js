@@ -59,7 +59,7 @@
     return { width, height };
   }
 
-  function createPhotoCard(series, index) {
+  function createPhotoCard(series, index, inSpread) {
     const { photos } = series;
     const photo = photos[index];
     const total = photos.length;
@@ -79,7 +79,7 @@
       image.width = dimensions.width;
       image.height = dimensions.height;
     }
-    if (Number.isFinite(photo.frameRatio) && photo.frameRatio >= 0.5 && photo.frameRatio <= 3) {
+    if (!inSpread && Number.isFinite(photo.frameRatio) && photo.frameRatio >= 0.5 && photo.frameRatio <= 3) {
       frame.style.aspectRatio = photo.frameRatio;
       frame.classList.add('photo-frame--cropped');
     }
@@ -114,7 +114,13 @@
     const total = series.photos.length;
     heading.append(copy, node('span', 'series-count', total === 1 ? '1 foto' : `${total} fotos`));
     const grid = node('div', 'photo-grid');
-    series.photos.forEach((photo, photoIndex) => grid.append(createPhotoCard(series, photoIndex)));
+    const spreadSize = { diptych: 2, triptych: 3 }[series.spread];
+    const spread = spreadSize <= total ? node('div', 'photo-spread photo-spread--' + series.spread) : null;
+    if (spread) grid.append(spread);
+    series.photos.forEach((photo, photoIndex) => {
+      const inSpread = spread && photoIndex < spreadSize;
+      (inSpread ? spread : grid).append(createPhotoCard(series, photoIndex, inSpread));
+    });
     section.append(heading, grid);
     return section;
   }
@@ -152,7 +158,18 @@
     }
 
     gallery.setAttribute('aria-label', label);
-    gallery.replaceChildren(...(id === 'filmes' ? [createFilmsPanel()] : series.map(createSeries)));
+    if (id === 'filmes') {
+      gallery.replaceChildren(createFilmsPanel());
+    } else {
+      const sections = series.map(createSeries);
+      if (id === 'retratos' && sections.length > 3) {
+        const rest = sections.splice(3);
+        const more = node('details', 'more-series');
+        more.append(node('summary', '', `Otras ${rest.length} series de retratos`), ...rest);
+        sections.push(more);
+      }
+      gallery.replaceChildren(...sections);
+    }
     const labels = {
       retratos: `${total} retratos`,
       eventos: `${total} fotografías`,
@@ -184,6 +201,18 @@
 
   function syncHash() {
     const hash = location.hash.slice(1);
+    if (hash.startsWith('serie-')) {
+      const group = Object.entries(collections).find(([, collection]) =>
+        collection.series.some(series => 'serie-' + series.id === hash));
+      if (group) {
+        setTab(group[0]);
+        const section = $(hash);
+        const more = section.closest('details');
+        if (more) more.open = true;
+        requestAnimationFrame(() => section.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        return;
+      }
+    }
     if (Object.hasOwn(collections, hash)) {
       setTab(hash);
       requestAnimationFrame(() => $('portafolio').scrollIntoView({ block: 'start', behavior: 'instant' }));

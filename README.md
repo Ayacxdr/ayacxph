@@ -4,10 +4,10 @@ Portafolio de fotografía de Ayacx Ph. El sitio reúne 79 retratos en 19 series,
 
 ## Colecciones y movimiento
 
-- `config.js` define el orden de las series, las rutas y los encuadres de las miniaturas. El visor muestra las fotos completas en blanco y negro, recorre cada serie y enlaza los originales.
+- `config.js` define el orden de las series, las rutas y los encuadres de las miniaturas. Las miniaturas son monocromas. El visor recorre las fotos en el orden de la galería y muestra cada JPEG completo con su color de origen. El campo opcional `spread` permite abrir una serie con un díptico o un tríptico.
 - `asset-manifest.json` documenta el SHA-256, el nombre original y las dimensiones de los 94 JPEG de Ayacx Ph.
-- Los enlaces `#retratos`, `#eventos`, `#filmes` y `#muestras` abren directamente sus colecciones. La navegación del visor admite teclado y gestos táctiles.
-- La portada usa un monograma, planetas y órbitas construidos en HTML y CSS. `motion.js` genera las estrellas y aplica el ajuste de movimiento. Una galaxia en blanco y negro acompaña el texto de «Mi visión». Consulta [Créditos](CREDITS.md).
+- Los enlaces `#retratos`, `#eventos`, `#filmes` y `#muestras` abren directamente sus colecciones. Retratos abre con tres series y permite desplegar las demás. Cada serie también admite un enlace directo mediante `#serie-<id>`. La navegación del visor admite teclado y gestos táctiles.
+- La portada muestra un monograma de titanio plegado. La cabecera y el pie usan su versión vectorial. `motion.js` genera las estrellas y aplica el ajuste de movimiento. Una galaxia en blanco y negro acompaña el texto de «Mi visión». Consulta [Créditos](CREDITS.md).
 - Los planes se editan en `index.html`. El contacto usa WhatsApp y admite correo o Instagram mediante `contact` en `config.js`.
 
 ## Desarrollo y despliegue
