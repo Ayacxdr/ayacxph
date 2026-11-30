@@ -1,0 +1,67 @@
+name: Publicar AYACX Photography
+
+on:
+  push:
+    branches: [Ayacxdr.github.io]
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  package:
+    if: github.ref == 'refs/heads/Ayacxdr.github.io'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      home_hash: ${{ steps.hashes.outputs.home }}
+      manifest_hash: ${{ steps.hashes.outputs.manifest }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar archivos públicos y verificar fotografías
+        shell: pwsh
+        run: ./scripts/package-pages.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'ayacx-site')
+      - name: Identificar la versión empaquetada
+        id: hashes
+        run: |
+          cd "$RUNNER_TEMP/ayacx-site"
+          echo "home=$(sha256sum index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "manifest=$(sha256sum asset-manifest.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/ayacx-site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publicar el artefacto
+        id: publish
+        uses: actions/deploy-pages@v4
+      - name: Comprobar el contenido público en el dominio raíz
+        env:
+          SITE: https://ayacxph.com
+          HOME_HASH: ${{ needs.package.outputs.home_hash }}
+          MANIFEST_HASH: ${{ needs.package.outputs.manifest_hash }}
+        run: |
+          for attempt in {1..6}; do
+            if curl -fsS --max-time 20 "$SITE/?rev=$GITHUB_SHA" -o home.html &&
+               echo "$HOME_HASH  home.html" | sha256sum --check &&
+               curl -fsS --max-time 20 "$SITE/asset-manifest.json?rev=$GITHUB_SHA" -o manifest.json &&
+               echo "$MANIFEST_HASH  manifest.json" | sha256sum --check; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Pages aceptó el artefacto, pero el dominio no sirvió la portada y el manifiesto esperados."
+          exit 1
