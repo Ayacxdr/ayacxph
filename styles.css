@@ -95,19 +95,16 @@ img {
 }
 
 .mark {
-  font-size:27px;
-  font-weight:300;
-  margin-right:10px;
-  transform:skewX(-16deg);
-  position:relative;
+  width:2.15em;
+  height:auto;
+  margin-right:.4em;
+  flex:none;
 }
 
-.mark span {
-  font-size:10px;
-  position:absolute;
-  left:19px;
-  top:-4px;
-  color:#c9d6ef;
+.footer-brand {
+  display:inline-flex;
+  align-items:center;
+  gap:.2em;
 }
 
 .navigation {
@@ -319,48 +316,69 @@ img {
 }
 
 .planet-main {
-  width:330px;
+  --rim: conic-gradient(from 12deg, #19212e, #c6d7e9 13%, #566579 20%, #101621 34%, #71869e 47%, #f2f6fd 58%, #485567 65%, #111720 77%, #dae8f5 90%, #19212e);
+  width:clamp(250px,23vw,370px);
   aspect-ratio:1;
-  left:28%;
-  top:17%;
-  background:radial-gradient(circle at 28% 24%,rgba(244,249,255,.97),rgba(151,177,211,.96) 16%,rgba(71,100,145,.94) 41%,rgba(25,39,65,.98) 60%,#070c16 79%);
-  box-shadow:inset -22px -24px 40px rgba(0,0,0,.93),inset 19px 8px 25px rgba(225,241,255,.18),0 0 90px rgba(62,118,192,.29),-12px 16px 45px rgba(0,0,0,.65);
+  left:50%;
+  top:48%;
+  translate:-50% -50%;
+  display:grid;
+  place-items:center;
+  background:var(--rim);
+  box-shadow:2px 3px 0 #353f50, 5px 7px 0 #1b2432, 9px 12px 0 #0e141d, 14px 20px 30px #03060b, 0 0 65px #779eb920;
   animation:planet-hover 9s ease-in-out infinite;
-  transform-style:preserve-3d;
 }
 
-.planet-main:after {
+.planet-main::before {
   content:'';
   position:absolute;
-  inset:2%;
-  border-radius:inherit;
-  border:1px solid rgba(226,239,255,.19);
+  inset:1%;
+  border-radius:50%;
+  background:repeating-conic-gradient(from 0deg, #202b38 0deg .8deg, #778898 .9deg, #131a24 1.4deg 2deg);
+  box-shadow:inset 0 0 4px 2px #090c12;
 }
 
-.planet-reflection {
-  position:absolute;
-  width:54%;
-  height:14%;
+.lens-face {
+  position:relative;
+  width:92%;
+  aspect-ratio:1;
   border-radius:50%;
-  left:10%;
-  top:16%;
-  transform:rotate(-36deg);
-  filter:blur(13px);
-  background:rgba(234,241,255,.19);
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(ellipse at 27% 19%, #d5edff66, transparent 30%),
+    radial-gradient(ellipse at 74% 84%, #89b6cb42, transparent 34%),
+    radial-gradient(circle at 43% 38%, #43556a, #1d2d40 38%, #0d1724 62%, #627789 68%, #111822 70%, #05090f 75%);
+  box-shadow:0 0 0 2px #10151c, inset 1px 2px 3px #cedeedb0, inset -3px -3px 8px #04070c;
+}
+
+.lens-face::before {
+  content:'';
+  position:absolute;
+  inset:5%;
+  border:1px solid #a7c2db3d;
+  box-shadow:0 0 0 3px #080d144d, inset 0 0 0 3px #b9d3e510;
+  border-radius:50%;
+}
+
+.crest-glyph {
+  position:relative;
+  width:56%;
+  height:auto;
+  filter:drop-shadow(2px 3px 0 #24364a) drop-shadow(1px 7px 5px #03080ca6);
 }
 
 .planet-ring {
   position:absolute;
-  width:96%;
-  height:37%;
+  width:91%;
+  height:36%;
+  left:4.5%;
+  top:31%;
   border-radius:50%;
-  border:21px solid transparent;
-  border-top-color:rgba(192,213,238,.56);
-  border-bottom-color:rgba(81,103,141,.42);
-  left:2%;
-  top:43%;
+  border:2px solid #8ba2b9;
+  border-color:#d1e0efb5 #6e869d73 #7796b4 #c8d9e9b0;
+  box-shadow:0 3px 0 #26384c, 0 4px 0 #8096b366, inset 0 0 0 2px #3e526830;
   transform:rotate(-26deg) skew(-16deg);
-  filter:drop-shadow(0 0 12px rgba(176,202,238,.4));
   animation:ring-wobble 13s ease-in-out infinite;
   pointer-events:none;
 }
@@ -385,41 +403,6 @@ img {
   background:radial-gradient(circle at 27% 30%,#f4f7ff,#71869a 40%,#1a2637 80%);
   box-shadow:0 0 26px rgba(190,211,242,.35);
   animation:planet-hover 5s ease-in-out infinite;
-}
-
-.cosmic-crest {
-  position:absolute;
-  left:49%;
-  top:45%;
-  transform:translate(-50%,-50%) rotateY(-17deg) rotateX(10deg);
-  display:grid;
-  place-items:center;
-  width:155px;
-  height:180px;
-  filter:drop-shadow(0 19px 9px #071021);
-  animation:crest-float 8s ease-in-out infinite;
-}
-
-.crest-glyph {
-  font-size:178px;
-  line-height:1;
-  font-weight:780;
-  font-family:Georgia,serif;
-  font-style:italic;
-  background:linear-gradient(130deg,#fff 10%,#a0b6d4 37%,#364568 58%,#d4e5fb 83%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  text-shadow:0 15px 36px rgba(154,183,231,.09);
-}
-
-.crest-star {
-  position:absolute;
-  top:20px;
-  right:-4px;
-  color:#eaf7ff;
-  font-size:29px;
-  text-shadow:0 0 25px #b9d6ff;
 }
 
 .float-spark {
@@ -1490,9 +1473,6 @@ img {
     margin-right:auto;
   }
 
-  .mark {
-    font-size:23px;
-  }
 
   .navigation {
     padding:4px;
@@ -1536,26 +1516,12 @@ img {
 
   .planet-main {
     width:225px;
-    left:23%;
-    top:20%;
   }
 
   .planet-small {
     right:10%;
   }
 
-  .crest-glyph {
-    font-size:110px;
-  }
-
-  .cosmic-crest {
-    width:100px;
-    height:120px;
-  }
-
-  .planet-ring {
-    top:42%;
-  }
 
   .hero-bottom {
     left:22px;
