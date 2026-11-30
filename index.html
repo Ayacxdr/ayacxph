@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#222222">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#030303">
 <title>Ayacx Ph — Selección fotográfica</title>
 <meta name="description" content="Ayacx Ph. Retratos con identidad, fotografía de eventos y creación audiovisual. Una mirada propia.">
-<link rel="icon" href="./assets/favicon.svg?v=grafito-1" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=grafito-1">
+<link rel="icon" href="./assets/favicon.svg?v=cosmos-1" type="image/svg+xml"><link rel="stylesheet" href="./styles.css?v=cosmos-1">
 <script>
   // A reload returns to the cover. A newly opened collection link keeps its fragment.
   if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
@@ -26,13 +26,17 @@
 <meta property="og:locale" content="es_EC">
 <meta property="og:image" content="https://ayacxph.com/assets/retratos/DSC03082.jpg">
 <meta property="og:url" content="https://ayacxph.com/">
-<script src="./config.js?v=grafito-1" defer></script>
-<script src="./app.js?v=grafito-1" defer></script>
+<script src="./config.js?v=cosmos-1" defer></script>
+<script src="./app.js?v=cosmos-1" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
-<div class="space" aria-hidden="true"></div><div class="shell"><header id="inicio"><a href="#inicio" class="wordmark" aria-label="AYACX PH">AYACX<small>PH</small></a></header>
-<main><section class="intro"><div><div class="eyebrow">ARCHIVO VISUAL / AYACX PH</div><h1>Instantes<br><span class="muted">que permanecen.</span></h1></div><p>Una selección de retratos y detalles. La luz como narrativa y cada escena en su lugar.</p></section>
+<div class="space" aria-hidden="true"></div><div class="shell"><header id="inicio"><a href="#inicio" class="wordmark" aria-label="AYACX PH"><img class="brand-icon" src="./assets/favicon.svg" width="28" height="28" alt="">AYACX<small>PH</small></a></header>
+<main>
+<section class="cover" aria-labelledby="cover-title">
+  <div class="cover-copy"><div class="eyebrow">ARCHIVO VISUAL / AYACX PH</div><h1 id="cover-title">Instantes<br>que permanecen.</h1><p>Una selección de retratos y detalles. La luz como narrativa y cada escena en su lugar.</p><a class="cover-link" href="#portafolio">Explorar fotografías ↘</a></div>
+  <div class="emblem"><img src="./assets/monograma-titanio.webp" width="1152" height="1152" fetchpriority="high" alt="Monograma de AYACX PH en titanio plegado"></div>
+</section>
 <div class="tabs" id="portafolio" role="group" aria-label="Secciones"><button class="tab active" data-category="retrato" aria-pressed="true">Retratos <span aria-hidden="true">✦</span></button><button class="tab" data-category="evento" aria-pressed="false">Eventos <span aria-hidden="true">✦</span></button></div>
 
 <div id="collections"></div>
@@ -45,7 +49,7 @@
  <a class="secondary-link" href="./servicios.html">Ver sesiones y tarifas</a>
 </section>
 </main>
-<footer class="site-footer"><a class="wordmark" href="#inicio">AYACX<small>PH</small></a><span>© 2026 Ayacx Ph</span><button type="button" id="motion-toggle" hidden>Movimiento activo</button><a href="./credits.html">Créditos ↗</a></footer>
+<footer class="site-footer"><a class="wordmark" href="#inicio"><img class="brand-icon" src="./assets/favicon.svg" width="28" height="28" alt="">AYACX<small>PH</small></a><span>© 2026 Ayacx Ph</span><button type="button" id="motion-toggle" hidden>Movimiento activo</button><a href="./credits.html">Créditos ↗</a></footer>
 </div>
 <dialog class="viewer" id="viewer" aria-label="Visor de fotografías">
  <div class="viewer-header"><span id="viewer-series"></span><span id="viewer-counter"></span><button id="viewer-close" class="close" type="button" aria-label="Cerrar visor">×</button></div>
