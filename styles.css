@@ -1258,20 +1258,22 @@ img {
   min-height:0;
   display:grid;
   grid-template-columns:minmax(30px,4%) minmax(0,1fr) minmax(30px,4%);
+  grid-template-rows:minmax(0,1fr);
   gap:5px;
   align-items:stretch;
   padding:8px 0 6px;
 }
 
 .viewer-image-wrap {
+  position:relative;
   min-height:0;
   min-width:0;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
 }
 
 .viewer-image-wrap img {
+  position:absolute;
+  inset:0;
+  margin:auto;
   display:block;
   max-width:100%;
   max-height:100%;
