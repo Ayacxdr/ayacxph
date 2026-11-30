@@ -5,10 +5,10 @@ Portafolio de fotografía de Ayacx Ph. El sitio reúne 79 retratos en 19 series,
 ## Colecciones y movimiento
 
 - En `config.js` cada serie marcada con `featured: true` aparece en la selección principal. El archivo completo se despliega bajo la selección.
-- El orden, los títulos, las proporciones y los puntos focales de las nueve fotos de la actualización proceden de `manifest.json` de la vista previa entregada. Las galerías utilizan 12 columnas, miniaturas en blanco y negro con transición a color y pies de foto superpuestos.
+- Los títulos, las proporciones y los puntos focales de las nueve fotos de la actualización proceden de `manifest.json` de la vista previa entregada. El orden de las fotos marca también el recorrido del visor. El campo opcional `rowSizes` agrupa las imágenes de una serie en filas por afinidad visual. Las miniaturas conservan sus proporciones y pasan de blanco y negro a color al recibir el foco o el puntero.
 - El visor muestra el JPEG completo en color, admite teclado y gestos táctiles y enlaza el original. `asset-manifest.json` registra las dimensiones y el SHA-256 de los 94 originales.
 - Los enlaces `#retratos`, `#eventos`, `#muestras` y `#filmes` abren la colección correspondiente. Cada serie admite un enlace `#serie-<id>`.
-- Los planes se editan en `index.html`. Los datos de contacto están en `config.js`.
+- Los planes se editan en `servicios.html`. Los datos de contacto están en `config.js`.
 
 ## Desarrollo y despliegue
 

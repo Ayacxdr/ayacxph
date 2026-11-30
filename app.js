@@ -55,8 +55,7 @@
   }
 
   function createPhotoCard(series, photo, index) {
-    const wide = photo.layout === 'landscape';
-    const button = node('button', wide ? 'photo wide' : 'photo tall');
+    const button = node('button', 'photo');
     button.type = 'button';
     button.style.setProperty('--ratio', String(photo.frameRatio));
     button.style.setProperty('--pos', photo.objectPosition || 'center');
@@ -90,7 +89,20 @@
     // The count and order are shared by the grid and the viewer.
     header.append(copy, node('span', 'count', count === 1 ? '1 fotografía' : count + ' fotografías'));
     const grid = node('div', 'grid');
-    series.photos.forEach((photo, index) => grid.append(createPhotoCard(series, photo, index)));
+    let first = 0;
+    while (first < count) {
+      const remaining = count - first;
+      const planned = series.rowSizes?.[grid.childElementCount];
+      // Split a final group of four into two pairs when no row was curated.
+      const defaultSize = remaining === 4 ? 2 : 3;
+      const size = Math.min(remaining, [1, 2, 3].includes(planned) ? planned : defaultSize);
+      const row = node('div', 'photo-row');
+      for (let i = first; i < first + size; i++) {
+        row.append(createPhotoCard(series, series.photos[i], i));
+      }
+      grid.append(row);
+      first += size;
+    }
     section.append(header, grid);
     return section;
   }
@@ -147,6 +159,10 @@
 
   function syncHash() {
     const hash = location.hash.slice(1);
+    if (hash === 'servicios') {
+      location.replace('./servicios.html');
+      return;
+    }
     if (hash.startsWith('serie-')) {
       const group = Object.entries(collections).find(([, collection]) =>
         collection.series.some(series => 'serie-' + series.id === hash));

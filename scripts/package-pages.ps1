@@ -13,7 +13,7 @@ $domain = (Get-Content -Raw -LiteralPath (Join-Path $source 'CNAME')).Trim()
 if ($domain -ne 'ayacxph.com') { throw "Dominio inesperado: $domain" }
 
 $publicFiles = @(
-    'index.html', 'credits.html', 'CREDITS.md', 'styles.css',
+    'index.html', 'servicios.html', 'credits.html', 'CREDITS.md', 'styles.css',
     'config.js', 'app.js', 'asset-manifest.json',
     'robots.txt', 'CNAME', '.nojekyll'
 )
