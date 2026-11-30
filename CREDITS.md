@@ -1,10 +1,10 @@
 # Créditos visuales
 
-## Retratos de Ayacx Ph
+## Retratos y eventos de Ayacx Ph
 
-La carpeta `assets/retratos/` contiene las 34 fotografías aportadas por Ayacx Ph y publicadas con su autorización en la categoría Retratos, organizadas en nueve series por escenario, luz, vestuario y composición. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado. El encuadre y el tratamiento monocromático de las miniaturas se aplican mediante CSS; el visor muestra los originales completos y en color. El archivo `DSC02624 (1).jpg` se publica con el nombre `DSC02624-1.jpg`, sin alterar su contenido.
+El portafolio incluye 79 retratos en 19 series y 15 fotografías de eventos en tres series. El manifiesto recoge el nombre original, las dimensiones y el SHA-256 de cada JPEG.
 
-## Portada espacial
+## Ilustración espacial
 
 `assets/cosmic-lens-hero.webp` es una ilustración digital generada con la herramienta integrada de generación de imágenes el 29 de noviembre de 2026 para AYACX PH, a petición del fotógrafo. Combina un objetivo fotográfico, un eclipse, anillos planetarios y estrellas en negro, grafito y plata. No representa una astrofotografía realizada por Ayacx Ph. Original generado en PNG de 1122 × 1402 píxeles. La versión web conserva esas dimensiones y utiliza WebP de alta calidad para reducir el peso de descarga, sin cambiar la composición.
 
@@ -26,7 +26,7 @@ Avoid: text, numbers, logos, watermarks, UI buttons, borders or frames, extra ca
 
 ## Recursos de demostración
 
-Las siguientes imágenes de terceros permanecen en otras categorías y «Mi visión», identificadas como muestras. No son fotografías de Ayacx Ph. El recurso abstract.jpg es un render 3D, no una fotografía.
+Las siguientes imágenes de terceros se acreditan como muestras de la versión original. No son fotografías de Ayacx Ph. El recurso abstract.jpg es un render 3D, no una fotografía.
 
 | Archivo | Autor | Fuente |
 | --- | --- | --- |
@@ -39,4 +39,4 @@ Las siguientes imágenes de terceros permanecen en otras categorías y «Mi visi
 
 Todas las fuentes consultadas indicaban “Free to use under the Unsplash License”. [Licencia Unsplash](https://unsplash.com/license).
 
-Variantes optimizadas: `architecture-optimized.jpg` deriva de `architecture.jpg`; `portrait-hero.jpg`, conservado como recurso de la portada anterior, deriva de `portrait.jpg`. Sólo se cambió tamaño y compresión JPEG; conservan los créditos de sus originales.
+Variante optimizada: `portrait-hero.jpg`, conservado como recurso de la portada anterior, deriva de `portrait.jpg`. Sólo se cambió tamaño y compresión JPEG; conservan los créditos de sus originales.

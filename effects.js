@@ -6,8 +6,8 @@
     const body = document.body;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const surfaceSelector = '.photo-open,.nav-links,.floating-label,.vision-caption,.hero-frame,.service-card';
-    const regions = document.querySelectorAll('.hero,.gallery-tools,.vision,.contact');
+    const surfaceSelector = '.photo-frame,.navigation,.vision-caption,.vision-art,.plan';
+    const regions = document.querySelectorAll('.hero,.ribbon,.gallery-tools,.vision,.contact');
     let active = false;
     let current = null;
     let point = null;
@@ -38,7 +38,7 @@
       const y = Math.max(0, Math.min(1, (point.y - bounds.top) / bounds.height));
       current.style.setProperty('--fx-x', `${(x * 100).toFixed(1)}%`);
       current.style.setProperty('--fx-y', `${(y * 100).toFixed(1)}%`);
-      if (current.classList.contains('photo-open')) {
+      if (current.classList.contains('photo-frame')) {
         current.style.setProperty('--fx-tilt-x', `${((.5 - y) * 3).toFixed(2)}deg`);
         current.style.setProperty('--fx-tilt-y', `${((x - .5) * 4).toFixed(2)}deg`);
       }
