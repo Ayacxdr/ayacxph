@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+  <defs>
+    <radialGradient id="light" cx=".29" cy=".22" r=".84">
+      <stop stop-color="#fff"/><stop offset=".34" stop-color="#ccc"/><stop offset=".65" stop-color="#646464"/><stop offset=".9" stop-color="#101010"/><stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="ice"><stop stop-color="#707070"/><stop offset=".22" stop-color="#fafafa"/><stop offset=".56" stop-color="#aaa"/><stop offset=".83" stop-color="#464646"/><stop offset="1" stop-color="#ddd"/></linearGradient>
+    <filter id="clouds" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".009 .12" numOctaves="3" seed="9"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="globe"><circle cx="360" cy="210" r="127"/></clipPath>
+    <g id="rings" fill="none" stroke="url(#ice)">
+      <ellipse rx="297" ry="59" stroke-width="1"/>
+      <ellipse rx="280" ry="54" stroke-width="5"/>
+      <ellipse rx="267" ry="51" stroke-width="8"/>
+      <ellipse rx="255" ry="48" stroke-width="2"/>
+      <ellipse rx="243" ry="45" stroke-width="6"/>
+      <ellipse rx="217" ry="40" stroke-width="1.5"/>
+    </g>
+    <clipPath id="near"><rect x="-310" width="620" height="70"/></clipPath>
+  </defs>
+  <g transform="translate(360 210) rotate(-21)"><use href="#rings"/></g>
+  <circle cx="360" cy="210" r="127" fill="url(#light)" stroke="#888" stroke-width=".7"/>
+  <g clip-path="url(#globe)"><g transform="rotate(-15 360 210)">
+    <rect x="184" y="34" width="352" height="352" filter="url(#clouds)" opacity=".23" style="mix-blend-mode:soft-light"/>
+  </g></g>
+  <g transform="translate(360 210) rotate(-21)" clip-path="url(#near)"><use href="#rings"/></g>
+</svg>

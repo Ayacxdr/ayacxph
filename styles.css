@@ -41,9 +41,9 @@ button:focus-visible,a:focus-visible {
 }
 
 .shell {
-  max-width:1360px;
+  max-width:1960px;
   margin:auto;
-  padding:0 clamp(18px,5vw,76px);
+  padding:0 clamp(18px,5vw,110px);
 }
 
 header {
@@ -539,23 +539,25 @@ body.no-scroll { overflow:hidden; }
   gap:clamp(16px,4vw,64px);
   padding:clamp(32px,5vw,72px) 0;
 }
-.cover h1 { color:#fff; font-size:clamp(52px,6.6vw,96px); }
-.cover-copy p { max-width:34ch; line-height:1.65; }
+.cover h1 { color:white; font-size:clamp(52px,6.35vw,122px); }
+.cover-copy p { max-width:46ch; line-height:1.55; font-size:clamp(1rem,1.15vw,1.32rem); }
 .cover-link { display:inline-block; margin-top:12px; padding-bottom:6px; border-bottom:1px solid currentColor; }
 .emblem {
   position:relative;
-  isolation:isolate;
-  display:grid;
-  place-items:center;
-  width:min(100%,28rem);
-  justify-self:center;
-  background:radial-gradient(1px 1px at 8% 26%,white 80%,transparent),radial-gradient(2px 2px at 89% 19%,white 70%,transparent),radial-gradient(1px 1px at 16% 83%,white 80%,transparent),radial-gradient(1px 1px at 95% 62%,white 80%,transparent),#000;
-  mix-blend-mode:screen;
+  width:100%;
+  background:radial-gradient(1px 1px at 8% 26%,white 80%,transparent),radial-gradient(2px 2px at 89% 19%,white 70%,transparent),radial-gradient(1px 1px at 16% 83%,white 80%,transparent),radial-gradient(1px 1px at 95% 62%,white 80%,transparent);
 }
-.emblem::before { content:''; position:absolute; inset:24% 0; border:1px solid #ffffff32; border-radius:50%; transform:rotate(-23deg); }
-.emblem img { width:92%; height:auto; position:relative; mix-blend-mode:screen; }
-@media(max-width:650px){
-  .cover { grid-template-columns:1fr; gap:12px; padding:28px 0 10px; }
-  .cover h1 { font-size:clamp(44px,10vw,60px); }
-  .emblem { width:min(68%,15rem); justify-self:end; }
+.emblem img { display:block; width:100%; height:auto; animation:planet-drift 12s ease-in-out infinite alternate; }
+.emblem::after {
+  content:""; position:absolute; left:74%; top:14%; width:3.4%; aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 32% 25%,#fff,#999 45%,#161616 80%);
+  animation:moon-drift 14s ease-in-out infinite alternate;
+}
+@keyframes planet-drift { to { transform:translateY(-2%) rotate(2deg); } }
+@keyframes moon-drift { to { transform:translate(80%,60%); } }
+.motion-off .emblem img, .motion-off .emblem::after { animation-play-state:paused; }
+@media(max-width:720px){
+  .cover { grid-template-columns:1fr; gap:8px; padding:28px 0 12px; }
+  .cover h1 { font-size:clamp(44px,9vw,66px); }
+  .emblem { width:min(100%,28rem); justify-self:center; }
 }
