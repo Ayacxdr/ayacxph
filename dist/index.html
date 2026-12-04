@@ -15,12 +15,12 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./effects.css">
-  <link rel="stylesheet" href="./photo-glass.css">
+  <link rel="stylesheet" href="./photo-glass.css?v=2">
   <link rel="stylesheet" href="./services.css">
   <link rel="stylesheet" href="./orbital-hero.css">
   <link rel="stylesheet" href="./films.css">
-  <script src="./config.js" defer></script>
-  <script src="./app.js" defer></script>
+  <script src="./config.js?v=2" defer></script>
+  <script src="./app.js?v=2" defer></script>
   <script src="./motion.js" defer></script>
   <script src="./effects.js" defer></script>
   <script src="./orbital-hero.js" defer></script>
@@ -225,7 +225,12 @@
           <path d="m14 6-6 6 6 6" stroke="url(#viewer-prev-glass)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <img id="lightbox-image" alt="" draggable="false">
+      <div id="lightbox-media" class="lightbox-media">
+        <div class="lightbox-feedback">
+          <p id="lightbox-status" role="status"></p>
+          <button id="lightbox-retry" type="button" hidden>Reintentar</button>
+        </div>
+      </div>
       <button id="lightbox-next" class="viewer-nav icon-button" type="button" aria-label="Fotografía siguiente">
         <svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
           <defs><linearGradient id="viewer-next-glass" x1="10" y1="6" x2="16" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#cfdaeb" stop-opacity=".58"/><stop offset="1" stop-color="#f3f7ff" stop-opacity=".9"/></linearGradient></defs>

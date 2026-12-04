@@ -43,11 +43,11 @@
       evento: { id: null, title: 'Encuentros', description: 'Instantes que cuentan lo vivido.' },
     };
 
-    let visiblePhotos = [];
     let lightboxPhotos = [];
     let currentFilter = filterForHash(window.location.hash) || 'retrato';
     let activePhotoIndex = 0;
     let lightboxFocus = null;
+    let pendingViewerImage = null;
     const filters = [...document.querySelectorAll('button[data-filter]')];
     const lightbox = $('lightbox');
 
@@ -134,7 +134,8 @@
       });
     }
 
-    function createPhotoCard(photo, headingTag = 'h3') {
+    function createPhotoCard(seriesPhotos, index) {
+        const photo = seriesPhotos[index];
         const layout = layoutFor(photo);
         const article = node('article', `photo-card reveal${layout ? ` photo-card--${layout}` : ''}${!photo.demo ? ' photo-card--authored' : ''}`);
         article.dataset.category = photo.category;
@@ -162,10 +163,10 @@
         const overlay = node('span', 'photo-overlay');
         overlay.append(node('span', 'view-label', 'Ver imagen'));
         button.append(image, overlay);
-        button.addEventListener('click', () => openPhoto(photo.id, button));
+        button.addEventListener('click', () => openPhoto(seriesPhotos, index, button));
         const caption = node('div', 'photo-caption');
         const captionText = node('div');
-        captionText.append(node(headingTag, '', photo.title), node('p', '', labels[photo.category]));
+        captionText.append(node('h4', '', photo.title), node('p', '', labels[photo.category]));
         caption.append(captionText, node('span', 'photo-mark', photo.demo ? 'Muestra' : 'Personal'));
         article.append(button, caption);
         return article;
@@ -197,7 +198,9 @@
         const mixed = orientations.size > 1;
         const row = node('div', `portrait-series-grid${rowPhotos.length === 2 ? ' portrait-series-grid--pair' : ''}${mixed ? ' portrait-series-grid--mixed' : ''}`);
         if (mixed) row.style.setProperty('--series-columns', rowPhotos.map((photo) => `${frameRatioFor(photo) || 0.8}fr`).join(' '));
-        rowPhotos.forEach((photo) => row.append(createPhotoCard(photo, 'h4')));
+        for (let index = start; index < start + rowSize; index++) {
+          row.append(createPhotoCard(group.photos, index));
+        }
         section.append(row);
         start += rowSize;
       }
@@ -237,10 +240,10 @@
     }
 
     function renderGallery(announce = false) {
+      if (lightbox?.open) lightbox.close();
       const isFilms = currentFilter === 'filmes';
       const categoryPhotos = publishedPhotos.filter((photo) => photo.category === currentFilter);
       const groups = isFilms ? [] : groupPhotos(categoryPhotos, currentFilter);
-      visiblePhotos = groups.flatMap((group) => group.photos);
       const fragment = document.createDocumentFragment();
       gallery.classList.toggle('gallery--series', !isFilms);
       gallery.classList.toggle('gallery--films', isFilms);
@@ -252,14 +255,14 @@
         });
       }
 
-      if (!isFilms && visiblePhotos.length === 0) {
+      if (!isFilms && categoryPhotos.length === 0) {
         const empty = node('div', 'gallery-empty');
         empty.append(node('h3', '', 'Un espacio para otra mirada.'), node('p', '', 'Todavía no hay fotografías en esta categoría. Explora las otras colecciones.'));
         fragment.append(empty);
       }
 
       gallery.replaceChildren(fragment);
-      const total = visiblePhotos.length;
+      const total = categoryPhotos.length;
       const countText = `${total} ${currentFilter === 'retrato' ? total === 1 ? 'retrato' : 'retratos' : total === 1 ? 'imagen' : 'imágenes'}`;
       setText('photo-count', isFilms ? 'Filmes & multimedia' : countText);
       setText('selection-label', isFilms ? 'Otra forma de mirar' : `${categoryTitles[currentFilter]} por Ayacx Ph`);
@@ -297,15 +300,58 @@
       document.body.classList.toggle('modal-open', Boolean(lightbox?.open));
     }
 
+    function cancelViewerLoad() {
+      pendingViewerImage?.removeAttribute('src');
+      pendingViewerImage = null;
+    }
+
+    async function showViewerImage(photo, originalUrl) {
+      cancelViewerLoad();
+      const media = $('lightbox-media');
+      $('lightbox-image')?.remove();
+      $('lightbox-retry').hidden = true;
+      setText('lightbox-status', 'Cargando fotografía…');
+      const sizeMedia = (width, height) => {
+        media.style.setProperty('--photo-aspect', String(width / height));
+        media.style.setProperty('--photo-width', `${width}px`);
+      };
+      const dimensions = imageDimensions(photo);
+      sizeMedia(dimensions?.width || 600, dimensions?.height || 400);
+
+      // Only decoded pixels from this selection may enter the visible frame.
+      const sources = [photo.src];
+      if (originalUrl && originalUrl !== safeOriginalUrl(photo.src)) sources.push(originalUrl);
+      for (const src of sources) {
+        const image = new Image();
+        pendingViewerImage = image;
+        image.alt = photo.alt;
+        image.draggable = false;
+        image.src = src;
+        try {
+          await image.decode();
+        } catch {
+          if (pendingViewerImage !== image) return;
+          continue;
+        }
+        if (pendingViewerImage !== image || !lightbox.open) return;
+        if (!dimensions) sizeMedia(image.naturalWidth, image.naturalHeight);
+        $('lightbox-image')?.remove();
+        image.id = 'lightbox-image';
+        media.prepend(image);
+        setText('lightbox-status', '');
+      }
+      pendingViewerImage = null;
+      if (!$('lightbox-image')) {
+        setText('lightbox-status', 'No se pudo cargar esta fotografía.');
+        $('lightbox-retry').hidden = false;
+      }
+    }
+
     function paintLightbox() {
       const photo = lightboxPhotos[activePhotoIndex];
       if (!photo) return;
-      const image = $('lightbox-image');
       const originalUrl = safeOriginalUrl(photo.originalSrc);
-      if (image) {
-        image.src = originalUrl || photo.src;
-        image.alt = photo.alt;
-      }
+      showViewerImage(photo, originalUrl);
       setText('lightbox-title', photo.title);
       setText('lightbox-category', `${categoryTitles[photo.category]} · ${seriesFor(photo).title}`);
       setText('lightbox-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
@@ -345,18 +391,12 @@
     // Rapid mouse clicks should navigate, never select or drag the photo.
     // Keep this scoped to the viewer so the rest of the page remains selectable.
     lightbox?.addEventListener('selectstart', (event) => event.preventDefault());
-    $('lightbox-image')?.addEventListener('dragstart', (event) => event.preventDefault());
+    $('lightbox-retry')?.addEventListener('click', paintLightbox);
 
-    function openPhoto(photoId, trigger) {
-      const selected = visiblePhotos.find((photo) => photo.id === photoId);
-      if (!lightbox || !selected) return;
-      const selectedSeriesId = seriesFor(selected).id;
-      const selection = visiblePhotos.filter((photo) => photo.category === selected.category
-        && seriesFor(photo).id === selectedSeriesId);
-      const relativeIndex = selection.findIndex((photo) => photo.id === selected.id);
-      if (relativeIndex < 0) return;
-      lightboxPhotos = selection;
-      activePhotoIndex = relativeIndex;
+    function openPhoto(seriesPhotos, index, trigger) {
+      if (!lightbox) return;
+      lightboxPhotos = seriesPhotos;
+      activePhotoIndex = index;
       lightboxFocus = trigger || document.activeElement;
       paintLightbox();
       if (!lightbox.open) lightbox.showModal();
@@ -376,6 +416,8 @@
     lightbox?.addEventListener('close', () => {
       // A new photo can reopen the dialog before the queued close event fires.
       if (lightbox.open) return;
+      cancelViewerLoad();
+      $('lightbox-image')?.remove();
       lightboxPhotos = [];
       updateModalState();
       if (lightboxFocus?.isConnected) lightboxFocus.focus({ preventScroll: true });

@@ -79,19 +79,40 @@
   max-height: var(--viewer-photo-height);
   padding: 0 var(--viewer-side-space);
 }
-.lightbox-stage > img {
-  display: block;
-  flex: 0 1 auto;
-  width: auto;
-  height: auto;
-  max-width: var(--viewer-photo-width);
-  max-height: var(--viewer-photo-height);
+.lightbox-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(var(--photo-width), var(--viewer-photo-width), calc(var(--viewer-photo-height) * var(--photo-aspect)));
+  aspect-ratio: var(--photo-aspect);
+  background: #121417;
+  border-radius: 2px;
+}
+.lightbox-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: center;
   -webkit-user-drag: none;
   filter: none;
   border-radius: 2px;
   box-shadow: 0 10px 32px rgb(0 0 0 / .2);
+}
+.lightbox-feedback {
+  text-align: center;
+  font-size: .875rem;
+}
+#lightbox-retry {
+  margin-top: .5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
 }
 .lightbox .viewer-nav {
   position: fixed;

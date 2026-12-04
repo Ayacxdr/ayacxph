@@ -626,7 +626,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc05120",
-      "title": "Bajo el neón IV · Letrero rojo",
+      "title": "Bajo el neón III · Letrero rojo",
       "category": "retrato",
       "series": "bajo-el-neon",
       "src": "./assets/retratos/DSC05120.jpg",
@@ -642,7 +642,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc05135",
-      "title": "Bajo el neón III",
+      "title": "Bajo el neón IV",
       "category": "retrato",
       "src": "./assets/retratos/DSC05135.jpg",
       "originalSrc": "./assets/retratos/DSC05135.jpg",
@@ -658,7 +658,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc05136",
-      "title": "Bajo el neón IV",
+      "title": "Bajo el neón V",
       "category": "retrato",
       "src": "./assets/retratos/DSC05136.jpg",
       "originalSrc": "./assets/retratos/DSC05136.jpg",
@@ -1522,7 +1522,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc03085",
-      "title": "Piedra y calma III",
+      "title": "Piedra y calma II",
       "category": "retrato",
       "series": "piedra-y-calma",
       "src": "./assets/retratos/DSC03085.jpg",
@@ -1538,7 +1538,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc03086",
-      "title": "Piedra y calma IV",
+      "title": "Piedra y calma III",
       "category": "retrato",
       "series": "piedra-y-calma",
       "src": "./assets/retratos/DSC03086.jpg",
@@ -1554,7 +1554,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc03084",
-      "title": "Piedra y calma II",
+      "title": "Piedra y calma IV",
       "category": "retrato",
       "series": "piedra-y-calma",
       "src": "./assets/retratos/DSC03084.jpg",
