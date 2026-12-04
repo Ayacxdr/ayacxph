@@ -1,7 +1,7 @@
 {
-  "count": 94,
+  "count": 114,
   "portraits": 79,
-  "events": 15,
+  "events": 35,
   "originals_unchanged": true,
   "files": [
     {
@@ -865,53 +865,53 @@
       ]
     },
     {
-      "path": "assets/retratos/DSC03082.jpg",
+      "path": "assets/retratos/originales/DSC03082.jpg",
       "original_name": "DSC03082.jpg",
-      "sha256": "321189a70d392ad1fb38dd39f964ae016bfa222c885f413a0b2bb161c3ed6861",
-      "bytes": 436210,
+      "sha256": "0982d8158891df8417d86533f4cab9324ab76252d2f5fd8e297d05313bd5255e",
+      "bytes": 8165125,
       "dimensions": [
-        2048,
-        1727
+        5296,
+        4468
       ]
     },
     {
-      "path": "assets/retratos/DSC03085.jpg",
+      "path": "assets/retratos/originales/DSC03085.jpg",
       "original_name": "DSC03085.jpg",
-      "sha256": "d3fd2e318053b6e8e388701b71ec11d51c3f858b08204dfbf4428aca228e42b1",
-      "bytes": 468296,
+      "sha256": "94d5a725e394ab87187411f4acc2e2d7ad9242fa3fefe3d600e5d91bc44ce255",
+      "bytes": 8381248,
       "dimensions": [
-        2047,
-        1604
+        5471,
+        4287
       ]
     },
     {
-      "path": "assets/retratos/DSC03086.jpg",
+      "path": "assets/retratos/originales/DSC03086.jpg",
       "original_name": "DSC03086.jpg",
-      "sha256": "2492ff9966d72dd7853dbef18a92304434aa67afd86c149507c2f0a0f67d293e",
-      "bytes": 494560,
+      "sha256": "c5fcdb84d3316b60c0c2ddeb73f7513be1c83c084dea4729750284de4cec1b49",
+      "bytes": 9120762,
       "dimensions": [
-        2048,
-        1639
+        5660,
+        4530
       ]
     },
     {
-      "path": "assets/retratos/DSC03084.jpg",
+      "path": "assets/retratos/originales/DSC03084.jpg",
       "original_name": "DSC03084.jpg",
-      "sha256": "f447181e11452bc7e6b172c38e3e6d0b26b02c7b27eff8d71daeb7afd85f5f4a",
-      "bytes": 446804,
+      "sha256": "ad54bbc74a1c2777514e3931c6a2db808e7fcc2ccf1b2029c9761ba24f4c808f",
+      "bytes": 9251389,
       "dimensions": [
-        1569,
-        2048
+        4430,
+        5779
       ]
     },
     {
-      "path": "assets/retratos/DSC03164.jpg",
+      "path": "assets/retratos/originales/DSC03164.jpg",
       "original_name": "DSC03164.jpg",
-      "sha256": "a42a583daf622b9c4e0d2af869bda0e89757b3c112e27a7084854f08c8f3fe67",
-      "bytes": 287509,
+      "sha256": "7ebaa7442ea2b79a59c5e3d0b5a6c88836ec0a2c2fb40cdcee426e422a5327b9",
+      "bytes": 6215585,
       "dimensions": [
-        1365,
-        2048
+        4334,
+        6502
       ]
     },
     {
@@ -942,6 +942,206 @@
       "dimensions": [
         1402,
         1122
+      ]
+    },
+    {
+      "path": "assets/eventos/brindis/brindis-en-la-mesa-01.jpg",
+      "original_name": "1 (1).jpg",
+      "sha256": "a3e4f11f3c88136566761b61225f18b7350661241bd4d357e878f6cb4073e148",
+      "bytes": 15574096,
+      "dimensions": [
+        6561,
+        4585
+      ]
+    },
+    {
+      "path": "assets/eventos/brindis/brindis-en-la-mesa-02.jpg",
+      "original_name": "9.jpg",
+      "sha256": "0886dfd2c2875ffaa36fa7a7ee073f1ad519718a6698b63c013e70a70a660674",
+      "bytes": 17563147,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/brindis/brindis-en-la-mesa-03.jpg",
+      "original_name": "11.jpg",
+      "sha256": "d94dd346633deba3981cbd1d7c2b9bfdf610007a61503b38f3fca64954ce438c",
+      "bytes": 17467731,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/gastronomia/chimichurri-03.png",
+      "original_name": "Chimichurri 3.png",
+      "sha256": "a422f448d75b8cf24a6f94d59529fb67831f04b994d72491c5cdc215622cf9c9",
+      "bytes": 2041602,
+      "dimensions": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "assets/eventos/gastronomia/chimichurri-02.png",
+      "original_name": "Chimichurri 2.png",
+      "sha256": "4dbc49e384ce2b5f5aa81851db0e157bd476539da12154d8d76146a305fe42fe",
+      "bytes": 1985334,
+      "dimensions": [
+        1569,
+        1002
+      ]
+    },
+    {
+      "path": "assets/eventos/gastronomia/chimichurri.png",
+      "original_name": "Chimichurri.png",
+      "sha256": "539e678f4192b5dc488b5e052234b7c6aaa46cc166c5c99f15768dc806e163d5",
+      "bytes": 2385131,
+      "dimensions": [
+        1448,
+        1086
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06694.jpg",
+      "original_name": "DSC06694.jpg",
+      "sha256": "526b56efe3bed6d98f3693a1565447908740b16de4df6fbe271385aadd0a4af8",
+      "bytes": 19042210,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06717.jpg",
+      "original_name": "DSC06717.jpg",
+      "sha256": "bf7c3492f38036b151486ff05fd6cafe5533e17dc48b0ea2e50861cf60be8508",
+      "bytes": 14429529,
+      "dimensions": [
+        6825,
+        4550
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06723.jpg",
+      "original_name": "DSC06723.jpg",
+      "sha256": "0a0e594f99328edf06dfaacd8c26ee7a0240ec7e02f49a3db57966aec484dc25",
+      "bytes": 11970406,
+      "dimensions": [
+        4201,
+        6301
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06724.jpg",
+      "original_name": "DSC06724.jpg",
+      "sha256": "2c6c58f0e7fd9626ee8b86d4358641423ecbf8faf39ee6261b1fc8b1d48475c2",
+      "bytes": 11938281,
+      "dimensions": [
+        4171,
+        6257
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06725.jpg",
+      "original_name": "DSC06725.jpg",
+      "sha256": "3b2fcfe64731971a4eb9c9cecce6e697c16457637844c082dbf8ff73b34855fd",
+      "bytes": 17451888,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06726.jpg",
+      "original_name": "DSC06726.jpg",
+      "sha256": "df12a284aeba2684aeb9dec7eb873a7f40a865eeee29593e6c2815bb371ef534",
+      "bytes": 17545429,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06729.jpg",
+      "original_name": "DSC06729.jpg",
+      "sha256": "7916dfdaeb9921684320c435711a3d51e4198f46846cc1c3dc4fba581f690aae",
+      "bytes": 14472709,
+      "dimensions": [
+        4675,
+        6674
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06730.jpg",
+      "original_name": "DSC06730.jpg",
+      "sha256": "b93d234b3a5e9db5ee47ff0202342dd34cca60e42288e09ab05c44e0a2d8642a",
+      "bytes": 13404560,
+      "dimensions": [
+        4548,
+        6146
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06767.jpg",
+      "original_name": "DSC06767.jpg",
+      "sha256": "ade8772a24a730473131ae548bdb9f458d48bd05806ecda10110b8dfb2c9257e",
+      "bytes": 16096389,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06769.jpg",
+      "original_name": "DSC06769.jpg",
+      "sha256": "d325a5ebf0e5b1f4541fb7709724cdd0ecbaeaafc2a0864af4833fc9e4d7e920",
+      "bytes": 10974189,
+      "dimensions": [
+        4436,
+        5717
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06773.jpg",
+      "original_name": "DSC06773.jpg",
+      "sha256": "d2f0db8c714226cbcea281b3a4be975f1e59a16f959e972cf5e93ed2546b0a02",
+      "bytes": 15056897,
+      "dimensions": [
+        6614,
+        4294
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06774.jpg",
+      "original_name": "DSC06774.jpg",
+      "sha256": "3d7d8650411f33755052bf27ca896ea5d26a74d97fc3409dd05112e22fc6c84d",
+      "bytes": 12238698,
+      "dimensions": [
+        4595,
+        5660
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC07607.jpg",
+      "original_name": "DSC07607.jpg",
+      "sha256": "53a077c54f0fea6afc1a2d4a76db9c4f6e9b97baf4a99181c3067ad7518bbf05",
+      "bytes": 13198557,
+      "dimensions": [
+        6084,
+        4564
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC07746.jpg",
+      "original_name": "DSC07746.jpg",
+      "sha256": "369e8f2164bb536f5e52f343c5792bc6531717a2617ee5dba4d282a6529e4570",
+      "bytes": 11984586,
+      "dimensions": [
+        6048,
+        4160
       ]
     }
   ]

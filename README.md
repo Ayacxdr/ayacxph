@@ -6,7 +6,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 - Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor; un recurso alternativo SVG conserva la composición cuando WebGL no está disponible.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
-- Galería con 94 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 15 fotografías de eventos en 4 series.
+- Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
 - Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.
 - **En movimiento** presenta el futuro espacio de filmes, contenido y multimedia con el estado **Próximamente**; todavía no contiene vídeos.
 - Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
@@ -20,7 +20,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Colección de retratos
 
-La sección **Retratos** publica 79 fotografías aportadas por Ayacx Ph, organizadas en 19 series. Los JPEG son copias exactas de los archivos recibidos, sin recompresión, reescalado ni edición de píxeles. La carpeta `assets/retratos/` contiene 82 JPEG, que incluyen los 79 retratos y las tres fotografías de **Piedra y rojo**, que se presentan en **Eventos** y conservan sus rutas originales.
+La sección **Retratos** publica 79 fotografías aportadas por Ayacx Ph, organizadas en 19 series. En **Piedra y calma**, las cinco tomas mantienen su orden y las copias de galería enlazan a los nuevos JPEG de resolución completa en `assets/retratos/originales/`. Las tres fotografías de **Piedra y rojo** usan rutas en `assets/retratos/` y se presentan en Eventos.
 
 Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería. El visor abre la fotografía elegida y recorre exclusivamente su serie, con contador propio y retorno circular dentro de esa misma serie.
 
@@ -66,18 +66,17 @@ Las miniaturas conservan el tratamiento monocromático de la página y revelan e
 
 ## Colección de eventos
 
-**Eventos** reúne 15 fotografías en cuatro series. **Brindis** contiene dos imágenes de bebidas y **Coctelería** cierra la colección con *Margarita · luz y forma*. **Voces de un encuentro** mantiene sus nueve fotografías y su secuencia por escena: tres intervenciones junto al piano, tres imágenes del atril y tres del coro. **Piedra y rojo** conserva sus tres fotografías y continúa en Eventos.
-
-La carpeta `assets/eventos/` contiene doce JPEG originales. Nueve pertenecen a **Voces de un encuentro**, dos a **Brindis** y uno a **Coctelería**. Las tres imágenes de **Piedra y rojo** mantienen sus rutas en `assets/retratos/`.
+**Eventos** reúne 35 fotografías en cinco series. **Brindis** abre con las dos bebidas de la serie original, continúa con *Margarita · luz y forma* y cierra con tres momentos del brindis en la mesa. **Gastronomía** agrupa las tres tomas de los bocados con chimichurri. **Miradas del aula** reúne los retratos escolares y termina con las dos fotografías de parejas de estudiantes.
 
 | Serie | Fotografías |
 | --- | ---: |
 | Voces de un encuentro | 9 |
 | Piedra y rojo | 3 |
-| Brindis | 2 |
-| Coctelería | 1 |
+| Brindis | 6 |
+| Gastronomía | 3 |
+| Miradas del aula | 14 |
 
-El orden de `eventSeries` y de las fotos dentro de cada serie determina la presentación. El visor recorre exclusivamente la serie abierta, sin saltar a otra serie ni a Retratos. Las imágenes de **Voces de un encuentro** conservan su proporción original en la galería. **Brindis** presenta primero `coctel-juanfe-fondo-negro.jpg` y después `DSC01808.jpg`, con miniaturas 3:2 centradas. El primer archivo se recibió como `Coctel Juanfe Fondo Negro.jpg`; solo se normaliza su nombre, sin modificar sus bytes. El visor conserva las dos fotografías completas.
+El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Sus miniaturas WebP se sirven desde `assets/eventos/miniaturas/`. El visor y **Ver original** abren la fotografía completa.
 
 ## En movimiento
 
@@ -91,7 +90,7 @@ La portada actual se dibuja con geometría WebGL y un recurso alternativo SVG, d
 
 ## Publicar tus propias fotos
 
-En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. Si trabajas con el proyecto de Sites, esos mismos archivos están en `dist/`.
+Los archivos de la galería están en `dist/`. El flujo de GitHub Pages copia ese directorio y añade el manifiesto de originales desde la raíz del repositorio.
 
 1. Copia tus imágenes a `assets/`. Para conservar toda la calidad disponible, usa los originales sin recomprimir; la galería carga las imágenes de forma diferida.
 2. Edita el arreglo `photos` en `config.js`:
@@ -199,7 +198,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 
 ## Comprobaciones de contenido
 
-La verificación técnica de esta incorporación comprende la sintaxis de `config.js` y `app.js`, la existencia y las dimensiones de las 94 rutas fotográficas, la unicidad de sus identificadores y la correspondencia entre categorías y series. El manifiesto registra la huella SHA-256 de cada JPEG. Las 94 fotografías coinciden por contenido con el catálogo de la versión anterior.
+El manifiesto registra las dimensiones, el tamaño y la huella SHA-256 de cada uno de los 114 originales. El empaquetado de GitHub Pages comprueba la huella de cada archivo antes de publicarlo.
 
 Antes de publicar nuevas modificaciones, revisa en navegador la portada WebGL y su alternativa SVG, los tres filtros, el recorrido del visor dentro de cada serie, la recarga a Inicio y la presentación en móvil. Estas indicaciones son una lista de revisión, no un registro de pruebas de navegador de esta versión.
 

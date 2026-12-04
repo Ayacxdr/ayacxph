@@ -2,9 +2,18 @@
 
 ## Fotografías de Ayacx Ph
 
-El portafolio publica **94 fotografías aportadas por Ayacx Ph**. Retratos reúne 79 fotografías en 19 series y Eventos reúne 15 en 4 series. Se publican a petición del fotógrafo. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado.
+El portafolio publica **114 fotografías de Ayacx Ph**. Retratos reúne 79 fotografías en 19 series y Eventos reúne 35 en cinco series. El manifiesto identifica cada original con sus dimensiones y su huella SHA-256.
 
-La carpeta `assets/retratos/` contiene 82 JPEG originales. De ellos, 79 pertenecen a Retratos y las tres fotografías de **Piedra y rojo** se muestran en Eventos, con sus rutas y contenido originales. La carpeta `assets/eventos/` contiene doce JPEG. Nueve pertenecen a **Voces de un encuentro**, dos a **Brindis** y uno a **Coctelería**.
+### Incorporación de Eventos y originales de Retratos
+
+| Serie | Incorporación |
+| --- | --- |
+| Brindis | Las dos bebidas que abrían la serie van seguidas de `Margarita.jpg` y tres fotografías de la mesa, recibidas como `1 (1).jpg`, `9.jpg` y `11.jpg`. |
+| Gastronomía | `Chimichurri 3.png`, `Chimichurri 2.png` y `Chimichurri.png`. |
+| Miradas del aula | 14 retratos escolares, de `DSC06694.jpg` a `DSC07746.jpg`. |
+| Piedra y calma | Cinco originales en alta resolución en `assets/retratos/originales/`, en el orden de la serie. |
+
+Las miniaturas de las nuevas fotos de Eventos son copias WebP. El visor y el enlace **Ver original** utilizan los JPEG y PNG recibidos del fotógrafo.
 
 ### Nueve originales recuperados
 
@@ -13,7 +22,7 @@ La carpeta `assets/retratos/` contiene 82 JPEG originales. De ellos, 79 pertenec
 | Piedra y calma | `DSC03082.jpg`, `DSC03085.jpg`, `DSC03086.jpg`, `DSC03084.jpg`, `DSC03164.jpg` |
 | Vínculos en rojo | `DSC05030.jpg`, `DSC05033.jpg` |
 | Bajo el neón | `DSC05120.jpg`, después de `DSC05128.jpg` |
-| Coctelería | `Margarita.jpg` |
+| Brindis (antes Coctelería) | `Margarita.jpg` |
 
 ### Incorporación anterior de veinte fotografías
 
@@ -57,7 +66,7 @@ La tanda anterior añadió quince JPEG sin duplicados: trece retratos en **Umbra
 | Retratos | Última luz | 2 | `DSC02222-1-1.jpg`, `DSC02228-1.jpg` |
 | Eventos | Brindis | 2 | `coctel-juanfe-fondo-negro.jpg`, `DSC01808.jpg` |
 
-Los grupos siguen el escenario y la luz: puerta en **Umbral**, coche durante el día en **Entre trayectos**, baranda en **Líneas de luz**, coche de noche en **Última luz** y bebidas en **Brindis**. En la colección actual, **Umbral** se sitúa después de **Luz de ventana**; **Entre trayectos**, después de **Entre palmas**; **Líneas de luz**, después de **Rojo en la luz**; **Última luz**, después de **Luz urbana**. **Brindis** precede a **Coctelería** en Eventos.
+Los grupos siguen el escenario y la luz: puerta en **Umbral**, coche durante el día en **Entre trayectos**, baranda en **Líneas de luz**, coche de noche en **Última luz** y bebidas en **Brindis**. En la colección actual, **Umbral** se sitúa después de **Luz de ventana**; **Entre trayectos**, después de **Entre palmas**; **Líneas de luz**, después de **Rojo en la luz**; **Última luz**, después de **Luz urbana**.
 
 Las miniaturas de **Umbral**, **Entre trayectos** y **Brindis** utilizan una proporción 3:2; **Última luz**, 4:3. **Líneas de luz** conserva las proporciones nativas para preservar las manos. Todas las miniaturas de esta tanda usan un posicionamiento centrado (`50% 50%`). Estos encuadres solo afectan a la galería: el visor y **Ver original** conservan cada JPEG completo.
 

@@ -374,6 +374,8 @@
     $('lightbox-prev')?.addEventListener('click', () => movePhoto(-1));
     $('lightbox-next')?.addEventListener('click', () => movePhoto(1));
     lightbox?.addEventListener('close', () => {
+      // A new photo can reopen the dialog before the queued close event fires.
+      if (lightbox.open) return;
       lightboxPhotos = [];
       updateModalState();
       if (lightboxFocus?.isConnected) lightboxFocus.focus({ preventScroll: true });
