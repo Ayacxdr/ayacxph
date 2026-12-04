@@ -2,13 +2,22 @@
 
 ## Fotografías de Ayacx Ph
 
-El portafolio publica **85 fotografías aportadas por Ayacx Ph**: 71 en Retratos, organizadas en diecisiete series, y 14 en Eventos, organizadas en tres series. Se publican a petición del fotógrafo. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado.
+El portafolio publica **94 fotografías aportadas por Ayacx Ph**. Retratos reúne 79 fotografías en 19 series y Eventos reúne 15 en 4 series. Se publican a petición del fotógrafo. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado.
 
-La carpeta `assets/retratos/` contiene 74 JPEG originales. De ellos, 71 pertenecen a Retratos y las tres fotografías de **Piedra y rojo** se muestran en Eventos, con sus rutas y contenido originales. La carpeta `assets/eventos/` contiene once JPEG: nueve de **Voces de un encuentro** y dos de **Brindis**.
+La carpeta `assets/retratos/` contiene 82 JPEG originales. De ellos, 79 pertenecen a Retratos y las tres fotografías de **Piedra y rojo** se muestran en Eventos, con sus rutas y contenido originales. La carpeta `assets/eventos/` contiene doce JPEG. Nueve pertenecen a **Voces de un encuentro**, dos a **Brindis** y uno a **Coctelería**.
 
-### Incorporación actual
+### Nueve originales recuperados
 
-Esta tanda añade veinte JPEG únicos, todos en Retratos: dos en **A cielo abierto**, tres que amplían **Luz de ventana**, ocho en **Tarde violeta** y siete en **Entre palmas**. **A cielo abierto** se sitúa justo después de **Entre piedra y cielo**. **Luz de ventana** conserva sus tres imágenes previas y pasa a seis. **Tarde violeta** y **Entre palmas** se sitúan, en ese orden, después de **Pasillo claro** y antes de **Entre trayectos**. Eventos conserva sus catorce fotografías sin cambios.
+| Serie | Archivos recuperados en orden de lectura |
+| --- | --- |
+| Piedra y calma | `DSC03082.jpg`, `DSC03085.jpg`, `DSC03086.jpg`, `DSC03084.jpg`, `DSC03164.jpg` |
+| Vínculos en rojo | `DSC05030.jpg`, `DSC05033.jpg` |
+| Bajo el neón | `DSC05120.jpg`, después de `DSC05128.jpg` |
+| Coctelería | `Margarita.jpg` |
+
+### Incorporación anterior de veinte fotografías
+
+Esa tanda añadió veinte JPEG únicos, todos en Retratos: dos en **A cielo abierto**, tres que amplían **Luz de ventana**, ocho en **Tarde violeta** y siete en **Entre palmas**. **A cielo abierto** se sitúa justo después de **Entre piedra y cielo**. **Luz de ventana** conserva sus tres imágenes previas y pasa a seis. **Tarde violeta** y **Entre palmas** se sitúan, en ese orden, después de **Pasillo claro** y antes de **Entre trayectos**. Eventos tenía entonces catorce fotografías.
 
 | Serie | Fotografías añadidas | Archivos, en orden de lectura |
 | --- | ---: | --- |
@@ -48,7 +57,7 @@ La tanda anterior añadió quince JPEG sin duplicados: trece retratos en **Umbra
 | Retratos | Última luz | 2 | `DSC02222-1-1.jpg`, `DSC02228-1.jpg` |
 | Eventos | Brindis | 2 | `coctel-juanfe-fondo-negro.jpg`, `DSC01808.jpg` |
 
-Los grupos siguen el escenario y la luz: puerta en **Umbral**, coche durante el día en **Entre trayectos**, baranda en **Líneas de luz**, coche de noche en **Última luz** y bebidas en **Brindis**. En la colección actual, **Umbral** se sitúa después de **Luz de ventana**; **Entre trayectos**, después de **Entre palmas**; **Líneas de luz**, después de **Rojo en la luz**; **Última luz**, después de **Luz urbana**, al final de Retratos. **Brindis** cierra Eventos.
+Los grupos siguen el escenario y la luz: puerta en **Umbral**, coche durante el día en **Entre trayectos**, baranda en **Líneas de luz**, coche de noche en **Última luz** y bebidas en **Brindis**. En la colección actual, **Umbral** se sitúa después de **Luz de ventana**; **Entre trayectos**, después de **Entre palmas**; **Líneas de luz**, después de **Rojo en la luz**; **Última luz**, después de **Luz urbana**. **Brindis** precede a **Coctelería** en Eventos.
 
 Las miniaturas de **Umbral**, **Entre trayectos** y **Brindis** utilizan una proporción 3:2; **Última luz**, 4:3. **Líneas de luz** conserva las proporciones nativas para preservar las manos. Todas las miniaturas de esta tanda usan un posicionamiento centrado (`50% 50%`). Estos encuadres solo afectan a la galería: el visor y **Ver original** conservan cada JPEG completo.
 
@@ -64,13 +73,13 @@ Una incorporación previa añadió siete fotografías, conservadas en la colecci
 | Entre piedra y cielo | `DSC03958-2.jpg`, `DSC03959-2.jpg`, `DSC03960-2.jpg` |
 | Bajo el neón | `DSC05124-2.jpg` |
 
-**Complicidad** se sitúa después de **Entre cristal y verde** y **Entre piedra y cielo** precede a **A cielo abierto** en la colección actual. El plano abierto `DSC05124-2.jpg` inicia **Bajo el neón**, seguido de `DSC05128.jpg`, `DSC05135.jpg` y `DSC05136.jpg`.
+**Complicidad** se sitúa después de **Entre cristal y verde** y **Entre piedra y cielo** precede a **A cielo abierto** en la colección actual. El plano abierto `DSC05124-2.jpg` inicia **Bajo el neón**, seguido de `DSC05128.jpg`, `DSC05120.jpg`, `DSC05135.jpg` y `DSC05136.jpg`.
 
 El archivo recibido como `DSC02624 (1).jpg` se publica con el nombre `DSC02624-1.jpg`; los nombres con `(2)` de la tanda de siete se normalizaron con el sufijo `-2`, sin alterar sus bytes. `DSC05128(3).jpg`, recibido en esa incorporación, era un duplicado exacto del `DSC05128.jpg` ya publicado y no se añadió de nuevo.
 
 La carpeta `assets/eventos/` conserva las nueve fotografías de **Voces de un encuentro**: `DSC04522.jpg`, `DSC04523.jpg`, `DSC04529.jpg`, `DSC04567.jpg`, `DSC04571.jpg`, `DSC04573.jpg`, `DSC04866.jpg`, `DSC04874.jpg` y `DSC04876.jpg`. La serie agrupa las intervenciones junto al piano, las imágenes del atril y las del coro.
 
-Los encuadres de miniatura y su tratamiento monocromático se aplican mediante CSS. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cuatro imágenes de **Bajo el neón** se presentan en dos filas de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
+Los encuadres de miniatura y su tratamiento monocromático se aplican mediante CSS. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cinco imágenes de **Bajo el neón** forman una fila de tres y otra de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
 
 ## Símbolos espaciales de la portada
 

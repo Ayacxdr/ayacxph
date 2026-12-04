@@ -1,7 +1,7 @@
 {
-  "count": 85,
-  "portraits": 71,
-  "events": 14,
+  "count": 94,
+  "portraits": 79,
+  "events": 15,
   "originals_unchanged": true,
   "files": [
     {
@@ -311,6 +311,16 @@
       "bytes": 352120,
       "dimensions": [
         1356,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05120.jpg",
+      "original_name": "DSC05120.jpg",
+      "sha256": "ea9dadf4e2e0f2e6632236900f94390e4a2dfd56bdf55fc37513cad19ad3b3e7",
+      "bytes": 278847,
+      "dimensions": [
+        1218,
         2047
       ]
     },
@@ -852,6 +862,86 @@
       "dimensions": [
         1372,
         2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03082.jpg",
+      "original_name": "DSC03082.jpg",
+      "sha256": "321189a70d392ad1fb38dd39f964ae016bfa222c885f413a0b2bb161c3ed6861",
+      "bytes": 436210,
+      "dimensions": [
+        2048,
+        1727
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03085.jpg",
+      "original_name": "DSC03085.jpg",
+      "sha256": "d3fd2e318053b6e8e388701b71ec11d51c3f858b08204dfbf4428aca228e42b1",
+      "bytes": 468296,
+      "dimensions": [
+        2047,
+        1604
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03086.jpg",
+      "original_name": "DSC03086.jpg",
+      "sha256": "2492ff9966d72dd7853dbef18a92304434aa67afd86c149507c2f0a0f67d293e",
+      "bytes": 494560,
+      "dimensions": [
+        2048,
+        1639
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03084.jpg",
+      "original_name": "DSC03084.jpg",
+      "sha256": "f447181e11452bc7e6b172c38e3e6d0b26b02c7b27eff8d71daeb7afd85f5f4a",
+      "bytes": 446804,
+      "dimensions": [
+        1569,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03164.jpg",
+      "original_name": "DSC03164.jpg",
+      "sha256": "a42a583daf622b9c4e0d2af869bda0e89757b3c112e27a7084854f08c8f3fe67",
+      "bytes": 287509,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05030.jpg",
+      "original_name": "DSC05030.jpg",
+      "sha256": "0abd94b255f2d67a8c55b693a0d0d5c3cb9fe9c75af4be37e9462fd77c1c1dec",
+      "bytes": 450429,
+      "dimensions": [
+        2048,
+        1496
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05033.jpg",
+      "original_name": "DSC05033.jpg",
+      "sha256": "335f9de1be044ca6bac39e9e85c5f887656312a74b56e9d31f59aa44ad9e2f89",
+      "bytes": 476433,
+      "dimensions": [
+        2048,
+        1556
+      ]
+    },
+    {
+      "path": "assets/eventos/Margarita.jpg",
+      "original_name": "Margarita.jpg",
+      "sha256": "d253e85f52e892a7621fbdc9cb52d1ede98f7cb58a87981dffdad3edb272336f",
+      "bytes": 172889,
+      "dimensions": [
+        1402,
+        1122
       ]
     }
   ]

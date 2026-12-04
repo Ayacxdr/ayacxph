@@ -6,7 +6,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 - Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor; un recurso alternativo SVG conserva la composición cuando WebGL no está disponible.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
-- Galería con 85 fotografías originales de Ayacx Ph: 71 retratos en diecisiete series y 14 fotografías de eventos en tres series.
+- Galería con 94 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 15 fotografías de eventos en 4 series.
 - Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.
 - **En movimiento** presenta el futuro espacio de filmes, contenido y multimedia con el estado **Próximamente**; todavía no contiene vídeos.
 - Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
@@ -20,7 +20,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Colección de retratos
 
-La sección **Retratos** publica 71 fotografías aportadas por Ayacx Ph, organizadas en diecisiete series. Los JPEG son copias exactas de los archivos recibidos, sin recompresión, reescalado ni edición de píxeles. La carpeta `assets/retratos/` contiene 74 JPEG: los 71 retratos y las tres fotografías de **Piedra y rojo**, que se presentan en **Eventos** y conservan sus rutas originales.
+La sección **Retratos** publica 79 fotografías aportadas por Ayacx Ph, organizadas en 19 series. Los JPEG son copias exactas de los archivos recibidos, sin recompresión, reescalado ni edición de píxeles. La carpeta `assets/retratos/` contiene 82 JPEG, que incluyen los 79 retratos y las tres fotografías de **Piedra y rojo**, que se presentan en **Eventos** y conservan sus rutas originales.
 
 Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería. El visor abre la fotografía elegida y recorre exclusivamente su serie, con contador propio y retorno circular dentro de esa misma serie.
 
@@ -40,23 +40,25 @@ Las series reúnen fotografías con un mismo escenario, iluminación, vestuario 
 | Rojo en la luz | 3 |
 | Líneas de luz | 3 |
 | Reflejos rojos | 3 |
-| Bajo el neón | 4 |
+| Bajo el neón | 5 |
 | Luz urbana | 5 |
 | Última luz | 2 |
+| Piedra y calma | 5 |
+| Vínculos en rojo | 2 |
 
-Esta incorporación añade veinte JPEG únicos, todos en Retratos. **A cielo abierto** incorpora `DSC02530.jpg` y `DSC02531.jpg`, en ese orden, justo después de **Entre piedra y cielo**. **Luz de ventana** pasa de tres a seis fotografías: conserva sus tres imágenes previas y añade al final `DSC02566.jpg`, `DSC02569.jpg` y `DSC02571.jpg`. **Tarde violeta**, con ocho fotografías, y **Entre palmas**, con siete, se sitúan después de **Pasillo claro** y antes de **Entre trayectos**.
+Una incorporación anterior añadió veinte JPEG únicos, todos en Retratos. **A cielo abierto** incorpora `DSC02530.jpg` y `DSC02531.jpg`, en ese orden, justo después de **Entre piedra y cielo**. **Luz de ventana** pasa de tres a seis fotografías: conserva sus tres imágenes previas y añade al final `DSC02566.jpg`, `DSC02569.jpg` y `DSC02571.jpg`. **Tarde violeta**, con ocho fotografías, y **Entre palmas**, con siete, se sitúan después de **Pasillo claro** y antes de **Entre trayectos**.
 
 **Tarde violeta** conserva las poses relacionadas juntas y una pareja final, en filas de 3 + 3 + 2. Las seis primeras miniaturas usan una proporción 4:5 con posiciones ajustadas por fotografía; las dos últimas comparten la proporción `1410 / 2047`, centrada, para conservar toda la altura y ajustar únicamente los bordes laterales de `DSC02728.jpg`. **Entre palmas** se organiza en filas de 3 + 2 + 2: las tres primeras tomas comparten la proporción `1247 / 2048`, centrada, para mantener la altura completa y los zapatos, con un ajuste lateral mínimo en `DSC02713.jpg` y `DSC02719.jpg`. Las cuatro restantes usan 4:5, centradas salvo `DSC02716.jpg`, posicionada en `50% 60%`.
 
 Las dos miniaturas de **A cielo abierto** usan 3:2 centrado. Entre las nuevas fotos de **Luz de ventana**, `DSC02566.jpg` usa 3:2, `DSC02569.jpg` conserva su proporción nativa `1612 / 2048` y `DSC02571.jpg` usa 4:5; las tres permanecen centradas. Los encuadres evitan filas desalineadas y conservan manos y pies cuando la composición lo necesita. No se modifica ningún JPEG: el visor muestra siempre los originales completos. `CREDITS.md` registra el orden exacto de esta tanda y cada ajuste de miniatura.
 
-La incorporación precedente de quince fotografías añadió trece retratos en cuatro series, agrupados por escenario e iluminación, y las dos fotos de **Brindis** en Eventos. **Umbral** reúne tres imágenes junto a una puerta y se sitúa después de **Luz de ventana**. **Entre trayectos** agrupa cinco retratos en un coche durante el día, actualmente después de **Entre palmas**. **Líneas de luz** reúne tres tomas junto a una baranda, después de **Rojo en la luz**. **Última luz** cierra la colección, después de **Luz urbana**, con dos retratos en un coche de noche.
+La incorporación precedente de quince fotografías añadió trece retratos en cuatro series, agrupados por escenario e iluminación, y las dos fotos de **Brindis** en Eventos. **Umbral** reúne tres imágenes junto a una puerta y se sitúa después de **Luz de ventana**. **Entre trayectos** agrupa cinco retratos en un coche durante el día, actualmente después de **Entre palmas**. **Líneas de luz** reúne tres tomas junto a una baranda, después de **Rojo en la luz**. **Última luz** sigue a **Luz urbana** con dos retratos en un coche de noche.
 
 En esas cuatro series, las miniaturas de **Umbral** y **Entre trayectos** usan una proporción 3:2, y **Última luz** una proporción 4:3. **Líneas de luz** conserva las proporciones nativas para mantener las manos dentro del encuadre. Todas utilizan `objectPosition: "50% 50%"`. El orden exacto de los archivos se documenta en `CREDITS.md`; las variantes de cada escena permanecen consecutivas.
 
 Una incorporación anterior de siete fotografías añadió **Complicidad**, con `DSC02679.jpg`, `DSC02682.jpg` y `DSC02684.jpg`, después de **Entre cristal y verde**. Su fotografía horizontal y sus dos verticales mantienen la proporción original en las miniaturas. También añadió **Entre piedra y cielo**, con `DSC03958-2.jpg`, `DSC03959-2.jpg` y `DSC03960-2.jpg`, con miniaturas 4:5 y posicionamiento ajustado para cada fotografía.
 
-**Bajo el neón** conserva al principio el plano abierto `DSC05124-2.jpg`, añadido en esa tanda de siete, seguido de `DSC05128.jpg`, `DSC05135.jpg` y `DSC05136.jpg`. Sus cuatro fotografías se presentan en dos filas de dos. Las series conservan siempre el orden de sus imágenes: las filas reúnen hasta tres fotografías consecutivas y, cuando quedan cuatro, se reparten en dos parejas para evitar una última fila solitaria. Así, siete fotografías se distribuyen como 3 + 2 + 2 y diez como 3 + 3 + 2 + 2; las series de tres, cinco, ocho y nueve mantienen su reparto habitual.
+**Bajo el neón** conserva al principio el plano abierto `DSC05124-2.jpg`, añadido en esa tanda de siete, seguido de `DSC05128.jpg`, `DSC05120.jpg`, `DSC05135.jpg` y `DSC05136.jpg`. Las cinco fotografías forman una fila de tres y otra de dos. Las series conservan siempre el orden de sus imágenes: las filas reúnen hasta tres fotografías consecutivas y, cuando quedan cuatro, se reparten en dos parejas para evitar una última fila solitaria. Así, siete fotografías se distribuyen como 3 + 2 + 2 y diez como 3 + 3 + 2 + 2; las series de tres, cinco, ocho y nueve mantienen su reparto habitual.
 
 Cada miniatura tiene un encuadre propio mediante `frameRatio` y `objectPosition`, con la mirada cerca del tercio superior y espacio hacia la dirección de la mirada cuando la toma lo permite. En las composiciones de grupo también se respetan los tercios verticales. Las tomas de cuerpo entero DSC03144 y DSC05285 conservan su proporción para mantener los pies; las imágenes sin margen para recortar mantienen su encuadre original. Los encuadres solo afectan a la presentación en la galería; el visor muestra la imagen completa en su color original y **Ver original** abre el JPEG a su resolución disponible.
 
@@ -64,15 +66,16 @@ Las miniaturas conservan el tratamiento monocromático de la página y revelan e
 
 ## Colección de eventos
 
-**Eventos** conserva sus 14 fotografías en tres series; esta incorporación no modifica la colección. **Brindis**, añadido en la tanda anterior, reúne dos imágenes de bebidas al final de la colección. **Voces de un encuentro** mantiene sus nueve fotografías y su secuencia por escena: tres intervenciones junto al piano, tres imágenes del atril y tres del coro. **Piedra y rojo** conserva sus tres fotografías y continúa en Eventos. Las tres series mantienen su categoría, orden y fotografías.
+**Eventos** reúne 15 fotografías en cuatro series. **Brindis** contiene dos imágenes de bebidas y **Coctelería** cierra la colección con *Margarita · luz y forma*. **Voces de un encuentro** mantiene sus nueve fotografías y su secuencia por escena: tres intervenciones junto al piano, tres imágenes del atril y tres del coro. **Piedra y rojo** conserva sus tres fotografías y continúa en Eventos.
 
-La carpeta `assets/eventos/` contiene once JPEG: los nueve de **Voces de un encuentro** y los dos de **Brindis**, todos conservados sin recompresión. Las tres imágenes de **Piedra y rojo** mantienen sus rutas en `assets/retratos/`.
+La carpeta `assets/eventos/` contiene doce JPEG originales. Nueve pertenecen a **Voces de un encuentro**, dos a **Brindis** y uno a **Coctelería**. Las tres imágenes de **Piedra y rojo** mantienen sus rutas en `assets/retratos/`.
 
 | Serie | Fotografías |
 | --- | ---: |
 | Voces de un encuentro | 9 |
 | Piedra y rojo | 3 |
 | Brindis | 2 |
+| Coctelería | 1 |
 
 El orden de `eventSeries` y de las fotos dentro de cada serie determina la presentación. El visor recorre exclusivamente la serie abierta, sin saltar a otra serie ni a Retratos. Las imágenes de **Voces de un encuentro** conservan su proporción original en la galería. **Brindis** presenta primero `coctel-juanfe-fondo-negro.jpg` y después `DSC01808.jpg`, con miniaturas 3:2 centradas. El primer archivo se recibió como `Coctel Juanfe Fondo Negro.jpg`; solo se normaliza su nombre, sin modificar sus bytes. El visor conserva las dos fotografías completas.
 
@@ -196,7 +199,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 
 ## Comprobaciones de contenido
 
-La verificación técnica de esta incorporación comprende la sintaxis de `config.js` y `app.js`, la existencia y las dimensiones de las 85 rutas fotográficas, la unicidad de sus identificadores y la correspondencia entre categorías y series. Incluye la comparación de hashes SHA-256 de los veinte JPEG nuevos con los archivos recibidos para confirmar la conservación de sus bytes y la ausencia de duplicados en esta tanda. El catálogo queda distribuido en 71 retratos y 14 fotografías de eventos, con 74 JPEG en `assets/retratos/` y once en `assets/eventos/`.
+La verificación técnica de esta incorporación comprende la sintaxis de `config.js` y `app.js`, la existencia y las dimensiones de las 94 rutas fotográficas, la unicidad de sus identificadores y la correspondencia entre categorías y series. El manifiesto registra la huella SHA-256 de cada JPEG. Las 94 fotografías coinciden por contenido con el catálogo de la versión anterior.
 
 Antes de publicar nuevas modificaciones, revisa en navegador la portada WebGL y su alternativa SVG, los tres filtros, el recorrido del visor dentro de cada serie, la recarga a Inicio y la presentación en móvil. Estas indicaciones son una lista de revisión, no un registro de pruebas de navegador de esta versión.
 

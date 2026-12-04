@@ -88,6 +88,16 @@ window.AYACX_CONFIG = {
       "id": "ultima-luz",
       "title": "Última luz",
       "description": "Retratos al volante, con luz cálida y sombras profundas."
+    },
+    {
+      "id": "piedra-y-calma",
+      "title": "Piedra y calma",
+      "description": "Retratos entre arquitectura, reflejos y luz lateral."
+    },
+    {
+      "id": "vinculos-en-rojo",
+      "title": "Vínculos en rojo",
+      "description": "Un encuentro contado a través de la luz nocturna."
     }
   ],
   "eventSeries": [
@@ -105,6 +115,11 @@ window.AYACX_CONFIG = {
       "id": "brindis",
       "title": "Brindis",
       "description": "Copas, reflejos y acentos rojos."
+    },
+    {
+      "id": "cocteleria",
+      "title": "Coctelería",
+      "description": "Color, textura y detalles que cuentan la atmósfera."
     }
   ],
   "photos": [
@@ -603,6 +618,22 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 75%",
       "series": "bajo-el-neon"
+    },
+    {
+      "id": "retrato-dsc05120",
+      "title": "Bajo el neón IV · Letrero rojo",
+      "category": "retrato",
+      "series": "bajo-el-neon",
+      "src": "./assets/retratos/DSC05120.jpg",
+      "originalSrc": "./assets/retratos/DSC05120.jpg",
+      "alt": "Retrato nocturno de una persona con chaqueta de cuero y gorra frente a un letrero rojo iluminado.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 1218,
+      "height": 2047,
+      "layout": "portrait",
+      "frameRatio": 0.595017,
+      "objectPosition": "50% 45%"
     },
     {
       "id": "retrato-dsc05135",
@@ -1467,6 +1498,134 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 60%",
       "series": "entre-palmas"
+    },
+    {
+      "id": "retrato-dsc03082",
+      "title": "Piedra y calma I",
+      "category": "retrato",
+      "series": "piedra-y-calma",
+      "src": "./assets/retratos/DSC03082.jpg",
+      "originalSrc": "./assets/retratos/DSC03082.jpg",
+      "alt": "Retrato de una mujer con abrigo oscuro, apoyada sobre una baranda turquesa delante de una fachada de piedra.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 2048,
+      "height": 1727,
+      "layout": "landscape",
+      "frameRatio": 1.185871,
+      "objectPosition": "50% 46%"
+    },
+    {
+      "id": "retrato-dsc03085",
+      "title": "Piedra y calma III",
+      "category": "retrato",
+      "series": "piedra-y-calma",
+      "src": "./assets/retratos/DSC03085.jpg",
+      "originalSrc": "./assets/retratos/DSC03085.jpg",
+      "alt": "Retrato horizontal con una mujer apoyando el rostro en la mano sobre una baranda turquesa.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 2047,
+      "height": 1604,
+      "layout": "landscape",
+      "frameRatio": 1.276185,
+      "objectPosition": "50% 46%"
+    },
+    {
+      "id": "retrato-dsc03086",
+      "title": "Piedra y calma IV",
+      "category": "retrato",
+      "series": "piedra-y-calma",
+      "src": "./assets/retratos/DSC03086.jpg",
+      "originalSrc": "./assets/retratos/DSC03086.jpg",
+      "alt": "Retrato frontal en encuadre horizontal con fondo arquitectónico gris y baranda turquesa.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 2048,
+      "height": 1639,
+      "layout": "landscape",
+      "frameRatio": 1.249542,
+      "objectPosition": "50% 43%"
+    },
+    {
+      "id": "retrato-dsc03084",
+      "title": "Piedra y calma II",
+      "category": "retrato",
+      "series": "piedra-y-calma",
+      "src": "./assets/retratos/DSC03084.jpg",
+      "originalSrc": "./assets/retratos/DSC03084.jpg",
+      "alt": "Retrato vertical de una mujer con abrigo oscuro, una mano junto al mentón y fondo arquitectónico gris.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 1569,
+      "height": 2048,
+      "layout": "portrait",
+      "frameRatio": 0.766113,
+      "objectPosition": "50% 46%"
+    },
+    {
+      "id": "retrato-dsc03164",
+      "title": "Piedra y calma V",
+      "category": "retrato",
+      "series": "piedra-y-calma",
+      "src": "./assets/retratos/DSC03164.jpg",
+      "originalSrc": "./assets/retratos/DSC03164.jpg",
+      "alt": "Retrato de perfil junto a un ventanal con luz lateral intensa, contraste de sombras y abrigo oscuro.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 1365,
+      "height": 2048,
+      "layout": "portrait",
+      "frameRatio": 0.666504,
+      "objectPosition": "50% 45%"
+    },
+    {
+      "id": "retrato-dsc05030",
+      "title": "Vínculos en rojo I",
+      "category": "retrato",
+      "series": "vinculos-en-rojo",
+      "src": "./assets/retratos/DSC05030.jpg",
+      "originalSrc": "./assets/retratos/DSC05030.jpg",
+      "alt": "Dos personas se toman de las manos durante la noche, iluminadas por luz roja cerca de un vehículo.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 2048,
+      "height": 1496,
+      "layout": "landscape",
+      "frameRatio": 1.368984,
+      "objectPosition": "50% 50%"
+    },
+    {
+      "id": "retrato-dsc05033",
+      "title": "Vínculos en rojo II",
+      "category": "retrato",
+      "series": "vinculos-en-rojo",
+      "src": "./assets/retratos/DSC05033.jpg",
+      "originalSrc": "./assets/retratos/DSC05033.jpg",
+      "alt": "Escena nocturna de una pareja mirándose y tomándose de las manos con un contraste de luces rojas.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 2048,
+      "height": 1556,
+      "layout": "landscape",
+      "frameRatio": 1.316195,
+      "objectPosition": "50% 50%"
+    },
+    {
+      "id": "evento-margarita",
+      "title": "Margarita · luz y forma",
+      "category": "evento",
+      "series": "cocteleria",
+      "src": "./assets/eventos/Margarita.jpg",
+      "originalSrc": "./assets/eventos/Margarita.jpg",
+      "alt": "Cóctel margarita de tono claro con rodaja de limón, borde de sal y adorno verde sobre un fondo negro.",
+      "credit": "Ayacx Ph",
+      "demo": false,
+      "width": 1402,
+      "height": 1122,
+      "layout": "landscape",
+      "frameRatio": 1.249554,
+      "objectPosition": "50% 50%"
     }
   ],
   "films": [],
