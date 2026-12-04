@@ -1,0 +1,948 @@
+{
+  "count": 94,
+  "portraits": 79,
+  "events": 15,
+  "originals_unchanged": true,
+  "files": [
+    {
+      "path": "assets/retratos/DSC05285.jpg",
+      "original_name": "DSC05285.jpg",
+      "sha256": "4f720643d489f3ff3e32fe038a4364c94e3b6ed43e39e4428bd5cc279e043f57",
+      "bytes": 516470,
+      "dimensions": [
+        1474,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05279.jpg",
+      "original_name": "DSC05279.jpg",
+      "sha256": "11e66eb93cd34ebca5ed1b99b35376dfbb35555920acfb1cb2ebc1afaef1553b",
+      "bytes": 557792,
+      "dimensions": [
+        2048,
+        1465
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05283.jpg",
+      "original_name": "DSC05283.jpg",
+      "sha256": "b2ec5ccdae6422fc92cd4c8067fd2b31a663c002193e9dbc7df07be3e7ac1608",
+      "bytes": 490124,
+      "dimensions": [
+        2048,
+        1440
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05284.jpg",
+      "original_name": "DSC05284.jpg",
+      "sha256": "a5077a57e6276522c1718884ac62f6a8a5a62583c02a137b293d46fae58de04f",
+      "bytes": 540777,
+      "dimensions": [
+        2048,
+        1566
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05288.jpg",
+      "original_name": "DSC05288.jpg",
+      "sha256": "0d4bd58053229615a45a601dcda7123960af787d1b5df1b140c20f5ca2b56dd2",
+      "bytes": 489852,
+      "dimensions": [
+        1679,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05289.jpg",
+      "original_name": "DSC05289.jpg",
+      "sha256": "294355ea7a7c8fb62510050f782a0658edef55685b427f7542d6068b7c59b81c",
+      "bytes": 463234,
+      "dimensions": [
+        1645,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05294.jpg",
+      "original_name": "DSC05294.jpg",
+      "sha256": "cae35900962fd753233a1c091fadae809533d190db2d852c7d0b9741224a9a14",
+      "bytes": 436680,
+      "dimensions": [
+        2048,
+        1491
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05297.jpg",
+      "original_name": "DSC05297.jpg",
+      "sha256": "de5eb8315a2dd6417ad99b94385e143c13cc569d381887ee52c63bd7ed11b06b",
+      "bytes": 516014,
+      "dimensions": [
+        1620,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02679.jpg",
+      "original_name": "DSC02679.jpg",
+      "sha256": "d88c21a9bb9c6ffa26c61065b513c4c345f0a40b19505f96035fc0746bd34f48",
+      "bytes": 440275,
+      "dimensions": [
+        2048,
+        1621
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02682.jpg",
+      "original_name": "DSC02682.jpg",
+      "sha256": "0505e1b29d62ea136bb7eec3a52ac7f66e5b8525dd4d0734175df5edc9c17125",
+      "bytes": 344201,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02684.jpg",
+      "original_name": "DSC02684.jpg",
+      "sha256": "03dc80fbb4430eb92f0be39a2956de4b056c504b45e2274082a7ddc1b7e37f95",
+      "bytes": 475961,
+      "dimensions": [
+        1613,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03958.jpg",
+      "original_name": "DSC03958(2).jpg",
+      "sha256": "3cb59efb83f4deb726b29a0b3ad5c170f4bf2bcee71908722e2ff15d6db66782",
+      "bytes": 416573,
+      "dimensions": [
+        1374,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03959.jpg",
+      "original_name": "DSC03959(2).jpg",
+      "sha256": "199bd9a282c71a9c6bfb060e9514b168716c4506634d024c1fee99be06d2ca0a",
+      "bytes": 440614,
+      "dimensions": [
+        1486,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03960.jpg",
+      "original_name": "DSC03960(2).jpg",
+      "sha256": "717466f32fe97a55733760857af8b5e07403f6b41ad4cf4ad1c0e644eaeefc9e",
+      "bytes": 452410,
+      "dimensions": [
+        1520,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02530.jpg",
+      "original_name": "DSC02530.jpg",
+      "sha256": "1b91a3237842857adeb6c4c3b96ac941d4957103bbdb9449ac9146582d046081",
+      "bytes": 457170,
+      "dimensions": [
+        2047,
+        1365
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02531.jpg",
+      "original_name": "DSC02531.jpg",
+      "sha256": "b3008c10ba81d51265ac04469b6d806570eb0405f4455f65d9b6d7c23b140e0c",
+      "bytes": 455375,
+      "dimensions": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02546.jpg",
+      "original_name": "DSC02546.jpg",
+      "sha256": "c1c61a411ebcc8782e0639f102a7821e6d7bcf3ea8690c44371dc9df7989ae57",
+      "bytes": 500940,
+      "dimensions": [
+        1518,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02547.jpg",
+      "original_name": "DSC02547.jpg",
+      "sha256": "9e11902dd39ea6f71ad24b985bf5bf29de403df1394c1754b70c01cdebb25284",
+      "bytes": 487969,
+      "dimensions": [
+        1559,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02548.jpg",
+      "original_name": "DSC02548.jpg",
+      "sha256": "622fb4ebff0ca473f3f3756475732e6ab3f069e31a29b21bc6e9f3009757811b",
+      "bytes": 450578,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02566.jpg",
+      "original_name": "DSC02566.jpg",
+      "sha256": "41ae701259c84888461fd45ab4d0035a17932d7f62e92d66aa7de408ff71485c",
+      "bytes": 648764,
+      "dimensions": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02569.jpg",
+      "original_name": "DSC02569.jpg",
+      "sha256": "14b6f86d15bef90606a7b056dcbc8c7345865279f144b3c8b6e75e1e6f17d535",
+      "bytes": 504919,
+      "dimensions": [
+        1612,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02571.jpg",
+      "original_name": "DSC02571.jpg",
+      "sha256": "1ad63420a8da876162837c20688c0eb8511c80fef4a7042215f7c3c6a357784b",
+      "bytes": 302045,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02520.jpg",
+      "original_name": "DSC02520.jpg",
+      "sha256": "ce7bc7dee5036841006b5f1d1988f03624b368b80cb640ca19406da91f25527b",
+      "bytes": 580217,
+      "dimensions": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02522.jpg",
+      "original_name": "DSC02522.jpg",
+      "sha256": "0c161c7d62defd27f6f66ce99c3cbeba41bdc29cebcf90ee75aeddd6ddc901cb",
+      "bytes": 692871,
+      "dimensions": [
+        2048,
+        1494
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02523.jpg",
+      "original_name": "DSC02523.jpg",
+      "sha256": "2a40c8377c70a9782e87055c64e6abdf264d5803b7a304811619c10d13b98074",
+      "bytes": 664108,
+      "dimensions": [
+        2047,
+        1518
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02622.jpg",
+      "original_name": "DSC02622.jpg",
+      "sha256": "e929c882343a72fc299a7dd04d83106b3a7d9d42d7831fa068cb7081c873f163",
+      "bytes": 249908,
+      "dimensions": [
+        2048,
+        1438
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02623.jpg",
+      "original_name": "DSC02623.jpg",
+      "sha256": "aa6c8fde24452855bd9c636a9dc0cf42a5aa19281ad8ab3c8989d3d20fbd8074",
+      "bytes": 311407,
+      "dimensions": [
+        2048,
+        1536
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02624.jpg",
+      "original_name": "DSC02624 (1).jpg",
+      "sha256": "e41f53ef0232c3b61789979af74d176130b1d6e4a238ad9faaaf6b0d1a633676",
+      "bytes": 309491,
+      "dimensions": [
+        2048,
+        1560
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03144.jpg",
+      "original_name": "DSC03144.jpg",
+      "sha256": "b7ba0752d66dbeb0d74094b326fa49a391efd054e4d9592539e23bfe1121fc0c",
+      "bytes": 307992,
+      "dimensions": [
+        1438,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03146.jpg",
+      "original_name": "DSC03146.jpg",
+      "sha256": "7714ea54d112a9343007e8fcb8b81bb29b439d7980ccb4bcc0abc398b19fcfdb",
+      "bytes": 305619,
+      "dimensions": [
+        1548,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03153.jpg",
+      "original_name": "DSC03153.jpg",
+      "sha256": "b66c5541c421dfced3c57b9d538eb4fff3653c08c004d86f784b8b46a53d6775",
+      "bytes": 394319,
+      "dimensions": [
+        1783,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02721.jpg",
+      "original_name": "DSC02721.jpg",
+      "sha256": "6158c5c6a33b9152b9bbd656a07f136755f49d8aab6f8caa7af40d42a8809464",
+      "bytes": 607475,
+      "dimensions": [
+        1568,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02722.jpg",
+      "original_name": "DSC02722.jpg",
+      "sha256": "36c774190eb746f459ec3ddbf16704065e4068b32bfb6f3f9f4889f8cf4174b3",
+      "bytes": 601183,
+      "dimensions": [
+        1461,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02723.jpg",
+      "original_name": "DSC02723.jpg",
+      "sha256": "96cb925a47507ee4b1f01405f60e6505718cfa379dc742fa0893a3596a8d1127",
+      "bytes": 609852,
+      "dimensions": [
+        1511,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02727.jpg",
+      "original_name": "DSC02727.jpg",
+      "sha256": "e6faf750e6d03a0c8174c038e565c6cfc37c2ac6c6e51f7766c88be4f15f0c12",
+      "bytes": 529640,
+      "dimensions": [
+        1410,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02728.jpg",
+      "original_name": "DSC02728.jpg",
+      "sha256": "25d9bbf986de3947e038fff4d2c96985f4abbd2b4af6d69efc63f0fcd24cba50",
+      "bytes": 500738,
+      "dimensions": [
+        1469,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02729.jpg",
+      "original_name": "DSC02729.jpg",
+      "sha256": "7c42ffa3d6f10a788a4c90c77df6363ac244a923919485f0e2c7b8cd50c286ad",
+      "bytes": 430698,
+      "dimensions": [
+        1418,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02730.jpg",
+      "original_name": "DSC02730.jpg",
+      "sha256": "47aa6e7f6232b2144f93426b383d73e94aac8415769c5a50533003b342a309dc",
+      "bytes": 452377,
+      "dimensions": [
+        1469,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02732.jpg",
+      "original_name": "DSC02732.jpg",
+      "sha256": "7ac463ae4cd9d884b1ff98c5a76ce6b8d0a36aa4c10b70f3aaaa422fe4b67e73",
+      "bytes": 444664,
+      "dimensions": [
+        1470,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02711.jpg",
+      "original_name": "DSC02711.jpg",
+      "sha256": "d692ab3f0beae00d60e27b1747bfdd1e1ecc47d2b6580e719a9a256851b924c9",
+      "bytes": 335532,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02712.jpg",
+      "original_name": "DSC02712.jpg",
+      "sha256": "4add5d603a16302e92d1cc2cd354984362a6efe36ad7c1fef24e46b772a0836a",
+      "bytes": 428566,
+      "dimensions": [
+        1379,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02713.jpg",
+      "original_name": "DSC02713.jpg",
+      "sha256": "a19dc76f356d78c242117400e6f464100bbbc756c42ae24925b24b1369af73d6",
+      "bytes": 454308,
+      "dimensions": [
+        1267,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02715.jpg",
+      "original_name": "DSC02715.jpg",
+      "sha256": "2456c22ed191ac255f33f782c413334472d2d0b1ddc46f75f7d3b41fa21872fe",
+      "bytes": 424362,
+      "dimensions": [
+        1464,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02716.jpg",
+      "original_name": "DSC02716.jpg",
+      "sha256": "17cc738424db12c0a003c10f1bedf866476332dce5cf3e93dd240e8ee2fcc050",
+      "bytes": 383454,
+      "dimensions": [
+        1372,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02719.jpg",
+      "original_name": "DSC02719.jpg",
+      "sha256": "c4e374b363be82a128fc4bc6aa5a1f7d3ca5da57fe814f1642053451d94a3580",
+      "bytes": 467228,
+      "dimensions": [
+        1339,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02720.jpg",
+      "original_name": "DSC02720.jpg",
+      "sha256": "2f4280389d0158e2a76dcd5ffe1073865c715f07e71862760613249337d84abb",
+      "bytes": 436915,
+      "dimensions": [
+        1247,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02091.jpg",
+      "original_name": "DSC02091-1.jpg",
+      "sha256": "f95c872881bb1b5c438cd5e506541301cb4fd4d6f2beaad7926531b681b12aff",
+      "bytes": 472533,
+      "dimensions": [
+        2048,
+        1547
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02093.jpg",
+      "original_name": "DSC02093-1.jpg",
+      "sha256": "7236c9f2efe4029883375af79f4923a5c570c427b40605dc22e82c1a1fd8f5d2",
+      "bytes": 452603,
+      "dimensions": [
+        2048,
+        1518
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02094.jpg",
+      "original_name": "DSC02094-1-1.jpg",
+      "sha256": "ff1d42a2da2d5b46705ed4c76d594724987e310ea48dc24751b95c481dec7ad8",
+      "bytes": 468017,
+      "dimensions": [
+        2047,
+        1461
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02096.jpg",
+      "original_name": "DSC02096-1.jpg",
+      "sha256": "b7446a05a6ef153184f6b3f66bacb04fb02a4b088af21c0c502924733951d3c0",
+      "bytes": 514783,
+      "dimensions": [
+        2048,
+        1483
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02097.jpg",
+      "original_name": "DSC02097-1.jpg",
+      "sha256": "246a8c56843db9b890345c9d398713ce333b50d8adcacaecf4520f10e2eb2009",
+      "bytes": 499189,
+      "dimensions": [
+        2048,
+        1545
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02689.jpg",
+      "original_name": "DSC02689.jpg",
+      "sha256": "4be5df11118f9bcc082886d7580d7d0d1108d421501a33eec4d85e4fd1348306",
+      "bytes": 342196,
+      "dimensions": [
+        1352,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02690.jpg",
+      "original_name": "DSC02690.jpg",
+      "sha256": "f88fa7c0fb59a2241c67c49c63e643aa9ce1b65094d5ba61f80ee3109a680702",
+      "bytes": 345442,
+      "dimensions": [
+        1406,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02691.jpg",
+      "original_name": "DSC02691.jpg",
+      "sha256": "45076f86b084864578e1cd9fcff9f0004e30a4391c6a6749cda8d14477e09628",
+      "bytes": 409098,
+      "dimensions": [
+        1701,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02368.jpg",
+      "original_name": "DSC02368-2.jpg",
+      "sha256": "af6a445a536a3632ab9b11b89f734264350fc790d27c2142160d765ec0c1a315",
+      "bytes": 740666,
+      "dimensions": [
+        1449,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02373.jpg",
+      "original_name": "DSC02373.jpg",
+      "sha256": "055126e3e5e22eea6682506531e1a0f056bd05e827fe202eb4841e985be33fa2",
+      "bytes": 991147,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02374.jpg",
+      "original_name": "DSC02374.jpg",
+      "sha256": "625aebcae84b7c76e8c9c8b26998a54a899ca3081bf161bd081de01f3f037cb4",
+      "bytes": 955037,
+      "dimensions": [
+        2048,
+        1494
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC04979.jpg",
+      "original_name": "DSC04979.jpg",
+      "sha256": "290d5a778bdfb82cff2b27029b4621b61c985f4fe030a8ebd48b8a5f51c6c6e3",
+      "bytes": 454614,
+      "dimensions": [
+        1624,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC04985.jpg",
+      "original_name": "DSC04985.jpg",
+      "sha256": "6eecf4b7724fdbc6785c972fc9ca42285bf4a911c2950b437a6967a67e0301ab",
+      "bytes": 452525,
+      "dimensions": [
+        1427,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC04987.jpg",
+      "original_name": "DSC04987.jpg",
+      "sha256": "23256473105b326612c0baf2de4844b80d4d1abc0c682db3aa8039d9b2babc35",
+      "bytes": 501723,
+      "dimensions": [
+        1548,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05124.jpg",
+      "original_name": "DSC05124(2).jpg",
+      "sha256": "5ea044cf6d5954ef53adb869499f54e8c02edaf10ac08317b529029ba2f159a9",
+      "bytes": 350140,
+      "dimensions": [
+        1399,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05128.jpg",
+      "original_name": "DSC05128.jpg",
+      "sha256": "a101e19374ca5526a210874b66bb6e4e9dc549a46e2c37dc6a68ddc8cffc28b3",
+      "bytes": 352120,
+      "dimensions": [
+        1356,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05135.jpg",
+      "original_name": "DSC05135.jpg",
+      "sha256": "9eae0cc85f5c11a965b46149e203044a969d8447056146e14189fc624fea1262",
+      "bytes": 372124,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05136.jpg",
+      "original_name": "DSC05136.jpg",
+      "sha256": "379b74c4b64103e8603c131e36ea50eb9c29e7edd0dea52b5391058404126cf0",
+      "bytes": 363374,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05120.jpg",
+      "original_name": "DSC05120.jpg",
+      "sha256": "ea9dadf4e2e0f2e6632236900f94390e4a2dfd56bdf55fc37513cad19ad3b3e7",
+      "bytes": 278847,
+      "dimensions": [
+        1218,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05137.jpg",
+      "original_name": "DSC05137.jpg",
+      "sha256": "b2cd04b3d8d2470f796d8e1045a17afa8bae640ee2d6590ac38d9a76460f04d9",
+      "bytes": 327520,
+      "dimensions": [
+        1424,
+        2047
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05138.jpg",
+      "original_name": "DSC05138.jpg",
+      "sha256": "3fcd81c5f2726351101061e4d7a0a788105ea1c22c79f2c110e773c44395568a",
+      "bytes": 321548,
+      "dimensions": [
+        1481,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05139.jpg",
+      "original_name": "DSC05139.jpg",
+      "sha256": "b7268d20f027e8a92ba557b9d778ee6ceeec54083f1755de1f2f0c9df8cd1146",
+      "bytes": 301848,
+      "dimensions": [
+        1404,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05151.jpg",
+      "original_name": "DSC05151.jpg",
+      "sha256": "306bced6fc435c7ecbed63178aceeb58147d205ab8b666f34e2227e97babcc2c",
+      "bytes": 271956,
+      "dimensions": [
+        2047,
+        1443
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05152.jpg",
+      "original_name": "DSC05152.jpg",
+      "sha256": "90cdf8856efb554cd1d77a1404ec6c9f2b01addb159b6786715e8808ac7d853a",
+      "bytes": 245153,
+      "dimensions": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02222.jpg",
+      "original_name": "DSC02222-1-1.jpg",
+      "sha256": "b5d18d90dc8f5e8462f210f89ee25bd78ac77c50e60c44e2090df9599be227ad",
+      "bytes": 532902,
+      "dimensions": [
+        2048,
+        1424
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC02228.jpg",
+      "original_name": "DSC02228-1.jpg",
+      "sha256": "45c4319d1ee1fe5eea06c3ceea347f3df51931b13a9618c5f1c596c6831c0317",
+      "bytes": 574535,
+      "dimensions": [
+        2048,
+        1883
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03082.jpg",
+      "original_name": "DSC03082.jpg",
+      "sha256": "321189a70d392ad1fb38dd39f964ae016bfa222c885f413a0b2bb161c3ed6861",
+      "bytes": 436210,
+      "dimensions": [
+        2048,
+        1727
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03084.jpg",
+      "original_name": "DSC03084.jpg",
+      "sha256": "f447181e11452bc7e6b172c38e3e6d0b26b02c7b27eff8d71daeb7afd85f5f4a",
+      "bytes": 446804,
+      "dimensions": [
+        1569,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03085.jpg",
+      "original_name": "DSC03085.jpg",
+      "sha256": "d3fd2e318053b6e8e388701b71ec11d51c3f858b08204dfbf4428aca228e42b1",
+      "bytes": 468296,
+      "dimensions": [
+        2047,
+        1604
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03086.jpg",
+      "original_name": "DSC03086.jpg",
+      "sha256": "2492ff9966d72dd7853dbef18a92304434aa67afd86c149507c2f0a0f67d293e",
+      "bytes": 494560,
+      "dimensions": [
+        2048,
+        1639
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC03164.jpg",
+      "original_name": "DSC03164.jpg",
+      "sha256": "a42a583daf622b9c4e0d2af869bda0e89757b3c112e27a7084854f08c8f3fe67",
+      "bytes": 287509,
+      "dimensions": [
+        1365,
+        2048
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05030.jpg",
+      "original_name": "DSC05030.jpg",
+      "sha256": "0abd94b255f2d67a8c55b693a0d0d5c3cb9fe9c75af4be37e9462fd77c1c1dec",
+      "bytes": 450429,
+      "dimensions": [
+        2048,
+        1496
+      ]
+    },
+    {
+      "path": "assets/retratos/DSC05033.jpg",
+      "original_name": "DSC05033.jpg",
+      "sha256": "335f9de1be044ca6bac39e9e85c5f887656312a74b56e9d31f59aa44ad9e2f89",
+      "bytes": 476433,
+      "dimensions": [
+        2048,
+        1556
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04522.jpg",
+      "original_name": "DSC04522.jpg",
+      "sha256": "ce2b5125424c3d9de285f69b6c0b75e14a4ca09905d063eb5fd25fee33c6ba1f",
+      "bytes": 500691,
+      "dimensions": [
+        1954,
+        2048
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04523.jpg",
+      "original_name": "DSC04523.jpg",
+      "sha256": "4246b65ac045829ac350107575ee1dee7ace6d1bbb217df8feda97a163f39a10",
+      "bytes": 450963,
+      "dimensions": [
+        1787,
+        2048
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04529.jpg",
+      "original_name": "DSC04529.jpg",
+      "sha256": "0787a9d13af649ae787a208016db3426e282a5a1accda53857d9b7e1e022301b",
+      "bytes": 461130,
+      "dimensions": [
+        1811,
+        2048
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04567.jpg",
+      "original_name": "DSC04567.jpg",
+      "sha256": "11a04fdd495160db7151a51fc2f8dca70c714ac8334cb4d811fb0f78c13378af",
+      "bytes": 615515,
+      "dimensions": [
+        1781,
+        2048
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04571.jpg",
+      "original_name": "DSC04571.jpg",
+      "sha256": "5d3ef5e90378c3cf2f1e3a0c72a3af5472de87af02a6e4c3e67db9d2f5e18cc3",
+      "bytes": 619257,
+      "dimensions": [
+        1629,
+        2047
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04573.jpg",
+      "original_name": "DSC04573.jpg",
+      "sha256": "585d4c3e2305d3aa1f1dc5b2a2cdd3d6d5607db57aff615bb6c7fb8fc0382f53",
+      "bytes": 548746,
+      "dimensions": [
+        2048,
+        1545
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04866.jpg",
+      "original_name": "DSC04866.jpg",
+      "sha256": "6c06d3d68d2d33129cc2ae1e76b00138911c43c2179938a7cfc344402392aa2d",
+      "bytes": 579344,
+      "dimensions": [
+        2048,
+        1339
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04874.jpg",
+      "original_name": "DSC04874.jpg",
+      "sha256": "8db733778e6263950b1fdd53b0615144d8f46c6d691b1e6c4f4f5bf9a776c5bf",
+      "bytes": 622114,
+      "dimensions": [
+        2047,
+        1358
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC04876.jpg",
+      "original_name": "DSC04876.jpg",
+      "sha256": "f2fa06072c52012a21f8ec69111db34cb65362d330358dd912496db1b0261dd0",
+      "bytes": 581713,
+      "dimensions": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC02514.jpg",
+      "original_name": "DSC02514.jpg",
+      "sha256": "54bca90fb5d28661e15ee41ea196b9e3901b3eb857b832814b949b1e7580f7e5",
+      "bytes": 555719,
+      "dimensions": [
+        2047,
+        1389
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC02515.jpg",
+      "original_name": "DSC02515.jpg",
+      "sha256": "bb6f55c412d19e3343d67929e16438fc1cca2ce5802bf4d8077f0e805ce8cabc",
+      "bytes": 576741,
+      "dimensions": [
+        2048,
+        1457
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC02516.jpg",
+      "original_name": "DSC02516.jpg",
+      "sha256": "3b3b03d8584ca15413b1342a55997cd648d095ea1093817f1b84ec45ba66372c",
+      "bytes": 454952,
+      "dimensions": [
+        2048,
+        1365
+      ]
+    },
+    {
+      "path": "assets/eventos/Coctel-Juanfe-Fondo-Negro.jpg",
+      "original_name": "Coctel Juanfe Fondo Negro.jpg",
+      "sha256": "8a007311c4d9721baef3d6194c6557dda687562b729506e1c42b42c32e85794f",
+      "bytes": 264984,
+      "dimensions": [
+        1390,
+        1132
+      ]
+    },
+    {
+      "path": "assets/eventos/DSC01808.jpg",
+      "original_name": "DSC01808.jpg",
+      "sha256": "d39cf9a74b5d7e8ef2910df097c0912e85f899145df15de194142554fcf07ba6",
+      "bytes": 249850,
+      "dimensions": [
+        2048,
+        1323
+      ]
+    },
+    {
+      "path": "assets/eventos/Margarita.jpg",
+      "original_name": "Margarita.jpg",
+      "sha256": "d253e85f52e892a7621fbdc9cb52d1ede98f7cb58a87981dffdad3edb272336f",
+      "bytes": 172889,
+      "dimensions": [
+        1402,
+        1122
+      ]
+    }
+  ]
+}

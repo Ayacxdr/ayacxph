@@ -1,0 +1,114 @@
+/* Independent sculptural symbols; every surface is geometry, never a picture. */
+.hero-art.orbital-art {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: clamp(480px, 47vw, 650px);
+  margin: 0;
+  scale: 1;
+  transform: none;
+  isolation: isolate;
+  overflow: visible;
+}
+.orbital-scene {
+  position: absolute;
+  inset: -24px -34px 20px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.orbital-canvas,
+.orbital-fallback {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.orbital-canvas { opacity: 0; transition: opacity .35s ease; }
+.orbital-art.webgl-ready .orbital-canvas { opacity: 1; }
+.orbital-art.webgl-ready .orbital-fallback { visibility: hidden; }
+.orbital-glow {
+  position: absolute;
+  inset: 9% -8% 8%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 56% 43%, rgb(166 186 217 / .075), transparent 57%);
+}
+.orbital-trails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: #c8d5e8;
+  pointer-events: none;
+}
+.orbital-trails .orbit-track { stroke: currentColor; stroke-width: .7; opacity: .1; }
+.orbital-trails .orbit-dust { fill: currentColor; opacity: .48; }
+.orbital-caption {
+  position: absolute;
+  bottom: 9px;
+  left: 40px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #cfd7e3;
+  pointer-events: none;
+}
+.orbital-caption::before {
+  content: '';
+  width: 35px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, #b9c9df8c, transparent);
+}
+.orbital-caption span {
+  display: block;
+  color: #8c98a9;
+  font-size: .75rem;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+.orbital-caption strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+.orbital-fallback .fallback-planet,
+.orbital-fallback .fallback-star,
+.orbital-fallback .fallback-emblem { transform-box: fill-box; transform-origin: center; }
+.orbital-art[data-animated="true"] .fallback-planet { animation: orbital-planet-drift 8s ease-in-out infinite; }
+.orbital-art[data-animated="true"] .fallback-star { animation: orbital-star-drift 9s ease-in-out infinite; }
+.orbital-art[data-animated="true"] .fallback-emblem { animation: orbital-emblem-drift 10s ease-in-out infinite; }
+.orbital-art[data-animated="true"] .orbital-trails .orbit-dust { animation: orbital-dust 7s ease-in-out infinite alternate; }
+.orbital-art[data-animated="false"] :is(.fallback-planet,.fallback-star,.fallback-emblem,.orbit-dust) { animation-play-state: paused; }
+@keyframes orbital-planet-drift { 0%,100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -14px; rotate: 4deg; } }
+@keyframes orbital-star-drift { 0%,100% { translate: 0 -7px; rotate: 0deg; } 50% { translate: -6px 8px; rotate: 14deg; } }
+@keyframes orbital-emblem-drift { 0%,100% { translate: 0 6px; rotate: -5deg; } 50% { translate: 8px -7px; rotate: 3deg; } }
+@keyframes orbital-dust { from { opacity: .2; } to { opacity: .65; } }
+@media (max-width:1050px) {
+  .hero-art.orbital-art { height: 530px; }
+  .orbital-scene { inset: -15px -24px 15px; }
+  .orbital-caption { left: 15px; }
+}
+@media (min-width:641px) and (max-width:900px) {
+  .hero-art.orbital-art { height: 460px; }
+  .orbital-caption { left: 4px; gap: 10px; bottom: 2px; }
+  .orbital-caption::before { width: 22px; }
+  .orbital-caption span { letter-spacing: .08em; }
+  .orbital-caption strong { font-size: 1rem; }
+}
+@media (max-width:640px) {
+  .hero-art.orbital-art { height: clamp(360px, 105vw, 480px); max-width: 480px; margin: 5px auto 8px; }
+  .orbital-scene { inset: -8px -10px 17px; }
+  .orbital-caption { left: 16px; right: 0; bottom: 0; }
+  .orbital-caption strong { font-size: 1.05rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .orbital-art *, .orbital-art *::before { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,6 @@
+# Conservar los saltos de línea de la exportación también al clonar en Windows.
+/dist/** -text
+/.gitignore text eol=lf
+/.openai/hosting.json text eol=lf
+/README.md text eol=lf
+/CREDITS.md text eol=lf

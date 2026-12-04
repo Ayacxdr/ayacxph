@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="./navigation-reset.js"></script>
+  <meta name="theme-color" content="#08090b">
+  <meta name="description" content="Ayacx Ph. Fotografía con intención desde 2020. Explora el portafolio y descubre sesiones de retrato desde $80 y coberturas de eventos a medida.">
+  <meta property="og:title" content="Ayacx Ph — Otra forma de mirar">
+  <meta property="og:description" content="Fotografía, luz y perspectiva. Explora el universo visual de Ayacx Ph.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:image" content="./assets/retratos/DSC05135.jpg">
+  <title>Ayacx Ph — Otra forma de mirar</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./effects.css">
+  <link rel="stylesheet" href="./photo-glass.css">
+  <link rel="stylesheet" href="./services.css">
+  <link rel="stylesheet" href="./orbital-hero.css">
+  <link rel="stylesheet" href="./films.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./motion.js" defer></script>
+  <script src="./effects.js" defer></script>
+  <script src="./orbital-hero.js" defer></script>
+</head>
+<body data-motion="on">
+  <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ayacx Ph, inicio">
+        <svg class="brand-symbol" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 31 19 5l15 26M11 21h16M9 33l22-26M27 7h7v7" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+        <span>AYACX<span class="brand-ph">PH</span></span>
+      </a>
+      <div class="nav-links glass" id="nav-links">
+        <a class="nav-active" href="#inicio">Inicio</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#vision">Mi visión</a>
+      </div>
+      <a class="nav-contact" href="#contacto">Conectemos <span class="tiny-star" aria-hidden="true">✦</span></a>
+      <button class="menu-toggle icon-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow hero-eyebrow"><span class="line-mark" aria-hidden="true"></span> FOTOGRAFÍA & EXPRESIÓN VISUAL</div>
+        <h1 id="hero-title">OTRA<br><span class="outline-word">FORMA</span><br>DE MIRAR<span class="title-dot">.</span></h1>
+        <p class="hero-description">Luz. Sombra. Instinto.<br>Lo extraordinario empieza con una mirada diferente.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#portafolio">Explorar portafolio <span class="plus-icon" aria-hidden="true">+</span></a>
+          <span class="hero-signature">Una mirada propia.<br><strong>AYACX PH</strong></span>
+        </div>
+      </div>
+      <div class="hero-art orbital-art" id="orbital-art" role="img" aria-label="Símbolos 3D flotantes: un planeta con anillos, una estrella y el emblema orbital de Ayacx Ph">
+        <div class="orbital-glow" aria-hidden="true"></div>
+        <svg class="orbital-trails" viewBox="0 0 600 650" fill="none" aria-hidden="true">
+          <ellipse class="orbit-track" cx="315" cy="300" rx="247" ry="183" transform="rotate(-34 315 300)"/>
+          <path class="orbit-track" d="M73 183c96-76 350-55 425 76s-5 269-95 310"/>
+          <g class="orbit-dust"><circle cx="77" cy="186" r="2"/><circle cx="493" cy="254" r="1.8"/><circle cx="404" cy="565" r="1.5"/><circle cx="240" cy="67" r="1"/><circle cx="553" cy="409" r="1"/><circle cx="83" cy="397" r="1.5"/><circle cx="381" cy="470" r="1"/></g>
+        </svg>
+        <div class="orbital-scene" aria-hidden="true">
+          <svg class="orbital-fallback" viewBox="0 0 600 660" fill="none">
+            <defs>
+              <radialGradient id="orbital-sphere" cx=".3" cy=".22" r=".78"><stop stop-color="#e7edf5"/><stop offset=".19" stop-color="#8f99a9"/><stop offset=".36" stop-color="#252d3b"/><stop offset=".7" stop-color="#0f121a"/><stop offset=".87" stop-color="#48576b"/><stop offset="1" stop-color="#a3b1c3"/></radialGradient>
+              <linearGradient id="orbital-chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11151d"/><stop offset=".23" stop-color="#eef4ff"/><stop offset=".42" stop-color="#6e7b8d"/><stop offset=".56" stop-color="#161c25"/><stop offset=".75" stop-color="#c7d3e4"/><stop offset="1" stop-color="#2d3646"/></linearGradient>
+              <linearGradient id="orbital-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#74859d"/><stop offset=".7" stop-color="#1a2332"/><stop offset="1" stop-color="#cbd7e9"/></linearGradient>
+              <filter id="orbital-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="5" dy="14" stdDeviation="15" flood-color="#000" flood-opacity=".5"/></filter>
+            </defs>
+            <g class="fallback-planet" filter="url(#orbital-shadow)">
+              <ellipse cx="324" cy="293" rx="173" ry="57" transform="rotate(-28 324 293)" stroke="url(#orbital-chrome)" stroke-width="12"/>
+              <circle cx="324" cy="293" r="105" fill="url(#orbital-sphere)" stroke="#9eaec84a" stroke-width="1"/>
+              <path d="M170 370c24 26 108 3 193-41s139-103 118-119" stroke="url(#orbital-edge)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M182 355c25 14 101-9 177-49s123-82 113-96" stroke="#d5e1f4" stroke-opacity=".45" stroke-width="1.5"/>
+            </g>
+            <g class="fallback-star" filter="url(#orbital-shadow)">
+              <path d="m450 90 16 45 45 17-45 17-16 45-17-45-45-17 45-17Z" fill="#1e2634" transform="translate(5 8)"/>
+              <path d="m450 90 16 45 45 17-45 17-16 45-17-45-45-17 45-17Z" fill="url(#orbital-chrome)" stroke="url(#orbital-edge)" stroke-width="3"/>
+              <path d="m450 99 7 44 44 9-44 8-7 44-8-44-44-8 44-9Z" fill="url(#orbital-edge)" opacity=".5"/>
+            </g>
+            <g class="fallback-emblem" transform="translate(177 480) rotate(-13)" filter="url(#orbital-shadow)">
+              <circle r="78" stroke="url(#orbital-chrome)" stroke-width="10"/>
+              <path d="m-44 44 44-92 44 92M-24 4h48" stroke="url(#orbital-edge)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m-35 49 80-95" stroke="url(#orbital-chrome)" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <circle cx="134" cy="168" r="13" fill="url(#orbital-sphere)"/>
+            <path d="m485 482 5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="url(#orbital-chrome)"/>
+          </svg>
+          <canvas id="orbital-canvas" class="orbital-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="orbital-caption" aria-hidden="true"><div><span>LUZ · ÓRBITA · MOVIMIENTO</span><strong>Una mirada. Todo un universo.</strong></div></div>
+      </div>
+      <div class="hero-bottom"><span>PORTAFOLIO PERSONAL</span><a href="#portafolio" class="scroll-cue">Desliza para descubrir <span aria-hidden="true" class="scroll-line"></span></a><span>EN BLANCO Y NEGRO</span></div>
+    </section>
+
+    <div class="visual-ribbon" aria-hidden="true"><div class="ribbon-track"><span>LUZ</span><i>✦</i><span>SOMBRA</span><i>✦</i><span>PERSPECTIVA</span><i>✦</i><span>EMOCIÓN</span><i>✦</i><span>LUZ</span><i>✦</i><span>SOMBRA</span><i>✦</i><span>PERSPECTIVA</span><i>✦</i><span>EMOCIÓN</span><i>✦</i></div></div>
+
+    <section class="portfolio section-shell" id="portafolio" aria-labelledby="portfolio-title">
+      <div class="section-heading" id="retratos">
+        <div class="reveal"><p class="eyebrow">ARCHIVO VISUAL</p><h2 id="portfolio-title">Instantes que<br><span class="muted-heading">se quedan.</span></h2></div>
+        <p class="section-intro reveal">Un diálogo entre lo que vemos<br>y lo que sentimos.<br><span class="sample-label" id="selection-label">Retratos por Ayacx Ph</span></p>
+      </div>
+      <div class="gallery-tools reveal">
+        <div class="filter-list" role="group" aria-label="Explorar colecciones">
+          <button class="filter is-active" type="button" data-filter="retrato" aria-pressed="true">Retratos</button>
+          <button class="filter" type="button" data-filter="evento" aria-pressed="false">Eventos</button>
+          <button class="filter" type="button" data-filter="filmes" aria-pressed="false">En movimiento</button>
+        </div>
+        <span id="photo-count" class="photo-count">71 retratos</span>
+      </div>
+      <p id="gallery-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="gallery" class="gallery"></div>
+      <noscript><p class="noscript-message">Activa JavaScript para usar los filtros y el visor. También puedes abrir estos retratos en su tamaño original:</p><div class="noscript-gallery"><a href="./assets/retratos/DSC05135.jpg" target="_blank" rel="noopener noreferrer"><img src="./assets/retratos/DSC05135.jpg" alt="Retrato de la colección Ayacx Ph, DSC05135" loading="lazy" decoding="async"></a><a href="./assets/retratos/DSC02546.jpg" target="_blank" rel="noopener noreferrer"><img src="./assets/retratos/DSC02546.jpg" alt="Retrato de la colección Ayacx Ph, DSC02546" loading="lazy" decoding="async"></a><a href="./assets/retratos/DSC03144.jpg" target="_blank" rel="noopener noreferrer"><img src="./assets/retratos/DSC03144.jpg" alt="Retrato de la colección Ayacx Ph, DSC03144" loading="lazy" decoding="async"></a></div></noscript>
+      <div class="gallery-footnote"><span>Fotografías organizadas por series y encuentros.</span><a href="./credits.html">Ver créditos</a></div>
+    </section>
+
+    <section class="services section-shell" id="servicios" aria-labelledby="services-title">
+      <div class="section-heading services-heading">
+        <div class="reveal"><p class="eyebrow">SERVICIOS</p><h2 id="services-title">Tu historia.<br><span class="muted-heading">Otra mirada.</span></h2></div>
+        <div class="services-intro reveal"><p>Retratos que expresan quién eres.<br>Momentos que merecen permanecer.</p></div>
+      </div>
+
+      <div class="service-group" aria-labelledby="portrait-services-title">
+        <div class="service-group-heading reveal"><div><h3 id="portrait-services-title">Retratos con identidad.</h3><p>Luz, dirección y detalles que hablan de ti.</p></div><span class="service-type">SESIONES PERSONALES</span></div>
+        <div class="service-plans">
+          <article class="service-card reveal" aria-labelledby="plan-esencia">
+            <div class="service-card-top"><h4 id="plan-esencia">Esencia</h4><span class="service-spark" aria-hidden="true">✦</span></div>
+            <p class="service-description">Una primera mirada, natural y personal.</p>
+            <p class="service-price"><span class="service-currency">$</span><strong>80</strong><span class="service-unit">USD</span></p>
+            <p class="service-delivery"><strong>7</strong> fotografías editadas</p>
+            <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20me%20interesa%20la%20sesi%C3%B3n%20Esencia%3A%207%20fotos%20por%20%2480.%20Quisiera%20consultar%20disponibilidad." target="_blank" rel="noopener noreferrer" aria-label="Consultar sesión Esencia por WhatsApp">Consultar sesión <span aria-hidden="true">+</span></a>
+          </article>
+          <article class="service-card reveal" aria-labelledby="plan-presencia">
+            <div class="service-card-top"><h4 id="plan-presencia">Presencia</h4><span class="service-spark" aria-hidden="true">✦</span></div>
+            <p class="service-description">Más gestos, más matices, más de ti.</p>
+            <p class="service-price"><span class="service-currency">$</span><strong>150</strong><span class="service-unit">USD</span></p>
+            <p class="service-delivery"><strong>13</strong> fotografías editadas</p>
+            <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20me%20interesa%20la%20sesi%C3%B3n%20Presencia%3A%2013%20fotos%20por%20%24150.%20Quisiera%20consultar%20disponibilidad." target="_blank" rel="noopener noreferrer" aria-label="Consultar sesión Presencia por WhatsApp">Consultar sesión <span aria-hidden="true">+</span></a>
+          </article>
+          <article class="service-card reveal" aria-labelledby="plan-editorial">
+            <div class="service-card-top"><h4 id="plan-editorial">Editorial</h4><span class="service-spark" aria-hidden="true">✦</span></div>
+            <p class="service-description">Una serie amplia para contar tu historia.</p>
+            <p class="service-price"><span class="service-currency">$</span><strong>250</strong><span class="service-unit">USD</span></p>
+            <p class="service-delivery"><strong>20</strong> fotografías editadas</p>
+            <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20me%20interesa%20la%20sesi%C3%B3n%20Editorial%3A%2020%20fotos%20por%20%24250.%20Quisiera%20consultar%20disponibilidad." target="_blank" rel="noopener noreferrer" aria-label="Consultar sesión Editorial por WhatsApp">Consultar sesión <span aria-hidden="true">+</span></a>
+          </article>
+        </div>
+        <p class="service-inclusions reveal">Dirección durante la sesión, selección cuidada y entrega digital. Definimos juntos la locación y el estilo.</p>
+      </div>
+
+      <div class="service-group service-group-events" aria-labelledby="event-services-title">
+        <div class="service-group-heading reveal"><div><h3 id="event-services-title">Eventos que permanecen.</h3><p>Celebraciones y encuentros, contados de cerca.</p></div><span class="service-type">COBERTURA FOTOGRÁFICA</span></div>
+        <div class="service-plans">
+          <article class="service-card reveal" aria-labelledby="plan-encuentro">
+            <div class="service-card-top"><h4 id="plan-encuentro">Encuentro</h4><span class="service-duration">Hasta 2 h</span></div>
+            <p class="service-description">Los gestos que hacen especial tu encuentro.</p>
+            <p class="service-from">Desde</p><p class="service-price"><span class="service-currency">$</span><strong>180</strong><span class="service-unit">USD</span></p>
+            <p class="service-delivery">Aprox. <strong>50</strong> fotografías editadas</p>
+            <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20quisiera%20cotizar%20un%20evento%20con%20el%20plan%20Encuentro%3A%20hasta%202%20horas%2C%20desde%20%24180.%20Mi%20fecha%20y%20ubicaci%C3%B3n%20son%3A" target="_blank" rel="noopener noreferrer" aria-label="Cotizar evento Encuentro por WhatsApp">Cotizar evento <span aria-hidden="true">+</span></a>
+          </article>
+          <article class="service-card reveal" aria-labelledby="plan-relato">
+            <div class="service-card-top"><h4 id="plan-relato">Relato</h4><span class="service-duration">Hasta 4 h</span></div>
+            <p class="service-description">Una mirada continua a la emoción de tu día.</p>
+            <p class="service-from">Desde</p><p class="service-price"><span class="service-currency">$</span><strong>320</strong><span class="service-unit">USD</span></p>
+            <p class="service-delivery">Aprox. <strong>100</strong> fotografías editadas</p>
+            <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20quisiera%20cotizar%20un%20evento%20con%20el%20plan%20Relato%3A%20hasta%204%20horas%2C%20desde%20%24320.%20Mi%20fecha%20y%20ubicaci%C3%B3n%20son%3A" target="_blank" rel="noopener noreferrer" aria-label="Cotizar evento Relato por WhatsApp">Cotizar evento <span aria-hidden="true">+</span></a>
+          </article>
+          <article class="service-card reveal" aria-labelledby="plan-memoria">
+            <div class="service-card-top"><h4 id="plan-memoria">Memoria</h4><span class="service-duration">Hasta 6 h</span></div>
+            <p class="service-description">Una historia completa, de principio a fin.</p>
+            <p class="service-from">Desde</p><p class="service-price"><span class="service-currency">$</span><strong>450</strong><span class="service-unit">USD</span></p>
+            <p class="service-delivery">Aprox. <strong>150</strong> fotografías editadas</p>
+            <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20quisiera%20cotizar%20un%20evento%20con%20el%20plan%20Memoria%3A%20hasta%206%20horas%2C%20desde%20%24450.%20Mi%20fecha%20y%20ubicaci%C3%B3n%20son%3A" target="_blank" rel="noopener noreferrer" aria-label="Cotizar evento Memoria por WhatsApp">Cotizar evento <span aria-hidden="true">+</span></a>
+          </article>
+        </div>
+        <p class="service-inclusions reveal">Un fotógrafo, selección de momentos, edición de luz y color y entrega digital.</p>
+        <div class="service-quote-note reveal"><p>Tarifas orientativas en USD. La duración, la ubicación y el alcance definen la cotización final. La cantidad de fotografías es aproximada.</p><p>Hora adicional desde <strong>$75</strong>. Traslados y necesidades especiales se cotizan por separado.</p></div>
+      </div>
+
+    </section>
+
+    <section class="vision section-shell" id="vision" aria-labelledby="vision-title">
+      <div class="vision-art reveal" data-tilt>
+        <img src="./assets/abstract.jpg" alt="Exploración visual de muestra: ondas metálicas con reflejos plateados" loading="lazy" width="1600" height="900">
+        <div class="vision-art-grid" aria-hidden="true"></div>
+        <span class="vision-word" aria-hidden="true">SENTIR.</span>
+        <div class="vision-caption glass"><span>EL PUNTO DE VISTA LO CAMBIA TODO</span><span aria-hidden="true">✦</span></div>
+      </div>
+      <div class="vision-copy reveal">
+        <p class="eyebrow">MI VISIÓN</p>
+        <h2 id="vision-title">La luz cambia.<br><span class="muted-heading">La mirada<br>permanece.</span></h2>
+        <p>Fotografío desde 2020. Busco el gesto que no se repite, la luz que cambia y la historia que aparece cuando miramos con atención.</p>
+        <p>Ayacx Ph es mi forma de unir técnica e intuición. Retratos con identidad y momentos que conservan lo que se sintió al vivirlos.</p>
+        <div class="vision-signature"><span class="signature-name">Ayacx Ph</span><span>FOTOGRAFÍA CON IDENTIDAD</span></div>
+      </div>
+    </section>
+
+    <section class="contact section-shell" id="contacto" aria-labelledby="contact-title">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <p class="eyebrow reveal">NUEVAS PERSPECTIVAS. NUEVAS HISTORIAS.</p>
+      <h2 class="reveal" id="contact-title">Conecta con<br><span>mi universo.</span></h2>
+      <a id="contact-link" class="button button-light reveal" href="https://wa.me/593939666272" target="_blank" rel="noopener noreferrer">Contáctame <span class="tiny-star" aria-hidden="true">✦</span></a>
+      <div class="contact-decoration" aria-hidden="true">✦</div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a href="#inicio" class="brand footer-brand">AYACX<span class="brand-ph">PH</span></a>
+    <p>© 2026 Ayacx Ph · Una mirada propia.</p>
+    <div class="footer-links"><a href="./credits.html">Créditos</a></div>
+  </footer>
+
+  <button id="motion-toggle" class="motion-toggle glass" type="button" aria-pressed="true" title="Activar o pausar los efectos de movimiento"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg><span id="motion-label">Movimiento activado</span></button>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-top"><span id="lightbox-counter" aria-live="polite" aria-atomic="true"></span><button id="lightbox-close" class="icon-button" type="button" aria-label="Cerrar fotografía"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="lightbox-stage">
+      <button id="lightbox-prev" class="viewer-nav icon-button" type="button" aria-label="Fotografía anterior">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
+          <defs><linearGradient id="viewer-prev-glass" x1="8" y1="6" x2="14" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#cfdaeb" stop-opacity=".58"/><stop offset="1" stop-color="#f3f7ff" stop-opacity=".9"/></linearGradient></defs>
+          <path d="m14 6-6 6 6 6" stroke="url(#viewer-prev-glass)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <img id="lightbox-image" alt="" draggable="false">
+      <button id="lightbox-next" class="viewer-nav icon-button" type="button" aria-label="Fotografía siguiente">
+        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" aria-hidden="true">
+          <defs><linearGradient id="viewer-next-glass" x1="10" y1="6" x2="16" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".5" stop-color="#cfdaeb" stop-opacity=".58"/><stop offset="1" stop-color="#f3f7ff" stop-opacity=".9"/></linearGradient></defs>
+          <path d="m10 6 6 6-6 6" stroke="url(#viewer-next-glass)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-bottom">
+      <div class="lightbox-info"><p id="lightbox-category" class="eyebrow"></p><h2 id="lightbox-title"></h2></div>
+      <a id="lightbox-original" class="viewer-original" target="_blank" rel="noopener noreferrer" hidden><span class="viewer-original-label">Ver original</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (se abre en otra pestaña)</span></a>
+      <a id="lightbox-credit" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>
+
+</body>
+</html>

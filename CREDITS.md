@@ -1,32 +1,113 @@
 # Créditos visuales
 
-## Retratos y eventos de Ayacx Ph
+## Fotografías de Ayacx Ph
 
-El portafolio incluye 79 retratos en 19 series y 15 fotografías de eventos en cuatro series. El manifiesto recoge el nombre original, las dimensiones y el SHA-256 de cada JPEG.
+El portafolio publica **85 fotografías aportadas por Ayacx Ph**: 71 en Retratos, organizadas en diecisiete series, y 14 en Eventos, organizadas en tres series. Se publican a petición del fotógrafo. Los archivos conservan exactamente los JPEG recibidos, sin recompresión ni reescalado.
 
-## Planeta de la portada
+La carpeta `assets/retratos/` contiene 74 JPEG originales. De ellos, 71 pertenecen a Retratos y las tres fotografías de **Piedra y rojo** se muestran en Eventos, con sus rutas y contenido originales. La carpeta `assets/eventos/` contiene once JPEG: nueve de **Voces de un encuentro** y dos de **Brindis**.
 
-La portada dibuja la atmósfera, los anillos de polvo y la luna en Canvas. El icono y la versión estática son vectoriales.
+### Incorporación actual
 
-## Galaxia de «Mi visión»
+Esta tanda añade veinte JPEG únicos, todos en Retratos: dos en **A cielo abierto**, tres que amplían **Luz de ventana**, ocho en **Tarde violeta** y siete en **Entre palmas**. **A cielo abierto** se sitúa justo después de **Entre piedra y cielo**. **Luz de ventana** conserva sus tres imágenes previas y pasa a seis. **Tarde violeta** y **Entre palmas** se sitúan, en ese orden, después de **Pasillo claro** y antes de **Entre trayectos**. Eventos conserva sus catorce fotografías sin cambios.
 
-La herramienta integrada de generación de imágenes creó `assets/galaxia.jpg` para Ayacx Ph. Se publica como JPEG monocromático de 1536 × 1024 píxeles.
+| Serie | Fotografías añadidas | Archivos, en orden de lectura |
+| --- | ---: | --- |
+| A cielo abierto | 2 | `DSC02530.jpg`, `DSC02531.jpg` |
+| Luz de ventana | 3 | `DSC02566.jpg`, `DSC02569.jpg`, `DSC02571.jpg`, después de sus tres fotografías previas |
+| Tarde violeta | 8 | `DSC02729.jpg`, `DSC02730.jpg`, `DSC02732.jpg`, `DSC02721.jpg`, `DSC02722.jpg`, `DSC02723.jpg`, `DSC02727.jpg`, `DSC02728.jpg` |
+| Entre palmas | 7 | `DSC02713.jpg`, `DSC02719.jpg`, `DSC02720.jpg`, `DSC02711.jpg`, `DSC02712.jpg`, `DSC02715.jpg`, `DSC02716.jpg` |
 
-> Galaxia espiral inclinada, con núcleo luminoso, brazos de polvo y estrellas finas sobre negro profundo. Blanco y negro puro, como una copia fotográfica en gelatina de plata. Composición horizontal 3:2, galaxia centrada, con aire negro en los cuatro bordes para fundirse con la página. Sin texto, marcos ni objetos en primer plano.
+**Tarde violeta** se distribuye en filas de 3 + 3 + 2, conservando las poses relacionadas y la pareja final. **Entre palmas** se distribuye en filas de 3 + 2 + 2. Los siguientes ajustes corresponden exclusivamente a las miniaturas de la galería:
 
-## Recursos de demostración
+| Archivos | Proporción de miniatura | `objectPosition` |
+| --- | --- | --- |
+| `DSC02530.jpg`, `DSC02531.jpg` | 3:2 | `50% 50%` |
+| `DSC02566.jpg` | 3:2 | `50% 50%` |
+| `DSC02569.jpg` | Nativa: `1612 / 2048` | `50% 50%` |
+| `DSC02571.jpg` | 4:5 | `50% 50%` |
+| `DSC02729.jpg` | 4:5 | `50% 75%` |
+| `DSC02730.jpg`, `DSC02732.jpg`, `DSC02723.jpg` | 4:5 | `50% 70%` |
+| `DSC02721.jpg` | 4:5 | `50% 50%` |
+| `DSC02722.jpg` | 4:5 | `50% 35%` |
+| `DSC02727.jpg`, `DSC02728.jpg` | Común: `1410 / 2047` | `50% 50%` |
+| `DSC02713.jpg`, `DSC02719.jpg`, `DSC02720.jpg` | Común: `1247 / 2048` | `50% 50%` |
+| `DSC02711.jpg`, `DSC02712.jpg`, `DSC02715.jpg` | 4:5 | `50% 50%` |
+| `DSC02716.jpg` | 4:5 | `50% 60%` |
 
-Las siguientes imágenes de terceros se acreditan como muestras de la versión original. No son fotografías de Ayacx Ph. El recurso abstract.jpg es un render 3D, no una fotografía.
+La proporción común de la pareja final de **Tarde violeta** conserva toda la altura de ambas tomas y reduce apenas los bordes laterales de `DSC02728.jpg`. La proporción de las tres primeras fotos de **Entre palmas** conserva la altura y los zapatos, con ajustes laterales mínimos en `DSC02713.jpg` y `DSC02719.jpg`. Esta presentación mantiene las filas alineadas sin modificar los JPEG: los veinte archivos se copian byte por byte, y tanto el visor como **Ver original** muestran cada fotografía completa.
+
+### Incorporación anterior: quince fotografías
+
+La tanda anterior añadió quince JPEG sin duplicados: trece retratos en **Umbral**, **Entre trayectos**, **Líneas de luz** y **Última luz**, y dos fotografías de bebidas en **Brindis**, dentro de Eventos. Las series **Voces de un encuentro** y **Piedra y rojo** conservaron su categoría, orden y fotografías.
+
+| Categoría | Serie | Fotografías | Archivos, en orden de lectura |
+| --- | --- | ---: | --- |
+| Retratos | Umbral | 3 | `DSC02522.jpg`, `DSC02523.jpg`, `DSC02520.jpg` |
+| Retratos | Entre trayectos | 5 | `DSC02091-1.jpg`, `DSC02093-1.jpg`, `DSC02094-1-1.jpg`, `DSC02096-1.jpg`, `DSC02097-1.jpg` |
+| Retratos | Líneas de luz | 3 | `DSC02373.jpg`, `DSC02368-2.jpg`, `DSC02374.jpg` |
+| Retratos | Última luz | 2 | `DSC02222-1-1.jpg`, `DSC02228-1.jpg` |
+| Eventos | Brindis | 2 | `coctel-juanfe-fondo-negro.jpg`, `DSC01808.jpg` |
+
+Los grupos siguen el escenario y la luz: puerta en **Umbral**, coche durante el día en **Entre trayectos**, baranda en **Líneas de luz**, coche de noche en **Última luz** y bebidas en **Brindis**. En la colección actual, **Umbral** se sitúa después de **Luz de ventana**; **Entre trayectos**, después de **Entre palmas**; **Líneas de luz**, después de **Rojo en la luz**; **Última luz**, después de **Luz urbana**, al final de Retratos. **Brindis** cierra Eventos.
+
+Las miniaturas de **Umbral**, **Entre trayectos** y **Brindis** utilizan una proporción 3:2; **Última luz**, 4:3. **Líneas de luz** conserva las proporciones nativas para preservar las manos. Todas las miniaturas de esta tanda usan un posicionamiento centrado (`50% 50%`). Estos encuadres solo afectan a la galería: el visor y **Ver original** conservan cada JPEG completo.
+
+El archivo recibido como `Coctel Juanfe Fondo Negro.jpg` se publica como `coctel-juanfe-fondo-negro.jpg`, sin cambiar sus bytes. La comprobación SHA-256 de esta tanda no detectó duplicados entre sus quince archivos ni con el catálogo anterior.
+
+### Incorporación previa: siete fotografías
+
+Una incorporación previa añadió siete fotografías, conservadas en la colección actual:
+
+| Serie | Archivos incorporados |
+| --- | --- |
+| Complicidad | `DSC02679.jpg`, `DSC02682.jpg`, `DSC02684.jpg` |
+| Entre piedra y cielo | `DSC03958-2.jpg`, `DSC03959-2.jpg`, `DSC03960-2.jpg` |
+| Bajo el neón | `DSC05124-2.jpg` |
+
+**Complicidad** se sitúa después de **Entre cristal y verde** y **Entre piedra y cielo** precede a **A cielo abierto** en la colección actual. El plano abierto `DSC05124-2.jpg` inicia **Bajo el neón**, seguido de `DSC05128.jpg`, `DSC05135.jpg` y `DSC05136.jpg`.
+
+El archivo recibido como `DSC02624 (1).jpg` se publica con el nombre `DSC02624-1.jpg`; los nombres con `(2)` de la tanda de siete se normalizaron con el sufijo `-2`, sin alterar sus bytes. `DSC05128(3).jpg`, recibido en esa incorporación, era un duplicado exacto del `DSC05128.jpg` ya publicado y no se añadió de nuevo.
+
+La carpeta `assets/eventos/` conserva las nueve fotografías de **Voces de un encuentro**: `DSC04522.jpg`, `DSC04523.jpg`, `DSC04529.jpg`, `DSC04567.jpg`, `DSC04571.jpg`, `DSC04573.jpg`, `DSC04866.jpg`, `DSC04874.jpg` y `DSC04876.jpg`. La serie agrupa las intervenciones junto al piano, las imágenes del atril y las del coro.
+
+Los encuadres de miniatura y su tratamiento monocromático se aplican mediante CSS. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cuatro imágenes de **Bajo el neón** se presentan en dos filas de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
+
+## Símbolos espaciales de la portada
+
+La portada actual utiliza geometría creada para este proyecto: un planeta con anillos, una estrella con volumen y un emblema orbital con la letra A. `orbital-hero.js` dibuja los símbolos en WebGL, con materiales en negro y plata, flotación, rotación y respuesta al cursor. `orbital-hero.css` define su presentación y sus efectos complementarios.
+
+Un SVG integrado en `index.html` conserva los mismos motivos cuando WebGL no está disponible. La escena y su alternativa se integran en el control de movimiento de la página y respetan la preferencia de movimiento reducido. Los símbolos son elementos gráficos del sitio; no se presentan como fotografías del portafolio.
+
+## Render de «Mi visión»
+
+`assets/abstract.jpg` continúa en **Mi visión**, identificado como una muestra. Es un **render 3D de Veli Batuhan Aytaç**, no una fotografía de Ayacx Ph.
 
 | Archivo | Autor | Fuente |
 | --- | --- | --- |
-| architecture.jpg | Marc Cordeau | [Geometría brutalista](https://unsplash.com/photos/geometric-concrete-structure-with-glass-windows-Z3MsCdxNJg4/) |
-| portrait.jpg | Eugenia Pan’kiv | [Luz y presencia](https://unsplash.com/photos/black-and-white-portrait-of-a-woman-with-dramatic-lighting-l0uhKKvNaak) |
-| night.jpg | Andrey Strizhkov | [Después de la luz](https://unsplash.com/photos/a-black-and-white-photo-of-a-city-street-at-night-I3eyN_o3kTY) |
-| ocean.jpg | Annie Spratt | [El ritmo del silencio](https://unsplash.com/photos/a-black-and-white-photo-of-the-ocean-waves-D_JoXCsiRW4) |
-| abstract.jpg | Veli Batuhan Aytaç | [Materia fluida](https://unsplash.com/photos/abstract-metallic-waves-against-a-black-background-WA3ONNC9mp0) |
-| stairs.jpg | Kristina Latypova | [Líneas de fuga](https://unsplash.com/photos/a-person-sits-at-the-top-of-outdoor-stairs-mFXXhNwRzCU) |
+| `abstract.jpg` | Veli Batuhan Aytaç | [Materia fluida](https://unsplash.com/photos/abstract-metallic-waves-against-a-black-background-WA3ONNC9mp0) |
 
-Todas las fuentes consultadas indicaban “Free to use under the Unsplash License”. [Licencia Unsplash](https://unsplash.com/license).
+La fuente consultada indicaba “Free to use under the Unsplash License”. [Licencia Unsplash](https://unsplash.com/license).
 
-Variante optimizada: `portrait-hero.jpg`, conservado como recurso de la portada anterior, deriva de `portrait.jpg`. Sólo se cambió tamaño y compresión JPEG; conservan los créditos de sus originales.
+## Recursos anteriores archivados
+
+Las categorías de demostración Urbano, Arquitectura, Naturaleza y Experimental se retiraron del portafolio. Las siguientes atribuciones se conservan para los recursos de versiones anteriores que permanecen en el repositorio; esos archivos no forman parte del catálogo fotográfico actual de `config.js`.
+
+| Archivo | Autor | Fuente |
+| --- | --- | --- |
+| `architecture.jpg` | Marc Cordeau | [Geometría brutalista](https://unsplash.com/photos/geometric-concrete-structure-with-glass-windows-Z3MsCdxNJg4/) |
+| `portrait.jpg` | Eugenia Pan’kiv | [Luz y presencia](https://unsplash.com/photos/black-and-white-portrait-of-a-woman-with-dramatic-lighting-l0uhKKvNaak) |
+| `night.jpg` | Andrey Strizhkov | [Después de la luz](https://unsplash.com/photos/a-black-and-white-photo-of-a-city-street-at-night-I3eyN_o3kTY) |
+| `ocean.jpg` | Annie Spratt | [El ritmo del silencio](https://unsplash.com/photos/a-black-and-white-photo-of-the-ocean-waves-D_JoXCsiRW4) |
+| `stairs.jpg` | Kristina Latypova | [Líneas de fuga](https://unsplash.com/photos/a-person-sits-at-the-top-of-outdoor-stairs-mFXXhNwRzCU) |
+
+Las fuentes consultadas indicaban “Free to use under the Unsplash License”. Estos recursos no son obras de Ayacx Ph.
+
+Variantes optimizadas archivadas: `architecture-optimized.jpg` deriva de `architecture.jpg`; `portrait-hero.jpg` deriva de `portrait.jpg`. Solo se cambió tamaño y compresión JPEG; conservan los créditos de sus originales.
+
+### Ilustración de portada anterior
+
+`assets/cosmic-lens-hero.webp` corresponde a una portada anterior. Fue generada con la herramienta integrada de generación de imágenes el 29 de noviembre de 2026 para AYACX PH, a petición del fotógrafo, sin imágenes de referencia. Su dirección visual combinaba un objetivo fotográfico suspendido, un eclipse, anillos y estrellas en negro, grafito y plata. El original generado era un PNG de 1122 × 1402 píxeles; la versión WebP conserva esas dimensiones. Este recurso está archivado y no se utiliza en la portada actual.
+
+## Tipografías
+
+Space Grotesk y DM Sans se distribuyen bajo **SIL Open Font License 1.1**. Sus archivos y licencias se conservan en `assets/fonts/`.

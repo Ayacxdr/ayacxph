@@ -1,19 +1,207 @@
-# AYACX PH
+# Ayacx Ph
 
-Portafolio de fotografía de Ayacx Ph. El sitio reúne 79 retratos en 19 series, 15 fotos de eventos en cuatro series, seis planes de fotografía y un espacio para creación audiovisual. La colección Muestras conserva las imágenes acreditadas del sitio anterior.
+Portafolio fotográfico personal con una dirección visual monocromática: negro, blanco y plata, paneles de cristal, profundidad y movimiento. Construido con HTML, CSS y JavaScript, sin dependencias de ejecución ni proceso de compilación.
 
-## Colecciones y movimiento
+## Qué incluye
 
-- En `config.js` cada serie marcada con `featured: true` aparece en la selección principal. El archivo completo se despliega bajo la selección.
-- Los títulos, las proporciones y los puntos focales de las nueve fotos de la actualización proceden de `manifest.json` de la vista previa entregada. El orden de las fotos marca también el recorrido del visor. El campo opcional `rowSizes` agrupa las imágenes de una serie en filas por afinidad visual. Las miniaturas conservan sus proporciones y pasan de blanco y negro a color al recibir el foco o el puntero.
-- El visor muestra el JPEG completo en color, admite teclado y gestos táctiles y enlaza el original. `asset-manifest.json` registra las dimensiones y el SHA-256 de los 94 originales.
-- Los enlaces `#retratos`, `#eventos`, `#muestras` y `#filmes` abren la colección correspondiente. Cada serie admite un enlace `#serie-<id>`.
-- Los planes se editan en `servicios.html`. Los datos de contacto están en `config.js`.
+- Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor; un recurso alternativo SVG conserva la composición cuando WebGL no está disponible.
+- Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
+- Galería con 85 fotografías originales de Ayacx Ph: 71 retratos en diecisiete series y 14 fotografías de eventos en tres series.
+- Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.
+- **En movimiento** presenta el futuro espacio de filmes, contenido y multimedia con el estado **Próximamente**; todavía no contiene vídeos.
+- Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
+- Visor transparente con una composición compacta que da prioridad al tamaño de la fotografía completa. El recorrido y el contador se limitan a la categoría y la serie abiertas; al llegar al final se vuelve al inicio de ese mismo conjunto. Los controles no tienen marco y conservan un relieve sutil. Las áreas de clic permanecen fijas y la selección y el arrastre nativos están bloqueados dentro del visor para navegar rápidamente sin resaltar la foto. **Ver original** aparece centrado debajo de la imagen y **Ayacx Ph · Colección personal** en la parte inferior derecha. El visor conserva anterior/siguiente, flechas del teclado y cierre con Escape; no muestra dimensiones en píxeles ni la marca en la esquina superior izquierda.
+- Navegación en el orden **Inicio → Portafolio → Servicios → Mi visión**, con Servicios entre la galería y el texto personal.
+- Al recargar, `navigation-reset.js` elimina el fragmento de la URL y devuelve la vista a **Inicio**. Los enlaces directos a secciones siguen funcionando durante la navegación normal.
+- Seis planes de fotografía con consulta directa por WhatsApp.
+- Diseño adaptable a móvil, tablet y escritorio.
+- Botón para pausar movimiento y respeto a la preferencia del sistema de movimiento reducido.
+- Imágenes y tipografías servidas desde el mismo sitio. No hay analítica, rastreadores ni bibliotecas externas.
 
-## Desarrollo y despliegue
+## Colección de retratos
 
-Sirve el directorio del repositorio con un servidor HTTP estático. Por ejemplo, ejecuta `python -m http.server 8000` y abre `http://localhost:8000/`. Los archivos de producción se sirven directamente desde la raíz. El sitio funciona con HTML, CSS y JavaScript del navegador y no requiere instalación de paquetes ni compilación.
+La sección **Retratos** publica 71 fotografías aportadas por Ayacx Ph, organizadas en diecisiete series. Los JPEG son copias exactas de los archivos recibidos, sin recompresión, reescalado ni edición de píxeles. La carpeta `assets/retratos/` contiene 74 JPEG: los 71 retratos y las tres fotografías de **Piedra y rojo**, que se presentan en **Eventos** y conservan sus rutas originales.
 
-Para preparar la publicación en PowerShell, ejecuta `./scripts/package-pages.ps1 -Destination ../ayacx-preview` desde la raíz, con una carpeta de destino nueva. El script reúne los archivos públicos y comprueba las fotografías contra el manifiesto.
+Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería. El visor abre la fotografía elegida y recorre exclusivamente su serie, con contador propio y retorno circular dentro de esa misma serie.
 
-En **Settings → Pages**, selecciona **GitHub Actions** como fuente y configura **ayacxph.com** como dominio personalizado. Conserva HTTPS habilitado. Al subir cambios a `Ayacxdr.github.io`, el workflow prepara el mismo artefacto, lo publica y compara los archivos de portada y manifiesto servidos por el dominio con los del artefacto. También se puede iniciar desde la pestaña **Actions**.
+| Serie | Fotografías |
+| --- | ---: |
+| Entre cristal y verde | 8 |
+| Complicidad | 3 |
+| Entre piedra y cielo | 3 |
+| A cielo abierto | 2 |
+| Luz de ventana | 6 |
+| Umbral | 3 |
+| Contraste blanco | 3 |
+| Pasillo claro | 3 |
+| Tarde violeta | 8 |
+| Entre palmas | 7 |
+| Entre trayectos | 5 |
+| Rojo en la luz | 3 |
+| Líneas de luz | 3 |
+| Reflejos rojos | 3 |
+| Bajo el neón | 4 |
+| Luz urbana | 5 |
+| Última luz | 2 |
+
+Esta incorporación añade veinte JPEG únicos, todos en Retratos. **A cielo abierto** incorpora `DSC02530.jpg` y `DSC02531.jpg`, en ese orden, justo después de **Entre piedra y cielo**. **Luz de ventana** pasa de tres a seis fotografías: conserva sus tres imágenes previas y añade al final `DSC02566.jpg`, `DSC02569.jpg` y `DSC02571.jpg`. **Tarde violeta**, con ocho fotografías, y **Entre palmas**, con siete, se sitúan después de **Pasillo claro** y antes de **Entre trayectos**.
+
+**Tarde violeta** conserva las poses relacionadas juntas y una pareja final, en filas de 3 + 3 + 2. Las seis primeras miniaturas usan una proporción 4:5 con posiciones ajustadas por fotografía; las dos últimas comparten la proporción `1410 / 2047`, centrada, para conservar toda la altura y ajustar únicamente los bordes laterales de `DSC02728.jpg`. **Entre palmas** se organiza en filas de 3 + 2 + 2: las tres primeras tomas comparten la proporción `1247 / 2048`, centrada, para mantener la altura completa y los zapatos, con un ajuste lateral mínimo en `DSC02713.jpg` y `DSC02719.jpg`. Las cuatro restantes usan 4:5, centradas salvo `DSC02716.jpg`, posicionada en `50% 60%`.
+
+Las dos miniaturas de **A cielo abierto** usan 3:2 centrado. Entre las nuevas fotos de **Luz de ventana**, `DSC02566.jpg` usa 3:2, `DSC02569.jpg` conserva su proporción nativa `1612 / 2048` y `DSC02571.jpg` usa 4:5; las tres permanecen centradas. Los encuadres evitan filas desalineadas y conservan manos y pies cuando la composición lo necesita. No se modifica ningún JPEG: el visor muestra siempre los originales completos. `CREDITS.md` registra el orden exacto de esta tanda y cada ajuste de miniatura.
+
+La incorporación precedente de quince fotografías añadió trece retratos en cuatro series, agrupados por escenario e iluminación, y las dos fotos de **Brindis** en Eventos. **Umbral** reúne tres imágenes junto a una puerta y se sitúa después de **Luz de ventana**. **Entre trayectos** agrupa cinco retratos en un coche durante el día, actualmente después de **Entre palmas**. **Líneas de luz** reúne tres tomas junto a una baranda, después de **Rojo en la luz**. **Última luz** cierra la colección, después de **Luz urbana**, con dos retratos en un coche de noche.
+
+En esas cuatro series, las miniaturas de **Umbral** y **Entre trayectos** usan una proporción 3:2, y **Última luz** una proporción 4:3. **Líneas de luz** conserva las proporciones nativas para mantener las manos dentro del encuadre. Todas utilizan `objectPosition: "50% 50%"`. El orden exacto de los archivos se documenta en `CREDITS.md`; las variantes de cada escena permanecen consecutivas.
+
+Una incorporación anterior de siete fotografías añadió **Complicidad**, con `DSC02679.jpg`, `DSC02682.jpg` y `DSC02684.jpg`, después de **Entre cristal y verde**. Su fotografía horizontal y sus dos verticales mantienen la proporción original en las miniaturas. También añadió **Entre piedra y cielo**, con `DSC03958-2.jpg`, `DSC03959-2.jpg` y `DSC03960-2.jpg`, con miniaturas 4:5 y posicionamiento ajustado para cada fotografía.
+
+**Bajo el neón** conserva al principio el plano abierto `DSC05124-2.jpg`, añadido en esa tanda de siete, seguido de `DSC05128.jpg`, `DSC05135.jpg` y `DSC05136.jpg`. Sus cuatro fotografías se presentan en dos filas de dos. Las series conservan siempre el orden de sus imágenes: las filas reúnen hasta tres fotografías consecutivas y, cuando quedan cuatro, se reparten en dos parejas para evitar una última fila solitaria. Así, siete fotografías se distribuyen como 3 + 2 + 2 y diez como 3 + 3 + 2 + 2; las series de tres, cinco, ocho y nueve mantienen su reparto habitual.
+
+Cada miniatura tiene un encuadre propio mediante `frameRatio` y `objectPosition`, con la mirada cerca del tercio superior y espacio hacia la dirección de la mirada cuando la toma lo permite. En las composiciones de grupo también se respetan los tercios verticales. Las tomas de cuerpo entero DSC03144 y DSC05285 conservan su proporción para mantener los pies; las imágenes sin margen para recortar mantienen su encuadre original. Los encuadres solo afectan a la presentación en la galería; el visor muestra la imagen completa en su color original y **Ver original** abre el JPEG a su resolución disponible.
+
+Las miniaturas conservan el tratamiento monocromático de la página y revelan el color al pasar el cursor o al recibir foco de teclado. Las fotografías mantienen su orden de lectura dentro de cada serie, también en móvil. El archivo recibido como `DSC02624 (1).jpg` se publica como `DSC02624-1.jpg`; los nombres con `(2)` de la tanda de siete se normalizaron con el sufijo `-2`, conservando sus bytes originales. El archivo `DSC05128(3).jpg`, recibido en esa incorporación, era un duplicado exacto del `DSC05128.jpg` ya publicado y no se añadió una segunda vez.
+
+## Colección de eventos
+
+**Eventos** conserva sus 14 fotografías en tres series; esta incorporación no modifica la colección. **Brindis**, añadido en la tanda anterior, reúne dos imágenes de bebidas al final de la colección. **Voces de un encuentro** mantiene sus nueve fotografías y su secuencia por escena: tres intervenciones junto al piano, tres imágenes del atril y tres del coro. **Piedra y rojo** conserva sus tres fotografías y continúa en Eventos. Las tres series mantienen su categoría, orden y fotografías.
+
+La carpeta `assets/eventos/` contiene once JPEG: los nueve de **Voces de un encuentro** y los dos de **Brindis**, todos conservados sin recompresión. Las tres imágenes de **Piedra y rojo** mantienen sus rutas en `assets/retratos/`.
+
+| Serie | Fotografías |
+| --- | ---: |
+| Voces de un encuentro | 9 |
+| Piedra y rojo | 3 |
+| Brindis | 2 |
+
+El orden de `eventSeries` y de las fotos dentro de cada serie determina la presentación. El visor recorre exclusivamente la serie abierta, sin saltar a otra serie ni a Retratos. Las imágenes de **Voces de un encuentro** conservan su proporción original en la galería. **Brindis** presenta primero `coctel-juanfe-fondo-negro.jpg` y después `DSC01808.jpg`, con miniaturas 3:2 centradas. El primer archivo se recibió como `Coctel Juanfe Fondo Negro.jpg`; solo se normaliza su nombre, sin modificar sus bytes. El visor conserva las dos fotografías completas.
+
+## En movimiento
+
+El filtro **En movimiento** abre una presentación de filmes, creación de contenido y multimedia, con el estado **Próximamente** y un enlace de contacto. `config.films` está vacío porque aún no se han aportado vídeos. La sección se presenta mediante `app.js` y `films.css`; agregar futuros vídeos requerirá definir sus datos y su reproducción, además de incorporar los archivos.
+
+## Recursos visuales
+
+Las categorías de demostración Urbano, Arquitectura, Naturaleza y Experimental se retiraron del portafolio. El render `assets/abstract.jpg` continúa en **Mi visión**, identificado como muestra y atribuido a Veli Batuhan Aytaç. **No es una fotografía de Ayacx Ph.** Su fuente y las de los recursos antiguos archivados se conservan en `CREDITS.md`.
+
+La portada actual se dibuja con geometría WebGL y un recurso alternativo SVG, definidos en `orbital-hero.js`, `orbital-hero.css` e `index.html`.
+
+## Publicar tus propias fotos
+
+En el repositorio de GitHub, los archivos públicos se encuentran en la raíz. Si trabajas con el proyecto de Sites, esos mismos archivos están en `dist/`.
+
+1. Copia tus imágenes a `assets/`. Para conservar toda la calidad disponible, usa los originales sin recomprimir; la galería carga las imágenes de forma diferida.
+2. Edita el arreglo `photos` en `config.js`:
+
+```js
+{
+  id: "retrato-ana",
+  title: "Un instante de luz",
+  category: "retrato",
+  series: "luz-de-ventana",
+  src: "./assets/mi-fotografia.jpg",
+  originalSrc: "./assets/mi-fotografia.jpg",
+  width: 1365,
+  height: 2048,
+  layout: "portrait",
+  frameRatio: 0.8,
+  objectPosition: "50% 70%",
+  alt: "Descripción breve y concreta de lo que aparece en la fotografía",
+  credit: "Ayacx Ph",
+  demo: false
+}
+```
+
+Las categorías fotográficas válidas son `retrato` y `evento`. El filtro `filmes` corresponde a **En movimiento** y no utiliza el arreglo `photos`.
+
+Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
+
+3. Si sustituyes el render de «Mi visión», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Para modificar los símbolos de la portada, edita `orbital-hero.js` y conserva una composición equivalente en el SVG de `index.html`.
+4. Actualiza los textos y las notas de las colecciones que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
+5. Confirma los cambios en GitHub. Tu proveedor de alojamiento debe desplegar esa nueva versión para que los visitantes vean las fotografías.
+
+La página pública muestra únicamente la colección publicada en `config.js`. La antigua interfaz de cargas locales se retiró; esta versión no lee ni elimina los datos que pudieran conservar los navegadores de versiones anteriores.
+
+## Servicios y tarifas
+
+Los planes se editan en `index.html`; su presentación adaptable está en `services.css`. Los enlaces de cada plan preparan una consulta por WhatsApp, sin enviar mensajes automáticamente.
+
+| Retratos | Fotografías editadas | Precio USD |
+| --- | ---: | ---: |
+| Esencia | 7 | $80 |
+| Presencia | 13 | $150 |
+| Editorial | 20 | $250 |
+
+Incluyen dirección durante la sesión, selección y entrega digital. La locación y el estilo se acuerdan con cada cliente; no se fijan duraciones, alquiler de estudio ni plazos de entrega sin acordarlos.
+
+| Eventos | Cobertura | Fotografías editadas aproximadas | Desde USD |
+| --- | --- | ---: | ---: |
+| Encuentro | Hasta 2 horas | 50 | $180 |
+| Relato | Hasta 4 horas | 100 | $320 |
+| Memoria | Hasta 6 horas | 150 | $450 |
+
+Son propuestas comerciales orientativas para un fotógrafo, selección de momentos, edición de luz y color y entrega digital. La cotización final depende de la duración, ubicación y alcance. Hora adicional desde $75; traslados y necesidades especiales se cotizan por separado. Estas cantidades no equivalen a retoque detallado de cada retrato.
+
+La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostudiojasam.com/eventos) se utilizó como contraste local para las duraciones y el suplemento por hora; los planes ofrecidos aquí son una propuesta propia, con entregables diferentes. La experiencia desde 2020 procede de los datos facilitados por el fotógrafo.
+
+## Contacto
+
+El botón **Contáctame** abre un chat de WhatsApp con el número **+593 939666272**. El enlace utiliza `https://wa.me/593939666272`, con el código de país y sin el cero inicial del número nacional. Abrir el enlace no envía ningún mensaje automáticamente.
+
+Para personalizarlo, edita `contact` en `config.js`:
+
+```js
+contact: {
+  whatsapp: "593939666272", // Formato internacional: solo dígitos, sin + ni espacios.
+  email: "",      // Introduce tu correo público de contacto.
+  instagram: ""   // Introduce tu usuario o URL real de Instagram.
+}
+```
+
+WhatsApp tiene prioridad. Si eliminas ese valor y defines un email, el botón abrirá el cliente de correo. Si no hay WhatsApp ni email y defines Instagram, abrirá Instagram. El HTML incluye el enlace directo a WhatsApp para que también funcione sin JavaScript: actualízalo junto con `config.js` si cambias el número. El enlace de GitHub se ha retirado del pie de página. No hay formulario ni servidor de recepción de mensajes.
+
+## Ejecutar localmente
+
+Sirve la carpeta que contiene `index.html` con cualquier servidor estático. Por ejemplo:
+
+```sh
+python3 -m http.server 8000
+```
+
+Después abre `http://localhost:8000`.
+
+## GitHub Pages
+
+El sitio utiliza rutas relativas y `.nojekyll`, por lo que admite GitHub Pages desde la raíz de esta rama. Si Pages no está configurado, en los ajustes del repositorio selecciona **Pages → Deploy from a branch**, la rama **Ayacxdr.github.io** y **/(root)**. Esto depende de los permisos y configuración de tu cuenta. La presencia del código en el repositorio no confirma que GitHub Pages esté activado.
+
+No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servir estos archivos estáticos.
+
+## Archivos principales
+
+| Archivo | Uso |
+| --- | --- |
+| `index.html` | Estructura, portada, textos y secciones |
+| `styles.css` | Composición, efectos de cristal y estilos adaptables |
+| `config.js` | Fotografías, series de Retratos y Eventos, reserva de filmes y contacto |
+| `app.js` | Filtros, visor limitado por categoría y serie, presentación de En movimiento, menú y contacto |
+| `navigation-reset.js` | Retorno a Inicio y eliminación del fragmento de URL al recargar |
+| `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
+| `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento, respuesta al cursor y recurso alternativo SVG |
+| `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |
+| `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |
+| `services.css` | Planes y disposición adaptable de Servicios |
+| `effects.js` / `effects.css` | Reflejos interactivos, flotación, auras y pausa de los efectos decorativos |
+| `assets/` | Fotos, icono y fuentes locales |
+| `credits.html` / `CREDITS.md` | Procedencia de fotografías, símbolos y recursos de terceros |
+
+## Comprobaciones de contenido
+
+La verificación técnica de esta incorporación comprende la sintaxis de `config.js` y `app.js`, la existencia y las dimensiones de las 85 rutas fotográficas, la unicidad de sus identificadores y la correspondencia entre categorías y series. Incluye la comparación de hashes SHA-256 de los veinte JPEG nuevos con los archivos recibidos para confirmar la conservación de sus bytes y la ausencia de duplicados en esta tanda. El catálogo queda distribuido en 71 retratos y 14 fotografías de eventos, con 74 JPEG en `assets/retratos/` y once en `assets/eventos/`.
+
+Antes de publicar nuevas modificaciones, revisa en navegador la portada WebGL y su alternativa SVG, los tres filtros, el recorrido del visor dentro de cada serie, la recarga a Inicio y la presentación en móvil. Estas indicaciones son una lista de revisión, no un registro de pruebas de navegador de esta versión.
+
+## Créditos y licencias
+
+Consulta `CREDITS.md` para las imágenes. Las fuentes Space Grotesk y DM Sans se distribuyen bajo SIL Open Font License 1.1; sus licencias y fuentes originales están en `assets/fonts/`.
+
+La marca Ayacx Ph y las fotografías personales pertenecen a sus titulares. No se asigna una licencia de redistribución a las fotografías publicadas.

@@ -12,16 +12,15 @@ if (Test-Path -LiteralPath $outputPath) {
 $domain = (Get-Content -Raw -LiteralPath (Join-Path $source 'CNAME')).Trim()
 if ($domain -ne 'ayacxph.com') { throw "Dominio inesperado: $domain" }
 
-$publicFiles = @(
-    'index.html', 'servicios.html', 'credits.html', 'CREDITS.md', 'styles.css',
-    'config.js', 'app.js', 'asset-manifest.json',
-    'robots.txt', 'CNAME', '.nojekyll'
-)
+$site = Join-Path $source 'dist'
+if (!(Test-Path -LiteralPath (Join-Path $site 'index.html') -PathType Leaf)) {
+    throw 'Falta la portada en dist'
+}
 New-Item -ItemType Directory -Path $outputPath | Out-Null
-foreach ($file in $publicFiles) {
+Get-ChildItem -LiteralPath $site -Force | Copy-Item -Destination $outputPath -Recurse -Force
+foreach ($file in @('CNAME', 'robots.txt', 'servicios.html', 'CREDITS.md', 'asset-manifest.json')) {
     Copy-Item -LiteralPath (Join-Path $source $file) -Destination $outputPath
 }
-Copy-Item -LiteralPath (Join-Path $source 'assets') -Destination $outputPath -Recurse
 
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $outputPath 'asset-manifest.json') | ConvertFrom-Json
 if (!$manifest.files -or $manifest.files.Count -ne $manifest.count) { throw 'Manifiesto incompleto' }
