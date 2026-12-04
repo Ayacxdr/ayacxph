@@ -13,7 +13,7 @@ El portafolio publica **114 fotografías de Ayacx Ph**. Retratos reúne 79 fotog
 | Miradas del aula | 14 retratos escolares, de `DSC06694.jpg` a `DSC07746.jpg`. |
 | Piedra y calma | Cinco originales en alta resolución en `assets/retratos/originales/`, en el orden de la serie. |
 
-Las miniaturas de las nuevas fotos de Eventos son copias WebP. El visor y el enlace **Ver original** utilizan los JPEG y PNG recibidos del fotógrafo.
+Las galerías y el visor usan copias WebP adaptadas a la pantalla. El enlace **Ver original** abre el JPEG o PNG entregado por el fotógrafo.
 
 ### Nueve originales recuperados
 

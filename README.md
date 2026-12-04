@@ -50,7 +50,7 @@ Una incorporación anterior añadió veinte JPEG únicos, todos en Retratos. **A
 
 **Tarde violeta** conserva las poses relacionadas juntas y una pareja final, en filas de 3 + 3 + 2. Las seis primeras miniaturas usan una proporción 4:5 con posiciones ajustadas por fotografía; las dos últimas comparten la proporción `1410 / 2047`, centrada, para conservar toda la altura y ajustar únicamente los bordes laterales de `DSC02728.jpg`. **Entre palmas** se organiza en filas de 3 + 2 + 2: las tres primeras tomas comparten la proporción `1247 / 2048`, centrada, para mantener la altura completa y los zapatos, con un ajuste lateral mínimo en `DSC02713.jpg` y `DSC02719.jpg`. Las cuatro restantes usan 4:5, centradas salvo `DSC02716.jpg`, posicionada en `50% 60%`.
 
-Las dos miniaturas de **A cielo abierto** usan 3:2 centrado. Entre las nuevas fotos de **Luz de ventana**, `DSC02566.jpg` usa 3:2, `DSC02569.jpg` conserva su proporción nativa `1612 / 2048` y `DSC02571.jpg` usa 4:5; las tres permanecen centradas. Los encuadres evitan filas desalineadas y conservan manos y pies cuando la composición lo necesita. No se modifica ningún JPEG: el visor muestra siempre los originales completos. `CREDITS.md` registra el orden exacto de esta tanda y cada ajuste de miniatura.
+Las dos miniaturas de **A cielo abierto** usan 3:2 centrado. Entre las nuevas fotos de **Luz de ventana**, `DSC02566.jpg` usa 3:2, `DSC02569.jpg` conserva su proporción nativa `1612 / 2048` y `DSC02571.jpg` usa 4:5; las tres permanecen centradas. Los encuadres evitan filas desalineadas y conservan manos y pies cuando la composición lo necesita. No se modifica ningún JPEG: el visor muestra siempre la fotografía completa. `CREDITS.md` registra el orden exacto de esta tanda y cada ajuste de miniatura.
 
 La incorporación precedente de quince fotografías añadió trece retratos en cuatro series, agrupados por escenario e iluminación, y las dos fotos de **Brindis** en Eventos. **Umbral** reúne tres imágenes junto a una puerta y se sitúa después de **Luz de ventana**. **Entre trayectos** agrupa cinco retratos en un coche durante el día, actualmente después de **Entre palmas**. **Líneas de luz** reúne tres tomas junto a una baranda, después de **Rojo en la luz**. **Última luz** sigue a **Luz urbana** con dos retratos en un coche de noche.
 
@@ -76,7 +76,7 @@ Las miniaturas conservan el tratamiento monocromático de la página y revelan e
 | Gastronomía | 3 |
 | Miradas del aula | 14 |
 
-El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Sus miniaturas WebP se sirven desde `assets/eventos/miniaturas/`. El visor y **Ver original** abren la fotografía completa.
+El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Las galerías de Retratos y Eventos usan copias WebP de distintos tamaños en `assets/galeria/`. El visor muestra la fotografía completa y prepara las tomas vecinas de su serie. **Ver original** abre el JPEG o PNG conservado en el manifiesto.
 
 ## En movimiento
 
@@ -115,6 +115,8 @@ Los archivos de la galería están en `dist/`. El flujo de GitHub Pages copia es
 ```
 
 Las categorías fotográficas válidas son `retrato` y `evento`. El filtro `filmes` corresponde a **En movimiento** y no utiliza el arreglo `photos`.
+
+Tras incorporar o sustituir originales, ejecuta `python scripts/generate-gallery-variants.py` desde la raíz con Python y Pillow. El script genera las copias WebP en `dist/assets/galeria/` y actualiza el campo `srcset` de cada foto. Las copias conservan el encuadre completo y el enlace **Ver original** utiliza `originalSrc`.
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 

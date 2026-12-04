@@ -142,7 +142,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.7197265625,
       "objectPosition": "50% 50%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05285-480.webp 480w, ./assets/galeria/retrato-dsc05285-960.webp 960w, ./assets/galeria/retrato-dsc05285-1474.webp 1474w"
     },
     {
       "id": "retrato-dsc05279",
@@ -158,7 +159,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3979522184300341,
       "objectPosition": "50% 50%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05279-480.webp 480w, ./assets/galeria/retrato-dsc05279-960.webp 960w, ./assets/galeria/retrato-dsc05279-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc05283",
@@ -174,7 +176,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.4222222222222223,
       "objectPosition": "50% 50%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05283-480.webp 480w, ./assets/galeria/retrato-dsc05283-960.webp 960w, ./assets/galeria/retrato-dsc05283-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc05284",
@@ -190,7 +193,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3077905491698596,
       "objectPosition": "50% 50%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05284-480.webp 480w, ./assets/galeria/retrato-dsc05284-960.webp 960w, ./assets/galeria/retrato-dsc05284-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc05288",
@@ -206,7 +210,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05288-480.webp 480w, ./assets/galeria/retrato-dsc05288-960.webp 960w, ./assets/galeria/retrato-dsc05288-1679.webp 1679w"
     },
     {
       "id": "retrato-dsc05289",
@@ -222,7 +227,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05289-480.webp 480w, ./assets/galeria/retrato-dsc05289-960.webp 960w, ./assets/galeria/retrato-dsc05289-1645.webp 1645w"
     },
     {
       "id": "retrato-dsc05294",
@@ -238,7 +244,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 0%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05294-480.webp 480w, ./assets/galeria/retrato-dsc05294-960.webp 960w, ./assets/galeria/retrato-dsc05294-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc05297",
@@ -254,7 +261,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 0%",
-      "series": "cristal-y-verde"
+      "series": "cristal-y-verde",
+      "srcset": "./assets/galeria/retrato-dsc05297-480.webp 480w, ./assets/galeria/retrato-dsc05297-960.webp 960w, ./assets/galeria/retrato-dsc05297-1620.webp 1620w"
     },
     {
       "id": "retrato-dsc02679",
@@ -270,7 +278,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.2634176434299815,
       "objectPosition": "50% 50%",
-      "series": "complicidad"
+      "series": "complicidad",
+      "srcset": "./assets/galeria/retrato-dsc02679-480.webp 480w, ./assets/galeria/retrato-dsc02679-960.webp 960w, ./assets/galeria/retrato-dsc02679-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02682",
@@ -286,7 +295,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.66650390625,
       "objectPosition": "50% 50%",
-      "series": "complicidad"
+      "series": "complicidad",
+      "srcset": "./assets/galeria/retrato-dsc02682-480.webp 480w, ./assets/galeria/retrato-dsc02682-960.webp 960w, ./assets/galeria/retrato-dsc02682-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc02684",
@@ -302,7 +312,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.78759765625,
       "objectPosition": "50% 50%",
-      "series": "complicidad"
+      "series": "complicidad",
+      "srcset": "./assets/galeria/retrato-dsc02684-480.webp 480w, ./assets/galeria/retrato-dsc02684-960.webp 960w, ./assets/galeria/retrato-dsc02684-1613.webp 1613w"
     },
     {
       "id": "retrato-dsc03958-2",
@@ -318,7 +329,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 20%",
-      "series": "piedra-y-cielo"
+      "series": "piedra-y-cielo",
+      "srcset": "./assets/galeria/retrato-dsc03958-2-480.webp 480w, ./assets/galeria/retrato-dsc03958-2-960.webp 960w, ./assets/galeria/retrato-dsc03958-2-1374.webp 1374w"
     },
     {
       "id": "retrato-dsc03959-2",
@@ -334,7 +346,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 0%",
-      "series": "piedra-y-cielo"
+      "series": "piedra-y-cielo",
+      "srcset": "./assets/galeria/retrato-dsc03959-2-480.webp 480w, ./assets/galeria/retrato-dsc03959-2-960.webp 960w, ./assets/galeria/retrato-dsc03959-2-1486.webp 1486w"
     },
     {
       "id": "retrato-dsc03960-2",
@@ -350,7 +363,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "piedra-y-cielo"
+      "series": "piedra-y-cielo",
+      "srcset": "./assets/galeria/retrato-dsc03960-2-480.webp 480w, ./assets/galeria/retrato-dsc03960-2-960.webp 960w, ./assets/galeria/retrato-dsc03960-2-1520.webp 1520w"
     },
     {
       "id": "retrato-dsc02546",
@@ -366,7 +380,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 1,
       "objectPosition": "50% 69%",
-      "series": "luz-de-ventana"
+      "series": "luz-de-ventana",
+      "srcset": "./assets/galeria/retrato-dsc02546-480.webp 480w, ./assets/galeria/retrato-dsc02546-960.webp 960w, ./assets/galeria/retrato-dsc02546-1518.webp 1518w"
     },
     {
       "id": "retrato-dsc02547",
@@ -382,7 +397,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 1,
       "objectPosition": "50% 75%",
-      "series": "luz-de-ventana"
+      "series": "luz-de-ventana",
+      "srcset": "./assets/galeria/retrato-dsc02547-480.webp 480w, ./assets/galeria/retrato-dsc02547-960.webp 960w, ./assets/galeria/retrato-dsc02547-1559.webp 1559w"
     },
     {
       "id": "retrato-dsc02548",
@@ -398,7 +414,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.75,
       "objectPosition": "50% 100%",
-      "series": "luz-de-ventana"
+      "series": "luz-de-ventana",
+      "srcset": "./assets/galeria/retrato-dsc02548-480.webp 480w, ./assets/galeria/retrato-dsc02548-960.webp 960w, ./assets/galeria/retrato-dsc02548-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc02622",
@@ -414,7 +431,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 100%",
-      "series": "contraste-blanco"
+      "series": "contraste-blanco",
+      "srcset": "./assets/galeria/retrato-dsc02622-480.webp 480w, ./assets/galeria/retrato-dsc02622-960.webp 960w, ./assets/galeria/retrato-dsc02622-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02623",
@@ -430,7 +448,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
-      "series": "contraste-blanco"
+      "series": "contraste-blanco",
+      "srcset": "./assets/galeria/retrato-dsc02623-480.webp 480w, ./assets/galeria/retrato-dsc02623-960.webp 960w, ./assets/galeria/retrato-dsc02623-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02624-1",
@@ -446,7 +465,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 100%",
-      "series": "contraste-blanco"
+      "series": "contraste-blanco",
+      "srcset": "./assets/galeria/retrato-dsc02624-1-480.webp 480w, ./assets/galeria/retrato-dsc02624-1-960.webp 960w, ./assets/galeria/retrato-dsc02624-1-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc03144",
@@ -462,7 +482,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.7021484375,
       "objectPosition": "50% 50%",
-      "series": "pasillo-claro"
+      "series": "pasillo-claro",
+      "srcset": "./assets/galeria/retrato-dsc03144-480.webp 480w, ./assets/galeria/retrato-dsc03144-960.webp 960w, ./assets/galeria/retrato-dsc03144-1438.webp 1438w"
     },
     {
       "id": "retrato-dsc03146",
@@ -478,7 +499,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 1,
       "objectPosition": "50% 2%",
-      "series": "pasillo-claro"
+      "series": "pasillo-claro",
+      "srcset": "./assets/galeria/retrato-dsc03146-480.webp 480w, ./assets/galeria/retrato-dsc03146-960.webp 960w, ./assets/galeria/retrato-dsc03146-1548.webp 1548w"
     },
     {
       "id": "retrato-dsc03153",
@@ -494,7 +516,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "100% 50%",
-      "series": "pasillo-claro"
+      "series": "pasillo-claro",
+      "srcset": "./assets/galeria/retrato-dsc03153-480.webp 480w, ./assets/galeria/retrato-dsc03153-960.webp 960w, ./assets/galeria/retrato-dsc03153-1783.webp 1783w"
     },
     {
       "id": "retrato-dsc02689",
@@ -510,7 +533,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.75,
       "objectPosition": "50% 30%",
-      "series": "rojo-en-la-luz"
+      "series": "rojo-en-la-luz",
+      "srcset": "./assets/galeria/retrato-dsc02689-480.webp 480w, ./assets/galeria/retrato-dsc02689-960.webp 960w, ./assets/galeria/retrato-dsc02689-1352.webp 1352w"
     },
     {
       "id": "retrato-dsc02690",
@@ -526,7 +550,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.75,
       "objectPosition": "50% 30%",
-      "series": "rojo-en-la-luz"
+      "series": "rojo-en-la-luz",
+      "srcset": "./assets/galeria/retrato-dsc02690-480.webp 480w, ./assets/galeria/retrato-dsc02690-960.webp 960w, ./assets/galeria/retrato-dsc02690-1406.webp 1406w"
     },
     {
       "id": "retrato-dsc02691",
@@ -542,7 +567,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "rojo-en-la-luz"
+      "series": "rojo-en-la-luz",
+      "srcset": "./assets/galeria/retrato-dsc02691-480.webp 480w, ./assets/galeria/retrato-dsc02691-960.webp 960w, ./assets/galeria/retrato-dsc02691-1701.webp 1701w"
     },
     {
       "id": "retrato-dsc04985",
@@ -558,7 +584,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.6971177332681974,
       "objectPosition": "50% 50%",
-      "series": "reflejos-rojos"
+      "series": "reflejos-rojos",
+      "srcset": "./assets/galeria/retrato-dsc04985-480.webp 480w, ./assets/galeria/retrato-dsc04985-960.webp 960w, ./assets/galeria/retrato-dsc04985-1427.webp 1427w"
     },
     {
       "id": "retrato-dsc04987",
@@ -574,7 +601,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.755859375,
       "objectPosition": "50% 50%",
-      "series": "reflejos-rojos"
+      "series": "reflejos-rojos",
+      "srcset": "./assets/galeria/retrato-dsc04987-480.webp 480w, ./assets/galeria/retrato-dsc04987-960.webp 960w, ./assets/galeria/retrato-dsc04987-1548.webp 1548w"
     },
     {
       "id": "retrato-dsc04979",
@@ -590,7 +618,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 0%",
-      "series": "reflejos-rojos"
+      "series": "reflejos-rojos",
+      "srcset": "./assets/galeria/retrato-dsc04979-480.webp 480w, ./assets/galeria/retrato-dsc04979-960.webp 960w, ./assets/galeria/retrato-dsc04979-1624.webp 1624w"
     },
     {
       "id": "retrato-dsc05124-2",
@@ -606,7 +635,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 60%",
-      "series": "bajo-el-neon"
+      "series": "bajo-el-neon",
+      "srcset": "./assets/galeria/retrato-dsc05124-2-480.webp 480w, ./assets/galeria/retrato-dsc05124-2-960.webp 960w, ./assets/galeria/retrato-dsc05124-2-1399.webp 1399w"
     },
     {
       "id": "retrato-dsc05128",
@@ -622,7 +652,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 75%",
-      "series": "bajo-el-neon"
+      "series": "bajo-el-neon",
+      "srcset": "./assets/galeria/retrato-dsc05128-480.webp 480w, ./assets/galeria/retrato-dsc05128-960.webp 960w, ./assets/galeria/retrato-dsc05128-1356.webp 1356w"
     },
     {
       "id": "retrato-dsc05120",
@@ -638,7 +669,8 @@ window.AYACX_CONFIG = {
       "height": 2047,
       "layout": "portrait",
       "frameRatio": 0.595017,
-      "objectPosition": "50% 45%"
+      "objectPosition": "50% 45%",
+      "srcset": "./assets/galeria/retrato-dsc05120-480.webp 480w, ./assets/galeria/retrato-dsc05120-960.webp 960w, ./assets/galeria/retrato-dsc05120-1218.webp 1218w"
     },
     {
       "id": "retrato-dsc05135",
@@ -654,7 +686,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 78%",
-      "series": "bajo-el-neon"
+      "series": "bajo-el-neon",
+      "srcset": "./assets/galeria/retrato-dsc05135-480.webp 480w, ./assets/galeria/retrato-dsc05135-960.webp 960w, ./assets/galeria/retrato-dsc05135-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc05136",
@@ -670,7 +703,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 78%",
-      "series": "bajo-el-neon"
+      "series": "bajo-el-neon",
+      "srcset": "./assets/galeria/retrato-dsc05136-480.webp 480w, ./assets/galeria/retrato-dsc05136-960.webp 960w, ./assets/galeria/retrato-dsc05136-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc05152",
@@ -686,7 +720,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.7777777777777777,
       "objectPosition": "50% 100%",
-      "series": "luz-urbana"
+      "series": "luz-urbana",
+      "srcset": "./assets/galeria/retrato-dsc05152-480.webp 480w, ./assets/galeria/retrato-dsc05152-960.webp 960w, ./assets/galeria/retrato-dsc05152-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc05151",
@@ -702,7 +737,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.7777777777777777,
       "objectPosition": "50% 98%",
-      "series": "luz-urbana"
+      "series": "luz-urbana",
+      "srcset": "./assets/galeria/retrato-dsc05151-480.webp 480w, ./assets/galeria/retrato-dsc05151-960.webp 960w, ./assets/galeria/retrato-dsc05151-2047.webp 2047w"
     },
     {
       "id": "retrato-dsc05138",
@@ -718,7 +754,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.72314453125,
       "objectPosition": "50% 50%",
-      "series": "luz-urbana"
+      "series": "luz-urbana",
+      "srcset": "./assets/galeria/retrato-dsc05138-480.webp 480w, ./assets/galeria/retrato-dsc05138-960.webp 960w, ./assets/galeria/retrato-dsc05138-1481.webp 1481w"
     },
     {
       "id": "retrato-dsc05137",
@@ -734,7 +771,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.6956521739130435,
       "objectPosition": "50% 50%",
-      "series": "luz-urbana"
+      "series": "luz-urbana",
+      "srcset": "./assets/galeria/retrato-dsc05137-480.webp 480w, ./assets/galeria/retrato-dsc05137-960.webp 960w, ./assets/galeria/retrato-dsc05137-1424.webp 1424w"
     },
     {
       "id": "retrato-dsc05139",
@@ -750,7 +788,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.685546875,
       "objectPosition": "50% 50%",
-      "series": "luz-urbana"
+      "series": "luz-urbana",
+      "srcset": "./assets/galeria/retrato-dsc05139-480.webp 480w, ./assets/galeria/retrato-dsc05139-960.webp 960w, ./assets/galeria/retrato-dsc05139-1404.webp 1404w"
     },
     {
       "id": "evento-dsc04522",
@@ -766,7 +805,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.9541015625,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04522-480.webp 480w, ./assets/galeria/evento-dsc04522-960.webp 960w, ./assets/galeria/evento-dsc04522-1954.webp 1954w"
     },
     {
       "id": "evento-dsc04523",
@@ -782,7 +822,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.87255859375,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04523-480.webp 480w, ./assets/galeria/evento-dsc04523-960.webp 960w, ./assets/galeria/evento-dsc04523-1787.webp 1787w"
     },
     {
       "id": "evento-dsc04529",
@@ -798,7 +839,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.88427734375,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04529-480.webp 480w, ./assets/galeria/evento-dsc04529-960.webp 960w, ./assets/galeria/evento-dsc04529-1811.webp 1811w"
     },
     {
       "id": "evento-dsc04567",
@@ -814,7 +856,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.86962890625,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04567-480.webp 480w, ./assets/galeria/evento-dsc04567-960.webp 960w, ./assets/galeria/evento-dsc04567-1781.webp 1781w"
     },
     {
       "id": "evento-dsc04571",
@@ -830,7 +873,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.7957987298485588,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04571-480.webp 480w, ./assets/galeria/evento-dsc04571-960.webp 960w, ./assets/galeria/evento-dsc04571-1629.webp 1629w"
     },
     {
       "id": "evento-dsc04573",
@@ -846,7 +890,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3255663430420712,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04573-480.webp 480w, ./assets/galeria/evento-dsc04573-960.webp 960w, ./assets/galeria/evento-dsc04573-2048.webp 2048w"
     },
     {
       "id": "evento-dsc04866",
@@ -862,7 +907,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5294996265870053,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04866-480.webp 480w, ./assets/galeria/evento-dsc04866-960.webp 960w, ./assets/galeria/evento-dsc04866-2048.webp 2048w"
     },
     {
       "id": "evento-dsc04874",
@@ -878,7 +924,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5073637702503682,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04874-480.webp 480w, ./assets/galeria/evento-dsc04874-960.webp 960w, ./assets/galeria/evento-dsc04874-2047.webp 2047w"
     },
     {
       "id": "evento-dsc04876",
@@ -894,7 +941,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5003663003663004,
       "objectPosition": "50% 50%",
-      "series": "voces-de-un-encuentro"
+      "series": "voces-de-un-encuentro",
+      "srcset": "./assets/galeria/evento-dsc04876-480.webp 480w, ./assets/galeria/evento-dsc04876-960.webp 960w, ./assets/galeria/evento-dsc04876-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02515",
@@ -910,7 +958,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.4056280027453671,
       "objectPosition": "50% 50%",
-      "series": "piedra-y-rojo"
+      "series": "piedra-y-rojo",
+      "srcset": "./assets/galeria/retrato-dsc02515-480.webp 480w, ./assets/galeria/retrato-dsc02515-960.webp 960w, ./assets/galeria/retrato-dsc02515-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02514",
@@ -926,7 +975,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.4737221022318214,
       "objectPosition": "50% 50%",
-      "series": "piedra-y-rojo"
+      "series": "piedra-y-rojo",
+      "srcset": "./assets/galeria/retrato-dsc02514-480.webp 480w, ./assets/galeria/retrato-dsc02514-960.webp 960w, ./assets/galeria/retrato-dsc02514-2047.webp 2047w"
     },
     {
       "id": "retrato-dsc02516",
@@ -942,7 +992,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.7777777777777777,
       "objectPosition": "50% 73%",
-      "series": "piedra-y-rojo"
+      "series": "piedra-y-rojo",
+      "srcset": "./assets/galeria/retrato-dsc02516-480.webp 480w, ./assets/galeria/retrato-dsc02516-960.webp 960w, ./assets/galeria/retrato-dsc02516-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02522",
@@ -958,7 +1009,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "umbral"
+      "series": "umbral",
+      "srcset": "./assets/galeria/retrato-dsc02522-480.webp 480w, ./assets/galeria/retrato-dsc02522-960.webp 960w, ./assets/galeria/retrato-dsc02522-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02523",
@@ -974,7 +1026,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "umbral"
+      "series": "umbral",
+      "srcset": "./assets/galeria/retrato-dsc02523-480.webp 480w, ./assets/galeria/retrato-dsc02523-960.webp 960w, ./assets/galeria/retrato-dsc02523-2047.webp 2047w"
     },
     {
       "id": "retrato-dsc02520",
@@ -990,7 +1043,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "umbral"
+      "series": "umbral",
+      "srcset": "./assets/galeria/retrato-dsc02520-480.webp 480w, ./assets/galeria/retrato-dsc02520-960.webp 960w, ./assets/galeria/retrato-dsc02520-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02091-1",
@@ -1006,7 +1060,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "entre-trayectos"
+      "series": "entre-trayectos",
+      "srcset": "./assets/galeria/retrato-dsc02091-1-480.webp 480w, ./assets/galeria/retrato-dsc02091-1-960.webp 960w, ./assets/galeria/retrato-dsc02091-1-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02093-1",
@@ -1022,7 +1077,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "entre-trayectos"
+      "series": "entre-trayectos",
+      "srcset": "./assets/galeria/retrato-dsc02093-1-480.webp 480w, ./assets/galeria/retrato-dsc02093-1-960.webp 960w, ./assets/galeria/retrato-dsc02093-1-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02094-1-1",
@@ -1038,7 +1094,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "entre-trayectos"
+      "series": "entre-trayectos",
+      "srcset": "./assets/galeria/retrato-dsc02094-1-1-480.webp 480w, ./assets/galeria/retrato-dsc02094-1-1-960.webp 960w, ./assets/galeria/retrato-dsc02094-1-1-2047.webp 2047w"
     },
     {
       "id": "retrato-dsc02096-1",
@@ -1054,7 +1111,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "entre-trayectos"
+      "series": "entre-trayectos",
+      "srcset": "./assets/galeria/retrato-dsc02096-1-480.webp 480w, ./assets/galeria/retrato-dsc02096-1-960.webp 960w, ./assets/galeria/retrato-dsc02096-1-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02097-1",
@@ -1070,7 +1128,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "entre-trayectos"
+      "series": "entre-trayectos",
+      "srcset": "./assets/galeria/retrato-dsc02097-1-480.webp 480w, ./assets/galeria/retrato-dsc02097-1-960.webp 960w, ./assets/galeria/retrato-dsc02097-1-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02373",
@@ -1086,7 +1145,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.66650390625,
       "objectPosition": "50% 50%",
-      "series": "lineas-de-luz"
+      "series": "lineas-de-luz",
+      "srcset": "./assets/galeria/retrato-dsc02373-480.webp 480w, ./assets/galeria/retrato-dsc02373-960.webp 960w, ./assets/galeria/retrato-dsc02373-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc02368-2",
@@ -1102,7 +1162,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.70751953125,
       "objectPosition": "50% 50%",
-      "series": "lineas-de-luz"
+      "series": "lineas-de-luz",
+      "srcset": "./assets/galeria/retrato-dsc02368-2-480.webp 480w, ./assets/galeria/retrato-dsc02368-2-960.webp 960w, ./assets/galeria/retrato-dsc02368-2-1449.webp 1449w"
     },
     {
       "id": "retrato-dsc02374",
@@ -1118,7 +1179,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3708165997322623,
       "objectPosition": "50% 50%",
-      "series": "lineas-de-luz"
+      "series": "lineas-de-luz",
+      "srcset": "./assets/galeria/retrato-dsc02374-480.webp 480w, ./assets/galeria/retrato-dsc02374-960.webp 960w, ./assets/galeria/retrato-dsc02374-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02222-1-1",
@@ -1134,7 +1196,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
-      "series": "ultima-luz"
+      "series": "ultima-luz",
+      "srcset": "./assets/galeria/retrato-dsc02222-1-1-480.webp 480w, ./assets/galeria/retrato-dsc02222-1-1-960.webp 960w, ./assets/galeria/retrato-dsc02222-1-1-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02228-1",
@@ -1150,7 +1213,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
-      "series": "ultima-luz"
+      "series": "ultima-luz",
+      "srcset": "./assets/galeria/retrato-dsc02228-1-480.webp 480w, ./assets/galeria/retrato-dsc02228-1-960.webp 960w, ./assets/galeria/retrato-dsc02228-1-2048.webp 2048w"
     },
     {
       "id": "evento-coctel-juanfe-fondo-negro",
@@ -1166,7 +1230,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "brindis"
+      "series": "brindis",
+      "srcset": "./assets/galeria/evento-coctel-juanfe-fondo-negro-480.webp 480w, ./assets/galeria/evento-coctel-juanfe-fondo-negro-960.webp 960w, ./assets/galeria/evento-coctel-juanfe-fondo-negro-1390.webp 1390w"
     },
     {
       "id": "evento-dsc01808",
@@ -1182,7 +1247,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "brindis"
+      "series": "brindis",
+      "srcset": "./assets/galeria/evento-dsc01808-480.webp 480w, ./assets/galeria/evento-dsc01808-960.webp 960w, ./assets/galeria/evento-dsc01808-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02530",
@@ -1198,7 +1264,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "a-cielo-abierto"
+      "series": "a-cielo-abierto",
+      "srcset": "./assets/galeria/retrato-dsc02530-480.webp 480w, ./assets/galeria/retrato-dsc02530-960.webp 960w, ./assets/galeria/retrato-dsc02530-2047.webp 2047w"
     },
     {
       "id": "retrato-dsc02531",
@@ -1214,7 +1281,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "a-cielo-abierto"
+      "series": "a-cielo-abierto",
+      "srcset": "./assets/galeria/retrato-dsc02531-480.webp 480w, ./assets/galeria/retrato-dsc02531-960.webp 960w, ./assets/galeria/retrato-dsc02531-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02566",
@@ -1230,7 +1298,8 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "series": "luz-de-ventana"
+      "series": "luz-de-ventana",
+      "srcset": "./assets/galeria/retrato-dsc02566-480.webp 480w, ./assets/galeria/retrato-dsc02566-960.webp 960w, ./assets/galeria/retrato-dsc02566-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc02569",
@@ -1246,7 +1315,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.787109375,
       "objectPosition": "50% 50%",
-      "series": "luz-de-ventana"
+      "series": "luz-de-ventana",
+      "srcset": "./assets/galeria/retrato-dsc02569-480.webp 480w, ./assets/galeria/retrato-dsc02569-960.webp 960w, ./assets/galeria/retrato-dsc02569-1612.webp 1612w"
     },
     {
       "id": "retrato-dsc02571",
@@ -1262,7 +1332,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "luz-de-ventana"
+      "series": "luz-de-ventana",
+      "srcset": "./assets/galeria/retrato-dsc02571-480.webp 480w, ./assets/galeria/retrato-dsc02571-960.webp 960w, ./assets/galeria/retrato-dsc02571-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc02729",
@@ -1278,7 +1349,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 75%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02729-480.webp 480w, ./assets/galeria/retrato-dsc02729-960.webp 960w, ./assets/galeria/retrato-dsc02729-1418.webp 1418w"
     },
     {
       "id": "retrato-dsc02730",
@@ -1294,7 +1366,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 70%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02730-480.webp 480w, ./assets/galeria/retrato-dsc02730-960.webp 960w, ./assets/galeria/retrato-dsc02730-1469.webp 1469w"
     },
     {
       "id": "retrato-dsc02732",
@@ -1310,7 +1383,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 70%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02732-480.webp 480w, ./assets/galeria/retrato-dsc02732-960.webp 960w, ./assets/galeria/retrato-dsc02732-1470.webp 1470w"
     },
     {
       "id": "retrato-dsc02721",
@@ -1326,7 +1400,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02721-480.webp 480w, ./assets/galeria/retrato-dsc02721-960.webp 960w, ./assets/galeria/retrato-dsc02721-1568.webp 1568w"
     },
     {
       "id": "retrato-dsc02722",
@@ -1342,7 +1417,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 35%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02722-480.webp 480w, ./assets/galeria/retrato-dsc02722-960.webp 960w, ./assets/galeria/retrato-dsc02722-1461.webp 1461w"
     },
     {
       "id": "retrato-dsc02723",
@@ -1358,7 +1434,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 70%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02723-480.webp 480w, ./assets/galeria/retrato-dsc02723-960.webp 960w, ./assets/galeria/retrato-dsc02723-1511.webp 1511w"
     },
     {
       "id": "retrato-dsc02727",
@@ -1374,7 +1451,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.6888128969223254,
       "objectPosition": "50% 50%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02727-480.webp 480w, ./assets/galeria/retrato-dsc02727-960.webp 960w, ./assets/galeria/retrato-dsc02727-1410.webp 1410w"
     },
     {
       "id": "retrato-dsc02728",
@@ -1390,7 +1468,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.6888128969223254,
       "objectPosition": "50% 50%",
-      "series": "tarde-violeta"
+      "series": "tarde-violeta",
+      "srcset": "./assets/galeria/retrato-dsc02728-480.webp 480w, ./assets/galeria/retrato-dsc02728-960.webp 960w, ./assets/galeria/retrato-dsc02728-1469.webp 1469w"
     },
     {
       "id": "retrato-dsc02713",
@@ -1406,7 +1485,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.60888671875,
       "objectPosition": "50% 50%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02713-480.webp 480w, ./assets/galeria/retrato-dsc02713-960.webp 960w, ./assets/galeria/retrato-dsc02713-1267.webp 1267w"
     },
     {
       "id": "retrato-dsc02719",
@@ -1422,7 +1502,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.60888671875,
       "objectPosition": "50% 50%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02719-480.webp 480w, ./assets/galeria/retrato-dsc02719-960.webp 960w, ./assets/galeria/retrato-dsc02719-1339.webp 1339w"
     },
     {
       "id": "retrato-dsc02720",
@@ -1438,7 +1519,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.60888671875,
       "objectPosition": "50% 50%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02720-480.webp 480w, ./assets/galeria/retrato-dsc02720-960.webp 960w, ./assets/galeria/retrato-dsc02720-1247.webp 1247w"
     },
     {
       "id": "retrato-dsc02711",
@@ -1454,7 +1536,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02711-480.webp 480w, ./assets/galeria/retrato-dsc02711-960.webp 960w, ./assets/galeria/retrato-dsc02711-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc02712",
@@ -1470,7 +1553,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02712-480.webp 480w, ./assets/galeria/retrato-dsc02712-960.webp 960w, ./assets/galeria/retrato-dsc02712-1379.webp 1379w"
     },
     {
       "id": "retrato-dsc02715",
@@ -1486,7 +1570,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02715-480.webp 480w, ./assets/galeria/retrato-dsc02715-960.webp 960w, ./assets/galeria/retrato-dsc02715-1464.webp 1464w"
     },
     {
       "id": "retrato-dsc02716",
@@ -1502,7 +1587,8 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.8,
       "objectPosition": "50% 60%",
-      "series": "entre-palmas"
+      "series": "entre-palmas",
+      "srcset": "./assets/galeria/retrato-dsc02716-480.webp 480w, ./assets/galeria/retrato-dsc02716-960.webp 960w, ./assets/galeria/retrato-dsc02716-1372.webp 1372w"
     },
     {
       "id": "retrato-dsc03082",
@@ -1518,7 +1604,8 @@ window.AYACX_CONFIG = {
       "height": 4468,
       "layout": "landscape",
       "frameRatio": 1.185871,
-      "objectPosition": "50% 46%"
+      "objectPosition": "50% 46%",
+      "srcset": "./assets/galeria/retrato-dsc03082-480.webp 480w, ./assets/galeria/retrato-dsc03082-960.webp 960w, ./assets/galeria/retrato-dsc03082-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc03085",
@@ -1534,7 +1621,8 @@ window.AYACX_CONFIG = {
       "height": 4287,
       "layout": "landscape",
       "frameRatio": 1.276185,
-      "objectPosition": "50% 46%"
+      "objectPosition": "50% 46%",
+      "srcset": "./assets/galeria/retrato-dsc03085-480.webp 480w, ./assets/galeria/retrato-dsc03085-960.webp 960w, ./assets/galeria/retrato-dsc03085-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc03086",
@@ -1550,7 +1638,8 @@ window.AYACX_CONFIG = {
       "height": 4530,
       "layout": "landscape",
       "frameRatio": 1.249542,
-      "objectPosition": "50% 43%"
+      "objectPosition": "50% 43%",
+      "srcset": "./assets/galeria/retrato-dsc03086-480.webp 480w, ./assets/galeria/retrato-dsc03086-960.webp 960w, ./assets/galeria/retrato-dsc03086-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc03084",
@@ -1566,7 +1655,8 @@ window.AYACX_CONFIG = {
       "height": 5779,
       "layout": "portrait",
       "frameRatio": 0.766113,
-      "objectPosition": "50% 46%"
+      "objectPosition": "50% 46%",
+      "srcset": "./assets/galeria/retrato-dsc03084-480.webp 480w, ./assets/galeria/retrato-dsc03084-960.webp 960w, ./assets/galeria/retrato-dsc03084-1570.webp 1570w"
     },
     {
       "id": "retrato-dsc03164",
@@ -1582,7 +1672,8 @@ window.AYACX_CONFIG = {
       "height": 6502,
       "layout": "portrait",
       "frameRatio": 0.666504,
-      "objectPosition": "50% 45%"
+      "objectPosition": "50% 45%",
+      "srcset": "./assets/galeria/retrato-dsc03164-480.webp 480w, ./assets/galeria/retrato-dsc03164-960.webp 960w, ./assets/galeria/retrato-dsc03164-1365.webp 1365w"
     },
     {
       "id": "retrato-dsc05030",
@@ -1598,7 +1689,8 @@ window.AYACX_CONFIG = {
       "height": 1496,
       "layout": "landscape",
       "frameRatio": 1.368984,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/retrato-dsc05030-480.webp 480w, ./assets/galeria/retrato-dsc05030-960.webp 960w, ./assets/galeria/retrato-dsc05030-2048.webp 2048w"
     },
     {
       "id": "retrato-dsc05033",
@@ -1614,7 +1706,8 @@ window.AYACX_CONFIG = {
       "height": 1556,
       "layout": "landscape",
       "frameRatio": 1.316195,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/retrato-dsc05033-480.webp 480w, ./assets/galeria/retrato-dsc05033-960.webp 960w, ./assets/galeria/retrato-dsc05033-2048.webp 2048w"
     },
     {
       "id": "evento-margarita",
@@ -1630,7 +1723,8 @@ window.AYACX_CONFIG = {
       "height": 1122,
       "layout": "landscape",
       "frameRatio": 1.249554,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-margarita-480.webp 480w, ./assets/galeria/evento-margarita-960.webp 960w, ./assets/galeria/evento-margarita-1402.webp 1402w"
     },
     {
       "id": "evento-brindis-en-la-mesa-01",
@@ -1646,7 +1740,8 @@ window.AYACX_CONFIG = {
       "height": 4585,
       "layout": "landscape",
       "frameRatio": 1.430971,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-brindis-en-la-mesa-01-480.webp 480w, ./assets/galeria/evento-brindis-en-la-mesa-01-960.webp 960w, ./assets/galeria/evento-brindis-en-la-mesa-01-2048.webp 2048w"
     },
     {
       "id": "evento-brindis-en-la-mesa-02",
@@ -1662,7 +1757,8 @@ window.AYACX_CONFIG = {
       "height": 4672,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-brindis-en-la-mesa-02-480.webp 480w, ./assets/galeria/evento-brindis-en-la-mesa-02-960.webp 960w, ./assets/galeria/evento-brindis-en-la-mesa-02-2048.webp 2048w"
     },
     {
       "id": "evento-brindis-en-la-mesa-03",
@@ -1678,7 +1774,8 @@ window.AYACX_CONFIG = {
       "height": 4672,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-brindis-en-la-mesa-03-480.webp 480w, ./assets/galeria/evento-brindis-en-la-mesa-03-960.webp 960w, ./assets/galeria/evento-brindis-en-la-mesa-03-2048.webp 2048w"
     },
     {
       "id": "evento-chimichurri-03",
@@ -1694,7 +1791,8 @@ window.AYACX_CONFIG = {
       "height": 1024,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-chimichurri-03-480.webp 480w, ./assets/galeria/evento-chimichurri-03-960.webp 960w, ./assets/galeria/evento-chimichurri-03-1536.webp 1536w"
     },
     {
       "id": "evento-chimichurri-02",
@@ -1710,7 +1808,8 @@ window.AYACX_CONFIG = {
       "height": 1002,
       "layout": "landscape",
       "frameRatio": 1.565868,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-chimichurri-02-480.webp 480w, ./assets/galeria/evento-chimichurri-02-960.webp 960w, ./assets/galeria/evento-chimichurri-02-1569.webp 1569w"
     },
     {
       "id": "evento-chimichurri",
@@ -1726,7 +1825,8 @@ window.AYACX_CONFIG = {
       "height": 1086,
       "layout": "landscape",
       "frameRatio": 1.333333,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-chimichurri-480.webp 480w, ./assets/galeria/evento-chimichurri-960.webp 960w, ./assets/galeria/evento-chimichurri-1448.webp 1448w"
     },
     {
       "id": "evento-dsc06694",
@@ -1742,7 +1842,8 @@ window.AYACX_CONFIG = {
       "height": 4672,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06694-480.webp 480w, ./assets/galeria/evento-dsc06694-960.webp 960w, ./assets/galeria/evento-dsc06694-2048.webp 2048w"
     },
     {
       "id": "evento-dsc06717",
@@ -1758,7 +1859,8 @@ window.AYACX_CONFIG = {
       "height": 4550,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06717-480.webp 480w, ./assets/galeria/evento-dsc06717-960.webp 960w, ./assets/galeria/evento-dsc06717-2048.webp 2048w"
     },
     {
       "id": "evento-dsc06723",
@@ -1774,7 +1876,8 @@ window.AYACX_CONFIG = {
       "height": 6301,
       "layout": "portrait",
       "frameRatio": 0.66672,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06723-480.webp 480w, ./assets/galeria/evento-dsc06723-960.webp 960w, ./assets/galeria/evento-dsc06723-1365.webp 1365w"
     },
     {
       "id": "evento-dsc06724",
@@ -1790,7 +1893,8 @@ window.AYACX_CONFIG = {
       "height": 6257,
       "layout": "portrait",
       "frameRatio": 0.666613,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06724-480.webp 480w, ./assets/galeria/evento-dsc06724-960.webp 960w, ./assets/galeria/evento-dsc06724-1365.webp 1365w"
     },
     {
       "id": "evento-dsc06725",
@@ -1806,7 +1910,8 @@ window.AYACX_CONFIG = {
       "height": 4672,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06725-480.webp 480w, ./assets/galeria/evento-dsc06725-960.webp 960w, ./assets/galeria/evento-dsc06725-2048.webp 2048w"
     },
     {
       "id": "evento-dsc06726",
@@ -1822,7 +1927,8 @@ window.AYACX_CONFIG = {
       "height": 4672,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06726-480.webp 480w, ./assets/galeria/evento-dsc06726-960.webp 960w, ./assets/galeria/evento-dsc06726-2048.webp 2048w"
     },
     {
       "id": "evento-dsc06729",
@@ -1838,7 +1944,8 @@ window.AYACX_CONFIG = {
       "height": 6674,
       "layout": "portrait",
       "frameRatio": 0.700479,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06729-480.webp 480w, ./assets/galeria/evento-dsc06729-960.webp 960w, ./assets/galeria/evento-dsc06729-1435.webp 1435w"
     },
     {
       "id": "evento-dsc06730",
@@ -1854,7 +1961,8 @@ window.AYACX_CONFIG = {
       "height": 6146,
       "layout": "portrait",
       "frameRatio": 0.739993,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06730-480.webp 480w, ./assets/galeria/evento-dsc06730-960.webp 960w, ./assets/galeria/evento-dsc06730-1516.webp 1516w"
     },
     {
       "id": "evento-dsc06767",
@@ -1870,7 +1978,8 @@ window.AYACX_CONFIG = {
       "height": 4672,
       "layout": "landscape",
       "frameRatio": 1.5,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06767-480.webp 480w, ./assets/galeria/evento-dsc06767-960.webp 960w, ./assets/galeria/evento-dsc06767-2048.webp 2048w"
     },
     {
       "id": "evento-dsc06769",
@@ -1886,7 +1995,8 @@ window.AYACX_CONFIG = {
       "height": 5717,
       "layout": "portrait",
       "frameRatio": 0.775931,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06769-480.webp 480w, ./assets/galeria/evento-dsc06769-960.webp 960w, ./assets/galeria/evento-dsc06769-1589.webp 1589w"
     },
     {
       "id": "evento-dsc06773",
@@ -1902,7 +2012,8 @@ window.AYACX_CONFIG = {
       "height": 4294,
       "layout": "landscape",
       "frameRatio": 1.540289,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06773-480.webp 480w, ./assets/galeria/evento-dsc06773-960.webp 960w, ./assets/galeria/evento-dsc06773-2048.webp 2048w"
     },
     {
       "id": "evento-dsc06774",
@@ -1918,7 +2029,8 @@ window.AYACX_CONFIG = {
       "height": 5660,
       "layout": "portrait",
       "frameRatio": 0.811837,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc06774-480.webp 480w, ./assets/galeria/evento-dsc06774-960.webp 960w, ./assets/galeria/evento-dsc06774-1663.webp 1663w"
     },
     {
       "id": "evento-dsc07607",
@@ -1934,7 +2046,8 @@ window.AYACX_CONFIG = {
       "height": 4564,
       "layout": "landscape",
       "frameRatio": 1.333041,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc07607-480.webp 480w, ./assets/galeria/evento-dsc07607-960.webp 960w, ./assets/galeria/evento-dsc07607-2048.webp 2048w"
     },
     {
       "id": "evento-dsc07746",
@@ -1950,7 +2063,8 @@ window.AYACX_CONFIG = {
       "height": 4160,
       "layout": "landscape",
       "frameRatio": 1.453846,
-      "objectPosition": "50% 50%"
+      "objectPosition": "50% 50%",
+      "srcset": "./assets/galeria/evento-dsc07746-480.webp 480w, ./assets/galeria/evento-dsc07746-960.webp 960w, ./assets/galeria/evento-dsc07746-2048.webp 2048w"
     }
   ],
   "films": [],

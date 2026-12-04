@@ -47,7 +47,10 @@
     let currentFilter = filterForHash(window.location.hash) || 'retrato';
     let activePhotoIndex = 0;
     let lightboxFocus = null;
-    let pendingViewerImage = null;
+    let viewerSelection = 0;
+    let fallbackImage = null;
+    const preparedPhotos = new Map();
+    const cardImages = new WeakMap();
     const filters = [...document.querySelectorAll('button[data-filter]')];
     const lightbox = $('lightbox');
 
@@ -146,10 +149,15 @@
         const ratio = frameRatioFor(photo);
         if (ratio) button.style.aspectRatio = String(ratio);
         const image = node('img');
-        image.src = photo.src;
         image.alt = photo.alt;
         image.loading = 'lazy';
         image.decoding = 'async';
+        if (photo.srcset) {
+          image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 420px';
+          image.srcset = photo.srcset.split(',').slice(0, 2).join(',');
+        }
+        image.src = photo.src;
+        cardImages.set(photo, image);
         const objectPosition = safeObjectPosition(photo.objectPosition);
         if (objectPosition) image.style.objectPosition = objectPosition;
         if (dimensions) {
@@ -157,9 +165,13 @@
           image.height = dimensions.height;
         }
         image.addEventListener('error', () => {
+          if (image.hasAttribute('srcset')) {
+            image.removeAttribute('srcset');
+            return;
+          }
           article.classList.add('image-unavailable');
           image.alt = `${photo.title}: no se pudo cargar la imagen`;
-        }, { once: true });
+        });
         const overlay = node('span', 'photo-overlay');
         overlay.append(node('span', 'view-label', 'Ver imagen'));
         button.append(image, overlay);
@@ -300,13 +312,64 @@
       document.body.classList.toggle('modal-open', Boolean(lightbox?.open));
     }
 
-    function cancelViewerLoad() {
-      pendingViewerImage?.removeAttribute('src');
-      pendingViewerImage = null;
+    function keepPreparedPhotos(photos) {
+      for (const [photo, entry] of preparedPhotos) {
+        if (photos.includes(photo)) continue;
+        preparedPhotos.delete(photo);
+        if (!entry.ready) {
+          entry.image.removeAttribute('src');
+          entry.image.removeAttribute('srcset');
+        }
+      }
+    }
+
+    function changeViewerSelection() {
+      fallbackImage?.removeAttribute('src');
+      fallbackImage = null;
+      return ++viewerSelection;
+    }
+
+    function preparePhoto(photo, priority) {
+      const cached = preparedPhotos.get(photo);
+      if (cached) {
+        cached.image.fetchPriority = priority;
+        return cached;
+      }
+      const image = new Image();
+      image.alt = photo.alt;
+      image.draggable = false;
+      image.fetchPriority = priority;
+      if (photo.srcset) {
+        const ratio = photo.width / photo.height || 1;
+        const density = window.devicePixelRatio || 1;
+        const scale = Math.min(1, (navigator.connection?.saveData ? 1 : 2) / density);
+        image.sizes = `min(${100 * scale}vw, ${100 * ratio * scale}vh)`;
+        image.srcset = photo.srcset;
+      }
+      image.src = photo.src;
+      const entry = { image, ready: false };
+      entry.decoded = image.decode().then(() => {
+        entry.ready = true;
+        return true;
+      }, () => false);
+      preparedPhotos.set(photo, entry);
+      return entry;
+    }
+
+    function nearbyPhotos() {
+      const count = lightboxPhotos.length;
+      const connection = navigator.connection;
+      if (count < 2 || connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return [];
+      const next = lightboxPhotos[(activePhotoIndex + 1) % count];
+      const previous = lightboxPhotos[(activePhotoIndex + count - 1) % count];
+      const neighbors = next === previous || connection?.effectiveType === '3g' ? [next] : [next, previous];
+      return neighbors.filter(photo => photo.srcset);
     }
 
     async function showViewerImage(photo, originalUrl) {
-      cancelViewerLoad();
+      const selection = changeViewerSelection();
+      const neighbors = nearbyPhotos();
+      keepPreparedPhotos([photo, ...neighbors]);
       const media = $('lightbox-media');
       $('lightbox-image')?.remove();
       $('lightbox-retry').hidden = true;
@@ -318,33 +381,50 @@
       const dimensions = imageDimensions(photo);
       sizeMedia(dimensions?.width || 600, dimensions?.height || 400);
 
-      // Only decoded pixels from this selection may enter the visible frame.
-      const sources = [photo.src];
-      if (originalUrl && originalUrl !== safeOriginalUrl(photo.src)) sources.push(originalUrl);
-      for (const src of sources) {
-        const image = new Image();
-        pendingViewerImage = image;
-        image.alt = photo.alt;
-        image.draggable = false;
-        image.src = src;
-        try {
-          await image.decode();
-        } catch {
-          if (pendingViewerImage !== image) return;
-          continue;
-        }
-        if (pendingViewerImage !== image || !lightbox.open) return;
-        if (!dimensions) sizeMedia(image.naturalWidth, image.naturalHeight);
+      const display = (image) => {
+        if (!dimensions && image.naturalWidth) sizeMedia(image.naturalWidth, image.naturalHeight);
         $('lightbox-image')?.remove();
         image.id = 'lightbox-image';
         media.prepend(image);
         setText('lightbox-status', '');
+      };
+      const entry = preparePhoto(photo, 'high');
+      if (!entry.ready) {
+        const card = cardImages.get(photo);
+        if (card?.complete && card.naturalWidth) {
+          const preview = new Image();
+          preview.alt = photo.alt;
+          preview.draggable = false;
+          preview.src = card.currentSrc;
+          display(preview);
+        }
       }
-      pendingViewerImage = null;
-      if (!$('lightbox-image')) {
-        setText('lightbox-status', 'No se pudo cargar esta fotografía.');
-        $('lightbox-retry').hidden = false;
+      const ready = entry.ready || await entry.decoded;
+      if (selection !== viewerSelection || !lightbox.open) return;
+      if (ready) {
+        display(entry.image);
+        neighbors.forEach(neighbor => preparePhoto(neighbor, 'low'));
+        return;
       }
+      preparedPhotos.delete(photo);
+      if ($('lightbox-image')) return;
+      // Fall back to a legacy preview or the original only on a delivery failure.
+      const legacyUrl = safeOriginalUrl(photo.src) || photo.src;
+      const fallbacks = new Set(photo.srcset ? [legacyUrl, originalUrl] : [originalUrl]);
+      for (const src of fallbacks) {
+        if (!src || (!photo.srcset && src === legacyUrl)) continue;
+        const image = new Image();
+        fallbackImage = image;
+        image.alt = photo.alt;
+        image.draggable = false;
+        image.src = src;
+        const decoded = await image.decode().then(() => true, () => false);
+        if (selection !== viewerSelection || !lightbox.open) return;
+        fallbackImage = null;
+        if (decoded) { display(image); return; }
+      }
+      setText('lightbox-status', 'No se pudo cargar esta fotografía.');
+      $('lightbox-retry').hidden = false;
     }
 
     function paintLightbox() {
@@ -398,8 +478,8 @@
       lightboxPhotos = seriesPhotos;
       activePhotoIndex = index;
       lightboxFocus = trigger || document.activeElement;
-      paintLightbox();
       if (!lightbox.open) lightbox.showModal();
+      paintLightbox();
       updateModalState();
       $('lightbox-close')?.focus();
     }
@@ -416,7 +496,8 @@
     lightbox?.addEventListener('close', () => {
       // A new photo can reopen the dialog before the queued close event fires.
       if (lightbox.open) return;
-      cancelViewerLoad();
+      changeViewerSelection();
+      keepPreparedPhotos([]);
       $('lightbox-image')?.remove();
       lightboxPhotos = [];
       updateModalState();
