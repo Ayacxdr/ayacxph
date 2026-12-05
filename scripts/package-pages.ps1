@@ -24,8 +24,25 @@ foreach ($file in @('CNAME', 'robots.txt', 'servicios.html', 'CREDITS.md', 'asse
 
 $manifest = Get-Content -Raw -LiteralPath (Join-Path $outputPath 'asset-manifest.json') | ConvertFrom-Json
 if (!$manifest.files -or $manifest.files.Count -ne $manifest.count) { throw 'Manifiesto incompleto' }
+$originals = [Collections.Hashtable]::new([StringComparer]::Ordinal)
 foreach ($photo in $manifest.files) {
-    $hash = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $outputPath $photo.path)
-    if ($hash.Hash -ne $photo.sha256) { throw "JPEG distinto al original: $($photo.path)" }
+    $file = Get-Item -LiteralPath (Join-Path $outputPath $photo.path)
+    $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName
+    if ($hash.Hash -ne $photo.sha256 -or $file.Length -ne $photo.bytes) { throw "Archivo distinto al original: $($photo.path)" }
+    $originals.Add("./$($photo.path)", $photo)
 }
+
+$script = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $outputPath 'config.js')
+$assignment = 'window.AYACX_CONFIG = '
+$start = $script.IndexOf($assignment, [StringComparison]::Ordinal)
+if ($start -lt 0) { throw 'No se encontró el catálogo de la galería' }
+$catalog = $script.Substring($start + $assignment.Length).Trim().TrimEnd(';') | ConvertFrom-Json
+foreach ($photo in $catalog.photos | Where-Object { $_.demo -eq $false }) {
+    $entry = $originals[$photo.originalSrc]
+    if (!$entry -or $entry.dimensions[0] -ne $photo.width -or $entry.dimensions[1] -ne $photo.height) {
+        throw "Ruta o dimensiones del original incorrectas para $($photo.id)"
+    }
+    $originals.Remove($photo.originalSrc)
+}
+if ($originals.Count) { throw 'Hay originales del manifiesto sin fotografía asociada' }
 Write-Output "Artefacto listo en $outputPath con $($manifest.files.Count) originales verificados."

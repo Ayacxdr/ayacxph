@@ -76,7 +76,7 @@ Las miniaturas conservan el tratamiento monocromático de la página y revelan e
 | Gastronomía | 3 |
 | Miradas del aula | 14 |
 
-El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Las galerías de Retratos y Eventos usan copias WebP de distintos tamaños en `assets/galeria/`. El visor muestra la fotografía completa y prepara las tomas vecinas de su serie. **Ver original** abre el JPEG o PNG conservado en el manifiesto.
+El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Las tarjetas de Retratos y Eventos usan copias WebP en `assets/galeria/`. Al abrir una tarjeta, el visor solicita directamente el JPEG o PNG de `originalSrc`. **Ver original** abre ese mismo archivo. La precarga de tomas vecinas se limita según la conexión y las dimensiones de las imágenes.
 
 ## En movimiento
 

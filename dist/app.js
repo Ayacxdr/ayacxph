@@ -48,9 +48,7 @@
     let activePhotoIndex = 0;
     let lightboxFocus = null;
     let viewerSelection = 0;
-    let fallbackImage = null;
     const preparedPhotos = new Map();
-    const cardImages = new WeakMap();
     const filters = [...document.querySelectorAll('button[data-filter]')];
     const lightbox = $('lightbox');
 
@@ -157,7 +155,6 @@
           image.srcset = photo.srcset.split(',').slice(0, 2).join(',');
         }
         image.src = photo.src;
-        cardImages.set(photo, image);
         const objectPosition = safeObjectPosition(photo.objectPosition);
         if (objectPosition) image.style.objectPosition = objectPosition;
         if (dimensions) {
@@ -318,18 +315,11 @@
         preparedPhotos.delete(photo);
         if (!entry.ready) {
           entry.image.removeAttribute('src');
-          entry.image.removeAttribute('srcset');
         }
       }
     }
 
-    function changeViewerSelection() {
-      fallbackImage?.removeAttribute('src');
-      fallbackImage = null;
-      return ++viewerSelection;
-    }
-
-    function preparePhoto(photo, priority) {
+    function prepareOriginal(photo, originalUrl, priority) {
       const cached = preparedPhotos.get(photo);
       if (cached) {
         cached.image.fetchPriority = priority;
@@ -339,14 +329,7 @@
       image.alt = photo.alt;
       image.draggable = false;
       image.fetchPriority = priority;
-      if (photo.srcset) {
-        const ratio = photo.width / photo.height || 1;
-        const density = window.devicePixelRatio || 1;
-        const scale = Math.min(1, (navigator.connection?.saveData ? 1 : 2) / density);
-        image.sizes = `min(${100 * scale}vw, ${100 * ratio * scale}vh)`;
-        image.srcset = photo.srcset;
-      }
-      image.src = photo.src;
+      image.src = originalUrl;
       const entry = { image, ready: false };
       entry.decoded = image.decode().then(() => {
         entry.ready = true;
@@ -363,11 +346,19 @@
       const next = lightboxPhotos[(activePhotoIndex + 1) % count];
       const previous = lightboxPhotos[(activePhotoIndex + count - 1) % count];
       const neighbors = next === previous || connection?.effectiveType === '3g' ? [next] : [next, previous];
-      return neighbors.filter(photo => photo.srcset);
+      // Budget decoded pixels for speculative loads only. The selected original is unrestricted.
+      const selected = lightboxPhotos[activePhotoIndex];
+      let sparePixels = 12_000_000 - selected.width * selected.height;
+      return neighbors.filter(photo => {
+        const pixels = photo.width * photo.height;
+        if (!safeOriginalUrl(photo.originalSrc) || !(pixels > 0 && pixels <= sparePixels)) return false;
+        sparePixels -= pixels;
+        return true;
+      });
     }
 
     async function showViewerImage(photo, originalUrl) {
-      const selection = changeViewerSelection();
+      const selection = ++viewerSelection;
       const neighbors = nearbyPhotos();
       keepPreparedPhotos([photo, ...neighbors]);
       const media = $('lightbox-media');
@@ -381,49 +372,24 @@
       const dimensions = imageDimensions(photo);
       sizeMedia(dimensions?.width || 600, dimensions?.height || 400);
 
-      const display = (image) => {
-        if (!dimensions && image.naturalWidth) sizeMedia(image.naturalWidth, image.naturalHeight);
-        $('lightbox-image')?.remove();
-        image.id = 'lightbox-image';
-        media.prepend(image);
-        setText('lightbox-status', '');
-      };
-      const entry = preparePhoto(photo, 'high');
-      if (!entry.ready) {
-        const card = cardImages.get(photo);
-        if (card?.complete && card.naturalWidth) {
-          const preview = new Image();
-          preview.alt = photo.alt;
-          preview.draggable = false;
-          preview.src = card.currentSrc;
-          display(preview);
-        }
+      if (!originalUrl) {
+        setText('lightbox-status', 'El original de esta fotografía no está disponible.');
+        return;
       }
+      const entry = prepareOriginal(photo, originalUrl, 'high');
       const ready = entry.ready || await entry.decoded;
       if (selection !== viewerSelection || !lightbox.open) return;
       if (ready) {
-        display(entry.image);
-        neighbors.forEach(neighbor => preparePhoto(neighbor, 'low'));
+        const image = entry.image;
+        if (!dimensions) sizeMedia(image.naturalWidth, image.naturalHeight);
+        image.id = 'lightbox-image';
+        media.prepend(image);
+        setText('lightbox-status', '');
+        neighbors.forEach(neighbor => prepareOriginal(neighbor, safeOriginalUrl(neighbor.originalSrc), 'low'));
         return;
       }
       preparedPhotos.delete(photo);
-      if ($('lightbox-image')) return;
-      // Fall back to a legacy preview or the original only on a delivery failure.
-      const legacyUrl = safeOriginalUrl(photo.src) || photo.src;
-      const fallbacks = new Set(photo.srcset ? [legacyUrl, originalUrl] : [originalUrl]);
-      for (const src of fallbacks) {
-        if (!src || (!photo.srcset && src === legacyUrl)) continue;
-        const image = new Image();
-        fallbackImage = image;
-        image.alt = photo.alt;
-        image.draggable = false;
-        image.src = src;
-        const decoded = await image.decode().then(() => true, () => false);
-        if (selection !== viewerSelection || !lightbox.open) return;
-        fallbackImage = null;
-        if (decoded) { display(image); return; }
-      }
-      setText('lightbox-status', 'No se pudo cargar esta fotografía.');
+      setText('lightbox-status', 'No se pudo cargar el original de esta fotografía.');
       $('lightbox-retry').hidden = false;
     }
 
@@ -496,7 +462,7 @@
     lightbox?.addEventListener('close', () => {
       // A new photo can reopen the dialog before the queued close event fires.
       if (lightbox.open) return;
-      changeViewerSelection();
+      viewerSelection++;
       keepPreparedPhotos([]);
       $('lightbox-image')?.remove();
       lightboxPhotos = [];
