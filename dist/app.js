@@ -48,6 +48,9 @@
     let activePhotoIndex = 0;
     let lightboxFocus = null;
     let viewerSelection = 0;
+    let openingPhoto = false;
+    const cardImages = new WeakMap();
+    const preparedPreviews = new Map();
     const preparedPhotos = new Map();
     const filters = [...document.querySelectorAll('button[data-filter]')];
     const lightbox = $('lightbox');
@@ -145,8 +148,9 @@
         button.setAttribute('aria-label', `Ver ${photo.title}${photo.demo ? ', imagen de demostración' : ''}`);
         const dimensions = imageDimensions(photo);
         const ratio = frameRatioFor(photo);
-        if (ratio) button.style.aspectRatio = String(ratio);
+        if (ratio) button.style.aspectRatio = `var(--series-frame, ${ratio})`;
         const image = node('img');
+        cardImages.set(photo, image);
         image.alt = photo.alt;
         image.loading = 'lazy';
         image.decoding = 'async';
@@ -197,6 +201,13 @@
       const noun = currentFilter === 'retrato' ? count === 1 ? 'retrato' : 'retratos' : count === 1 ? 'fotografía' : 'fotografías';
       header.append(index, text, node('span', 'series-count', `${count} ${noun}`));
       section.append(header);
+
+      if (group.id === 'miradas-del-aula') {
+        const grid = node('div', 'portrait-series-grid aula-grid');
+        group.photos.forEach((photo, index) => grid.append(createPhotoCard(group.photos, index)));
+        section.append(grid);
+        return section;
+      }
 
       // Split the final four into pairs while preserving every reading order.
       for (let start = 0; start < group.photos.length;) {
@@ -249,6 +260,7 @@
     }
 
     function renderGallery(announce = false) {
+      if (openingPhoto) clearViewerSelection();
       if (lightbox?.open) lightbox.close();
       const isFilms = currentFilter === 'filmes';
       const categoryPhotos = publishedPhotos.filter((photo) => photo.category === currentFilter);
@@ -309,18 +321,18 @@
       document.body.classList.toggle('modal-open', Boolean(lightbox?.open));
     }
 
-    function keepPreparedPhotos(photos) {
-      for (const [photo, entry] of preparedPhotos) {
+    function keepPrepared(cache, photos) {
+      for (const [photo, entry] of cache) {
         if (photos.includes(photo)) continue;
-        preparedPhotos.delete(photo);
+        cache.delete(photo);
         if (!entry.ready) {
           entry.image.removeAttribute('src');
         }
       }
     }
 
-    function prepareOriginal(photo, originalUrl, priority) {
-      const cached = preparedPhotos.get(photo);
+    function prepareImage(cache, photo, url, priority) {
+      const cached = cache.get(photo);
       if (cached) {
         cached.image.fetchPriority = priority;
         return cached;
@@ -329,14 +341,24 @@
       image.alt = photo.alt;
       image.draggable = false;
       image.fetchPriority = priority;
-      image.src = originalUrl;
+      image.src = url;
       const entry = { image, ready: false };
       entry.decoded = image.decode().then(() => {
         entry.ready = true;
         return true;
-      }, () => false);
-      preparedPhotos.set(photo, entry);
+      }, () => {
+        if (cache.get(photo) === entry) cache.delete(photo);
+        return false;
+      });
+      cache.set(photo, entry);
       return entry;
+    }
+
+    function preparePreview(photo, priority) {
+      const candidates = (photo.srcset || '').split(',');
+      const url = safeOriginalUrl((candidates[1] || candidates[0]).trim().split(/\s+/)[0] || photo.src);
+      if (!url || url === safeOriginalUrl(photo.originalSrc)) return null;
+      return prepareImage(preparedPreviews, photo, url, priority);
     }
 
     function nearbyPhotos() {
@@ -345,9 +367,11 @@
       if (count < 2 || connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return [];
       const next = lightboxPhotos[(activePhotoIndex + 1) % count];
       const previous = lightboxPhotos[(activePhotoIndex + count - 1) % count];
-      const neighbors = next === previous || connection?.effectiveType === '3g' ? [next] : [next, previous];
+      return next === previous || connection?.effectiveType === '3g' ? [next] : [next, previous];
+    }
+
+    function originalsWithinBudget(selected, neighbors) {
       // Budget decoded pixels for speculative loads only. The selected original is unrestricted.
-      const selected = lightboxPhotos[activePhotoIndex];
       let sparePixels = 12_000_000 - selected.width * selected.height;
       return neighbors.filter(photo => {
         const pixels = photo.width * photo.height;
@@ -357,47 +381,78 @@
       });
     }
 
-    async function showViewerImage(photo, originalUrl) {
-      const selection = ++viewerSelection;
-      const neighbors = nearbyPhotos();
-      keepPreparedPhotos([photo, ...neighbors]);
-      const media = $('lightbox-media');
-      $('lightbox-image')?.remove();
-      $('lightbox-retry').hidden = true;
-      setText('lightbox-status', 'Cargando fotografía…');
-      const sizeMedia = (width, height) => {
-        media.style.setProperty('--photo-aspect', String(width / height));
-        media.style.setProperty('--photo-width', `${width}px`);
-      };
-      const dimensions = imageDimensions(photo);
-      sizeMedia(dimensions?.width || 600, dimensions?.height || 400);
-
-      if (!originalUrl) {
-        setText('lightbox-status', 'El original de esta fotografía no está disponible.');
-        return;
-      }
-      const entry = prepareOriginal(photo, originalUrl, 'high');
-      const ready = entry.ready || await entry.decoded;
-      if (selection !== viewerSelection || !lightbox.open) return;
-      if (ready) {
-        const image = entry.image;
-        if (!dimensions) sizeMedia(image.naturalWidth, image.naturalHeight);
-        image.id = 'lightbox-image';
-        media.prepend(image);
-        setText('lightbox-status', '');
-        neighbors.forEach(neighbor => prepareOriginal(neighbor, safeOriginalUrl(neighbor.originalSrc), 'low'));
-        return;
-      }
-      preparedPhotos.delete(photo);
-      setText('lightbox-status', 'No se pudo cargar el original de esta fotografía.');
-      $('lightbox-retry').hidden = false;
-    }
-
-    function paintLightbox() {
+    async function paintLightbox() {
       const photo = lightboxPhotos[activePhotoIndex];
       if (!photo) return;
+      const selection = ++viewerSelection;
       const originalUrl = safeOriginalUrl(photo.originalSrc);
-      showViewerImage(photo, originalUrl);
+      const neighbors = nearbyPhotos();
+      const nearbyOriginals = originalsWithinBudget(photo, neighbors);
+      keepPrepared(preparedPhotos, [photo, ...nearbyOriginals]);
+      keepPrepared(preparedPreviews, [photo, ...neighbors]);
+      const media = $('lightbox-media');
+      const isCurrent = () => selection === viewerSelection && (openingPhoto || lightbox.open);
+      let quality = 0;
+
+      // Keep the previous photo and its caption together until the new selection can be painted.
+      const present = (image, rank) => {
+        if (!isCurrent() || rank <= quality) return;
+        if (!quality) {
+          updateViewerDetails(photo, originalUrl);
+          $('lightbox-retry').hidden = true;
+          setText('lightbox-status', '');
+        }
+        quality = rank;
+        const width = photo.width || image?.naturalWidth || 600;
+        const height = photo.height || image?.naturalHeight || 400;
+        media.style.setProperty('--photo-aspect', String(width / height));
+        media.style.setProperty('--photo-width', `${width}px`);
+        media.querySelector('img')?.remove();
+        if (image) {
+          image.id = rank === 3 ? 'lightbox-image' : 'lightbox-preview';
+          media.prepend(image);
+        }
+        if (openingPhoto) {
+          openingPhoto = false;
+          lightbox.showModal();
+          updateModalState();
+          $('lightbox-close')?.focus();
+        }
+      };
+
+      const original = originalUrl && prepareImage(preparedPhotos, photo, originalUrl, 'high');
+      const previews = [];
+      if (!original?.ready) {
+        const preview = preparePreview(photo, 'high');
+        if (preview?.ready) {
+          present(preview.image, 2);
+        } else {
+          if (preview) previews.push(preview.decoded.then(ok => ok && present(preview.image, 2)));
+          const card = cardImages.get(photo);
+          if (card?.complete && card.naturalWidth && card.currentSrc !== preview?.image.src && card.currentSrc !== originalUrl) {
+            const cached = new Image();
+            cached.alt = photo.alt;
+            cached.draggable = false;
+            cached.src = card.currentSrc;
+            previews.push(cached.decode().then(() => present(cached, 1), () => {}));
+          }
+        }
+      }
+      neighbors.forEach(neighbor => preparePreview(neighbor, 'low'));
+      if (original && (original.ready || await original.decoded)) {
+        if (!isCurrent()) return;
+        present(original.image, 3);
+        nearbyOriginals.forEach(neighbor => prepareImage(preparedPhotos, neighbor, safeOriginalUrl(neighbor.originalSrc), 'low'));
+        return;
+      }
+      if (!quality) await Promise.all(previews);
+      if (!isCurrent()) return;
+      if (!quality) present(null, 1);
+      setText('lightbox-status', originalUrl ? 'No se pudo cargar el original de esta fotografía.' : 'El original de esta fotografía no está disponible.');
+      $('lightbox-retry').hidden = !originalUrl;
+    }
+
+    function updateViewerDetails(photo, originalUrl) {
       setText('lightbox-title', photo.title);
       setText('lightbox-category', `${categoryTitles[photo.category]} · ${seriesFor(photo).title}`);
       setText('lightbox-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
@@ -444,10 +499,8 @@
       lightboxPhotos = seriesPhotos;
       activePhotoIndex = index;
       lightboxFocus = trigger || document.activeElement;
-      if (!lightbox.open) lightbox.showModal();
+      openingPhoto = !lightbox.open;
       paintLightbox();
-      updateModalState();
-      $('lightbox-close')?.focus();
     }
 
     function movePhoto(direction) {
@@ -459,13 +512,17 @@
     $('lightbox-close')?.addEventListener('click', () => lightbox?.close());
     $('lightbox-prev')?.addEventListener('click', () => movePhoto(-1));
     $('lightbox-next')?.addEventListener('click', () => movePhoto(1));
-    lightbox?.addEventListener('close', () => {
-      // A new photo can reopen the dialog before the queued close event fires.
-      if (lightbox.open) return;
+    function clearViewerSelection() {
       viewerSelection++;
-      keepPreparedPhotos([]);
-      $('lightbox-image')?.remove();
+      openingPhoto = false;
+      keepPrepared(preparedPhotos, []);
+      keepPrepared(preparedPreviews, []);
+      $('lightbox-media')?.querySelector('img')?.remove();
       lightboxPhotos = [];
+    }
+    lightbox?.addEventListener('close', () => {
+      if (lightbox.open || openingPhoto) return;
+      clearViewerSelection();
       updateModalState();
       if (lightboxFocus?.isConnected) lightboxFocus.focus({ preventScroll: true });
     });
@@ -527,6 +584,7 @@
       if (menuToggle?.getAttribute('aria-expanded') === 'true' && !navLinks?.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
     });
     document.addEventListener('keydown', (event) => {
+      if (openingPhoto && event.key === 'Escape') clearViewerSelection();
       if (lightbox?.open) {
         if (event.key === 'ArrowRight') { event.preventDefault(); movePhoto(1); }
         if (event.key === 'ArrowLeft') { event.preventDefault(); movePhoto(-1); }

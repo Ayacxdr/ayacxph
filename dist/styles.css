@@ -74,6 +74,17 @@ html{overflow-x:clip}.menu-toggle{display:none}.tiny-star,.ribbon-track i,.visio
 .photo-caption :is(h3,h4){overflow-wrap:anywhere}
 .photo-caption h4{margin:0;font-family:var(--display);font-size:1.05rem;letter-spacing:-.025em;line-height:1.5;font-weight:400}
 .photo-card--authored .photo-open:is(:hover,:focus-visible) img{transform:none}
+.aula-grid .photo-open img{object-fit:contain}
+@media(min-width:641px){
+  .aula-grid .photo-card--landscape{--series-frame:1.5}
+  .aula-grid .photo-card--portrait{--series-frame:.72}
+}
+@media(min-width:901px){
+  .aula-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .aula-grid .photo-card{grid-column:span 2}
+  .aula-grid .photo-card:nth-child(3n + 1):nth-last-child(2){grid-column:2 / span 2}
+  .aula-grid .photo-card:nth-child(3n + 1):last-child{grid-column:3 / span 2}
+}
 @media(max-width:900px){
   .portrait-series-grid,.portrait-series-grid--mixed{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
   .portrait-series-header{grid-template-columns:32px minmax(0,1fr) auto;gap:16px}
