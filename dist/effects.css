@@ -16,14 +16,11 @@
 .hero-frame.fx-hover::after{opacity:.65}
 
 .photo-open{transition:transform .4s cubic-bezier(.2,.75,.2,1),border-color .4s ease,box-shadow .4s ease;transform-origin:50% 50%}
-.photo-open::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(360px circle at var(--fx-x,50%) var(--fx-y,50%),#ffffff1c,transparent 65%);box-shadow:inset 0 0 0 1px #e4eaf43d;opacity:0;transition:opacity .4s ease}
 .photo-open:focus-visible{border-color:#d7e1efaa;box-shadow:0 12px 35px #0006}
-.photo-open:focus-visible::before{opacity:.6}
 .view-label{transition:translate .35s ease,background .35s ease;translate:0 5px}
 .photo-open:is(:hover,:focus-visible) .view-label{translate:0 0;background:#1c1f25a6}
 @media(hover:hover) and (pointer:fine){
-  body[data-motion=on] .photo-open.fx-hover{transform:perspective(1200px) rotateX(var(--fx-tilt-x,0deg)) rotateY(var(--fx-tilt-y,0deg)) translateY(-3px);border-color:#d7e1ef88;box-shadow:0 18px 42px #0008,0 0 24px #ffffff09}
-  body[data-motion=on] .photo-open.fx-hover::before{opacity:.75}
+  .photo-open:hover{border-color:#d7e1ef88;box-shadow:0 18px 42px #0008}
 }
 
 .gallery-tools{position:relative}

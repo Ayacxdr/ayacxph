@@ -49,7 +49,32 @@
     let lightboxFocus = null;
     let viewerSelection = 0;
     let openingPhoto = false;
-    const cardImages = new WeakMap();
+    const loadedCards = new WeakMap();
+    const cardVariants = new WeakMap();
+    function sizeCard(image) {
+      const box = image.getBoundingClientRect();
+      const fromHeight = box.height * Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
+      if (!(fromHeight > 0 && box.width > 0)) return;
+      const fit = getComputedStyle(image).objectFit;
+      image.sizes = Math.ceil(fit === 'cover' ? Math.max(box.width, fromHeight) : Math.min(box.width, fromHeight)) + 'px';
+    }
+    const cardSizes = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+      for (const { target } of entries) sizeCard(target);
+    }) : null;
+    const sharpenCard = image => {
+      const variants = cardVariants.get(image);
+      if (!variants) return;
+      sizeCard(image);
+      cardSizes?.observe(image);
+      image.srcset = variants;
+    };
+    const visibleCards = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        visibleCards.unobserve(target);
+        sharpenCard(target);
+      }
+    }, { rootMargin: '120px 0px' }) : null;
     const preparedPreviews = new Map();
     const preparedPhotos = new Map();
     const filters = [...document.querySelectorAll('button[data-filter]')];
@@ -79,7 +104,7 @@
         if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
         if (url.origin === window.location.origin) return url.href;
         const repositoryPhoto = url.origin === 'https://raw.githubusercontent.com'
-          && /^\/Ayacxdr\/ayacxph\/[0-9a-f]{40}\/dist\/originales\/[\w.-]+\.jpe?g$/i.test(url.pathname);
+          && /^\/Ayacxdr\/ayacxph\/[0-9a-f]{40}\/dist\/originales\/.+\.(?:jpe?g|png|webp|avif)$/i.test(url.pathname);
         return repositoryPhoto ? url.href : null;
       } catch { return null; }
     };
@@ -144,7 +169,7 @@
     function createPhotoCard(seriesPhotos, index) {
         const photo = seriesPhotos[index];
         const layout = layoutFor(photo);
-        const article = node('article', `photo-card reveal${layout ? ` photo-card--${layout}` : ''}${!photo.demo ? ' photo-card--authored' : ''}`);
+        const article = node('article', `photo-card${layout ? ` photo-card--${layout}` : ''}${!photo.demo ? ' photo-card--authored' : ''}`);
         article.dataset.category = photo.category;
         const button = node('button', 'photo-open');
         button.type = 'button';
@@ -153,15 +178,27 @@
         const ratio = frameRatioFor(photo);
         if (ratio) button.style.aspectRatio = `var(--series-frame, ${ratio})`;
         const image = node('img');
-        cardImages.set(photo, image);
         image.alt = photo.alt;
         image.loading = 'lazy';
         image.decoding = 'async';
-        if (photo.srcset) {
-          image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 420px';
-          image.srcset = photo.srcset.split(',').slice(0, 2).join(',');
+        image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
+        const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
+        if (first) {
+          const original = safeOriginalUrl(photo.originalSrc);
+          const widest = parseInt(photo.srcset.trim().split(/\s+/).at(-1), 10);
+          const sources = original && dimensions?.width > widest
+            ? photo.srcset + ', ' + original + ' ' + dimensions.width + 'w'
+            : photo.srcset;
+          cardVariants.set(image, sources);
         }
-        image.src = photo.src;
+        image.addEventListener('load', () => {
+          if (!image.isConnected) return;
+          loadedCards.set(photo, image.currentSrc);
+          if (!cardVariants.has(image) || image.srcset) return;
+          if (visibleCards) visibleCards.observe(image);
+          else sharpenCard(image);
+        });
+        image.src = first || photo.src;
         const objectPosition = safeObjectPosition(photo.objectPosition);
         if (objectPosition) image.style.objectPosition = objectPosition;
         if (dimensions) {
@@ -169,8 +206,11 @@
           image.height = dimensions.height;
         }
         image.addEventListener('error', () => {
-          if (image.hasAttribute('srcset')) {
+          if (cardVariants.delete(image)) {
+            visibleCards?.unobserve(image);
+            cardSizes?.unobserve(image);
             image.removeAttribute('srcset');
+            image.src = safeOriginalUrl(photo.originalSrc) || photo.src;
             return;
           }
           article.classList.add('image-unavailable');
@@ -263,6 +303,8 @@
     }
 
     function renderGallery(announce = false) {
+      visibleCards?.disconnect();
+      cardSizes?.disconnect();
       if (openingPhoto) clearViewerSelection();
       if (lightbox?.open) lightbox.close();
       const isFilms = currentFilter === 'filmes';
@@ -336,7 +378,7 @@
 
     function prepareImage(cache, photo, url, priority) {
       const cached = cache.get(photo);
-      if (cached) {
+      if (cached?.image.src === url) {
         cached.image.fetchPriority = priority;
         return cached;
       }
@@ -358,8 +400,16 @@
     }
 
     function preparePreview(photo, priority) {
-      const candidates = (photo.srcset || '').split(',');
-      const url = safeOriginalUrl((candidates[1] || candidates[0]).trim().split(/\s+/)[0] || photo.src);
+      const candidates = (photo.srcset || '').split(',').map(part => {
+        const [path, descriptor] = part.trim().split(/\s+/);
+        return { url: path ? new URL(path, document.baseURI).href : null, width: parseInt(descriptor, 10) };
+      });
+      const card = loadedCards.get(photo);
+      const cssWidth = Math.min(innerWidth, innerHeight * photo.width / photo.height);
+      const target = Math.min(photo.width, cssWidth * (devicePixelRatio || 1));
+      const fitted = candidates.find(item => item.width >= target) || candidates.at(-1);
+      // Reuse a decoded card for neighbors. Fetch only a small view for an unseen neighbor.
+      const url = priority === 'low' ? card || candidates[0].url : fitted.url;
       if (!url || url === safeOriginalUrl(photo.originalSrc)) return null;
       return prepareImage(preparedPreviews, photo, url, priority);
     }
@@ -412,7 +462,7 @@
         media.style.setProperty('--photo-width', `${width}px`);
         media.querySelector('img')?.remove();
         if (image) {
-          image.id = rank === 3 ? 'lightbox-image' : 'lightbox-preview';
+          image.id = rank === Infinity ? 'lightbox-image' : 'lightbox-preview';
           media.prepend(image);
         }
         if (openingPhoto) {
@@ -426,25 +476,29 @@
       const original = originalUrl && prepareImage(preparedPhotos, photo, originalUrl, 'high');
       const previews = [];
       if (!original?.ready) {
+        const neighbor = preparedPreviews.get(photo);
+        if (neighbor?.ready) present(neighbor.image, neighbor.image.naturalWidth);
         const preview = preparePreview(photo, 'high');
+        const quickUrl = loadedCards.get(photo) || neighbor?.image.src || photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
+        const quickHref = quickUrl && new URL(quickUrl, document.baseURI).href;
+        if (quickHref && quickHref !== preview?.image.src && quickHref !== originalUrl) {
+          const quick = new Image();
+          quick.alt = photo.alt;
+          quick.draggable = false;
+          quick.fetchPriority = 'high';
+          quick.src = quickUrl;
+          previews.push(quick.decode().then(() => present(quick, quick.naturalWidth), () => {}));
+        }
         if (preview?.ready) {
-          present(preview.image, 2);
-        } else {
-          if (preview) previews.push(preview.decoded.then(ok => ok && present(preview.image, 2)));
-          const card = cardImages.get(photo);
-          if (card?.complete && card.naturalWidth && card.currentSrc !== preview?.image.src && card.currentSrc !== originalUrl) {
-            const cached = new Image();
-            cached.alt = photo.alt;
-            cached.draggable = false;
-            cached.src = card.currentSrc;
-            previews.push(cached.decode().then(() => present(cached, 1), () => {}));
-          }
+          present(preview.image, preview.image.naturalWidth);
+        } else if (preview) {
+          previews.push(preview.decoded.then(ok => ok && present(preview.image, preview.image.naturalWidth)));
         }
       }
       neighbors.forEach(neighbor => preparePreview(neighbor, 'low'));
       if (original && (original.ready || await original.decoded)) {
         if (!isCurrent()) return;
-        present(original.image, 3);
+        present(original.image, Infinity);
         nearbyOriginals.forEach(neighbor => prepareImage(preparedPhotos, neighbor, safeOriginalUrl(neighbor.originalSrc), 'low'));
         return;
       }

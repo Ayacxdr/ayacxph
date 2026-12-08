@@ -19,7 +19,7 @@ if (!(Test-Path -LiteralPath (Join-Path $site 'index.html') -PathType Leaf)) {
 }
 New-Item -ItemType Directory -Path $outputPath | Out-Null
 Get-ChildItem -LiteralPath $site -Force |
-    Where-Object { !$Revision -or $_.Name -cne 'originales' } |
+    Where-Object { !$Revision -or $_.Name -notin @('originales', 'vistas') } |
     Copy-Item -Destination $outputPath -Recurse -Force
 foreach ($file in @('CNAME', 'robots.txt', 'servicios.html', 'CREDITS.md', 'asset-manifest.json')) {
     Copy-Item -LiteralPath (Join-Path $source $file) -Destination $outputPath
@@ -40,7 +40,8 @@ foreach ($photo in $manifest.files) {
             $url = "./$($photo.path)"
         } else {
             $assetRoot = $site
-            $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$($photo.path)"
+            $encodedPath = ($photo.path.Split('/') | ForEach-Object { [uri]::EscapeDataString($_) }) -join '/'
+            $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$encodedPath"
         }
         $photo | Add-Member -NotePropertyName url -NotePropertyValue $url
     }
@@ -53,22 +54,62 @@ foreach ($photo in $manifest.files) {
 $script = Get-Content -Raw -Encoding utf8 -LiteralPath (Join-Path $outputPath 'config.js')
 $assignment = 'window.AYACX_CONFIG = '
 $start = $script.IndexOf($assignment, [StringComparison]::Ordinal)
-if ($start -lt 0) { throw 'No se encontró el catálogo de la galería' }
+if ($start -lt 0) { throw 'No se encontrÃ³ el catÃ¡logo de la galerÃ­a' }
 $catalog = $script.Substring($start + $assignment.Length).Trim().TrimEnd(';') | ConvertFrom-Json
+$tracked = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+if ($Revision) {
+    git -C $source ls-tree -r --name-only $Revision -- dist/vistas | ForEach-Object { [void]$tracked.Add($_) }
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo consultar la revisiÃ³n $Revision" }
+}
+$homePath = Join-Path $outputPath 'index.html'
+$html = [IO.File]::ReadAllText($homePath)
 foreach ($photo in $catalog.photos | Where-Object { $_.demo -eq $false }) {
     $entry = $originals[$photo.originalSrc]
     if (!$entry -or $entry.dimensions[0] -ne $photo.width -or $entry.dimensions[1] -ne $photo.height) {
         throw "Ruta o dimensiones del original incorrectas para $($photo.id)"
     }
     $originals.Remove($photo.originalSrc)
-    if ($entry.url) { $photo.originalSrc = $entry.url }
+    if ($entry.url) {
+        if ($photo.src -eq $photo.originalSrc) { $photo.src = $entry.url }
+        $html = $html.Replace('href="' + $photo.originalSrc + '"', 'href="' + $entry.url + '"')
+        $photo.originalSrc = $entry.url
+    }
+    $localSet = $photo.srcset
+    $index = 0
+    $published = foreach ($candidate in $localSet -split ',\s*') {
+        if ($candidate -cnotmatch '^\./(vistas/v\d+-[a-f0-9]{20}/(\d+)\.webp) \2w$') { throw "Vista incorrecta: $candidate" }
+        $path = $Matches[1]
+        $width = $Matches[2]
+        $file = Get-Item -LiteralPath (Join-Path $site $path)
+        $url = "./$path"
+        if ($Revision) {
+            if ($index -gt 0 -and $file.Length -lt 10MB -and $tracked.Contains("dist/$path")) {
+                $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$path"
+            } else {
+                $destinationFile = Join-Path $outputPath $path
+                [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destinationFile)) | Out-Null
+                Copy-Item -LiteralPath $file.FullName -Destination $destinationFile
+            }
+        }
+        "$url ${width}w"
+        $index++
+    }
+    $photo.srcset = $published -join ', '
+    $html = $html.Replace($localSet, $photo.srcset)
 }
-if ($originals.Count) { throw 'Hay originales del manifiesto sin fotografía asociada' }
+if ($originals.Count) { throw 'Hay originales del manifiesto sin fotografÃ­a asociada' }
 if ($Revision) {
+    $html = $html -replace 'config\.js\?v=[^"]+', "config.js?v=$Revision"
+    [IO.File]::WriteAllText($homePath, $html)
     $prefix = $script.Substring(0, $start + $assignment.Length)
     $json = ConvertTo-Json -InputObject $catalog -Depth 12
     [IO.File]::WriteAllText((Join-Path $outputPath 'config.js'), "$prefix$json;`n")
     $json = ConvertTo-Json -InputObject $manifest -Depth 12
     [IO.File]::WriteAllText((Join-Path $outputPath 'asset-manifest.json'), "$json`n")
+}
+if ($Revision) {
+    $bytes = (Get-ChildItem -LiteralPath $outputPath -Recurse -Force -File | Measure-Object -Property Length -Sum).Sum
+    if ($bytes -ge 1000000000) { throw "El artefacto excede el tamaÃ±o de GitHub Pages: $bytes bytes" }
+    Write-Output "$bytes bytes para GitHub Pages."
 }
 Write-Output "Artefacto listo en $outputPath con $($manifest.files.Count) originales verificados."

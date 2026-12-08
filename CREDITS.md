@@ -110,7 +110,7 @@ El archivo recibido como `DSC02624 (1).jpg` se publica con el nombre `DSC02624-1
 
 La carpeta `assets/eventos/` conserva las nueve fotografías de **Voces de un encuentro**: `DSC04522.jpg`, `DSC04523.jpg`, `DSC04529.jpg`, `DSC04567.jpg`, `DSC04571.jpg`, `DSC04573.jpg`, `DSC04866.jpg`, `DSC04874.jpg` y `DSC04876.jpg`. La serie agrupa las intervenciones junto al piano, las imágenes del atril y las del coro.
 
-Los encuadres de miniatura y su tratamiento monocromático se aplican mediante CSS. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cinco imágenes de **Bajo el neón** forman una fila de tres y otra de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
+Los encuadres de miniatura se aplican mediante CSS. Las vistas conservan el color de las fotografías. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cinco imágenes de **Bajo el neón** forman una fila de tres y otra de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
 
 ## Símbolos espaciales de la portada
 

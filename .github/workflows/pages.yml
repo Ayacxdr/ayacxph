@@ -22,6 +22,13 @@ jobs:
       manifest_hash: ${{ steps.hashes.outputs.manifest }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generar vistas de las nuevas fotografías
+        run: |
+          python -m pip install Pillow==11.3.0
+          python scripts/generate-gallery-variants.py
       - name: Preparar archivos públicos y verificar fotografías
         shell: pwsh
         run: ./scripts/package-pages.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'ayacx-site') -Revision $env:GITHUB_SHA

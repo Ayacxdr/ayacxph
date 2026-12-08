@@ -143,7 +143,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.7197265625,
       "objectPosition": "50% 50%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05285-480.webp 480w, ./assets/galeria/retrato-dsc05285-960.webp 960w, ./assets/galeria/retrato-dsc05285-1474.webp 1474w"
+      "srcset": "./vistas/v1-1e0195388515f70467a8/360.webp 360w, ./vistas/v1-1e0195388515f70467a8/720.webp 720w, ./vistas/v1-1e0195388515f70467a8/1152.webp 1152w, ./vistas/v1-1e0195388515f70467a8/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05279",
@@ -160,7 +160,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3979522184300341,
       "objectPosition": "50% 50%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05279-480.webp 480w, ./assets/galeria/retrato-dsc05279-960.webp 960w, ./assets/galeria/retrato-dsc05279-2048.webp 2048w"
+      "srcset": "./vistas/v1-3bb22d28cb8bc5cecfad/360.webp 360w, ./vistas/v1-3bb22d28cb8bc5cecfad/720.webp 720w, ./vistas/v1-3bb22d28cb8bc5cecfad/1152.webp 1152w, ./vistas/v1-3bb22d28cb8bc5cecfad/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05283",
@@ -177,7 +177,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.4222222222222223,
       "objectPosition": "50% 50%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05283-480.webp 480w, ./assets/galeria/retrato-dsc05283-960.webp 960w, ./assets/galeria/retrato-dsc05283-2048.webp 2048w"
+      "srcset": "./vistas/v1-7af055e8e9e9e51920a9/360.webp 360w, ./vistas/v1-7af055e8e9e9e51920a9/720.webp 720w, ./vistas/v1-7af055e8e9e9e51920a9/1152.webp 1152w, ./vistas/v1-7af055e8e9e9e51920a9/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05284",
@@ -194,7 +194,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3077905491698596,
       "objectPosition": "50% 50%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05284-480.webp 480w, ./assets/galeria/retrato-dsc05284-960.webp 960w, ./assets/galeria/retrato-dsc05284-2048.webp 2048w"
+      "srcset": "./vistas/v1-424913c4c400039e624c/360.webp 360w, ./vistas/v1-424913c4c400039e624c/720.webp 720w, ./vistas/v1-424913c4c400039e624c/1152.webp 1152w, ./vistas/v1-424913c4c400039e624c/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05288",
@@ -211,7 +211,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05288-480.webp 480w, ./assets/galeria/retrato-dsc05288-960.webp 960w, ./assets/galeria/retrato-dsc05288-1679.webp 1679w"
+      "srcset": "./vistas/v1-de386d4416b3b41d1cfd/360.webp 360w, ./vistas/v1-de386d4416b3b41d1cfd/720.webp 720w, ./vistas/v1-de386d4416b3b41d1cfd/1152.webp 1152w, ./vistas/v1-de386d4416b3b41d1cfd/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05289",
@@ -228,7 +228,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05289-480.webp 480w, ./assets/galeria/retrato-dsc05289-960.webp 960w, ./assets/galeria/retrato-dsc05289-1645.webp 1645w"
+      "srcset": "./vistas/v1-4e908668817ad99464bd/360.webp 360w, ./vistas/v1-4e908668817ad99464bd/720.webp 720w, ./vistas/v1-4e908668817ad99464bd/1152.webp 1152w, ./vistas/v1-4e908668817ad99464bd/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05294",
@@ -245,7 +245,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 0%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05294-480.webp 480w, ./assets/galeria/retrato-dsc05294-960.webp 960w, ./assets/galeria/retrato-dsc05294-2048.webp 2048w"
+      "srcset": "./vistas/v1-52a1e942f69a070c9165/360.webp 360w, ./vistas/v1-52a1e942f69a070c9165/720.webp 720w, ./vistas/v1-52a1e942f69a070c9165/1152.webp 1152w, ./vistas/v1-52a1e942f69a070c9165/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05297",
@@ -262,7 +262,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 0%",
       "series": "cristal-y-verde",
-      "srcset": "./assets/galeria/retrato-dsc05297-480.webp 480w, ./assets/galeria/retrato-dsc05297-960.webp 960w, ./assets/galeria/retrato-dsc05297-1620.webp 1620w"
+      "srcset": "./vistas/v1-397989fbf13e444dfb66/360.webp 360w, ./vistas/v1-397989fbf13e444dfb66/720.webp 720w, ./vistas/v1-397989fbf13e444dfb66/1152.webp 1152w, ./vistas/v1-397989fbf13e444dfb66/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02679",
@@ -279,7 +279,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.2634176434299815,
       "objectPosition": "50% 50%",
       "series": "complicidad",
-      "srcset": "./assets/galeria/retrato-dsc02679-480.webp 480w, ./assets/galeria/retrato-dsc02679-960.webp 960w, ./assets/galeria/retrato-dsc02679-2048.webp 2048w"
+      "srcset": "./vistas/v1-e814f3b052f8a5ba73ee/360.webp 360w, ./vistas/v1-e814f3b052f8a5ba73ee/720.webp 720w, ./vistas/v1-e814f3b052f8a5ba73ee/1152.webp 1152w, ./vistas/v1-e814f3b052f8a5ba73ee/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02682",
@@ -296,7 +296,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.66650390625,
       "objectPosition": "50% 50%",
       "series": "complicidad",
-      "srcset": "./assets/galeria/retrato-dsc02682-480.webp 480w, ./assets/galeria/retrato-dsc02682-960.webp 960w, ./assets/galeria/retrato-dsc02682-1365.webp 1365w"
+      "srcset": "./vistas/v1-25120e6da16da919d1e6/360.webp 360w, ./vistas/v1-25120e6da16da919d1e6/720.webp 720w, ./vistas/v1-25120e6da16da919d1e6/1152.webp 1152w, ./vistas/v1-25120e6da16da919d1e6/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02684",
@@ -313,7 +313,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.78759765625,
       "objectPosition": "50% 50%",
       "series": "complicidad",
-      "srcset": "./assets/galeria/retrato-dsc02684-480.webp 480w, ./assets/galeria/retrato-dsc02684-960.webp 960w, ./assets/galeria/retrato-dsc02684-1613.webp 1613w"
+      "srcset": "./vistas/v1-0802997ea0decb7ae26f/360.webp 360w, ./vistas/v1-0802997ea0decb7ae26f/720.webp 720w, ./vistas/v1-0802997ea0decb7ae26f/1152.webp 1152w, ./vistas/v1-0802997ea0decb7ae26f/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03958-2",
@@ -330,7 +330,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 20%",
       "series": "piedra-y-cielo",
-      "srcset": "./assets/galeria/retrato-dsc03958-2-480.webp 480w, ./assets/galeria/retrato-dsc03958-2-960.webp 960w, ./assets/galeria/retrato-dsc03958-2-1374.webp 1374w"
+      "srcset": "./vistas/v1-a0f47bd68c8a2ab9b0ad/360.webp 360w, ./vistas/v1-a0f47bd68c8a2ab9b0ad/720.webp 720w, ./vistas/v1-a0f47bd68c8a2ab9b0ad/1152.webp 1152w, ./vistas/v1-a0f47bd68c8a2ab9b0ad/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03959-2",
@@ -347,7 +347,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 0%",
       "series": "piedra-y-cielo",
-      "srcset": "./assets/galeria/retrato-dsc03959-2-480.webp 480w, ./assets/galeria/retrato-dsc03959-2-960.webp 960w, ./assets/galeria/retrato-dsc03959-2-1486.webp 1486w"
+      "srcset": "./vistas/v1-608ff1d154bc029906e2/360.webp 360w, ./vistas/v1-608ff1d154bc029906e2/720.webp 720w, ./vistas/v1-608ff1d154bc029906e2/1152.webp 1152w, ./vistas/v1-608ff1d154bc029906e2/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03960-2",
@@ -364,7 +364,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "piedra-y-cielo",
-      "srcset": "./assets/galeria/retrato-dsc03960-2-480.webp 480w, ./assets/galeria/retrato-dsc03960-2-960.webp 960w, ./assets/galeria/retrato-dsc03960-2-1520.webp 1520w"
+      "srcset": "./vistas/v1-36b0f29286fae332d2f3/360.webp 360w, ./vistas/v1-36b0f29286fae332d2f3/720.webp 720w, ./vistas/v1-36b0f29286fae332d2f3/1152.webp 1152w, ./vistas/v1-36b0f29286fae332d2f3/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02546",
@@ -381,7 +381,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1,
       "objectPosition": "50% 69%",
       "series": "luz-de-ventana",
-      "srcset": "./assets/galeria/retrato-dsc02546-480.webp 480w, ./assets/galeria/retrato-dsc02546-960.webp 960w, ./assets/galeria/retrato-dsc02546-1518.webp 1518w"
+      "srcset": "./vistas/v1-0a179b696bef24aef31d/360.webp 360w, ./vistas/v1-0a179b696bef24aef31d/720.webp 720w, ./vistas/v1-0a179b696bef24aef31d/1152.webp 1152w, ./vistas/v1-0a179b696bef24aef31d/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02547",
@@ -398,7 +398,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1,
       "objectPosition": "50% 75%",
       "series": "luz-de-ventana",
-      "srcset": "./assets/galeria/retrato-dsc02547-480.webp 480w, ./assets/galeria/retrato-dsc02547-960.webp 960w, ./assets/galeria/retrato-dsc02547-1559.webp 1559w"
+      "srcset": "./vistas/v1-8e35943cb82d04971e41/360.webp 360w, ./vistas/v1-8e35943cb82d04971e41/720.webp 720w, ./vistas/v1-8e35943cb82d04971e41/1152.webp 1152w, ./vistas/v1-8e35943cb82d04971e41/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02548",
@@ -415,7 +415,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.75,
       "objectPosition": "50% 100%",
       "series": "luz-de-ventana",
-      "srcset": "./assets/galeria/retrato-dsc02548-480.webp 480w, ./assets/galeria/retrato-dsc02548-960.webp 960w, ./assets/galeria/retrato-dsc02548-1365.webp 1365w"
+      "srcset": "./vistas/v1-c54ffc02c3f9b17b5b3d/360.webp 360w, ./vistas/v1-c54ffc02c3f9b17b5b3d/720.webp 720w, ./vistas/v1-c54ffc02c3f9b17b5b3d/1152.webp 1152w, ./vistas/v1-c54ffc02c3f9b17b5b3d/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02622",
@@ -432,7 +432,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 100%",
       "series": "contraste-blanco",
-      "srcset": "./assets/galeria/retrato-dsc02622-480.webp 480w, ./assets/galeria/retrato-dsc02622-960.webp 960w, ./assets/galeria/retrato-dsc02622-2048.webp 2048w"
+      "srcset": "./vistas/v1-0e95c4a4c45696ed6990/360.webp 360w, ./vistas/v1-0e95c4a4c45696ed6990/720.webp 720w, ./vistas/v1-0e95c4a4c45696ed6990/1152.webp 1152w, ./vistas/v1-0e95c4a4c45696ed6990/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02623",
@@ -449,7 +449,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
       "series": "contraste-blanco",
-      "srcset": "./assets/galeria/retrato-dsc02623-480.webp 480w, ./assets/galeria/retrato-dsc02623-960.webp 960w, ./assets/galeria/retrato-dsc02623-2048.webp 2048w"
+      "srcset": "./vistas/v1-d75c73a7dbcf825d44f3/360.webp 360w, ./vistas/v1-d75c73a7dbcf825d44f3/720.webp 720w, ./vistas/v1-d75c73a7dbcf825d44f3/1152.webp 1152w, ./vistas/v1-d75c73a7dbcf825d44f3/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02624-1",
@@ -466,7 +466,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 100%",
       "series": "contraste-blanco",
-      "srcset": "./assets/galeria/retrato-dsc02624-1-480.webp 480w, ./assets/galeria/retrato-dsc02624-1-960.webp 960w, ./assets/galeria/retrato-dsc02624-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-2d52ca6bd1fd8bbd4e4b/360.webp 360w, ./vistas/v1-2d52ca6bd1fd8bbd4e4b/720.webp 720w, ./vistas/v1-2d52ca6bd1fd8bbd4e4b/1152.webp 1152w, ./vistas/v1-2d52ca6bd1fd8bbd4e4b/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03144",
@@ -483,7 +483,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.7021484375,
       "objectPosition": "50% 50%",
       "series": "pasillo-claro",
-      "srcset": "./assets/galeria/retrato-dsc03144-480.webp 480w, ./assets/galeria/retrato-dsc03144-960.webp 960w, ./assets/galeria/retrato-dsc03144-1438.webp 1438w"
+      "srcset": "./vistas/v1-8c46fa5efbd8de549ac2/360.webp 360w, ./vistas/v1-8c46fa5efbd8de549ac2/720.webp 720w, ./vistas/v1-8c46fa5efbd8de549ac2/1152.webp 1152w, ./vistas/v1-8c46fa5efbd8de549ac2/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03146",
@@ -500,7 +500,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1,
       "objectPosition": "50% 2%",
       "series": "pasillo-claro",
-      "srcset": "./assets/galeria/retrato-dsc03146-480.webp 480w, ./assets/galeria/retrato-dsc03146-960.webp 960w, ./assets/galeria/retrato-dsc03146-1548.webp 1548w"
+      "srcset": "./vistas/v1-442f4a6080f609547083/360.webp 360w, ./vistas/v1-442f4a6080f609547083/720.webp 720w, ./vistas/v1-442f4a6080f609547083/1152.webp 1152w, ./vistas/v1-442f4a6080f609547083/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03153",
@@ -517,7 +517,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "100% 50%",
       "series": "pasillo-claro",
-      "srcset": "./assets/galeria/retrato-dsc03153-480.webp 480w, ./assets/galeria/retrato-dsc03153-960.webp 960w, ./assets/galeria/retrato-dsc03153-1783.webp 1783w"
+      "srcset": "./vistas/v1-28c2e661373f24c81735/360.webp 360w, ./vistas/v1-28c2e661373f24c81735/720.webp 720w, ./vistas/v1-28c2e661373f24c81735/1152.webp 1152w, ./vistas/v1-28c2e661373f24c81735/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02689",
@@ -534,7 +534,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.75,
       "objectPosition": "50% 30%",
       "series": "rojo-en-la-luz",
-      "srcset": "./assets/galeria/retrato-dsc02689-480.webp 480w, ./assets/galeria/retrato-dsc02689-960.webp 960w, ./assets/galeria/retrato-dsc02689-1352.webp 1352w"
+      "srcset": "./vistas/v1-c01892adefc7df24a78e/360.webp 360w, ./vistas/v1-c01892adefc7df24a78e/720.webp 720w, ./vistas/v1-c01892adefc7df24a78e/1152.webp 1152w, ./vistas/v1-c01892adefc7df24a78e/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02690",
@@ -551,7 +551,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.75,
       "objectPosition": "50% 30%",
       "series": "rojo-en-la-luz",
-      "srcset": "./assets/galeria/retrato-dsc02690-480.webp 480w, ./assets/galeria/retrato-dsc02690-960.webp 960w, ./assets/galeria/retrato-dsc02690-1406.webp 1406w"
+      "srcset": "./vistas/v1-356f0d58f6638dd959db/360.webp 360w, ./vistas/v1-356f0d58f6638dd959db/720.webp 720w, ./vistas/v1-356f0d58f6638dd959db/1152.webp 1152w, ./vistas/v1-356f0d58f6638dd959db/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02691",
@@ -568,7 +568,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "rojo-en-la-luz",
-      "srcset": "./assets/galeria/retrato-dsc02691-480.webp 480w, ./assets/galeria/retrato-dsc02691-960.webp 960w, ./assets/galeria/retrato-dsc02691-1701.webp 1701w"
+      "srcset": "./vistas/v1-4b526b2ac226e383c46b/360.webp 360w, ./vistas/v1-4b526b2ac226e383c46b/720.webp 720w, ./vistas/v1-4b526b2ac226e383c46b/1152.webp 1152w, ./vistas/v1-4b526b2ac226e383c46b/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc04985",
@@ -585,7 +585,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.6971177332681974,
       "objectPosition": "50% 50%",
       "series": "reflejos-rojos",
-      "srcset": "./assets/galeria/retrato-dsc04985-480.webp 480w, ./assets/galeria/retrato-dsc04985-960.webp 960w, ./assets/galeria/retrato-dsc04985-1427.webp 1427w"
+      "srcset": "./vistas/v1-4a071623341f58f92ebf/360.webp 360w, ./vistas/v1-4a071623341f58f92ebf/720.webp 720w, ./vistas/v1-4a071623341f58f92ebf/1152.webp 1152w, ./vistas/v1-4a071623341f58f92ebf/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc04987",
@@ -602,7 +602,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.755859375,
       "objectPosition": "50% 50%",
       "series": "reflejos-rojos",
-      "srcset": "./assets/galeria/retrato-dsc04987-480.webp 480w, ./assets/galeria/retrato-dsc04987-960.webp 960w, ./assets/galeria/retrato-dsc04987-1548.webp 1548w"
+      "srcset": "./vistas/v1-c42991198588f62c950c/360.webp 360w, ./vistas/v1-c42991198588f62c950c/720.webp 720w, ./vistas/v1-c42991198588f62c950c/1152.webp 1152w, ./vistas/v1-c42991198588f62c950c/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc04979",
@@ -619,7 +619,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 0%",
       "series": "reflejos-rojos",
-      "srcset": "./assets/galeria/retrato-dsc04979-480.webp 480w, ./assets/galeria/retrato-dsc04979-960.webp 960w, ./assets/galeria/retrato-dsc04979-1624.webp 1624w"
+      "srcset": "./vistas/v1-fa3b6e71be0b07f33ea7/360.webp 360w, ./vistas/v1-fa3b6e71be0b07f33ea7/720.webp 720w, ./vistas/v1-fa3b6e71be0b07f33ea7/1152.webp 1152w, ./vistas/v1-fa3b6e71be0b07f33ea7/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05124-2",
@@ -636,7 +636,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 60%",
       "series": "bajo-el-neon",
-      "srcset": "./assets/galeria/retrato-dsc05124-2-480.webp 480w, ./assets/galeria/retrato-dsc05124-2-960.webp 960w, ./assets/galeria/retrato-dsc05124-2-1399.webp 1399w"
+      "srcset": "./vistas/v1-38446aac215fb0825d4f/360.webp 360w, ./vistas/v1-38446aac215fb0825d4f/720.webp 720w, ./vistas/v1-38446aac215fb0825d4f/1152.webp 1152w, ./vistas/v1-38446aac215fb0825d4f/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05128",
@@ -653,7 +653,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 75%",
       "series": "bajo-el-neon",
-      "srcset": "./assets/galeria/retrato-dsc05128-480.webp 480w, ./assets/galeria/retrato-dsc05128-960.webp 960w, ./assets/galeria/retrato-dsc05128-1356.webp 1356w"
+      "srcset": "./vistas/v1-149e02710a64d157d3cc/360.webp 360w, ./vistas/v1-149e02710a64d157d3cc/720.webp 720w, ./vistas/v1-149e02710a64d157d3cc/1152.webp 1152w, ./vistas/v1-149e02710a64d157d3cc/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05120",
@@ -670,7 +670,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.595017,
       "objectPosition": "50% 45%",
-      "srcset": "./assets/galeria/retrato-dsc05120-480.webp 480w, ./assets/galeria/retrato-dsc05120-960.webp 960w, ./assets/galeria/retrato-dsc05120-1218.webp 1218w"
+      "srcset": "./vistas/v1-1af1eea502e2b0a9b750/360.webp 360w, ./vistas/v1-1af1eea502e2b0a9b750/720.webp 720w, ./vistas/v1-1af1eea502e2b0a9b750/1152.webp 1152w, ./vistas/v1-1af1eea502e2b0a9b750/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05135",
@@ -687,7 +687,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 78%",
       "series": "bajo-el-neon",
-      "srcset": "./assets/galeria/retrato-dsc05135-480.webp 480w, ./assets/galeria/retrato-dsc05135-960.webp 960w, ./assets/galeria/retrato-dsc05135-1365.webp 1365w"
+      "srcset": "./vistas/v1-efc0d542bf3f130de81e/360.webp 360w, ./vistas/v1-efc0d542bf3f130de81e/720.webp 720w, ./vistas/v1-efc0d542bf3f130de81e/1152.webp 1152w, ./vistas/v1-efc0d542bf3f130de81e/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05136",
@@ -704,7 +704,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 78%",
       "series": "bajo-el-neon",
-      "srcset": "./assets/galeria/retrato-dsc05136-480.webp 480w, ./assets/galeria/retrato-dsc05136-960.webp 960w, ./assets/galeria/retrato-dsc05136-1365.webp 1365w"
+      "srcset": "./vistas/v1-2ac15c5d501b1d8cc4a0/360.webp 360w, ./vistas/v1-2ac15c5d501b1d8cc4a0/720.webp 720w, ./vistas/v1-2ac15c5d501b1d8cc4a0/1152.webp 1152w, ./vistas/v1-2ac15c5d501b1d8cc4a0/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05152",
@@ -721,7 +721,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.7777777777777777,
       "objectPosition": "50% 100%",
       "series": "luz-urbana",
-      "srcset": "./assets/galeria/retrato-dsc05152-480.webp 480w, ./assets/galeria/retrato-dsc05152-960.webp 960w, ./assets/galeria/retrato-dsc05152-2048.webp 2048w"
+      "srcset": "./vistas/v1-04c486cad61a097f53ad/360.webp 360w, ./vistas/v1-04c486cad61a097f53ad/720.webp 720w, ./vistas/v1-04c486cad61a097f53ad/1152.webp 1152w, ./vistas/v1-04c486cad61a097f53ad/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05151",
@@ -738,7 +738,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.7777777777777777,
       "objectPosition": "50% 98%",
       "series": "luz-urbana",
-      "srcset": "./assets/galeria/retrato-dsc05151-480.webp 480w, ./assets/galeria/retrato-dsc05151-960.webp 960w, ./assets/galeria/retrato-dsc05151-2047.webp 2047w"
+      "srcset": "./vistas/v1-caa8c8cab1fb5b1e2c5e/360.webp 360w, ./vistas/v1-caa8c8cab1fb5b1e2c5e/720.webp 720w, ./vistas/v1-caa8c8cab1fb5b1e2c5e/1152.webp 1152w, ./vistas/v1-caa8c8cab1fb5b1e2c5e/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05138",
@@ -755,7 +755,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.72314453125,
       "objectPosition": "50% 50%",
       "series": "luz-urbana",
-      "srcset": "./assets/galeria/retrato-dsc05138-480.webp 480w, ./assets/galeria/retrato-dsc05138-960.webp 960w, ./assets/galeria/retrato-dsc05138-1481.webp 1481w"
+      "srcset": "./vistas/v1-8f7587346cc8ca6f11de/360.webp 360w, ./vistas/v1-8f7587346cc8ca6f11de/720.webp 720w, ./vistas/v1-8f7587346cc8ca6f11de/1152.webp 1152w, ./vistas/v1-8f7587346cc8ca6f11de/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05137",
@@ -772,7 +772,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.6956521739130435,
       "objectPosition": "50% 50%",
       "series": "luz-urbana",
-      "srcset": "./assets/galeria/retrato-dsc05137-480.webp 480w, ./assets/galeria/retrato-dsc05137-960.webp 960w, ./assets/galeria/retrato-dsc05137-1424.webp 1424w"
+      "srcset": "./vistas/v1-a27b3c46964079e3e3d7/360.webp 360w, ./vistas/v1-a27b3c46964079e3e3d7/720.webp 720w, ./vistas/v1-a27b3c46964079e3e3d7/1152.webp 1152w, ./vistas/v1-a27b3c46964079e3e3d7/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05139",
@@ -789,7 +789,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.685546875,
       "objectPosition": "50% 50%",
       "series": "luz-urbana",
-      "srcset": "./assets/galeria/retrato-dsc05139-480.webp 480w, ./assets/galeria/retrato-dsc05139-960.webp 960w, ./assets/galeria/retrato-dsc05139-1404.webp 1404w"
+      "srcset": "./vistas/v1-58ea7b8e7815e15bce8f/360.webp 360w, ./vistas/v1-58ea7b8e7815e15bce8f/720.webp 720w, ./vistas/v1-58ea7b8e7815e15bce8f/1152.webp 1152w, ./vistas/v1-58ea7b8e7815e15bce8f/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04522",
@@ -806,7 +806,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.9541015625,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04522-480.webp 480w, ./assets/galeria/evento-dsc04522-960.webp 960w, ./assets/galeria/evento-dsc04522-1954.webp 1954w"
+      "srcset": "./vistas/v1-9f3358b73591a32f1276/360.webp 360w, ./vistas/v1-9f3358b73591a32f1276/720.webp 720w, ./vistas/v1-9f3358b73591a32f1276/1152.webp 1152w, ./vistas/v1-9f3358b73591a32f1276/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04523",
@@ -823,7 +823,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.87255859375,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04523-480.webp 480w, ./assets/galeria/evento-dsc04523-960.webp 960w, ./assets/galeria/evento-dsc04523-1787.webp 1787w"
+      "srcset": "./vistas/v1-5c114ec02bc7663e84cd/360.webp 360w, ./vistas/v1-5c114ec02bc7663e84cd/720.webp 720w, ./vistas/v1-5c114ec02bc7663e84cd/1152.webp 1152w, ./vistas/v1-5c114ec02bc7663e84cd/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04529",
@@ -840,7 +840,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.88427734375,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04529-480.webp 480w, ./assets/galeria/evento-dsc04529-960.webp 960w, ./assets/galeria/evento-dsc04529-1811.webp 1811w"
+      "srcset": "./vistas/v1-dd7473aa06284aa51325/360.webp 360w, ./vistas/v1-dd7473aa06284aa51325/720.webp 720w, ./vistas/v1-dd7473aa06284aa51325/1152.webp 1152w, ./vistas/v1-dd7473aa06284aa51325/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04567",
@@ -857,7 +857,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.86962890625,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04567-480.webp 480w, ./assets/galeria/evento-dsc04567-960.webp 960w, ./assets/galeria/evento-dsc04567-1781.webp 1781w"
+      "srcset": "./vistas/v1-1de22c58f01b25c34cf4/360.webp 360w, ./vistas/v1-1de22c58f01b25c34cf4/720.webp 720w, ./vistas/v1-1de22c58f01b25c34cf4/1152.webp 1152w, ./vistas/v1-1de22c58f01b25c34cf4/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04571",
@@ -874,7 +874,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.7957987298485588,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04571-480.webp 480w, ./assets/galeria/evento-dsc04571-960.webp 960w, ./assets/galeria/evento-dsc04571-1629.webp 1629w"
+      "srcset": "./vistas/v1-95dadf9dfcd90a08dfea/360.webp 360w, ./vistas/v1-95dadf9dfcd90a08dfea/720.webp 720w, ./vistas/v1-95dadf9dfcd90a08dfea/1152.webp 1152w, ./vistas/v1-95dadf9dfcd90a08dfea/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04573",
@@ -891,7 +891,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3255663430420712,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04573-480.webp 480w, ./assets/galeria/evento-dsc04573-960.webp 960w, ./assets/galeria/evento-dsc04573-2048.webp 2048w"
+      "srcset": "./vistas/v1-a1a8131a5e41c5e78713/360.webp 360w, ./vistas/v1-a1a8131a5e41c5e78713/720.webp 720w, ./vistas/v1-a1a8131a5e41c5e78713/1152.webp 1152w, ./vistas/v1-a1a8131a5e41c5e78713/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04866",
@@ -908,7 +908,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5294996265870053,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04866-480.webp 480w, ./assets/galeria/evento-dsc04866-960.webp 960w, ./assets/galeria/evento-dsc04866-2048.webp 2048w"
+      "srcset": "./vistas/v1-9196b100955767e9c333/360.webp 360w, ./vistas/v1-9196b100955767e9c333/720.webp 720w, ./vistas/v1-9196b100955767e9c333/1152.webp 1152w, ./vistas/v1-9196b100955767e9c333/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04874",
@@ -925,7 +925,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5073637702503682,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04874-480.webp 480w, ./assets/galeria/evento-dsc04874-960.webp 960w, ./assets/galeria/evento-dsc04874-2047.webp 2047w"
+      "srcset": "./vistas/v1-65c7c02d81bdd1a6535e/360.webp 360w, ./vistas/v1-65c7c02d81bdd1a6535e/720.webp 720w, ./vistas/v1-65c7c02d81bdd1a6535e/1152.webp 1152w, ./vistas/v1-65c7c02d81bdd1a6535e/1728.webp 1728w"
     },
     {
       "id": "evento-dsc04876",
@@ -942,7 +942,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5003663003663004,
       "objectPosition": "50% 50%",
       "series": "voces-de-un-encuentro",
-      "srcset": "./assets/galeria/evento-dsc04876-480.webp 480w, ./assets/galeria/evento-dsc04876-960.webp 960w, ./assets/galeria/evento-dsc04876-2048.webp 2048w"
+      "srcset": "./vistas/v1-fd0388ddb2e4527bfd49/360.webp 360w, ./vistas/v1-fd0388ddb2e4527bfd49/720.webp 720w, ./vistas/v1-fd0388ddb2e4527bfd49/1152.webp 1152w, ./vistas/v1-fd0388ddb2e4527bfd49/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02515",
@@ -959,7 +959,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.4056280027453671,
       "objectPosition": "50% 50%",
       "series": "piedra-y-rojo",
-      "srcset": "./assets/galeria/retrato-dsc02515-480.webp 480w, ./assets/galeria/retrato-dsc02515-960.webp 960w, ./assets/galeria/retrato-dsc02515-2048.webp 2048w"
+      "srcset": "./vistas/v1-cba8a24d8cc9dfecc18f/360.webp 360w, ./vistas/v1-cba8a24d8cc9dfecc18f/720.webp 720w, ./vistas/v1-cba8a24d8cc9dfecc18f/1152.webp 1152w, ./vistas/v1-cba8a24d8cc9dfecc18f/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02514",
@@ -976,7 +976,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.4737221022318214,
       "objectPosition": "50% 50%",
       "series": "piedra-y-rojo",
-      "srcset": "./assets/galeria/retrato-dsc02514-480.webp 480w, ./assets/galeria/retrato-dsc02514-960.webp 960w, ./assets/galeria/retrato-dsc02514-2047.webp 2047w"
+      "srcset": "./vistas/v1-243d030ebb51a632a312/360.webp 360w, ./vistas/v1-243d030ebb51a632a312/720.webp 720w, ./vistas/v1-243d030ebb51a632a312/1152.webp 1152w, ./vistas/v1-243d030ebb51a632a312/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02516",
@@ -993,7 +993,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.7777777777777777,
       "objectPosition": "50% 73%",
       "series": "piedra-y-rojo",
-      "srcset": "./assets/galeria/retrato-dsc02516-480.webp 480w, ./assets/galeria/retrato-dsc02516-960.webp 960w, ./assets/galeria/retrato-dsc02516-2048.webp 2048w"
+      "srcset": "./vistas/v1-1871d9a30c402caf700c/360.webp 360w, ./vistas/v1-1871d9a30c402caf700c/720.webp 720w, ./vistas/v1-1871d9a30c402caf700c/1152.webp 1152w, ./vistas/v1-1871d9a30c402caf700c/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02522",
@@ -1010,7 +1010,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "umbral",
-      "srcset": "./assets/galeria/retrato-dsc02522-480.webp 480w, ./assets/galeria/retrato-dsc02522-960.webp 960w, ./assets/galeria/retrato-dsc02522-2048.webp 2048w"
+      "srcset": "./vistas/v1-a422f487f298fa09be10/360.webp 360w, ./vistas/v1-a422f487f298fa09be10/720.webp 720w, ./vistas/v1-a422f487f298fa09be10/1152.webp 1152w, ./vistas/v1-a422f487f298fa09be10/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02523",
@@ -1027,7 +1027,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "umbral",
-      "srcset": "./assets/galeria/retrato-dsc02523-480.webp 480w, ./assets/galeria/retrato-dsc02523-960.webp 960w, ./assets/galeria/retrato-dsc02523-2047.webp 2047w"
+      "srcset": "./vistas/v1-7872e55edd7c924a576e/360.webp 360w, ./vistas/v1-7872e55edd7c924a576e/720.webp 720w, ./vistas/v1-7872e55edd7c924a576e/1152.webp 1152w, ./vistas/v1-7872e55edd7c924a576e/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02520",
@@ -1044,7 +1044,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "umbral",
-      "srcset": "./assets/galeria/retrato-dsc02520-480.webp 480w, ./assets/galeria/retrato-dsc02520-960.webp 960w, ./assets/galeria/retrato-dsc02520-2048.webp 2048w"
+      "srcset": "./vistas/v1-9bf85bac4f26dd373fa2/360.webp 360w, ./vistas/v1-9bf85bac4f26dd373fa2/720.webp 720w, ./vistas/v1-9bf85bac4f26dd373fa2/1152.webp 1152w, ./vistas/v1-9bf85bac4f26dd373fa2/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02091-1",
@@ -1061,7 +1061,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "entre-trayectos",
-      "srcset": "./assets/galeria/retrato-dsc02091-1-480.webp 480w, ./assets/galeria/retrato-dsc02091-1-960.webp 960w, ./assets/galeria/retrato-dsc02091-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-929b71a25bc3c0bec82d/360.webp 360w, ./vistas/v1-929b71a25bc3c0bec82d/720.webp 720w, ./vistas/v1-929b71a25bc3c0bec82d/1152.webp 1152w, ./vistas/v1-929b71a25bc3c0bec82d/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02093-1",
@@ -1078,7 +1078,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "entre-trayectos",
-      "srcset": "./assets/galeria/retrato-dsc02093-1-480.webp 480w, ./assets/galeria/retrato-dsc02093-1-960.webp 960w, ./assets/galeria/retrato-dsc02093-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-f28b4dc7b0a464159ab2/360.webp 360w, ./vistas/v1-f28b4dc7b0a464159ab2/720.webp 720w, ./vistas/v1-f28b4dc7b0a464159ab2/1152.webp 1152w, ./vistas/v1-f28b4dc7b0a464159ab2/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02094-1-1",
@@ -1095,7 +1095,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "entre-trayectos",
-      "srcset": "./assets/galeria/retrato-dsc02094-1-1-480.webp 480w, ./assets/galeria/retrato-dsc02094-1-1-960.webp 960w, ./assets/galeria/retrato-dsc02094-1-1-2047.webp 2047w"
+      "srcset": "./vistas/v1-20d1cca08b1c14308b43/360.webp 360w, ./vistas/v1-20d1cca08b1c14308b43/720.webp 720w, ./vistas/v1-20d1cca08b1c14308b43/1152.webp 1152w, ./vistas/v1-20d1cca08b1c14308b43/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02096-1",
@@ -1112,7 +1112,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "entre-trayectos",
-      "srcset": "./assets/galeria/retrato-dsc02096-1-480.webp 480w, ./assets/galeria/retrato-dsc02096-1-960.webp 960w, ./assets/galeria/retrato-dsc02096-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-e9bd3821b8669e020bab/360.webp 360w, ./vistas/v1-e9bd3821b8669e020bab/720.webp 720w, ./vistas/v1-e9bd3821b8669e020bab/1152.webp 1152w, ./vistas/v1-e9bd3821b8669e020bab/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02097-1",
@@ -1129,7 +1129,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "entre-trayectos",
-      "srcset": "./assets/galeria/retrato-dsc02097-1-480.webp 480w, ./assets/galeria/retrato-dsc02097-1-960.webp 960w, ./assets/galeria/retrato-dsc02097-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-9a9a923d1dcb89dcd40c/360.webp 360w, ./vistas/v1-9a9a923d1dcb89dcd40c/720.webp 720w, ./vistas/v1-9a9a923d1dcb89dcd40c/1152.webp 1152w, ./vistas/v1-9a9a923d1dcb89dcd40c/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02373",
@@ -1146,7 +1146,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.66650390625,
       "objectPosition": "50% 50%",
       "series": "lineas-de-luz",
-      "srcset": "./assets/galeria/retrato-dsc02373-480.webp 480w, ./assets/galeria/retrato-dsc02373-960.webp 960w, ./assets/galeria/retrato-dsc02373-1365.webp 1365w"
+      "srcset": "./vistas/v1-7781d80e5212d0ab498b/360.webp 360w, ./vistas/v1-7781d80e5212d0ab498b/720.webp 720w, ./vistas/v1-7781d80e5212d0ab498b/1152.webp 1152w, ./vistas/v1-7781d80e5212d0ab498b/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02368-2",
@@ -1163,7 +1163,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.70751953125,
       "objectPosition": "50% 50%",
       "series": "lineas-de-luz",
-      "srcset": "./assets/galeria/retrato-dsc02368-2-480.webp 480w, ./assets/galeria/retrato-dsc02368-2-960.webp 960w, ./assets/galeria/retrato-dsc02368-2-1449.webp 1449w"
+      "srcset": "./vistas/v1-4f710db1658de037f91f/360.webp 360w, ./vistas/v1-4f710db1658de037f91f/720.webp 720w, ./vistas/v1-4f710db1658de037f91f/1152.webp 1152w, ./vistas/v1-4f710db1658de037f91f/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02374",
@@ -1180,7 +1180,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3708165997322623,
       "objectPosition": "50% 50%",
       "series": "lineas-de-luz",
-      "srcset": "./assets/galeria/retrato-dsc02374-480.webp 480w, ./assets/galeria/retrato-dsc02374-960.webp 960w, ./assets/galeria/retrato-dsc02374-2048.webp 2048w"
+      "srcset": "./vistas/v1-cd5615840a93ac432a31/360.webp 360w, ./vistas/v1-cd5615840a93ac432a31/720.webp 720w, ./vistas/v1-cd5615840a93ac432a31/1152.webp 1152w, ./vistas/v1-cd5615840a93ac432a31/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02222-1-1",
@@ -1197,7 +1197,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
       "series": "ultima-luz",
-      "srcset": "./assets/galeria/retrato-dsc02222-1-1-480.webp 480w, ./assets/galeria/retrato-dsc02222-1-1-960.webp 960w, ./assets/galeria/retrato-dsc02222-1-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-da1324fce7f551a20c25/360.webp 360w, ./vistas/v1-da1324fce7f551a20c25/720.webp 720w, ./vistas/v1-da1324fce7f551a20c25/1152.webp 1152w, ./vistas/v1-da1324fce7f551a20c25/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02228-1",
@@ -1214,7 +1214,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
       "series": "ultima-luz",
-      "srcset": "./assets/galeria/retrato-dsc02228-1-480.webp 480w, ./assets/galeria/retrato-dsc02228-1-960.webp 960w, ./assets/galeria/retrato-dsc02228-1-2048.webp 2048w"
+      "srcset": "./vistas/v1-66c94a03ffe27e2eb3d2/360.webp 360w, ./vistas/v1-66c94a03ffe27e2eb3d2/720.webp 720w, ./vistas/v1-66c94a03ffe27e2eb3d2/1152.webp 1152w, ./vistas/v1-66c94a03ffe27e2eb3d2/1728.webp 1728w"
     },
     {
       "id": "evento-coctel-juanfe-fondo-negro",
@@ -1231,7 +1231,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "brindis",
-      "srcset": "./assets/galeria/evento-coctel-juanfe-fondo-negro-480.webp 480w, ./assets/galeria/evento-coctel-juanfe-fondo-negro-960.webp 960w, ./assets/galeria/evento-coctel-juanfe-fondo-negro-1390.webp 1390w"
+      "srcset": "./vistas/v1-8a007311c4d9721baef3/360.webp 360w, ./vistas/v1-8a007311c4d9721baef3/720.webp 720w, ./vistas/v1-8a007311c4d9721baef3/1152.webp 1152w, ./vistas/v1-8a007311c4d9721baef3/1390.webp 1390w"
     },
     {
       "id": "evento-dsc01808",
@@ -1248,7 +1248,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "brindis",
-      "srcset": "./assets/galeria/evento-dsc01808-480.webp 480w, ./assets/galeria/evento-dsc01808-960.webp 960w, ./assets/galeria/evento-dsc01808-2048.webp 2048w"
+      "srcset": "./vistas/v1-013c0fc8597a2bde3ccc/360.webp 360w, ./vistas/v1-013c0fc8597a2bde3ccc/720.webp 720w, ./vistas/v1-013c0fc8597a2bde3ccc/1152.webp 1152w, ./vistas/v1-013c0fc8597a2bde3ccc/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02530",
@@ -1265,7 +1265,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "a-cielo-abierto",
-      "srcset": "./assets/galeria/retrato-dsc02530-480.webp 480w, ./assets/galeria/retrato-dsc02530-960.webp 960w, ./assets/galeria/retrato-dsc02530-2047.webp 2047w"
+      "srcset": "./vistas/v1-54e2086b6afbd37ebe70/360.webp 360w, ./vistas/v1-54e2086b6afbd37ebe70/720.webp 720w, ./vistas/v1-54e2086b6afbd37ebe70/1152.webp 1152w, ./vistas/v1-54e2086b6afbd37ebe70/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02531",
@@ -1282,7 +1282,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "a-cielo-abierto",
-      "srcset": "./assets/galeria/retrato-dsc02531-480.webp 480w, ./assets/galeria/retrato-dsc02531-960.webp 960w, ./assets/galeria/retrato-dsc02531-2048.webp 2048w"
+      "srcset": "./vistas/v1-40670c33fed15d704e04/360.webp 360w, ./vistas/v1-40670c33fed15d704e04/720.webp 720w, ./vistas/v1-40670c33fed15d704e04/1152.webp 1152w, ./vistas/v1-40670c33fed15d704e04/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02566",
@@ -1299,7 +1299,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "luz-de-ventana",
-      "srcset": "./assets/galeria/retrato-dsc02566-480.webp 480w, ./assets/galeria/retrato-dsc02566-960.webp 960w, ./assets/galeria/retrato-dsc02566-2048.webp 2048w"
+      "srcset": "./vistas/v1-c0dc1aa4bf837d391582/360.webp 360w, ./vistas/v1-c0dc1aa4bf837d391582/720.webp 720w, ./vistas/v1-c0dc1aa4bf837d391582/1152.webp 1152w, ./vistas/v1-c0dc1aa4bf837d391582/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02569",
@@ -1316,7 +1316,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.787109375,
       "objectPosition": "50% 50%",
       "series": "luz-de-ventana",
-      "srcset": "./assets/galeria/retrato-dsc02569-480.webp 480w, ./assets/galeria/retrato-dsc02569-960.webp 960w, ./assets/galeria/retrato-dsc02569-1612.webp 1612w"
+      "srcset": "./vistas/v1-42f89d52182e0b8fdcd5/360.webp 360w, ./vistas/v1-42f89d52182e0b8fdcd5/720.webp 720w, ./vistas/v1-42f89d52182e0b8fdcd5/1152.webp 1152w, ./vistas/v1-42f89d52182e0b8fdcd5/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02571",
@@ -1333,7 +1333,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "luz-de-ventana",
-      "srcset": "./assets/galeria/retrato-dsc02571-480.webp 480w, ./assets/galeria/retrato-dsc02571-960.webp 960w, ./assets/galeria/retrato-dsc02571-1365.webp 1365w"
+      "srcset": "./vistas/v1-560b310f7f74c2d18720/360.webp 360w, ./vistas/v1-560b310f7f74c2d18720/720.webp 720w, ./vistas/v1-560b310f7f74c2d18720/1152.webp 1152w, ./vistas/v1-560b310f7f74c2d18720/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02729",
@@ -1350,7 +1350,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 75%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02729-480.webp 480w, ./assets/galeria/retrato-dsc02729-960.webp 960w, ./assets/galeria/retrato-dsc02729-1418.webp 1418w"
+      "srcset": "./vistas/v1-abf59a7bf897928c068f/360.webp 360w, ./vistas/v1-abf59a7bf897928c068f/720.webp 720w, ./vistas/v1-abf59a7bf897928c068f/1152.webp 1152w, ./vistas/v1-abf59a7bf897928c068f/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02730",
@@ -1367,7 +1367,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 70%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02730-480.webp 480w, ./assets/galeria/retrato-dsc02730-960.webp 960w, ./assets/galeria/retrato-dsc02730-1469.webp 1469w"
+      "srcset": "./vistas/v1-98a58d9a87ea1622f2a3/360.webp 360w, ./vistas/v1-98a58d9a87ea1622f2a3/720.webp 720w, ./vistas/v1-98a58d9a87ea1622f2a3/1152.webp 1152w, ./vistas/v1-98a58d9a87ea1622f2a3/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02732",
@@ -1384,7 +1384,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 70%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02732-480.webp 480w, ./assets/galeria/retrato-dsc02732-960.webp 960w, ./assets/galeria/retrato-dsc02732-1470.webp 1470w"
+      "srcset": "./vistas/v1-dbc0fb19981446918283/360.webp 360w, ./vistas/v1-dbc0fb19981446918283/720.webp 720w, ./vistas/v1-dbc0fb19981446918283/1152.webp 1152w, ./vistas/v1-dbc0fb19981446918283/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02721",
@@ -1401,7 +1401,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02721-480.webp 480w, ./assets/galeria/retrato-dsc02721-960.webp 960w, ./assets/galeria/retrato-dsc02721-1568.webp 1568w"
+      "srcset": "./vistas/v1-72010b78ea18e446b9ea/360.webp 360w, ./vistas/v1-72010b78ea18e446b9ea/720.webp 720w, ./vistas/v1-72010b78ea18e446b9ea/1152.webp 1152w, ./vistas/v1-72010b78ea18e446b9ea/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02722",
@@ -1418,7 +1418,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 35%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02722-480.webp 480w, ./assets/galeria/retrato-dsc02722-960.webp 960w, ./assets/galeria/retrato-dsc02722-1461.webp 1461w"
+      "srcset": "./vistas/v1-eb22484daa796893a620/360.webp 360w, ./vistas/v1-eb22484daa796893a620/720.webp 720w, ./vistas/v1-eb22484daa796893a620/1152.webp 1152w, ./vistas/v1-eb22484daa796893a620/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02723",
@@ -1435,7 +1435,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 70%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02723-480.webp 480w, ./assets/galeria/retrato-dsc02723-960.webp 960w, ./assets/galeria/retrato-dsc02723-1511.webp 1511w"
+      "srcset": "./vistas/v1-978a14bddce6b45ea8cb/360.webp 360w, ./vistas/v1-978a14bddce6b45ea8cb/720.webp 720w, ./vistas/v1-978a14bddce6b45ea8cb/1152.webp 1152w, ./vistas/v1-978a14bddce6b45ea8cb/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02727",
@@ -1452,7 +1452,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.6888128969223254,
       "objectPosition": "50% 50%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02727-480.webp 480w, ./assets/galeria/retrato-dsc02727-960.webp 960w, ./assets/galeria/retrato-dsc02727-1410.webp 1410w"
+      "srcset": "./vistas/v1-f64a915332da07271672/360.webp 360w, ./vistas/v1-f64a915332da07271672/720.webp 720w, ./vistas/v1-f64a915332da07271672/1152.webp 1152w, ./vistas/v1-f64a915332da07271672/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02728",
@@ -1469,7 +1469,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.6888128969223254,
       "objectPosition": "50% 50%",
       "series": "tarde-violeta",
-      "srcset": "./assets/galeria/retrato-dsc02728-480.webp 480w, ./assets/galeria/retrato-dsc02728-960.webp 960w, ./assets/galeria/retrato-dsc02728-1469.webp 1469w"
+      "srcset": "./vistas/v1-5f09bef0a4b7a5cd8466/360.webp 360w, ./vistas/v1-5f09bef0a4b7a5cd8466/720.webp 720w, ./vistas/v1-5f09bef0a4b7a5cd8466/1152.webp 1152w, ./vistas/v1-5f09bef0a4b7a5cd8466/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02713",
@@ -1486,7 +1486,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.60888671875,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02713-480.webp 480w, ./assets/galeria/retrato-dsc02713-960.webp 960w, ./assets/galeria/retrato-dsc02713-1267.webp 1267w"
+      "srcset": "./vistas/v1-22a27695d760a3d4da97/360.webp 360w, ./vistas/v1-22a27695d760a3d4da97/720.webp 720w, ./vistas/v1-22a27695d760a3d4da97/1152.webp 1152w, ./vistas/v1-22a27695d760a3d4da97/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02719",
@@ -1503,7 +1503,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.60888671875,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02719-480.webp 480w, ./assets/galeria/retrato-dsc02719-960.webp 960w, ./assets/galeria/retrato-dsc02719-1339.webp 1339w"
+      "srcset": "./vistas/v1-2aade2712f35d280e067/360.webp 360w, ./vistas/v1-2aade2712f35d280e067/720.webp 720w, ./vistas/v1-2aade2712f35d280e067/1152.webp 1152w, ./vistas/v1-2aade2712f35d280e067/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02720",
@@ -1520,7 +1520,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.60888671875,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02720-480.webp 480w, ./assets/galeria/retrato-dsc02720-960.webp 960w, ./assets/galeria/retrato-dsc02720-1247.webp 1247w"
+      "srcset": "./vistas/v1-fa375707ebad9cc12e27/360.webp 360w, ./vistas/v1-fa375707ebad9cc12e27/720.webp 720w, ./vistas/v1-fa375707ebad9cc12e27/1152.webp 1152w, ./vistas/v1-fa375707ebad9cc12e27/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02711",
@@ -1537,7 +1537,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02711-480.webp 480w, ./assets/galeria/retrato-dsc02711-960.webp 960w, ./assets/galeria/retrato-dsc02711-1365.webp 1365w"
+      "srcset": "./vistas/v1-6993fc46d15c4c0c8736/360.webp 360w, ./vistas/v1-6993fc46d15c4c0c8736/720.webp 720w, ./vistas/v1-6993fc46d15c4c0c8736/1152.webp 1152w, ./vistas/v1-6993fc46d15c4c0c8736/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02712",
@@ -1554,7 +1554,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02712-480.webp 480w, ./assets/galeria/retrato-dsc02712-960.webp 960w, ./assets/galeria/retrato-dsc02712-1379.webp 1379w"
+      "srcset": "./vistas/v1-88ad90f84563081d13d5/360.webp 360w, ./vistas/v1-88ad90f84563081d13d5/720.webp 720w, ./vistas/v1-88ad90f84563081d13d5/1152.webp 1152w, ./vistas/v1-88ad90f84563081d13d5/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02715",
@@ -1571,7 +1571,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02715-480.webp 480w, ./assets/galeria/retrato-dsc02715-960.webp 960w, ./assets/galeria/retrato-dsc02715-1464.webp 1464w"
+      "srcset": "./vistas/v1-620b47399eb410f9b6bb/360.webp 360w, ./vistas/v1-620b47399eb410f9b6bb/720.webp 720w, ./vistas/v1-620b47399eb410f9b6bb/1152.webp 1152w, ./vistas/v1-620b47399eb410f9b6bb/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02716",
@@ -1588,7 +1588,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 60%",
       "series": "entre-palmas",
-      "srcset": "./assets/galeria/retrato-dsc02716-480.webp 480w, ./assets/galeria/retrato-dsc02716-960.webp 960w, ./assets/galeria/retrato-dsc02716-1372.webp 1372w"
+      "srcset": "./vistas/v1-4b0eed7fc7a3873b6698/360.webp 360w, ./vistas/v1-4b0eed7fc7a3873b6698/720.webp 720w, ./vistas/v1-4b0eed7fc7a3873b6698/1152.webp 1152w, ./vistas/v1-4b0eed7fc7a3873b6698/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03082",
@@ -1605,7 +1605,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.185871,
       "objectPosition": "50% 46%",
-      "srcset": "./assets/galeria/retrato-dsc03082-480.webp 480w, ./assets/galeria/retrato-dsc03082-960.webp 960w, ./assets/galeria/retrato-dsc03082-2048.webp 2048w"
+      "srcset": "./vistas/v1-0982d8158891df8417d8/360.webp 360w, ./vistas/v1-0982d8158891df8417d8/720.webp 720w, ./vistas/v1-0982d8158891df8417d8/1152.webp 1152w, ./vistas/v1-0982d8158891df8417d8/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03085",
@@ -1622,7 +1622,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.276185,
       "objectPosition": "50% 46%",
-      "srcset": "./assets/galeria/retrato-dsc03085-480.webp 480w, ./assets/galeria/retrato-dsc03085-960.webp 960w, ./assets/galeria/retrato-dsc03085-2048.webp 2048w"
+      "srcset": "./vistas/v1-94d5a725e394ab871874/360.webp 360w, ./vistas/v1-94d5a725e394ab871874/720.webp 720w, ./vistas/v1-94d5a725e394ab871874/1152.webp 1152w, ./vistas/v1-94d5a725e394ab871874/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03086",
@@ -1639,7 +1639,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.249542,
       "objectPosition": "50% 43%",
-      "srcset": "./assets/galeria/retrato-dsc03086-480.webp 480w, ./assets/galeria/retrato-dsc03086-960.webp 960w, ./assets/galeria/retrato-dsc03086-2048.webp 2048w"
+      "srcset": "./vistas/v1-c5fcdb84d3316b60c0c2/360.webp 360w, ./vistas/v1-c5fcdb84d3316b60c0c2/720.webp 720w, ./vistas/v1-c5fcdb84d3316b60c0c2/1152.webp 1152w, ./vistas/v1-c5fcdb84d3316b60c0c2/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03084",
@@ -1656,7 +1656,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.766113,
       "objectPosition": "50% 46%",
-      "srcset": "./assets/galeria/retrato-dsc03084-480.webp 480w, ./assets/galeria/retrato-dsc03084-960.webp 960w, ./assets/galeria/retrato-dsc03084-1570.webp 1570w"
+      "srcset": "./vistas/v1-ad54bbc74a1c2777514e/360.webp 360w, ./vistas/v1-ad54bbc74a1c2777514e/720.webp 720w, ./vistas/v1-ad54bbc74a1c2777514e/1152.webp 1152w, ./vistas/v1-ad54bbc74a1c2777514e/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc03164",
@@ -1673,7 +1673,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.666504,
       "objectPosition": "50% 45%",
-      "srcset": "./assets/galeria/retrato-dsc03164-480.webp 480w, ./assets/galeria/retrato-dsc03164-960.webp 960w, ./assets/galeria/retrato-dsc03164-1365.webp 1365w"
+      "srcset": "./vistas/v1-7ebaa7442ea2b79a59c5/360.webp 360w, ./vistas/v1-7ebaa7442ea2b79a59c5/720.webp 720w, ./vistas/v1-7ebaa7442ea2b79a59c5/1152.webp 1152w, ./vistas/v1-7ebaa7442ea2b79a59c5/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05030",
@@ -1690,7 +1690,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.368984,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/retrato-dsc05030-480.webp 480w, ./assets/galeria/retrato-dsc05030-960.webp 960w, ./assets/galeria/retrato-dsc05030-2048.webp 2048w"
+      "srcset": "./vistas/v1-63f501c30bb1779153b0/360.webp 360w, ./vistas/v1-63f501c30bb1779153b0/720.webp 720w, ./vistas/v1-63f501c30bb1779153b0/1152.webp 1152w, ./vistas/v1-63f501c30bb1779153b0/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05033",
@@ -1707,7 +1707,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.316195,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/retrato-dsc05033-480.webp 480w, ./assets/galeria/retrato-dsc05033-960.webp 960w, ./assets/galeria/retrato-dsc05033-2048.webp 2048w"
+      "srcset": "./vistas/v1-6d8c6219040127779a83/360.webp 360w, ./vistas/v1-6d8c6219040127779a83/720.webp 720w, ./vistas/v1-6d8c6219040127779a83/1152.webp 1152w, ./vistas/v1-6d8c6219040127779a83/1728.webp 1728w"
     },
     {
       "id": "evento-margarita",
@@ -1724,7 +1724,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.249554,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-margarita-480.webp 480w, ./assets/galeria/evento-margarita-960.webp 960w, ./assets/galeria/evento-margarita-1402.webp 1402w"
+      "srcset": "./vistas/v1-d253e85f52e892a7621f/360.webp 360w, ./vistas/v1-d253e85f52e892a7621f/720.webp 720w, ./vistas/v1-d253e85f52e892a7621f/1152.webp 1152w, ./vistas/v1-d253e85f52e892a7621f/1402.webp 1402w"
     },
     {
       "id": "evento-brindis-en-la-mesa-01",
@@ -1741,7 +1741,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.430971,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-brindis-en-la-mesa-01-480.webp 480w, ./assets/galeria/evento-brindis-en-la-mesa-01-960.webp 960w, ./assets/galeria/evento-brindis-en-la-mesa-01-2048.webp 2048w"
+      "srcset": "./vistas/v1-a3e4f11f3c8813656676/360.webp 360w, ./vistas/v1-a3e4f11f3c8813656676/720.webp 720w, ./vistas/v1-a3e4f11f3c8813656676/1152.webp 1152w, ./vistas/v1-a3e4f11f3c8813656676/1728.webp 1728w"
     },
     {
       "id": "evento-brindis-en-la-mesa-02",
@@ -1758,7 +1758,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-brindis-en-la-mesa-02-480.webp 480w, ./assets/galeria/evento-brindis-en-la-mesa-02-960.webp 960w, ./assets/galeria/evento-brindis-en-la-mesa-02-2048.webp 2048w"
+      "srcset": "./vistas/v1-0886dfd2c2875ffaa36f/360.webp 360w, ./vistas/v1-0886dfd2c2875ffaa36f/720.webp 720w, ./vistas/v1-0886dfd2c2875ffaa36f/1152.webp 1152w, ./vistas/v1-0886dfd2c2875ffaa36f/1728.webp 1728w"
     },
     {
       "id": "evento-brindis-en-la-mesa-03",
@@ -1775,7 +1775,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-brindis-en-la-mesa-03-480.webp 480w, ./assets/galeria/evento-brindis-en-la-mesa-03-960.webp 960w, ./assets/galeria/evento-brindis-en-la-mesa-03-2048.webp 2048w"
+      "srcset": "./vistas/v1-d94dd346633deba3981c/360.webp 360w, ./vistas/v1-d94dd346633deba3981c/720.webp 720w, ./vistas/v1-d94dd346633deba3981c/1152.webp 1152w, ./vistas/v1-d94dd346633deba3981c/1728.webp 1728w"
     },
     {
       "id": "evento-chimichurri-03",
@@ -1792,7 +1792,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-chimichurri-03-480.webp 480w, ./assets/galeria/evento-chimichurri-03-960.webp 960w, ./assets/galeria/evento-chimichurri-03-1536.webp 1536w"
+      "srcset": "./vistas/v1-a422f448d75b8cf24a6f/360.webp 360w, ./vistas/v1-a422f448d75b8cf24a6f/720.webp 720w, ./vistas/v1-a422f448d75b8cf24a6f/1152.webp 1152w, ./vistas/v1-a422f448d75b8cf24a6f/1536.webp 1536w"
     },
     {
       "id": "evento-chimichurri-02",
@@ -1809,7 +1809,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.565868,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-chimichurri-02-480.webp 480w, ./assets/galeria/evento-chimichurri-02-960.webp 960w, ./assets/galeria/evento-chimichurri-02-1569.webp 1569w"
+      "srcset": "./vistas/v1-4dbc49e384ce2b5f5aa8/360.webp 360w, ./vistas/v1-4dbc49e384ce2b5f5aa8/720.webp 720w, ./vistas/v1-4dbc49e384ce2b5f5aa8/1152.webp 1152w, ./vistas/v1-4dbc49e384ce2b5f5aa8/1569.webp 1569w"
     },
     {
       "id": "evento-chimichurri",
@@ -1826,7 +1826,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.333333,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-chimichurri-480.webp 480w, ./assets/galeria/evento-chimichurri-960.webp 960w, ./assets/galeria/evento-chimichurri-1448.webp 1448w"
+      "srcset": "./vistas/v1-539e678f4192b5dc488b/360.webp 360w, ./vistas/v1-539e678f4192b5dc488b/720.webp 720w, ./vistas/v1-539e678f4192b5dc488b/1152.webp 1152w, ./vistas/v1-539e678f4192b5dc488b/1448.webp 1448w"
     },
     {
       "id": "evento-dsc06694",
@@ -1843,7 +1843,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06694-480.webp 480w, ./assets/galeria/evento-dsc06694-960.webp 960w, ./assets/galeria/evento-dsc06694-2048.webp 2048w"
+      "srcset": "./vistas/v1-526b56efe3bed6d98f36/360.webp 360w, ./vistas/v1-526b56efe3bed6d98f36/720.webp 720w, ./vistas/v1-526b56efe3bed6d98f36/1152.webp 1152w, ./vistas/v1-526b56efe3bed6d98f36/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06717",
@@ -1860,7 +1860,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06717-480.webp 480w, ./assets/galeria/evento-dsc06717-960.webp 960w, ./assets/galeria/evento-dsc06717-2048.webp 2048w"
+      "srcset": "./vistas/v1-bf7c3492f38036b15148/360.webp 360w, ./vistas/v1-bf7c3492f38036b15148/720.webp 720w, ./vistas/v1-bf7c3492f38036b15148/1152.webp 1152w, ./vistas/v1-bf7c3492f38036b15148/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06725",
@@ -1877,7 +1877,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06725-480.webp 480w, ./assets/galeria/evento-dsc06725-960.webp 960w, ./assets/galeria/evento-dsc06725-2048.webp 2048w"
+      "srcset": "./vistas/v1-3b2fcfe64731971a4eb9/360.webp 360w, ./vistas/v1-3b2fcfe64731971a4eb9/720.webp 720w, ./vistas/v1-3b2fcfe64731971a4eb9/1152.webp 1152w, ./vistas/v1-3b2fcfe64731971a4eb9/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06726",
@@ -1894,7 +1894,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06726-480.webp 480w, ./assets/galeria/evento-dsc06726-960.webp 960w, ./assets/galeria/evento-dsc06726-2048.webp 2048w"
+      "srcset": "./vistas/v1-df12a284aeba2684aeb9/360.webp 360w, ./vistas/v1-df12a284aeba2684aeb9/720.webp 720w, ./vistas/v1-df12a284aeba2684aeb9/1152.webp 1152w, ./vistas/v1-df12a284aeba2684aeb9/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06767",
@@ -1911,7 +1911,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06767-480.webp 480w, ./assets/galeria/evento-dsc06767-960.webp 960w, ./assets/galeria/evento-dsc06767-2048.webp 2048w"
+      "srcset": "./vistas/v1-ade8772a24a730473131/360.webp 360w, ./vistas/v1-ade8772a24a730473131/720.webp 720w, ./vistas/v1-ade8772a24a730473131/1152.webp 1152w, ./vistas/v1-ade8772a24a730473131/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06773",
@@ -1928,7 +1928,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.540289,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06773-480.webp 480w, ./assets/galeria/evento-dsc06773-960.webp 960w, ./assets/galeria/evento-dsc06773-2048.webp 2048w"
+      "srcset": "./vistas/v1-d2f0db8c714226cbcea2/360.webp 360w, ./vistas/v1-d2f0db8c714226cbcea2/720.webp 720w, ./vistas/v1-d2f0db8c714226cbcea2/1152.webp 1152w, ./vistas/v1-d2f0db8c714226cbcea2/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06723",
@@ -1945,7 +1945,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.66672,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06723-480.webp 480w, ./assets/galeria/evento-dsc06723-960.webp 960w, ./assets/galeria/evento-dsc06723-1365.webp 1365w"
+      "srcset": "./vistas/v1-0a0e594f99328edf06df/360.webp 360w, ./vistas/v1-0a0e594f99328edf06df/720.webp 720w, ./vistas/v1-0a0e594f99328edf06df/1152.webp 1152w, ./vistas/v1-0a0e594f99328edf06df/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06724",
@@ -1962,7 +1962,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.666613,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06724-480.webp 480w, ./assets/galeria/evento-dsc06724-960.webp 960w, ./assets/galeria/evento-dsc06724-1365.webp 1365w"
+      "srcset": "./vistas/v1-2c6c58f0e7fd9626ee8b/360.webp 360w, ./vistas/v1-2c6c58f0e7fd9626ee8b/720.webp 720w, ./vistas/v1-2c6c58f0e7fd9626ee8b/1152.webp 1152w, ./vistas/v1-2c6c58f0e7fd9626ee8b/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06729",
@@ -1979,7 +1979,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.700479,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06729-480.webp 480w, ./assets/galeria/evento-dsc06729-960.webp 960w, ./assets/galeria/evento-dsc06729-1435.webp 1435w"
+      "srcset": "./vistas/v1-7916dfdaeb9921684320/360.webp 360w, ./vistas/v1-7916dfdaeb9921684320/720.webp 720w, ./vistas/v1-7916dfdaeb9921684320/1152.webp 1152w, ./vistas/v1-7916dfdaeb9921684320/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06730",
@@ -1996,7 +1996,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.739993,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06730-480.webp 480w, ./assets/galeria/evento-dsc06730-960.webp 960w, ./assets/galeria/evento-dsc06730-1516.webp 1516w"
+      "srcset": "./vistas/v1-b93d234b3a5e9db5ee47/360.webp 360w, ./vistas/v1-b93d234b3a5e9db5ee47/720.webp 720w, ./vistas/v1-b93d234b3a5e9db5ee47/1152.webp 1152w, ./vistas/v1-b93d234b3a5e9db5ee47/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06769",
@@ -2013,7 +2013,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.775931,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06769-480.webp 480w, ./assets/galeria/evento-dsc06769-960.webp 960w, ./assets/galeria/evento-dsc06769-1589.webp 1589w"
+      "srcset": "./vistas/v1-d325a5ebf0e5b1f4541f/360.webp 360w, ./vistas/v1-d325a5ebf0e5b1f4541f/720.webp 720w, ./vistas/v1-d325a5ebf0e5b1f4541f/1152.webp 1152w, ./vistas/v1-d325a5ebf0e5b1f4541f/1728.webp 1728w"
     },
     {
       "id": "evento-dsc06774",
@@ -2030,7 +2030,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.811837,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc06774-480.webp 480w, ./assets/galeria/evento-dsc06774-960.webp 960w, ./assets/galeria/evento-dsc06774-1663.webp 1663w"
+      "srcset": "./vistas/v1-3d7d8650411f33755052/360.webp 360w, ./vistas/v1-3d7d8650411f33755052/720.webp 720w, ./vistas/v1-3d7d8650411f33755052/1152.webp 1152w, ./vistas/v1-3d7d8650411f33755052/1728.webp 1728w"
     },
     {
       "id": "evento-dsc07607",
@@ -2047,7 +2047,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.333041,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc07607-480.webp 480w, ./assets/galeria/evento-dsc07607-960.webp 960w, ./assets/galeria/evento-dsc07607-2048.webp 2048w"
+      "srcset": "./vistas/v1-53a077c54f0fea6afc1a/360.webp 360w, ./vistas/v1-53a077c54f0fea6afc1a/720.webp 720w, ./vistas/v1-53a077c54f0fea6afc1a/1152.webp 1152w, ./vistas/v1-53a077c54f0fea6afc1a/1728.webp 1728w"
     },
     {
       "id": "evento-dsc07746",
@@ -2064,7 +2064,7 @@ window.AYACX_CONFIG = {
       "layout": "landscape",
       "frameRatio": 1.453846,
       "objectPosition": "50% 50%",
-      "srcset": "./assets/galeria/evento-dsc07746-480.webp 480w, ./assets/galeria/evento-dsc07746-960.webp 960w, ./assets/galeria/evento-dsc07746-2048.webp 2048w"
+      "srcset": "./vistas/v1-369e8f2164bb536f5e52/360.webp 360w, ./vistas/v1-369e8f2164bb536f5e52/720.webp 720w, ./vistas/v1-369e8f2164bb536f5e52/1152.webp 1152w, ./vistas/v1-369e8f2164bb536f5e52/1728.webp 1728w"
     }
   ],
   "films": [],

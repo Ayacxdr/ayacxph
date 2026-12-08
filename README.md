@@ -62,7 +62,7 @@ Una incorporación anterior de siete fotografías añadió **Complicidad**, con 
 
 Cada miniatura tiene un encuadre propio mediante `frameRatio` y `objectPosition`, con la mirada cerca del tercio superior y espacio hacia la dirección de la mirada cuando la toma lo permite. En las composiciones de grupo también se respetan los tercios verticales. Las tomas de cuerpo entero DSC03144 y DSC05285 conservan su proporción para mantener los pies; las imágenes sin margen para recortar mantienen su encuadre original. Los encuadres solo afectan a la presentación en la galería; el visor muestra la imagen completa en su color original y **Ver original** abre el JPEG a su resolución disponible.
 
-Las miniaturas conservan el tratamiento monocromático de la página y revelan el color al pasar el cursor o al recibir foco de teclado. Las fotografías mantienen su orden de lectura dentro de cada serie, también en móvil. El archivo recibido como `DSC02624 (1).jpg` se publica como `DSC02624-1.jpg`; los nombres con `(2)` de la tanda de siete se normalizaron con el sufijo `-2`, conservando sus bytes originales. El archivo `DSC05128(3).jpg`, recibido en esa incorporación, era un duplicado exacto del `DSC05128.jpg` ya publicado y no se añadió una segunda vez.
+Las miniaturas muestran el color del original desde el primer momento. Las fotografías mantienen su orden de lectura dentro de cada serie, también en móvil. El archivo recibido como `DSC02624 (1).jpg` se publica como `DSC02624-1.jpg`; los nombres con `(2)` de la tanda de siete se normalizaron con el sufijo `-2`, conservando sus bytes originales. El archivo `DSC05128(3).jpg`, recibido en esa incorporación, era un duplicado exacto del `DSC05128.jpg` ya publicado y no se añadió una segunda vez.
 
 ## Colección de eventos
 
@@ -76,7 +76,7 @@ Las miniaturas conservan el tratamiento monocromático de la página y revelan e
 | Gastronomía | 3 |
 | Miradas del aula | 14 |
 
-El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Las tarjetas de Retratos y Eventos usan copias WebP en `assets/galeria/`. Al abrir una tarjeta, el visor solicita directamente el JPEG o PNG de `originalSrc`. **Ver original** abre ese mismo archivo. La precarga de tomas vecinas se limita según la conexión y las dimensiones de las imágenes.
+El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Las tarjetas de Retratos y Eventos usan vistas WebP sin pérdida en `vistas/`. Al abrir una tarjeta, el visor solicita directamente el JPEG o PNG de `originalSrc`. **Ver original** abre ese mismo archivo. La precarga de tomas vecinas se limita según la conexión y las dimensiones de las imágenes.
 
 ## En movimiento
 
@@ -116,7 +116,9 @@ Los archivos de la galería están en `dist/`. El flujo de GitHub Pages copia es
 
 Las categorías fotográficas válidas son `retrato` y `evento`. El filtro `filmes` corresponde a **En movimiento** y no utiliza el arreglo `photos`.
 
-Tras incorporar o sustituir originales, ejecuta `python scripts/generate-gallery-variants.py` desde la raíz con Python y Pillow. El script genera las copias WebP en `dist/assets/galeria/` y actualiza el campo `srcset` de cada foto. Las copias conservan el encuadre completo y el enlace **Ver original** utiliza `originalSrc`.
+Después de añadir el original y su entrada al catálogo, ejecuta `python scripts/generate-gallery-variants.py` con Python 3.11 o posterior y Pillow. El proceso lee la orientación y las dimensiones, registra el SHA-256 y genera vistas WebP sin pérdida de hasta 360, 720, 1152 y 1728 píxeles de ancho. Conserva el perfil de color de los originales RGB. Para sustituir deliberadamente un original registrado, comprueba la toma y usa `--accept-changes`.
+
+Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en el commit. El despliegue también genera las vistas que falten. Pages sirve la vista inicial y las vistas más grandes ya registradas en Git se sirven desde la revisión publicada. El visor solicita el archivo original al abrirlo y permite consultarlo directamente con **Ver original**.
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 

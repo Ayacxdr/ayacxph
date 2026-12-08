@@ -1,58 +1,110 @@
-"""Generate responsive gallery copies from the published originals (Pillow)."""
+"""Prepare full-color lossless WebP views and register originals in the gallery."""
+import argparse
+import hashlib
+import html
 import io
 import json
+import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageCms, ImageOps
 
-SITE = Path(__file__).resolve().parents[1] / "dist"
-OUTPUT = SITE / "assets" / "galeria"
-SRGB = ImageCms.createProfile("sRGB")
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "dist"
+# Change the version if resizing, color handling or encoding changes.
+RECIPE = "v1"
+WIDTHS = (360, 720, 1152, 1728)
+ASSIGNMENT = "window.AYACX_CONFIG = "
 
 
-def web_image(image):
-    image = ImageOps.exif_transpose(image)
-    has_alpha = "A" in image.getbands() or "transparency" in image.info
-    alpha = image.convert("RGBA").getchannel("A") if has_alpha else None
-    profile = image.info.get("icc_profile")
-    if profile:
-        source = ImageCms.ImageCmsProfile(io.BytesIO(profile))
-        image = ImageCms.profileToProfile(image, source, SRGB, outputMode="RGB")
-    else:
-        image = image.convert("RGB")
-    if alpha is not None:
-        image.putalpha(alpha)
-    return image
+def prepare(photo, previous, accept_changes):
+    local = photo["originalSrc"]
+    if not local.startswith(("./assets/", "./originales/")):
+        raise ValueError(f"Original local requerido para {photo['id']}: {local}")
+    path = (SITE / local).resolve()
+    relative = path.relative_to(SITE).as_posix()
+    with path.open("rb") as source:
+        digest = hashlib.file_digest(source, "sha256").hexdigest()
+    if previous and digest != previous["sha256"] and not accept_changes:
+        raise ValueError(f"Original modificado: {relative}. Verifica la toma y ejecuta --accept-changes.")
 
-
-def generate(photo):
-    with Image.open(SITE / photo["originalSrc"]) as source:
-        image = web_image(source)
-    width, height = image.size
-    if (width, height) != (photo["width"], photo["height"]):
-        raise ValueError(f"Revisa las dimensiones de {photo['id']}")
-    largest = round(width * min(1, 2048 / max(width, height)))
-    candidates = []
-    for target in sorted({min(480, largest), min(960, largest), largest}):
-        size = (target, max(1, round(height * target / width)))
-        copy = image.resize(size, Image.Resampling.LANCZOS, reducing_gap=2.0)
-        file = OUTPUT / f"{photo['id']}-{target}.webp"
-        copy.save(file, "WEBP", quality=79 if target <= 480 else 83, method=4,
-                  icc_profile=b"", exif=b"")
-        candidates.append(f"./{file.relative_to(SITE).as_posix()} {target}w")
-    return ", ".join(candidates)
+    with Image.open(path) as source:
+        width, height = source.size
+        if source.getexif().get(274, 1) in (5, 6, 7, 8):
+            width, height = height, width
+        folder = SITE / "vistas" / f"{RECIPE}-{digest[:20]}"
+        folder.mkdir(parents=True, exist_ok=True)
+        widths = sorted({min(w, width) for w in WIDTHS})
+        image = None
+        for w in widths:
+            target = folder / f"{w}.webp"
+            if target.is_file():
+                with Image.open(target) as view:
+                    if view.format != "WEBP" or view.size != (w, max(1, round(w * height / width))):
+                        raise ValueError(f"Vista inválida: {target}")
+                continue
+            if image is None:
+                image = ImageOps.exif_transpose(source)
+                profile = image.info.get("icc_profile", b"")
+                if image.mode not in ("RGB", "RGBA"):
+                    if image.mode in ("CMYK", "LAB") and profile:
+                        srgb = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB"))
+                        image = ImageCms.profileToProfile(image, ImageCms.ImageCmsProfile(io.BytesIO(profile)), srgb, outputMode="RGB")
+                        profile = srgb.tobytes()
+                    else:
+                        image = image.convert("RGBA" if image.has_transparency_data else "RGB")
+            frame = image.resize((w, max(1, round(w * height / width))), Image.Resampling.LANCZOS, reducing_gap=3)
+            temporary = target.with_suffix(".tmp")
+            frame.save(temporary, "WEBP", lossless=True, exact=True, method=2, icc_profile=profile, exif=b"")
+            temporary.replace(target)
+    photo.setdefault("src", local)
+    photo.update(width=width, height=height)
+    photo["srcset"] = ", ".join(f"./{folder.relative_to(SITE).as_posix()}/{w}.webp {w}w" for w in widths)
+    return dict(path=relative, original_name=(previous or {}).get("original_name", path.name),
+                sha256=digest, bytes=path.stat().st_size, dimensions=[width, height])
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--accept-changes", action="store_true", help="Registrar sustituciones de originales ya verificados.")
+    args = parser.parse_args()
     catalog = SITE / "config.js"
-    header, data = catalog.read_text("utf-8").split("window.AYACX_CONFIG = ", 1)
+    header, data = catalog.read_text("utf-8").split(ASSIGNMENT, 1)
     config = json.loads(data.strip().removesuffix(";"))
-    OUTPUT.mkdir(exist_ok=True, parents=True)
-    for photo in config["photos"]:
-        if photo.get("originalSrc", "").startswith(("./assets/", "./originales/")):
-            photo["srcset"] = generate(photo)
-    body = json.dumps(config, indent=2, ensure_ascii=False)
-    catalog.write_text(f"{header}window.AYACX_CONFIG = {body};\n", encoding="utf-8", newline="\n")
+    manifest = ROOT / "asset-manifest.json"
+    inventory = json.loads(manifest.read_text("utf-8"))
+    previous = {p["path"]: p for p in inventory["files"]}
+    photos = [p for p in config["photos"] if p.get("demo") is False]
+    if len({p["originalSrc"] for p in photos}) != len(photos) or len({p["id"] for p in photos}) != len(photos):
+        raise ValueError("Hay identificadores o rutas de originales duplicados")
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        jobs = [workers.submit(prepare, p, previous.get(p["originalSrc"].removeprefix("./")), args.accept_changes) for p in photos]
+        files = [job.result() for job in jobs]
+    by_path = {item["path"]: item for item in files}
+    files = [by_path.pop(key) for key in previous if key in by_path] + list(by_path.values())
+    inventory.update(count=len(files), portraits=sum(p["category"] == "retrato" for p in photos),
+                     events=sum(p["category"] == "evento" for p in photos), files=files)
+    manifest.write_text(json.dumps(inventory, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    catalog.write_text(header + ASSIGNMENT + json.dumps(config, indent=2, ensure_ascii=False) + ";\n", encoding="utf-8", newline="\n")
+    home = SITE / "index.html"
+    template = home.read_text("utf-8")
+    photos_by_id = {p["id"]: p for p in photos}
+    sample_ids = ("retrato-dsc05135", "retrato-dsc02546", "retrato-dsc03144")
+    samples = [photos_by_id[key] for key in sample_ids if key in photos_by_id]
+    links = []
+    for p in samples:
+        original = html.escape(p["originalSrc"], quote=True)
+        variants = html.escape(p["srcset"], quote=True)
+        small = variants.split(" ", 1)[0]
+        alt = html.escape(p.get("alt") or p["title"], quote=True)
+        links.append(f'<a href="{original}" target="_blank" rel="noopener noreferrer">'
+                     f'<img src="{small}" srcset="{variants}" sizes="auto, (max-width: 640px) 100vw, 33vw" '
+                     f'width="{p["width"]}" height="{p["height"]}" alt="{alt}" loading="lazy" decoding="async"></a>')
+    home.write_text(re.sub(r'(<div class="noscript-gallery">).*?(</div></noscript>)',
+                           lambda m: m[1] + "".join(links) + m[2], template, flags=re.S),
+                    encoding="utf-8", newline="\n")
+    print(f"{len(files)} originales y sus vistas preparados.")
 
 
 if __name__ == "__main__":
