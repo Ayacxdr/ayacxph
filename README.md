@@ -202,7 +202,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 
 El manifiesto registra las dimensiones, el tamaño y la huella SHA-256 de cada uno de los 114 originales. El empaquetado de GitHub Pages comprueba la huella de cada archivo antes de publicarlo.
 
-Las 52 fotos recuperadas de las sesiones están en `dist/originales/`. El visor local las abre desde esa carpeta. Al publicar, el empaquetado usa el identificador del commit para enlazar los JPEG del mismo repositorio y registra sus direcciones en el campo `url` del manifiesto público. Las vistas previas siguen en Pages y se muestran mientras llega el JPEG completo.
+Las 52 fotos recuperadas de las sesiones están en `dist/originales/`. El visor local las abre desde esa carpeta. En producción, Pages sirve las vistas previas y los 22 JPEG de 10 MiB o más para que también se abran como fotografías en su propia pestaña. Los otros 30 JPEG se sirven desde el mismo commit del repositorio. El campo `url` del manifiesto público indica dónde se abre cada original recuperado.
 
 Antes de publicar nuevas modificaciones, revisa en navegador la portada WebGL y su alternativa SVG, los tres filtros, el recorrido del visor dentro de cada serie, la recarga a Inicio y la presentación en móvil. Estas indicaciones son una lista de revisión, no un registro de pruebas de navegador de esta versión.
 

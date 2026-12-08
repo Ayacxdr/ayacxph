@@ -31,8 +31,17 @@ $originals = [Collections.Hashtable]::new([StringComparer]::Ordinal)
 foreach ($photo in $manifest.files) {
     $assetRoot = $outputPath
     if ($Revision -and $photo.path.StartsWith('originales/', [StringComparison]::Ordinal)) {
-        $assetRoot = $site
-        $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$($photo.path)"
+        # GitHub Raw returns application/octet-stream for these larger JPEGs.
+        # Serve them from Pages so that Ver original opens an image in its own tab.
+        if ($photo.bytes -ge 10MB) {
+            $destinationFile = Join-Path $outputPath $photo.path
+            [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($destinationFile)) | Out-Null
+            Copy-Item -LiteralPath (Join-Path $site $photo.path) -Destination $destinationFile
+            $url = "./$($photo.path)"
+        } else {
+            $assetRoot = $site
+            $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$($photo.path)"
+        }
         $photo | Add-Member -NotePropertyName url -NotePropertyValue $url
     }
     $file = Get-Item -LiteralPath (Join-Path $assetRoot $photo.path)
