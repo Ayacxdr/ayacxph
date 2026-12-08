@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Preparar archivos públicos y verificar fotografías
         shell: pwsh
-        run: ./scripts/package-pages.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'ayacx-site')
+        run: ./scripts/package-pages.ps1 -Destination (Join-Path $env:RUNNER_TEMP 'ayacx-site') -Revision $env:GITHUB_SHA
       - name: Identificar la versión empaquetada
         id: hashes
         run: |

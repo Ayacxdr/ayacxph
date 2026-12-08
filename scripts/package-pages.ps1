@@ -1,5 +1,6 @@
 param(
-    [Parameter(Mandatory)][string]$Destination
+    [Parameter(Mandatory)][string]$Destination,
+    [ValidatePattern('^[0-9a-f]{40}$')][string]$Revision
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,7 +18,9 @@ if (!(Test-Path -LiteralPath (Join-Path $site 'index.html') -PathType Leaf)) {
     throw 'Falta la portada en dist'
 }
 New-Item -ItemType Directory -Path $outputPath | Out-Null
-Get-ChildItem -LiteralPath $site -Force | Copy-Item -Destination $outputPath -Recurse -Force
+Get-ChildItem -LiteralPath $site -Force |
+    Where-Object { !$Revision -or $_.Name -cne 'originales' } |
+    Copy-Item -Destination $outputPath -Recurse -Force
 foreach ($file in @('CNAME', 'robots.txt', 'servicios.html', 'CREDITS.md', 'asset-manifest.json')) {
     Copy-Item -LiteralPath (Join-Path $source $file) -Destination $outputPath
 }
@@ -26,7 +29,13 @@ $manifest = Get-Content -Raw -LiteralPath (Join-Path $outputPath 'asset-manifest
 if (!$manifest.files -or $manifest.files.Count -ne $manifest.count) { throw 'Manifiesto incompleto' }
 $originals = [Collections.Hashtable]::new([StringComparer]::Ordinal)
 foreach ($photo in $manifest.files) {
-    $file = Get-Item -LiteralPath (Join-Path $outputPath $photo.path)
+    $assetRoot = $outputPath
+    if ($Revision -and $photo.path.StartsWith('originales/', [StringComparison]::Ordinal)) {
+        $assetRoot = $site
+        $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$($photo.path)"
+        $photo | Add-Member -NotePropertyName url -NotePropertyValue $url
+    }
+    $file = Get-Item -LiteralPath (Join-Path $assetRoot $photo.path)
     $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName
     if ($hash.Hash -ne $photo.sha256 -or $file.Length -ne $photo.bytes) { throw "Archivo distinto al original: $($photo.path)" }
     $originals.Add("./$($photo.path)", $photo)
@@ -43,6 +52,14 @@ foreach ($photo in $catalog.photos | Where-Object { $_.demo -eq $false }) {
         throw "Ruta o dimensiones del original incorrectas para $($photo.id)"
     }
     $originals.Remove($photo.originalSrc)
+    if ($entry.url) { $photo.originalSrc = $entry.url }
 }
 if ($originals.Count) { throw 'Hay originales del manifiesto sin fotografía asociada' }
+if ($Revision) {
+    $prefix = $script.Substring(0, $start + $assignment.Length)
+    $json = ConvertTo-Json -InputObject $catalog -Depth 12
+    [IO.File]::WriteAllText((Join-Path $outputPath 'config.js'), "$prefix$json;`n")
+    $json = ConvertTo-Json -InputObject $manifest -Depth 12
+    [IO.File]::WriteAllText((Join-Path $outputPath 'asset-manifest.json'), "$json`n")
+}
 Write-Output "Artefacto listo en $outputPath con $($manifest.files.Count) originales verificados."

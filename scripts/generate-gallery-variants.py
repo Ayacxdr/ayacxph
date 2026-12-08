@@ -49,7 +49,7 @@ def main():
     config = json.loads(data.strip().removesuffix(";"))
     OUTPUT.mkdir(exist_ok=True, parents=True)
     for photo in config["photos"]:
-        if photo.get("originalSrc", "").startswith("./assets/"):
+        if photo.get("originalSrc", "").startswith(("./assets/", "./originales/")):
             photo["srcset"] = generate(photo)
     body = json.dumps(config, indent=2, ensure_ascii=False)
     catalog.write_text(f"{header}window.AYACX_CONFIG = {body};\n", encoding="utf-8", newline="\n")

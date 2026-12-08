@@ -19,19 +19,19 @@ Las tarjetas de la galería usan miniaturas WebP. El visor y el enlace **Ver ori
 
 Para 35 tomas se recuperaron archivos de mayor resolución con el mismo encuadre. Se copiaron byte por byte, con sus perfiles de color y metadatos. El manifiesto registra las dimensiones, los bytes y la huella SHA-256 de cada archivo que abre el visor.
 
-Para las siguientes 52 tomas, la fuente de mayor resolución localizada es el JPEG del catálogo. Se conserva a sus dimensiones de archivo, con un lado largo de hasta 2048 píxeles.
+Las siguientes 52 tomas se recuperaron de los JPEG de las sesiones. Conservan el encuadre de las copias de galería y tienen entre 4148 y 7008 píxeles en su lado largo. El visor y **Ver original** abren los mismos bytes recibidos. El manifiesto publicado indica la URL y la huella SHA-256 de cada uno de estos archivos.
 
-| Serie | Archivos disponibles en el catálogo |
+| Serie | Originales recuperados |
 | --- | --- |
 | Entre cristal y verde | `DSC05285.jpg`, `DSC05279.jpg`, `DSC05283.jpg`, `DSC05284.jpg`, `DSC05288.jpg`, `DSC05289.jpg`, `DSC05294.jpg`, `DSC05297.jpg` |
 | Complicidad | `DSC02679.jpg`, `DSC02682.jpg`, `DSC02684.jpg` |
-| Entre piedra y cielo | `DSC03958-2.jpg`, `DSC03959-2.jpg`, `DSC03960-2.jpg` |
+| Entre piedra y cielo | `DSC03958.jpg`, `DSC03959.jpg`, `DSC03960.jpg` |
 | Luz de ventana | `DSC02546.jpg`, `DSC02547.jpg`, `DSC02548.jpg` |
-| Contraste blanco | `DSC02622.jpg`, `DSC02623.jpg`, `DSC02624-1.jpg` |
+| Contraste blanco | `DSC02622.jpg`, `DSC02623.jpg`, `DSC02624.jpg` |
 | Pasillo claro | `DSC03144.jpg`, `DSC03146.jpg`, `DSC03153.jpg` |
 | Rojo en la luz | `DSC02689.jpg`, `DSC02690.jpg`, `DSC02691.jpg` |
 | Reflejos rojos | `DSC04985.jpg`, `DSC04987.jpg`, `DSC04979.jpg` |
-| Bajo el neón | `DSC05124-2.jpg`, `DSC05128.jpg`, `DSC05120.jpg`, `DSC05135.jpg`, `DSC05136.jpg` |
+| Bajo el neón | `DSC05124.jpg`, `DSC05128.jpg`, `DSC05120.jpg`, `DSC05135.jpg`, `DSC05136.jpg` |
 | Luz urbana | `DSC05152.jpg`, `DSC05151.jpg`, `DSC05138.jpg`, `DSC05137.jpg`, `DSC05139.jpg` |
 | Voces de un encuentro | `DSC04522.jpg`, `DSC04523.jpg`, `DSC04529.jpg`, `DSC04567.jpg`, `DSC04571.jpg`, `DSC04573.jpg`, `DSC04866.jpg`, `DSC04874.jpg`, `DSC04876.jpg` |
 | Piedra y rojo | `DSC02515.jpg`, `DSC02514.jpg`, `DSC02516.jpg` |

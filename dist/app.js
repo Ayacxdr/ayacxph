@@ -76,8 +76,11 @@
       if (typeof value !== 'string' || !value.trim()) return null;
       try {
         const url = new URL(value, document.baseURI);
-        if (!['http:', 'https:'].includes(url.protocol) || url.origin !== window.location.origin || url.username || url.password) return null;
-        return url.href;
+        if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) return null;
+        if (url.origin === window.location.origin) return url.href;
+        const repositoryPhoto = url.origin === 'https://raw.githubusercontent.com'
+          && /^\/Ayacxdr\/ayacxph\/[0-9a-f]{40}\/dist\/originales\/[\w.-]+\.jpe?g$/i.test(url.pathname);
+        return repositoryPhoto ? url.href : null;
       } catch { return null; }
     };
     const imageDimensions = (photo) => {
