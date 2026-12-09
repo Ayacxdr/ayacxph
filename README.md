@@ -4,7 +4,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Qué incluye
 
-- Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor; un recurso alternativo SVG conserva la composición cuando WebGL no está disponible.
+- Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
 - Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
 - Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.
@@ -86,7 +86,7 @@ El filtro **En movimiento** abre una presentación de filmes, creación de conte
 
 Las categorías de demostración Urbano, Arquitectura, Naturaleza y Experimental se retiraron del portafolio. El render `assets/abstract.jpg` continúa en **Mi visión**, identificado como muestra y atribuido a Veli Batuhan Aytaç. **No es una fotografía de Ayacx Ph.** Su fuente y las de los recursos antiguos archivados se conservan en `CREDITS.md`.
 
-La portada actual se dibuja con geometría WebGL y un recurso alternativo SVG, definidos en `orbital-hero.js`, `orbital-hero.css` e `index.html`.
+La portada muestra sus símbolos exclusivamente con WebGL. La escena se define en `orbital-hero.js`, `orbital-hero.css` e `index.html`.
 
 ## Publicar tus propias fotos
 
@@ -122,7 +122,7 @@ Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
-3. Si sustituyes el render de «Mi visión», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Para modificar los símbolos de la portada, edita `orbital-hero.js` y conserva una composición equivalente en el SVG de `index.html`.
+3. Si sustituyes el render de «Mi visión», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Para modificar los símbolos de la portada, edita `orbital-hero.js`.
 4. Actualiza los textos y las notas de las colecciones que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
 5. Confirma los cambios en GitHub. Tu proveedor de alojamiento debe desplegar esa nueva versión para que los visitantes vean las fotografías.
 
@@ -192,7 +192,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 | `app.js` | Filtros, visor limitado por categoría y serie, presentación de En movimiento, menú y contacto |
 | `navigation-reset.js` | Retorno a Inicio y eliminación del fragmento de URL al recargar |
 | `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
-| `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento, respuesta al cursor y recurso alternativo SVG |
+| `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento y respuesta al cursor |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |
 | `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |
 | `services.css` | Planes y disposición adaptable de Servicios |
@@ -206,7 +206,7 @@ El manifiesto registra las dimensiones, el tamaño y la huella SHA-256 de cada u
 
 Las 52 fotos recuperadas de las sesiones están en `dist/originales/`. El visor local las abre desde esa carpeta. En producción, Pages sirve las vistas previas y los 22 JPEG de 10 MiB o más para que también se abran como fotografías en su propia pestaña. Los otros 30 JPEG se sirven desde el mismo commit del repositorio. El campo `url` del manifiesto público indica dónde se abre cada original recuperado.
 
-Antes de publicar nuevas modificaciones, revisa en navegador la portada WebGL y su alternativa SVG, los tres filtros, el recorrido del visor dentro de cada serie, la recarga a Inicio y la presentación en móvil. Estas indicaciones son una lista de revisión, no un registro de pruebas de navegador de esta versión.
+Antes de publicar nuevas modificaciones, revisa en navegador la portada con WebGL habilitado y deshabilitado, los tres filtros, el recorrido del visor dentro de cada serie, la recarga a Inicio y la presentación en móvil. Estas indicaciones son una lista de revisión, no un registro de pruebas de navegador de esta versión.
 
 ## Créditos y licencias
 

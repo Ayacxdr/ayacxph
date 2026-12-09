@@ -116,7 +116,7 @@ Los encuadres de miniatura se aplican mediante CSS. Las vistas conservan el colo
 
 La portada actual utiliza geometría creada para este proyecto: un planeta con anillos, una estrella con volumen y un emblema orbital con la letra A. `orbital-hero.js` dibuja los símbolos en WebGL, con materiales en negro y plata, flotación, rotación y respuesta al cursor. `orbital-hero.css` define su presentación y sus efectos complementarios.
 
-Un SVG integrado en `index.html` conserva los mismos motivos cuando WebGL no está disponible. La escena y su alternativa se integran en el control de movimiento de la página y respetan la preferencia de movimiento reducido. Los símbolos son elementos gráficos del sitio; no se presentan como fotografías del portafolio.
+La escena se integra en el control de movimiento de la página y respeta la preferencia de movimiento reducido. Los símbolos son elementos gráficos del sitio; no se presentan como fotografías del portafolio.
 
 ## Render de «Mi visión»
 

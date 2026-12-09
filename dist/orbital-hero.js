@@ -20,12 +20,12 @@
     try { gl = canvas.getContext('webgl', { alpha:true, antialias:true, depth:true, premultipliedAlpha:false, powerPreference:'low-power' }); }
     catch (_) { gl = null; }
 
-    const fallback = (reason, details = '') => {
+    const stopRenderer = (reason, details = '') => {
       failed = true;
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       art.classList.remove('webgl-ready');
-      art.dataset.renderer = 'vector';
+      art.dataset.renderer = 'unavailable';
       art.dataset.rendererReason = reason;
       if (!warned && (reason === 'shader' || reason === 'program')) {
         warned = true;
@@ -57,8 +57,8 @@
       target = [Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1)), Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1))];
     }, { passive:true });
     art.addEventListener('pointerleave', () => { target = [0, 0]; }, { passive:true });
-    canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); fallback('context-lost'); });
-    if (!gl) { fallback('unsupported'); sync(); return; }
+    canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); stopRenderer('context-lost'); });
+    if (!gl) { stopRenderer('unsupported'); sync(); return; }
 
     const vertexSource = `
       attribute vec3 a_position;
@@ -119,12 +119,12 @@
     };
     const vs = shader(gl.VERTEX_SHADER, vertexSource);
     const fs = shader(gl.FRAGMENT_SHADER, fragmentSource);
-    if (!vs || !fs) { fallback('shader', shaderLogs.join('\n')); sync(); return; }
+    if (!vs || !fs) { stopRenderer('shader', shaderLogs.join('\n')); sync(); return; }
     const program = gl.createProgram();
-    if (!program) { fallback('program', 'Unable to create program.'); sync(); return; }
+    if (!program) { stopRenderer('program', 'Unable to create program.'); sync(); return; }
     gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
     gl.deleteShader(vs); gl.deleteShader(fs);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { fallback('program', gl.getProgramInfoLog(program)); sync(); return; }
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { stopRenderer('program', gl.getProgramInfoLog(program)); sync(); return; }
     gl.useProgram(program);
     const attrPosition = gl.getAttribLocation(program, 'a_position');
     const attrNormal = gl.getAttribLocation(program, 'a_normal');

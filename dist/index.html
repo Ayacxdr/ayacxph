@@ -3,13 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    // Keep the SVG available if the deferred 3D renderer fails to start.
-    document.documentElement.classList.add('orbital-pending');
-    document.addEventListener('DOMContentLoaded', () => {
-      document.documentElement.classList.remove('orbital-pending');
-    }, { once: true });
-  </script>
   <script src="./navigation-reset.js"></script>
   <meta name="theme-color" content="#08090b">
   <meta name="description" content="Ayacx Ph. Fotografía con intención desde 2020. Explora el portafolio y descubre sesiones de retrato desde $80 y coberturas de eventos a medida.">
@@ -25,13 +18,13 @@
   <link rel="stylesheet" href="./effects.css?v=8">
   <link rel="stylesheet" href="./photo-glass.css?v=3">
   <link rel="stylesheet" href="./services.css">
-  <link rel="stylesheet" href="./orbital-hero.css?v=2">
+  <link rel="stylesheet" href="./orbital-hero.css?v=3">
   <link rel="stylesheet" href="./films.css">
   <script src="./config.js?v=8" defer></script>
   <script src="./app.js?v=8" defer></script>
   <script src="./motion.js" defer></script>
   <script src="./effects.js?v=8" defer></script>
-  <script src="./orbital-hero.js" defer></script>
+  <script src="./orbital-hero.js?v=2" defer></script>
 </head>
 <body data-motion="on">
   <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
@@ -72,32 +65,6 @@
           <g class="orbit-dust"><circle cx="77" cy="186" r="2"/><circle cx="493" cy="254" r="1.8"/><circle cx="404" cy="565" r="1.5"/><circle cx="240" cy="67" r="1"/><circle cx="553" cy="409" r="1"/><circle cx="83" cy="397" r="1.5"/><circle cx="381" cy="470" r="1"/></g>
         </svg>
         <div class="orbital-scene" aria-hidden="true">
-          <svg class="orbital-fallback" viewBox="0 0 600 660" fill="none">
-            <defs>
-              <radialGradient id="orbital-sphere" cx=".3" cy=".22" r=".78"><stop stop-color="#e7edf5"/><stop offset=".19" stop-color="#8f99a9"/><stop offset=".36" stop-color="#252d3b"/><stop offset=".7" stop-color="#0f121a"/><stop offset=".87" stop-color="#48576b"/><stop offset="1" stop-color="#a3b1c3"/></radialGradient>
-              <linearGradient id="orbital-chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#11151d"/><stop offset=".23" stop-color="#eef4ff"/><stop offset=".42" stop-color="#6e7b8d"/><stop offset=".56" stop-color="#161c25"/><stop offset=".75" stop-color="#c7d3e4"/><stop offset="1" stop-color="#2d3646"/></linearGradient>
-              <linearGradient id="orbital-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#74859d"/><stop offset=".7" stop-color="#1a2332"/><stop offset="1" stop-color="#cbd7e9"/></linearGradient>
-              <filter id="orbital-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="5" dy="14" stdDeviation="15" flood-color="#000" flood-opacity=".5"/></filter>
-            </defs>
-            <g class="fallback-planet" filter="url(#orbital-shadow)">
-              <ellipse cx="324" cy="293" rx="173" ry="57" transform="rotate(-28 324 293)" stroke="url(#orbital-chrome)" stroke-width="12"/>
-              <circle cx="324" cy="293" r="105" fill="url(#orbital-sphere)" stroke="#9eaec84a" stroke-width="1"/>
-              <path d="M170 370c24 26 108 3 193-41s139-103 118-119" stroke="url(#orbital-edge)" stroke-width="9" stroke-linecap="round"/>
-              <path d="M182 355c25 14 101-9 177-49s123-82 113-96" stroke="#d5e1f4" stroke-opacity=".45" stroke-width="1.5"/>
-            </g>
-            <g class="fallback-star" filter="url(#orbital-shadow)">
-              <path d="m450 90 16 45 45 17-45 17-16 45-17-45-45-17 45-17Z" fill="#1e2634" transform="translate(5 8)"/>
-              <path d="m450 90 16 45 45 17-45 17-16 45-17-45-45-17 45-17Z" fill="url(#orbital-chrome)" stroke="url(#orbital-edge)" stroke-width="3"/>
-              <path d="m450 99 7 44 44 9-44 8-7 44-8-44-44-8 44-9Z" fill="url(#orbital-edge)" opacity=".5"/>
-            </g>
-            <g class="fallback-emblem" transform="translate(177 480) rotate(-13)" filter="url(#orbital-shadow)">
-              <circle r="78" stroke="url(#orbital-chrome)" stroke-width="10"/>
-              <path d="m-44 44 44-92 44 92M-24 4h48" stroke="url(#orbital-edge)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="m-35 49 80-95" stroke="url(#orbital-chrome)" stroke-width="6" stroke-linecap="round"/>
-            </g>
-            <circle cx="134" cy="168" r="13" fill="url(#orbital-sphere)"/>
-            <path d="m485 482 5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="url(#orbital-chrome)"/>
-          </svg>
           <canvas id="orbital-canvas" class="orbital-canvas" aria-hidden="true"></canvas>
         </div>
         <div class="orbital-caption" aria-hidden="true"><div><span>LUZ · ÓRBITA · MOVIMIENTO</span><strong>Una mirada. Todo un universo.</strong></div></div>
