@@ -27,6 +27,7 @@
 }
 .orbital-canvas { opacity: 0; transition: opacity .35s ease; }
 .orbital-art.webgl-ready .orbital-canvas { opacity: 1; }
+.orbital-pending .orbital-fallback,
 .orbital-art.webgl-ready .orbital-fallback { visibility: hidden; }
 .orbital-glow {
   position: absolute;
