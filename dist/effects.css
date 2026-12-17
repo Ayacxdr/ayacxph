@@ -34,8 +34,8 @@
   .js-motion [data-motion="on"] :is(.reveal,.service-content).is-visible,
   [data-motion="on"] .service-card[open] .plan-body,
   [data-motion="on"] .portrait-series-header { animation: rise .52s var(--ease) backwards; }
-  .js-motion [data-motion="on"] :is(.photo-open,.album-cover):not(.is-visible):not(:focus-visible) { opacity: 0; }
-  .js-motion [data-motion="on"] :is(.photo-open,.album-cover).is-visible {
+  .js-motion [data-motion="on"] :is(.photo-open,.album-cover):not(.strip-lap *):not(.is-visible):not(:focus-visible) { opacity: 0; }
+  .js-motion [data-motion="on"] :is(.photo-open,.album-cover):not(.strip-lap *).is-visible {
     animation: expose .62s var(--ease) var(--delay,0ms) backwards;
   }
   .js-motion [data-motion="on"] .archive--index .album-cover.is-visible { animation: rise .28s var(--ease) backwards; }

@@ -157,7 +157,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 .vision {
   display: grid;
   align-items: center;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);
   gap: 7%;
   padding-block: var(--section-space);
   border-top: 1px solid var(--line);
@@ -165,10 +165,31 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 .vision:has(.vision-pair:not(:has(img))) { grid-template-columns: 1fr; }
 .vision .eyebrow, .contact .eyebrow { margin-bottom: 21px; }
 .vision-copy h2 { font-size: clamp(2.8rem, 4.4vw, 4.4rem); }
-.vision-copy > p:not(.eyebrow) { color: #b0b6be; max-width: 43ch; margin-top: 20px; line-height: 1.7; }
+.vision-copy > p:not(.eyebrow) { color: #b0b6be; max-width: 53ch; margin-top: 17px; line-height: 1.65; }
+.vision-copy strong { font-weight: 600; color: var(--white); }
+.studio-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: #ced3db;
+  font-size: .91rem;
+}
+.studio-time time {
+  margin-left: 5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.studio-time:not(.at-night) .night, .studio-time.at-night .day { display: none; }
+.studio-time svg { transition: transform 1s var(--ease); }
+.studio-time:hover svg { transform: rotate(35deg); }
 .vision-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  grid-template-columns: repeat(2, minmax(0,1fr));
   gap: clamp(10px,1.3vw,24px);
   transform: perspective(1200px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
   transition: transform .5s ease-out;
@@ -221,7 +242,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   :root { --gutter: 20px; --header: 65px; --section-space: 48px; }
   .nav-shell { gap: 9px; }
   .brand { font-size: 1.17rem; gap: 7px; }
-  .brand-symbol { width: 29px; height: 29px; }
+  .brand-symbol { width: 34px; height: 34px; }
   .nav-contact { font-size: .81rem; gap: 8px; margin-right: 3px; }
   .motion-toggle, .menu-toggle { min-width: 40px; min-height: 40px; }
   .hero { grid-template-columns: minmax(0,1fr); padding: 34px 0 0; }
@@ -233,7 +254,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   .button { min-height: 48px; padding: 12px 20px; font-size: .85rem; gap: 22px; }
   .section-heading { flex-wrap: wrap; gap: 18px; }
   h2, .vision-copy h2 { font-size: clamp(2.5rem, 10.8vw, 3.55rem); }
-  .vision { grid-template-columns: 1fr; gap: 28px; }
+  .vision { grid-template-columns: minmax(0,1fr); gap: 28px; }
   .vision-copy > p:not(.eyebrow) { margin-top: 16px; font-size: .95rem; }
   .contact { flex-direction: column; align-items: flex-start; padding: 34px 22px; }
   .contact h2 { font-size: clamp(2.6rem, 11.5vw, 4.5rem); }

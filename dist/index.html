@@ -13,18 +13,19 @@
   <meta property="og:image" content="./assets/retratos/DSC05135.jpg">
   <link rel="preconnect" href="https://raw.githubusercontent.com">
   <title>Ayacx Ph — Otra forma de mirar</title>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=10">
-  <link rel="stylesheet" href="./effects.css?v=9">
+  <link rel="icon" href="./assets/ayacx-ay.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=11">
+  <link rel="stylesheet" href="./effects.css?v=10">
   <link rel="stylesheet" href="./photo-glass.css?v=4">
-  <link rel="stylesheet" href="./services.css?v=2">
+  <link rel="stylesheet" href="./services.css?v=3">
   <link rel="stylesheet" href="./orbital-hero.css?v=4">
   <link rel="stylesheet" href="./films.css">
-  <link rel="stylesheet" href="./portfolio.css?v=1">
+  <link rel="stylesheet" href="./portfolio.css?v=2">
   <script src="./config.js?v=8" defer></script>
-  <script src="./app.js?v=9" defer></script>
-  <script src="./motion.js?v=2" defer></script>
-  <script src="./effects.js?v=9" defer></script>
+  <script src="./app.js?v=10" defer></script>
+  <script src="./filmstrip.js?v=1" defer></script>
+  <script src="./motion.js?v=3" defer></script>
+  <script src="./effects.js?v=10" defer></script>
   <script src="./orbital-hero.js?v=2" defer></script>
 </head>
 <body data-motion="on">
@@ -32,8 +33,8 @@
   <div class="ambient" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Navegación principal">
-      <a class="brand" href="#inicio" aria-label="Ayacx Ph, inicio">
-        <svg class="brand-symbol" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M4 31 19 5l15 26M11 21h16M9 33l22-26M27 7h7v7" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>
+      <a class="brand" href="#inicio" aria-label="Ayacx Ph · Anthony Yaguana, inicio">
+        <img class="brand-symbol" src="./assets/ayacx-ay.svg" width="42" height="42" alt="">
         <span>AYACX<span class="brand-ph">PH</span></span>
       </a>
       <div class="nav-links glass" id="nav-links">
@@ -77,7 +78,12 @@
       </div>
     </section>
 
-    <div class="contact-strip" id="contact-strip" role="group" aria-label="Selección de fotografías"></div>
+    <div class="filmstrip" role="group" aria-label="Selección de fotografías">
+      <div class="contact-strip" id="contact-strip"></div>
+      <button class="strip-control" id="strip-control" type="button" aria-controls="contact-strip" aria-label="Pausar la tira de fotos" hidden>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
 
     <section class="portfolio section-shell" id="portafolio" aria-labelledby="portfolio-title">
       <div class="section-heading reveal" id="retratos">
@@ -104,7 +110,7 @@
         </div>
       </div>
       <div class="service-group" id="planes-retratos" aria-label="Sesiones de retrato" role="group">
-        <div class="service-photo" data-photo="retrato-dsc02721"></div>
+        <div class="service-photo" data-photo="retrato-dsc04987"></div>
         <div class="service-content">
           <div class="service-plans">
             <details class="service-card" id="plan-esencia" name="planes-retratos" open>
@@ -192,8 +198,16 @@
       <div class="vision-copy reveal">
         <p class="eyebrow">Mi visión</p>
         <h2 id="vision-title">La luz cambia.<br><span class="muted-heading">La mirada permanece.</span></h2>
-        <p>Fotografío desde 2020. Busco el gesto que no se repite, la luz que cambia y la historia que aparece cuando miramos con atención.</p>
-        <p>Ayacx Ph es mi forma de unir técnica e intuición. Retratos con identidad y momentos que conservan lo que se sintió al vivirlos.</p>
+        <p>Soy <strong>Anthony Yaguana</strong>, fotógrafo quiteño de 21 años. Desde 2020, la cámara es mi forma de contar lo que veo y lo que siento.</p>
+        <p>Me fijo en la luz que entra por una ventana, en la risa entre dos poses, en las manos que se buscan en medio de una celebración. A veces la historia empieza justo cuando te olvidas de la cámara.</p>
+        <p>Vivo en Quito y preparo cada sesión contigo. Elegimos el lugar, pensamos en la luz y encontramos tu ritmo. Quiero que cada serie tenga su propia voz y que, al volver a esas fotos años después, recuerdes cómo se sentía estar ahí.</p>
+        <div class="studio-time" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+            <path class="night" d="M21 14a9 9 0 1 1-11-11 9 9 0 0 0 11 11Z"/>
+          </svg>
+          Quito, Ecuador <time id="quito-time" aria-label="Hora en Quito"></time>
+        </div>
       </div>
       <div class="vision-pair" data-tilt>
         <div data-photo="retrato-dsc02547"></div>

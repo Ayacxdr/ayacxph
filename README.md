@@ -7,6 +7,9 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 - Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
 - Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
+- El monograma AY de Anthony Yaguana se comparte entre la cabecera y el icono de pestaña en `assets/ayacx-ay.svg`.
+- La tira de la portada se alimenta de `highlights` en `app.js`. Se desplaza en bucle, admite arrastre y pausa con el puntero, el tacto, el teclado y el control de movimiento. Cada imagen abre su serie.
+- **Al azar** abre una fotografía de la categoría activa. Las vistas se solicitan al acercarse a la pantalla y se eligen según el encuadre y la densidad de píxeles.
 - Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.
 - **En movimiento** presenta el futuro espacio de filmes, contenido y multimedia con el estado **Próximamente**; todavía no contiene vídeos.
 - Acceso directo a la colección de retratos mediante `#retratos`, mostrando el encabezado completo; separación superior compacta y menú activo según la sección visible.
@@ -122,7 +125,7 @@ Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
-3. Si sustituyes el render de «Mi visión», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Para modificar los símbolos de la portada, edita `orbital-hero.js`.
+3. Si sustituyes el render de «Contacto», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Para modificar los símbolos de la portada, edita `orbital-hero.js`.
 4. Actualiza los textos y las notas de las colecciones que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
 5. Confirma los cambios en GitHub. Tu proveedor de alojamiento debe desplegar esa nueva versión para que los visitantes vean las fotografías.
 
@@ -191,6 +194,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 | `config.js` | Fotografías, series de Retratos y Eventos, reserva de filmes y contacto |
 | `app.js` | Filtros, visor limitado por categoría y serie, presentación de En movimiento, menú y contacto |
 | `navigation-reset.js` | Retorno a Inicio y eliminación del fragmento de URL al recargar |
+| `filmstrip.js` | Tira continua de la portada y controles de movimiento |
 | `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
 | `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento y respuesta al cursor |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |

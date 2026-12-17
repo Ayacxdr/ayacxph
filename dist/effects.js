@@ -6,6 +6,34 @@
     const body = document.body;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const time = document.getElementById('quito-time');
+    if (time && 'Intl' in window) {
+      const clock = new Intl.DateTimeFormat('es-EC', {
+        timeZone: 'America/Guayaquil', hourCycle: 'h23',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+      });
+      const studio = time.parentElement;
+      let onscreen = !('IntersectionObserver' in window);
+      let tick;
+      const updateClock = () => {
+        clearTimeout(tick);
+        if (document.hidden || !onscreen) return;
+        const value = clock.format(new Date());
+        const hour = Number(value.slice(0, 2));
+        time.textContent = value;
+        time.dateTime = value;
+        studio.classList.toggle('at-night', hour < 6 || hour >= 18);
+        tick = setTimeout(updateClock, 1000 - Date.now() % 1000);
+      };
+      studio.hidden = false;
+      document.addEventListener('visibilitychange', updateClock);
+      if (onscreen) updateClock();
+      else new IntersectionObserver(([entry]) => {
+        onscreen = entry.isIntersecting;
+        updateClock();
+      }).observe(studio);
+    }
+
     const surfaceSelector = '.nav-links,.service-card';
     const regions = document.querySelectorAll('.hero,.contact');
     let active = false;

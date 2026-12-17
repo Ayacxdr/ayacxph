@@ -61,22 +61,28 @@
     const cardSizes = 'ResizeObserver' in window ? new ResizeObserver(entries => {
       for (const { target } of entries) sizeCard(target);
     }) : null;
-    const sharpenCard = image => {
+    // Wait for layout, then let the browser choose a single lossless candidate
+    // from the real frame size and screen density, before setting the fallback.
+    const loadCard = image => {
       const variants = cardVariants.get(image);
-      if (!variants) return;
+      if (!variants || !image.isConnected || image.srcset) return;
       sizeCard(image);
       cardSizes?.observe(image);
-      image.srcset = variants;
+      image.srcset = variants.sources;
+      image.src = variants.first;
     };
-    const visibleCards = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    const observeCards = options => 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
-        visibleCards.unobserve(target);
-        sharpenCard(target);
+        observer.unobserve(target);
+        loadCard(target);
       }
-    }, { rootMargin: '120px 0px' }) : null;
+    }, options) : null;
+    const visibleCards = observeCards({ rootMargin: '195px 0px', scrollMargin: '0px 130px' });
+    const stripCards = observeCards({ root: $('contact-strip'), rootMargin: '0px 38%' });
     const preparedPreviews = new Map();
     const preparedPhotos = new Map();
+    const canHover = matchMedia('(hover: hover) and (pointer: fine)');
     const filters = [...document.querySelectorAll('button[data-filter]')];
     const lightbox = $('lightbox');
 
@@ -166,11 +172,11 @@
       });
     }
 
-    function createPhotoImage(photo, frame) {
+    function createPhotoImage(photo, frame, observer = visibleCards) {
       const dimensions = imageDimensions(photo);
       const image = node('img');
       image.alt = photo.alt;
-      image.loading = 'lazy';
+      image.loading = observer ? 'eager' : 'lazy';
       image.decoding = 'async';
       image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
       const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
@@ -180,16 +186,15 @@
         const sources = original && dimensions?.width > widest
           ? photo.srcset + ', ' + original + ' ' + dimensions.width + 'w'
           : photo.srcset;
-        cardVariants.set(image, sources);
+        cardVariants.set(image, { sources, first });
       }
       image.addEventListener('load', () => {
         if (!image.isConnected) return;
         loadedCards.set(photo, image.currentSrc);
-        if (!cardVariants.has(image) || image.srcset) return;
-        if (visibleCards) visibleCards.observe(image);
-        else sharpenCard(image);
       });
-      image.src = first || photo.src;
+      if (!first) image.src = photo.src;
+      else if (observer) observer.observe(image);
+      else requestAnimationFrame(() => loadCard(image));
       const objectPosition = safeObjectPosition(photo.objectPosition);
       if (objectPosition) image.style.objectPosition = objectPosition;
       if (dimensions) {
@@ -198,7 +203,7 @@
       }
       image.addEventListener('error', () => {
         if (cardVariants.delete(image)) {
-          visibleCards?.unobserve(image);
+          observer?.unobserve(image);
           cardSizes?.unobserve(image);
           image.removeAttribute('srcset');
           image.src = safeOriginalUrl(photo.originalSrc) || photo.src;
@@ -210,7 +215,7 @@
       return image;
     }
 
-    function createPhotoButton(seriesPhotos, index) {
+    function createPhotoButton(seriesPhotos, index, inStrip = false) {
       const photo = seriesPhotos[index];
       const button = node('button', 'photo-open');
       button.type = 'button';
@@ -219,7 +224,24 @@
       const overlay = node('span', 'photo-overlay');
       overlay.setAttribute('aria-hidden', 'true');
       overlay.append(node('span', 'expand-icon'));
-      button.append(createPhotoImage(photo, button), overlay);
+      button.append(createPhotoImage(photo, button, inStrip ? stripCards : visibleCards), overlay);
+      if (inStrip) {
+        const label = node('span', 'strip-caption', seriesFor(photo).title);
+        label.setAttribute('aria-hidden', 'true');
+        button.append(label);
+      }
+      // A deliberate hover can warm the screen-sized view, never a full original.
+      let intent;
+      button.addEventListener('pointerenter', event => {
+        if (!canHover.matches || event.pointerType !== 'mouse' || lightbox.open || navigator.connection?.saveData ||
+            ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType)) return;
+        intent = setTimeout(() => {
+          if (!button.isConnected || lightbox.open || openingPhoto) return;
+          keepPrepared(preparedPreviews, [photo]);
+          preparePreview(photo, 'auto');
+        }, 220);
+      });
+      button.addEventListener('pointerleave', () => clearTimeout(intent));
       button.addEventListener('click', () => openPhoto(seriesPhotos, index, button));
       return button;
     }
@@ -290,7 +312,24 @@
     function createArchive(groups, total) {
       const archive = node('div', 'archive');
       const toolbar = node('div', 'archive-bar');
-      const count = node('span', 'archive-count', groups.length + (groups.length === 1 ? ' serie' : ' series') + ' · ' + photoCount(total));
+      const count = node('span', 'archive-count', groups.length + (groups.length === 1 ? ' serie' : ' series'));
+      count.append(node('span', 'archive-total', photoCount(total)));
+      const shuffle = node('button', 'shuffle');
+      shuffle.type = 'button';
+      shuffle.title = 'Descubrir una foto al azar';
+      shuffle.setAttribute('aria-label', shuffle.title);
+      shuffle.innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h1c8 0 8 12 16 12h1m-3-3 3 3-3 3M3 18h1c3 0 4.5-1.6 6-3.6m4-4.8C15.8 7.1 17 6 20 6h1m-3-3 3 3-3 3"/></svg><span>Al azar</span>';
+      let lastPick = -1;
+      shuffle.addEventListener('click', () => {
+        // Sample across all photos in this category, then open the selected series.
+        let pick = Math.floor(Math.random() * (lastPick < 0 ? total : total - 1));
+        if (lastPick >= 0 && pick >= lastPick && total > 1) pick++;
+        lastPick = pick;
+        for (const group of groups) {
+          if (pick < group.photos.length) return openPhoto(group.photos, pick, shuffle);
+          pick -= group.photos.length;
+        }
+      });
       const toggle = node('button', 'index-toggle');
       toggle.type = 'button';
       toggle.setAttribute('aria-controls', 'album-list');
@@ -355,7 +394,7 @@
         archiveSizeObserver = new ResizeObserver(syncControls);
         archiveSizeObserver.observe(list);
       }
-      toolbar.append(count, toggle, controls);
+      toolbar.append(count, shuffle, toggle, controls);
       archive.append(toolbar, list);
       setView();
       return archive;
@@ -522,11 +561,11 @@
     });
 
     // Featured photographs share the same responsive sources and series-local viewer.
-    function featuredPhoto(id) {
+    function featuredPhoto(id, inStrip = false) {
       for (const groups of Object.values(collections)) {
         for (const group of groups) {
           const index = group.photos.findIndex(photo => photo.id === id);
-          if (index >= 0) return createPhotoButton(group.photos, index);
+          if (index >= 0) return createPhotoButton(group.photos, index, inStrip);
         }
       }
       return null;
@@ -537,12 +576,22 @@
       'retrato-dsc03164', 'evento-coctel-juanfe-fondo-negro', 'retrato-dsc02520',
       'retrato-dsc02368-2',
     ];
-    highlights.forEach((id, index) => {
-      const photo = featuredPhoto(id);
-      if (!photo) return;
-      photo.style.setProperty('--delay', index * 55 + 'ms');
-      $('contact-strip').append(photo);
-    });
+    const strip = $('contact-strip');
+    const track = node('div', 'strip-track');
+    strip.append(track);
+    // The second lap shares the same image URLs and viewer. Only the first
+    // is exposed to keyboard navigation and screen readers.
+    for (const repeat of [false, true]) {
+      const lap = node('div', 'strip-lap');
+      if (repeat) lap.setAttribute('aria-hidden', 'true');
+      highlights.forEach(id => {
+        const button = featuredPhoto(id, true);
+        if (!button) return;
+        if (repeat) button.tabIndex = -1;
+        lap.append(button);
+      });
+      track.append(lap);
+    }
     document.querySelectorAll('[data-photo]').forEach(slot => {
       const photo = featuredPhoto(slot.dataset.photo);
       if (photo) slot.append(photo);
@@ -606,11 +655,15 @@
         return { url: path ? new URL(path, document.baseURI).href : null, width: parseInt(descriptor, 10) };
       });
       const card = loadedCards.get(photo);
-      const cssWidth = Math.min(innerWidth, innerHeight * photo.width / photo.height);
+      // Exclude the dialog margins and the desktop navigation rails. Only
+      // transient previews use this estimate, never the full-resolution file.
+      const rails = innerWidth <= 640 ? 0 : innerHeight <= 540 ? 96 : 120;
+      const cssWidth = Math.min(innerWidth - 16 - rails, innerHeight * photo.width / photo.height);
       const target = Math.min(photo.width, cssWidth * (devicePixelRatio || 1));
       const fitted = candidates.find(item => item.width >= target) || candidates.at(-1);
       // Reuse a decoded card for neighbors. Fetch only a small view for an unseen neighbor.
       const url = priority === 'low' ? card || candidates[0].url : fitted.url;
+      if (priority === 'auto' && (url === card || candidates.find(item => item.url === card)?.width >= target)) return null;
       if (!url || url === safeOriginalUrl(photo.originalSrc)) return null;
       return prepareImage(preparedPreviews, photo, url, priority);
     }

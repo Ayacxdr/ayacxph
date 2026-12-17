@@ -13,7 +13,7 @@
 .service-group:has(.service-photo:is(:empty,[hidden])) { grid-template-columns: 1fr; }
 .service-photo { position: relative; height: clamp(420px, 36vw, 530px); }
 .service-photo .photo-open { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-#planes-retratos .service-photo img { object-position: 50% 25% !important; }
+#planes-retratos .service-photo img { object-position: 50% 29% !important; }
 .service-plans { border-top: 1px solid var(--line); }
 .service-card { border-bottom: 1px solid var(--line); }
 .service-card summary {
@@ -88,7 +88,7 @@
 @media (max-width: 700px) {
   .service-group { grid-template-columns: 1fr; gap: 21px; }
   .service-photo { height: clamp(160px, 52vw, 255px); }
-  #planes-retratos .service-photo img { object-position: 50% 12% !important; }
+  #planes-retratos .service-photo img { object-position: 50% 26% !important; }
   .service-card summary { padding-block: 17px; gap: 12px; }
   .service-delivery, .service-price small { font-size: .81rem; }
   .plan-name, .service-price { font-size: 1.5rem; }

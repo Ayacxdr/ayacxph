@@ -49,7 +49,7 @@
     const reveal = () => {
       // Release offscreen covers when a filter or series replaces the gallery.
       revealObserver?.disconnect();
-      document.querySelectorAll('.reveal, .photo-open, .album-cover, .service-content').forEach(element => {
+      document.querySelectorAll('.reveal, .photo-open:not(.strip-lap *), .album-cover, .service-content').forEach(element => {
         if (element.classList.contains('is-visible')) return;
         if (!active || !revealObserver) element.classList.add('is-visible');
         else revealObserver.observe(element);
