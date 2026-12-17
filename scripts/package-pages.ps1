@@ -84,7 +84,7 @@ foreach ($photo in $catalog.photos | Where-Object { $_.demo -eq $false }) {
         $url = "./$path"
         if ($Revision) {
             # All small strip frames stay on the same origin, even at high density.
-            $stripFrame = $photo.id -in $catalog.highlights -and [int]$width -le 720
+            $stripFrame = $photo.id -in $catalog.highlights -and [int]$width -le 900
             if (!$stripFrame -and $index -gt 0 -and $file.Length -lt 10MB -and $tracked.Contains("dist/$path")) {
                 $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$path"
             } else {

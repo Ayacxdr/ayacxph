@@ -4,11 +4,11 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Qué incluye
 
-- Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y un emblema orbital con la letra A. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor.
+- Portada con tres símbolos tridimensionales creados en WebGL: un planeta con anillos, una estrella y el monograma AY con biseles. Sus volúmenes en negro y plata flotan, giran y responden suavemente al cursor.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
 - Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
 - El monograma AY de Anthony Yaguana se comparte entre la cabecera y el icono de pestaña en `assets/ayacx-ay.svg`.
-- La tira de la portada se alimenta de `highlights` en `app.js`. Se desplaza en bucle, admite arrastre y pausa con el puntero, el tacto, el teclado y el control de movimiento. Cada imagen abre su serie.
+- La tira de la portada toma su selección de `highlights` en `config.js`. Al generar las vistas, el HTML recibe instrucciones de precarga para las tres primeras fotos y, en escritorio, para el resto. Si cambias las proporciones o los puntos de corte de la tira en `portfolio.css`, actualiza también `strip_preloads` en el generador. Se desplaza en bucle, admite arrastre y pausa con el puntero, el tacto, el teclado y el control de movimiento. Cada imagen abre su serie.
 - **Al azar** abre una fotografía de la categoría activa. Las vistas se solicitan al acercarse a la pantalla y se eligen según el encuadre y la densidad de píxeles.
 - Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.
 - **En movimiento** presenta el futuro espacio de filmes, contenido y multimedia con el estado **Próximamente**; todavía no contiene vídeos.
@@ -121,7 +121,7 @@ Las categorías fotográficas válidas son `retrato` y `evento`. El filtro `film
 
 Después de añadir el original y su entrada al catálogo, ejecuta `python scripts/generate-gallery-variants.py` con Python 3.11 o posterior y Pillow. El proceso lee la orientación y las dimensiones, registra el SHA-256 y genera vistas WebP sin pérdida de 360, 528, 720, 1152 y 1728 píxeles de ancho como máximo, sin ampliar el original. Añade 900 px para las portadas de las series y tamaños intermedios para la tira. Las selecciones se editan en `covers` y `highlights` del catálogo. Conserva el perfil de color de los originales RGB. Para sustituir deliberadamente un original registrado, comprueba la toma y usa `--accept-changes`.
 
-Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en el commit. El despliegue también genera las vistas que falten. Pages sirve la vista inicial, las vistas de la tira de hasta 720 px y los originales de mayor peso. Las demás vistas ya registradas en Git se sirven desde la revisión publicada. El visor solicita el archivo original al abrirlo y permite consultarlo directamente con **Ver original**.
+Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en el commit. El despliegue también genera las vistas que falten. Pages sirve la vista inicial, las vistas de la tira de hasta 900 px y los originales de mayor peso. Las demás vistas ya registradas en Git se sirven desde la revisión publicada. El visor solicita el archivo original al abrirlo y permite consultarlo directamente con **Ver original**.
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
@@ -155,7 +155,7 @@ La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostud
 
 ## Contacto
 
-En «¿Hablamos?» se puede elegir un tema para preparar el texto de WhatsApp. Al volver a pulsarlo se restaura el enlace sin mensaje. El enlace telefónico y la opción de copiar usan el mismo número configurado. El diafragma responde al desplazamiento y a la selección del tema, y respeta el ajuste de movimiento del sitio y del dispositivo.
+En «¿Hablamos?» se puede elegir un tema para preparar el mensaje de WhatsApp y el borrador de correo. Al pulsar de nuevo el mismo tema se limpian ambos mensajes. La galaxia de bloques responde al puntero, al tacto y al teclado. Cambia de luz al elegir tema y respeta el ajuste de movimiento del sitio y del dispositivo.
 
 El botón **Escribir por WhatsApp** abre un chat de WhatsApp con el número **+593 939666272**. El enlace utiliza `https://wa.me/593939666272`, con el código de país y sin el cero inicial del número nacional. Abrir el enlace no envía ningún mensaje automáticamente.
 
@@ -164,12 +164,12 @@ Para personalizarlo, edita `contact` en `config.js`:
 ```js
 contact: {
   whatsapp: "593939666272", // Formato internacional: solo dígitos, sin + ni espacios.
-  email: "",      // Introduce tu correo público de contacto.
+  email: "ayacx75@gmail.com",
   instagram: ""   // Introduce tu usuario o URL real de Instagram.
 }
 ```
 
-WhatsApp tiene prioridad. Si eliminas ese valor y defines un email, el botón abrirá el cliente de correo. Si no hay WhatsApp ni email y defines Instagram, abrirá Instagram. El HTML incluye el enlace directo a WhatsApp para que también funcione sin JavaScript: actualízalo junto con `config.js` si cambias el número. El enlace de GitHub se ha retirado del pie de página. No hay formulario ni servidor de recepción de mensajes.
+El botón **Enviar correo** abre la aplicación de correo del visitante. Si solo hay un canal configurado se muestra ese canal. Si faltan ambos y defines Instagram, se enlaza a Instagram. Conserva actualizados los enlaces de WhatsApp y correo de `index.html` para el uso sin JavaScript.
 
 ## Ejecutar localmente
 
@@ -198,6 +198,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 | `navigation-reset.js` | Retorno a Inicio y eliminación del fragmento de URL al recargar |
 | `filmstrip.js` | Tira continua de la portada y controles de movimiento |
 | `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
+| `galaxy.js` | Galaxia interactiva en Contacto, con proyección isométrica y animación solo en pantalla |
 | `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento y respuesta al cursor |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |
 | `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |

@@ -71,15 +71,11 @@
     transition: opacity .5s;
   }
   [data-motion="on"] .contact.fx-hover .contact-glow::after { opacity: 1; }
-  [data-motion="on"] .contact-optics { transform: translateY(calc(var(--entry, 0) * 14%)); }
-  [data-motion="on"] .contact-optics svg { transform: rotate(calc(var(--entry, 0) * -62deg)); }
-  [data-motion="on"] .contact.effects-in-view .orbit { animation: orbit-turn 48s linear infinite; }
-  [data-motion="on"] .aperture { transform: rotate(var(--turn, 0deg)); transition: transform .85s var(--ease); }
+  [data-motion="on"] .galaxy { transform: translateY(calc(var(--entry, 0) * 12%)); }
   [data-motion="on"] .contact-copy.is-visible h2 { animation: focus-in .65s var(--ease) backwards; }
   [data-motion="on"] .contact-copy.is-visible .contact-actions { animation: enter-actions .62s var(--ease) backwards; }
 }
 @keyframes extend-rule { from { transform: scaleX(0); } }
 @keyframes glint-in { from { transform: scale(.24) rotate(-135deg); } }
-@keyframes orbit-turn { to { transform: rotate(360deg); } }
 @keyframes enter-actions { from { transform: translateY(14px); } }
 @keyframes focus-in { from { transform: translateX(-16px) scale(.96); } }

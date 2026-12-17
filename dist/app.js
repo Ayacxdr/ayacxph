@@ -890,7 +890,7 @@
       .filter(Boolean)
       .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
       .filter(({ section }) => section);
-    const optics = document.querySelector('.contact-optics');
+    const galaxy = $('galaxy');
     const readingProgress = document.querySelector('.reading-progress');
     let navigationFrame = 0;
     const syncSectionNavigation = () => {
@@ -907,9 +907,9 @@
       if (distance > 0 && scrollY >= distance - 2) {
         current = sectionNavigation.at(-1);
       }
-      if (optics && contactTop < innerHeight && document.body.dataset.motion === 'on') {
+      if (galaxy && contactTop < innerHeight && document.body.dataset.motion === 'on') {
         const entryRatio = Math.max(0, (contactTop - readingLine) / (innerHeight - readingLine));
-        optics.style.setProperty('--entry', entryRatio.toFixed(4));
+        galaxy.style.setProperty('--entry', entryRatio.toFixed(4));
       }
       const progress = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
       readingProgress.style.transform = 'scaleX(' + progress + ')';
@@ -950,47 +950,37 @@
     const contact = config.contact || {};
     const contactLink = $('contact-link');
     const whatsapp = typeof contact.whatsapp === 'string' ? contact.whatsapp.trim() : '';
-    if (contactLink && /^[1-9]\d{7,14}$/.test(whatsapp)) {
-      contactLink.href = `https://wa.me/${whatsapp}`;
-      contactLink.target = '_blank';
-      contactLink.rel = 'noopener noreferrer';
+    const emailLink = $('email-link');
+    const email = typeof contact.email === 'string' ? contact.email.trim() : '';
+    const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const mailto = 'mailto:' + encodeURIComponent(email).replace('%40', '@');
+    const hasWhatsApp = /^[1-9]\d{7,14}$/.test(whatsapp);
+    const chat = 'https://wa.me/' + whatsapp;
+    if (emailLink) {
+      emailLink.hidden = !hasEmail || !hasWhatsApp;
+      if (hasEmail) emailLink.href = mailto;
+    }
+    if (contactLink && (hasWhatsApp || hasEmail)) {
+      contactLink.href = hasWhatsApp ? chat : mailto;
+      if (!hasWhatsApp) {
+        contactLink.textContent = 'Escríbeme';
+        contactLink.removeAttribute('target');
+      }
       const topics = $('contact-topics');
       if (topics) {
         const choices = [...topics.querySelectorAll('button[data-message]')];
         choices.forEach((choice, index) => choice.addEventListener('click', () => {
           const selected = choice.getAttribute('aria-pressed') !== 'true';
           for (const item of choices) item.setAttribute('aria-pressed', String(selected && choice === item));
-          const message = selected ? '?text=' + encodeURIComponent('Hola Anthony, ' + choice.dataset.message) : '';
-          contactLink.href = 'https://wa.me/' + whatsapp + message;
-          optics?.style.setProperty('--turn', (selected ? (index + 1) * 58 : 0) + 'deg');
+          const message = encodeURIComponent('Hola Anthony, ' + choice.dataset.message);
+          const subject = encodeURIComponent('Consulta de fotografía · ' + choice.textContent);
+          if (hasWhatsApp) contactLink.href = chat + (selected ? '?text=' + message : '');
+          const mail = hasWhatsApp ? emailLink : contactLink;
+          if (mail && hasEmail) mail.href = mailto + (selected ? '?subject=' + subject + '&body=' + message : '');
+          galaxy?.dispatchEvent(new CustomEvent('galaxy:light', { detail: selected ? index + 1 : 0 }));
         }));
         topics.hidden = false;
       }
-      const phone = $('phone-link');
-      if (phone) {
-        phone.href = 'tel:+' + whatsapp;
-        phone.textContent = '+' + whatsapp.replace(/^(593)(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
-        $('contact-phone').hidden = false;
-        const copy = $('copy-phone');
-        if (copy && navigator.clipboard?.writeText) {
-          let timer;
-          copy.hidden = false;
-          copy.addEventListener('click', async () => {
-            try {
-              await navigator.clipboard.writeText('+' + whatsapp);
-              setText('copy-result', 'Número copiado');
-            } catch {
-              setText('copy-result', 'Copia el número manualmente');
-            }
-            clearTimeout(timer);
-            timer = setTimeout(() => setText('copy-result', ''), 3000);
-          });
-        }
-      }
-    } else if (contactLink && typeof contact.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
-      contactLink.href = `mailto:${encodeURIComponent(contact.email).replace('%40', '@')}`;
-      contactLink.textContent = 'Escríbeme';
-      contactLink.removeAttribute('target');
     } else if (contactLink && typeof contact.instagram === 'string' && contact.instagram.trim()) {
       const value = contact.instagram.trim();
       let instagram = null;

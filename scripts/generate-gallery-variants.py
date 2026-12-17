@@ -66,6 +66,31 @@ def prepare(photo, previous, accept_changes, sizes):
                 sha256=digest, bytes=path.stat().st_size, dimensions=[width, height])
 
 
+def strip_preloads(highlights, photos):
+    """Start visible shots during HTML parsing, using the cover geometry in portfolio.css."""
+    weights = [1.52 if i in (2, 4) else 1.3 if i == 5 else 1 for i in range(len(highlights))]
+    gap = f"{len(weights)} * clamp(4px, .5vw, 9px)"
+    links = []
+    for index, key in enumerate(highlights):
+        photo = photos[key]
+        share = weights[index] / sum(weights)
+        ratio = photo["width"] / photo["height"]
+
+        def cover(width, height):
+            return f"max(calc(({width} - {gap}) * {share:.7f}), calc({height} * {ratio:.7f}))"
+
+        sizes = (f'(max-width: 640px) {cover("1020px", "145px")}, '
+                 f'(max-width: 950px) {cover("1200px", "160px")}, '
+                 f'{cover("100vw", "clamp(160px, 15.4vw, 270px)")}')
+        # The first three are in view on a phone. Leave offscreen frames to the observer.
+        media = '' if index < 3 else ' media="(min-width: 951px)"'
+        priority = 'high' if index < 3 else 'auto'
+        sources = html.escape(photo["srcset"], quote=True)
+        links.append(f'<link rel="preload" as="image" type="image/webp"{media} fetchpriority="{priority}" '
+                     f'imagesrcset="{sources}" imagesizes="{sizes}">')
+    return "\n  ".join(links)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--accept-changes", action="store_true", help="Registrar sustituciones de originales ya verificados.")
@@ -107,6 +132,9 @@ def main():
     home = SITE / "index.html"
     template = home.read_text("utf-8")
     photos_by_id = {p["id"]: p for p in photos}
+    preloads = strip_preloads(config.get("highlights", []), photos_by_id)
+    template = re.sub(r'<!-- strip:start -->.*?<!-- strip:end -->',
+                      lambda _: f"<!-- strip:start -->\n  {preloads}\n  <!-- strip:end -->", template, flags=re.S)
     sample_ids = ("retrato-dsc05135", "retrato-dsc02546", "retrato-dsc03144")
     samples = [photos_by_id[key] for key in sample_ids if key in photos_by_id]
     links = []

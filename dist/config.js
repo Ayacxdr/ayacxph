@@ -2094,7 +2094,7 @@ window.AYACX_CONFIG = {
   "films": [],
   "contact": {
     "whatsapp": "593939666272",
-    "email": "",
+    "email": "ayacx75@gmail.com",
     "instagram": ""
   }
 };
