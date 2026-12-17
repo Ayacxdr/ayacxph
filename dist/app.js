@@ -51,31 +51,33 @@
     let openingPhoto = false;
     const loadedCards = new WeakMap();
     const cardVariants = new WeakMap();
-    function sizeCard(image) {
-      const box = image.getBoundingClientRect();
+    function sizeCard(image, box = image.getBoundingClientRect()) {
       const fromHeight = box.height * Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
       if (!(fromHeight > 0 && box.width > 0)) return;
       const fit = getComputedStyle(image).objectFit;
-      image.sizes = Math.ceil(fit === 'cover' ? Math.max(box.width, fromHeight) : Math.min(box.width, fromHeight)) + 'px';
+      const sizes = Math.ceil(fit === 'cover' ? Math.max(box.width, fromHeight) : Math.min(box.width, fromHeight)) + 'px';
+      if (image.sizes !== sizes) image.sizes = sizes;
     }
     const cardSizes = 'ResizeObserver' in window ? new ResizeObserver(entries => {
-      for (const { target } of entries) sizeCard(target);
+      for (const { target, contentRect } of entries) sizeCard(target, contentRect);
     }) : null;
     // Wait for layout, then let the browser choose a single lossless candidate
     // from the real frame size and screen density, before setting the fallback.
-    const loadCard = image => {
+    const loadCard = (image, box) => {
       const variants = cardVariants.get(image);
       if (!variants || !image.isConnected || image.srcset) return;
-      sizeCard(image);
+      sizeCard(image, box);
       cardSizes?.observe(image);
       image.srcset = variants.sources;
       image.src = variants.first;
     };
     const observeCards = options => 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => {
-      for (const { target, isIntersecting } of entries) {
+      for (const { target, isIntersecting, boundingClientRect: box } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        loadCard(target);
+        const visible = box.top < innerHeight && box.left < innerWidth && box.bottom > 0 && box.right > 0;
+        target.fetchPriority = visible ? 'auto' : 'low';
+        loadCard(target, box);
       }
     }, options) : null;
     const visibleCards = observeCards({ rootMargin: '195px 0px', scrollMargin: '0px 130px' });
@@ -258,21 +260,7 @@
     }
 
     // Covers are editorial choices. New series always get a cover from their own photos.
-    const covers = {
-      'cristal-y-verde': 'retrato-dsc05297',
-      'complicidad': 'retrato-dsc02684',
-      'piedra-y-cielo': 'retrato-dsc03959-2',
-      'luz-de-ventana': 'retrato-dsc02571',
-      'umbral': 'retrato-dsc02520',
-      'pasillo-claro': 'retrato-dsc03153',
-      'tarde-violeta': 'retrato-dsc02723',
-      'entre-palmas': 'retrato-dsc02712',
-      'bajo-el-neon': 'retrato-dsc05135',
-      'luz-urbana': 'retrato-dsc05138',
-      'piedra-y-calma': 'retrato-dsc03084',
-      'brindis': 'evento-margarita',
-      'miradas-del-aula': 'evento-dsc06769',
-    };
+    const covers = config.covers || {};
     const collections = {};
     for (const category of Object.keys(labels)) {
       collections[category] = groupPhotos(publishedPhotos.filter(photo => photo.category === category), category);
@@ -571,11 +559,7 @@
       return null;
     }
 
-    const highlights = [
-      'retrato-dsc05135', 'retrato-dsc02712', 'retrato-dsc02222-1-1',
-      'retrato-dsc03164', 'evento-coctel-juanfe-fondo-negro', 'retrato-dsc02520',
-      'retrato-dsc02368-2',
-    ];
+    const highlights = config.highlights || [];
     const strip = $('contact-strip');
     const track = node('div', 'strip-track');
     strip.append(track);
@@ -637,7 +621,8 @@
       image.draggable = false;
       image.fetchPriority = priority;
       image.src = url;
-      const entry = { image, ready: false };
+      // Already rendered card resources typically complete synchronously.
+      const entry = { image, ready: cache === preparedPreviews && image.complete && image.naturalWidth > 0 };
       entry.decoded = image.decode().then(() => {
         entry.ready = true;
         return true;
@@ -657,13 +642,18 @@
       const card = loadedCards.get(photo);
       // Exclude the dialog margins and the desktop navigation rails. Only
       // transient previews use this estimate, never the full-resolution file.
-      const rails = innerWidth <= 640 ? 0 : innerHeight <= 540 ? 96 : 120;
-      const cssWidth = Math.min(innerWidth - 16 - rails, innerHeight * photo.width / photo.height);
+      const narrow = innerWidth <= 640;
+      const short = innerHeight <= 540 && innerWidth > innerHeight;
+      const rails = narrow ? 0 : short ? 96 : 120;
+      const height = Math.min(innerHeight * .88, innerHeight - (short ? 112 : narrow ? 148 : 128));
+      const cssWidth = Math.min(innerWidth - 16 - rails, height * photo.width / photo.height);
       const target = Math.min(photo.width, cssWidth * (devicePixelRatio || 1));
       const fitted = candidates.find(item => item.width >= target) || candidates.at(-1);
       // Reuse a decoded card for neighbors. Fetch only a small view for an unseen neighbor.
-      const url = priority === 'low' ? card || candidates[0].url : fitted.url;
-      if (priority === 'auto' && (url === card || candidates.find(item => item.url === card)?.width >= target)) return null;
+      const small = candidates.find(item => item.width >= 360) || candidates[0];
+      const covered = candidates.find(item => item.url === card)?.width >= fitted.width;
+      if (priority === 'auto' && covered) return null;
+      const url = priority === 'low' ? card || small.url : covered ? card : fitted.url;
       if (!url || url === safeOriginalUrl(photo.originalSrc)) return null;
       return prepareImage(preparedPreviews, photo, url, priority);
     }
@@ -733,15 +723,17 @@
         const neighbor = preparedPreviews.get(photo);
         if (neighbor?.ready) present(neighbor.image, neighbor.image.naturalWidth);
         const preview = preparePreview(photo, 'high');
-        const quickUrl = loadedCards.get(photo) || neighbor?.image.src || photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
+        const small = photo.srcset?.split(',').find(item => item.trim().endsWith(' 360w'));
+        const quickUrl = loadedCards.get(photo) || neighbor?.image.src || small?.trim().split(/\s+/)[0];
         const quickHref = quickUrl && new URL(quickUrl, document.baseURI).href;
-        if (quickHref && quickHref !== preview?.image.src && quickHref !== originalUrl) {
+        if (!quality && quickHref && quickHref !== preview?.image.src && quickHref !== originalUrl) {
           const quick = new Image();
           quick.alt = photo.alt;
           quick.draggable = false;
           quick.fetchPriority = 'high';
           quick.src = quickUrl;
-          previews.push(quick.decode().then(() => present(quick, quick.naturalWidth), () => {}));
+          if (quick.complete && quick.naturalWidth) present(quick, quick.naturalWidth);
+          else previews.push(quick.decode().then(() => present(quick, quick.naturalWidth), () => {}));
         }
         if (preview?.ready) {
           present(preview.image, preview.image.naturalWidth);
@@ -749,7 +741,10 @@
           previews.push(preview.decoded.then(ok => ok && present(preview.image, preview.image.naturalWidth)));
         }
       }
-      neighbors.forEach(neighbor => preparePreview(neighbor, 'low'));
+      // Don't evict a decoded, larger preview when reversing direction.
+      neighbors.forEach(neighbor => {
+        if (!preparedPreviews.has(neighbor)) preparePreview(neighbor, 'low');
+      });
       if (original && (original.ready || await original.decoded)) {
         if (!isCurrent()) return;
         present(original.image, Infinity);
@@ -895,18 +890,26 @@
       .filter(Boolean)
       .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
       .filter(({ section }) => section);
+    const optics = document.querySelector('.contact-optics');
     const readingProgress = document.querySelector('.reading-progress');
     let navigationFrame = 0;
     const syncSectionNavigation = () => {
       navigationFrame = 0;
       const readingLine = Math.min(180, window.innerHeight * 0.25);
       let current = sectionNavigation[0];
+      let contactTop;
       sectionNavigation.forEach((entry) => {
-        if (entry.section.getBoundingClientRect().top <= readingLine) current = entry;
+        const top = entry.section.getBoundingClientRect().top;
+        if (top <= readingLine) current = entry;
+        if (entry.section.id === 'contacto') contactTop = top;
       });
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       if (distance > 0 && scrollY >= distance - 2) {
         current = sectionNavigation.at(-1);
+      }
+      if (optics && contactTop < innerHeight && document.body.dataset.motion === 'on') {
+        const entryRatio = Math.max(0, (contactTop - readingLine) / (innerHeight - readingLine));
+        optics.style.setProperty('--entry', entryRatio.toFixed(4));
       }
       const progress = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
       readingProgress.style.transform = 'scaleX(' + progress + ')';
@@ -951,6 +954,39 @@
       contactLink.href = `https://wa.me/${whatsapp}`;
       contactLink.target = '_blank';
       contactLink.rel = 'noopener noreferrer';
+      const topics = $('contact-topics');
+      if (topics) {
+        const choices = [...topics.querySelectorAll('button[data-message]')];
+        choices.forEach((choice, index) => choice.addEventListener('click', () => {
+          const selected = choice.getAttribute('aria-pressed') !== 'true';
+          for (const item of choices) item.setAttribute('aria-pressed', String(selected && choice === item));
+          const message = selected ? '?text=' + encodeURIComponent('Hola Anthony, ' + choice.dataset.message) : '';
+          contactLink.href = 'https://wa.me/' + whatsapp + message;
+          optics?.style.setProperty('--turn', (selected ? (index + 1) * 58 : 0) + 'deg');
+        }));
+        topics.hidden = false;
+      }
+      const phone = $('phone-link');
+      if (phone) {
+        phone.href = 'tel:+' + whatsapp;
+        phone.textContent = '+' + whatsapp.replace(/^(593)(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3 $4');
+        $('contact-phone').hidden = false;
+        const copy = $('copy-phone');
+        if (copy && navigator.clipboard?.writeText) {
+          let timer;
+          copy.hidden = false;
+          copy.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText('+' + whatsapp);
+              setText('copy-result', 'Número copiado');
+            } catch {
+              setText('copy-result', 'Copia el número manualmente');
+            }
+            clearTimeout(timer);
+            timer = setTimeout(() => setText('copy-result', ''), 3000);
+          });
+        }
+      }
     } else if (contactLink && typeof contact.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.email)) {
       contactLink.href = `mailto:${encodeURIComponent(contact.email).replace('%40', '@')}`;
       contactLink.textContent = 'Escríbeme';

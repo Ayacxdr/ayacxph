@@ -1,7 +1,7 @@
 /* Service prices and deliverables remain visible with each disclosure closed. */
 .services {
   padding-block: var(--section-space);
-  border-top: 1px solid var(--line);
+  position: relative;
 }
 .service-group {
   display: grid;

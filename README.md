@@ -119,9 +119,9 @@ Los archivos de la galería están en `dist/`. El flujo de GitHub Pages copia es
 
 Las categorías fotográficas válidas son `retrato` y `evento`. El filtro `filmes` corresponde a **En movimiento** y no utiliza el arreglo `photos`.
 
-Después de añadir el original y su entrada al catálogo, ejecuta `python scripts/generate-gallery-variants.py` con Python 3.11 o posterior y Pillow. El proceso lee la orientación y las dimensiones, registra el SHA-256 y genera vistas WebP sin pérdida de hasta 360, 720, 1152 y 1728 píxeles de ancho. Conserva el perfil de color de los originales RGB. Para sustituir deliberadamente un original registrado, comprueba la toma y usa `--accept-changes`.
+Después de añadir el original y su entrada al catálogo, ejecuta `python scripts/generate-gallery-variants.py` con Python 3.11 o posterior y Pillow. El proceso lee la orientación y las dimensiones, registra el SHA-256 y genera vistas WebP sin pérdida de 360, 528, 720, 1152 y 1728 píxeles de ancho como máximo, sin ampliar el original. Añade 900 px para las portadas de las series y tamaños intermedios para la tira. Las selecciones se editan en `covers` y `highlights` del catálogo. Conserva el perfil de color de los originales RGB. Para sustituir deliberadamente un original registrado, comprueba la toma y usa `--accept-changes`.
 
-Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en el commit. El despliegue también genera las vistas que falten. Pages sirve la vista inicial y las vistas más grandes ya registradas en Git se sirven desde la revisión publicada. El visor solicita el archivo original al abrirlo y permite consultarlo directamente con **Ver original**.
+Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en el commit. El despliegue también genera las vistas que falten. Pages sirve la vista inicial, las vistas de la tira de hasta 720 px y los originales de mayor peso. Las demás vistas ya registradas en Git se sirven desde la revisión publicada. El visor solicita el archivo original al abrirlo y permite consultarlo directamente con **Ver original**.
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
@@ -139,15 +139,15 @@ Los planes se editan en `index.html`; su presentación adaptable está en `servi
 | --- | ---: | ---: |
 | Esencia | 7 | $80 |
 | Presencia | 13 | $150 |
-| Editorial | 20 | $250 |
+| Editorial | 20 | $200 |
 
 Incluyen dirección durante la sesión, selección y entrega digital. La locación y el estilo se acuerdan con cada cliente; no se fijan duraciones, alquiler de estudio ni plazos de entrega sin acordarlos.
 
 | Eventos | Cobertura | Fotografías editadas aproximadas | Desde USD |
 | --- | --- | ---: | ---: |
-| Encuentro | Hasta 2 horas | 50 | $180 |
+| Encuentro | Hasta 2 horas | 50 | $250 |
 | Relato | Hasta 4 horas | 100 | $320 |
-| Memoria | Hasta 6 horas | 150 | $450 |
+| Memoria | Hasta 6 horas | 150 | $400 |
 
 Son propuestas comerciales orientativas para un fotógrafo, selección de momentos, edición de luz y color y entrega digital. La cotización final depende de la duración, ubicación y alcance. Hora adicional desde $75; traslados y necesidades especiales se cotizan por separado. Estas cantidades no equivalen a retoque detallado de cada retrato.
 
@@ -155,7 +155,9 @@ La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostud
 
 ## Contacto
 
-El botón **Contáctame** abre un chat de WhatsApp con el número **+593 939666272**. El enlace utiliza `https://wa.me/593939666272`, con el código de país y sin el cero inicial del número nacional. Abrir el enlace no envía ningún mensaje automáticamente.
+En «¿Hablamos?» se puede elegir un tema para preparar el texto de WhatsApp. Al volver a pulsarlo se restaura el enlace sin mensaje. El enlace telefónico y la opción de copiar usan el mismo número configurado. El diafragma responde al desplazamiento y a la selección del tema, y respeta el ajuste de movimiento del sitio y del dispositivo.
+
+El botón **Escribir por WhatsApp** abre un chat de WhatsApp con el número **+593 939666272**. El enlace utiliza `https://wa.me/593939666272`, con el código de país y sin el cero inicial del número nacional. Abrir el enlace no envía ningún mensaje automáticamente.
 
 Para personalizarlo, edita `contact` en `config.js`:
 

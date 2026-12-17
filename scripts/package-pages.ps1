@@ -83,7 +83,9 @@ foreach ($photo in $catalog.photos | Where-Object { $_.demo -eq $false }) {
         $file = Get-Item -LiteralPath (Join-Path $site $path)
         $url = "./$path"
         if ($Revision) {
-            if ($index -gt 0 -and $file.Length -lt 10MB -and $tracked.Contains("dist/$path")) {
+            # All small strip frames stay on the same origin, even at high density.
+            $stripFrame = $photo.id -in $catalog.highlights -and [int]$width -le 720
+            if (!$stripFrame -and $index -gt 0 -and $file.Length -lt 10MB -and $tracked.Contains("dist/$path")) {
                 $url = "https://raw.githubusercontent.com/Ayacxdr/ayacxph/$Revision/dist/$path"
             } else {
                 $destinationFile = Join-Path $outputPath $path

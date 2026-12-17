@@ -14,11 +14,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "dist"
 # Change the version if resizing, color handling or encoding changes.
 RECIPE = "v1"
-WIDTHS = (360, 720, 1152, 1728)
+WIDTHS = (360, 528, 720, 1152, 1728)
+STRIP_WIDTHS = (168, 208, 264, 320, 448, 568, 664)
 ASSIGNMENT = "window.AYACX_CONFIG = "
 
 
-def prepare(photo, previous, accept_changes):
+def prepare(photo, previous, accept_changes, sizes):
     local = photo["originalSrc"]
     if not local.startswith(("./assets/", "./originales/")):
         raise ValueError(f"Original local requerido para {photo['id']}: {local}")
@@ -35,7 +36,7 @@ def prepare(photo, previous, accept_changes):
             width, height = height, width
         folder = SITE / "vistas" / f"{RECIPE}-{digest[:20]}"
         folder.mkdir(parents=True, exist_ok=True)
-        widths = sorted({min(w, width) for w in WIDTHS})
+        widths = sorted({min(w, width) for w in sizes})
         image = None
         for w in widths:
             target = folder / f"{w}.webp"
@@ -78,8 +79,24 @@ def main():
     photos = [p for p in config["photos"] if p.get("demo") is False]
     if len({p["originalSrc"] for p in photos}) != len(photos) or len({p["id"] for p in photos}) != len(photos):
         raise ValueError("Hay identificadores o rutas de originales duplicados")
+    # Use the same selections as the site, including the first shot of a new series.
+    highlights = set(config.get("highlights", []))
+    covers = {}
+    for p in photos:
+        key = (p["category"], p.get("series"))
+        if key not in covers or config.get("covers", {}).get(key[1]) == p["id"]:
+            covers[key] = p["id"]
+
+    def sizes_for(photo):
+        sizes = WIDTHS
+        if photo["id"] in covers.values():
+            sizes += (900,)
+        if photo["id"] in highlights:
+            sizes += STRIP_WIDTHS
+        return sizes
+
     with ThreadPoolExecutor(max_workers=2) as workers:
-        jobs = [workers.submit(prepare, p, previous.get(p["originalSrc"].removeprefix("./")), args.accept_changes) for p in photos]
+        jobs = [workers.submit(prepare, p, previous.get(p["originalSrc"].removeprefix("./")), args.accept_changes, sizes_for(p)) for p in photos]
         files = [job.result() for job in jobs]
     by_path = {item["path"]: item for item in files}
     files = [by_path.pop(key) for key in previous if key in by_path] + list(by_path.values())

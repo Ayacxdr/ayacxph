@@ -34,7 +34,7 @@
       }).observe(studio);
     }
 
-    const surfaceSelector = '.nav-links,.service-card';
+    const surfaceSelector = '.nav-links,.service-card,.contact';
     const regions = document.querySelectorAll('.hero,.contact');
     let active = false;
     let current = null;
