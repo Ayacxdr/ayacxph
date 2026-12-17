@@ -13,7 +13,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 - Visor transparente con una composición compacta que da prioridad al tamaño de la fotografía completa. El recorrido y el contador se limitan a la categoría y la serie abiertas; al llegar al final se vuelve al inicio de ese mismo conjunto. Los controles no tienen marco y conservan un relieve sutil. Las áreas de clic permanecen fijas y la selección y el arrastre nativos están bloqueados dentro del visor para navegar rápidamente sin resaltar la foto. **Ver original** aparece centrado debajo de la imagen y **Ayacx Ph · Colección personal** en la parte inferior derecha. El visor conserva anterior/siguiente, flechas del teclado y cierre con Escape; no muestra dimensiones en píxeles ni la marca en la esquina superior izquierda.
 - Navegación en el orden **Inicio → Portafolio → Servicios → Mi visión**, con Servicios entre la galería y el texto personal.
 - Al recargar, `navigation-reset.js` elimina el fragmento de la URL y devuelve la vista a **Inicio**. Los enlaces directos a secciones siguen funcionando durante la navegación normal.
-- Seis planes de fotografía con consulta directa por WhatsApp.
+- Seis planes desplegables de retrato y eventos con consulta directa por WhatsApp.
 - Diseño adaptable a móvil, tablet y escritorio.
 - Botón para pausar movimiento y respeto a la preferencia del sistema de movimiento reducido.
 - Imágenes y tipografías servidas desde el mismo sitio. No hay analítica, rastreadores ni bibliotecas externas.
@@ -22,7 +22,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 La sección **Retratos** publica 79 fotografías aportadas por Ayacx Ph, organizadas en 19 series. En **Piedra y calma**, las cinco tomas mantienen su orden y las copias de galería enlazan a los nuevos JPEG de resolución completa en `assets/retratos/originales/`. Las tres fotografías de **Piedra y rojo** usan rutas en `assets/retratos/` y se presentan en Eventos.
 
-Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Cada serie tiene un encabezado y su propio conjunto de imágenes. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería. El visor abre la fotografía elegida y recorre exclusivamente su serie, con contador propio y retorno circular dentro de esa misma serie.
+Las series reúnen fotografías con un mismo escenario, iluminación, vestuario y composición. Las variaciones de una toma permanecen juntas; no hay mezcla aleatoria entre sesiones. Las portadas se recorren con las flechas, deslizando o mediante el índice. Cada serie abre su propio conjunto de imágenes y tiene un enlace directo, como `#retratos/cristal-y-verde`. El orden de `portraitSeries` y el orden de las fotos dentro de cada serie en `config.js` determinan el recorrido de la galería. El visor abre la fotografía elegida y recorre exclusivamente su serie, con contador propio y retorno circular dentro de esa misma serie.
 
 | Serie | Fotografías |
 | --- | ---: |
@@ -84,7 +84,7 @@ El filtro **En movimiento** abre una presentación de filmes, creación de conte
 
 ## Recursos visuales
 
-Las categorías de demostración Urbano, Arquitectura, Naturaleza y Experimental se retiraron del portafolio. El render `assets/abstract.jpg` continúa en **Mi visión**, identificado como muestra y atribuido a Veli Batuhan Aytaç. **No es una fotografía de Ayacx Ph.** Su fuente y las de los recursos antiguos archivados se conservan en `CREDITS.md`.
+Las categorías de demostración Urbano, Arquitectura, Naturaleza y Experimental se retiraron del portafolio. El render `assets/abstract.jpg` se utiliza como fondo de **Contacto** y está atribuido a Veli Batuhan Aytaç. **No es una fotografía de Ayacx Ph.** Su fuente y las de los recursos antiguos archivados se conservan en `CREDITS.md`.
 
 La portada muestra sus símbolos exclusivamente con WebGL. La escena se define en `orbital-hero.js`, `orbital-hero.css` e `index.html`.
 
@@ -195,6 +195,7 @@ No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servi
 | `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento y respuesta al cursor |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |
 | `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |
+| `portfolio.css` | Portadas, índice, series y composición fotográfica adaptable |
 | `services.css` | Planes y disposición adaptable de Servicios |
 | `effects.js` / `effects.css` | Reflejos interactivos, flotación, auras y pausa de los efectos decorativos |
 | `assets/` | Fotos, icono y fuentes locales |

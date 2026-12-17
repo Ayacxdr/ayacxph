@@ -118,9 +118,9 @@ La portada actual utiliza geometría creada para este proyecto: un planeta con a
 
 La escena se integra en el control de movimiento de la página y respeta la preferencia de movimiento reducido. Los símbolos son elementos gráficos del sitio; no se presentan como fotografías del portafolio.
 
-## Render de «Mi visión»
+## Render de «Contacto»
 
-`assets/abstract.jpg` continúa en **Mi visión**, identificado como una muestra. Es un **render 3D de Veli Batuhan Aytaç**, no una fotografía de Ayacx Ph.
+`assets/abstract.jpg` se utiliza como fondo en **Contacto**. Es un **render 3D de Veli Batuhan Aytaç**, no una fotografía de Ayacx Ph.
 
 | Archivo | Autor | Fuente |
 | --- | --- | --- |

@@ -36,7 +36,6 @@
     reduced.addEventListener?.('change', syncMotion);
 
     // Content remains available if intersection observers are unsupported.
-    const observed = new WeakSet();
     const revealObserver = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -48,12 +47,12 @@
       : null;
 
     const reveal = () => {
-      document.querySelectorAll('.reveal').forEach(element => {
+      // Release offscreen covers when a filter or series replaces the gallery.
+      revealObserver?.disconnect();
+      document.querySelectorAll('.reveal, .photo-open, .album-cover, .service-content').forEach(element => {
+        if (element.classList.contains('is-visible')) return;
         if (!active || !revealObserver) element.classList.add('is-visible');
-        else if (!observed.has(element)) {
-          observed.add(element);
-          revealObserver.observe(element);
-        }
+        else revealObserver.observe(element);
       });
     };
     motionListeners.push(reveal);

@@ -44,7 +44,7 @@
     };
 
     let lightboxPhotos = [];
-    let currentFilter = filterForHash(window.location.hash) || 'retrato';
+    let currentFilter = 'retrato';
     let activePhotoIndex = 0;
     let lightboxFocus = null;
     let viewerSelection = 0;
@@ -160,113 +160,272 @@
       }
     }
 
-    function scrollToCollection() {
+    function scrollToCollection(behavior = 'auto') {
       requestAnimationFrame(() => {
-        ($('retratos') || $('portafolio'))?.scrollIntoView({ block: 'start', behavior: 'auto' });
+        $('retratos').scrollIntoView({ block: 'start', behavior });
       });
     }
 
-    function createPhotoCard(seriesPhotos, index) {
-        const photo = seriesPhotos[index];
-        const layout = layoutFor(photo);
-        const article = node('article', `photo-card${layout ? ` photo-card--${layout}` : ''}${!photo.demo ? ' photo-card--authored' : ''}`);
-        article.dataset.category = photo.category;
-        const button = node('button', 'photo-open');
-        button.type = 'button';
-        button.setAttribute('aria-label', `Ver ${photo.title}${photo.demo ? ', imagen de demostración' : ''}`);
-        const dimensions = imageDimensions(photo);
-        const ratio = frameRatioFor(photo);
-        if (ratio) button.style.aspectRatio = `var(--series-frame, ${ratio})`;
-        const image = node('img');
-        image.alt = photo.alt;
-        image.loading = 'lazy';
-        image.decoding = 'async';
-        image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
-        const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
-        if (first) {
-          const original = safeOriginalUrl(photo.originalSrc);
-          const widest = parseInt(photo.srcset.trim().split(/\s+/).at(-1), 10);
-          const sources = original && dimensions?.width > widest
-            ? photo.srcset + ', ' + original + ' ' + dimensions.width + 'w'
-            : photo.srcset;
-          cardVariants.set(image, sources);
+    function createPhotoImage(photo, frame) {
+      const dimensions = imageDimensions(photo);
+      const image = node('img');
+      image.alt = photo.alt;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
+      const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
+      if (first) {
+        const original = safeOriginalUrl(photo.originalSrc);
+        const widest = parseInt(photo.srcset.trim().split(/\s+/).at(-1), 10);
+        const sources = original && dimensions?.width > widest
+          ? photo.srcset + ', ' + original + ' ' + dimensions.width + 'w'
+          : photo.srcset;
+        cardVariants.set(image, sources);
+      }
+      image.addEventListener('load', () => {
+        if (!image.isConnected) return;
+        loadedCards.set(photo, image.currentSrc);
+        if (!cardVariants.has(image) || image.srcset) return;
+        if (visibleCards) visibleCards.observe(image);
+        else sharpenCard(image);
+      });
+      image.src = first || photo.src;
+      const objectPosition = safeObjectPosition(photo.objectPosition);
+      if (objectPosition) image.style.objectPosition = objectPosition;
+      if (dimensions) {
+        image.width = dimensions.width;
+        image.height = dimensions.height;
+      }
+      image.addEventListener('error', () => {
+        if (cardVariants.delete(image)) {
+          visibleCards?.unobserve(image);
+          cardSizes?.unobserve(image);
+          image.removeAttribute('srcset');
+          image.src = safeOriginalUrl(photo.originalSrc) || photo.src;
+          return;
         }
-        image.addEventListener('load', () => {
-          if (!image.isConnected) return;
-          loadedCards.set(photo, image.currentSrc);
-          if (!cardVariants.has(image) || image.srcset) return;
-          if (visibleCards) visibleCards.observe(image);
-          else sharpenCard(image);
+        frame.classList.add('image-unavailable');
+        image.alt = `${photo.title}: no se pudo cargar la imagen`;
+      });
+      return image;
+    }
+
+    function createPhotoButton(seriesPhotos, index) {
+      const photo = seriesPhotos[index];
+      const button = node('button', 'photo-open');
+      button.type = 'button';
+      button.style.setProperty('--frame', frameRatioFor(photo) || 0.8);
+      button.setAttribute('aria-label', 'Ver ' + photo.title);
+      const overlay = node('span', 'photo-overlay');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.append(node('span', 'expand-icon'));
+      button.append(createPhotoImage(photo, button), overlay);
+      button.addEventListener('click', () => openPhoto(seriesPhotos, index, button));
+      return button;
+    }
+
+    function seriesControl(label, direction, action) {
+      const control = node('button', 'series-control');
+      control.type = 'button';
+      control.setAttribute('aria-label', label);
+      const arrow = node('span', 'arrow arrow-' + direction);
+      arrow.setAttribute('aria-hidden', 'true');
+      control.append(arrow);
+      control.addEventListener('click', action);
+      return control;
+    }
+
+    // Covers are editorial choices. New series always get a cover from their own photos.
+    const covers = {
+      'cristal-y-verde': 'retrato-dsc05297',
+      'complicidad': 'retrato-dsc02684',
+      'piedra-y-cielo': 'retrato-dsc03959-2',
+      'luz-de-ventana': 'retrato-dsc02571',
+      'umbral': 'retrato-dsc02520',
+      'pasillo-claro': 'retrato-dsc03153',
+      'tarde-violeta': 'retrato-dsc02723',
+      'entre-palmas': 'retrato-dsc02712',
+      'bajo-el-neon': 'retrato-dsc05135',
+      'luz-urbana': 'retrato-dsc05138',
+      'piedra-y-calma': 'retrato-dsc03084',
+      'brindis': 'evento-margarita',
+      'miradas-del-aula': 'evento-dsc06769',
+    };
+    const collections = {};
+    for (const category of Object.keys(labels)) {
+      collections[category] = groupPhotos(publishedPhotos.filter(photo => photo.category === category), category);
+    }
+    const seriesKey = group => group.id === null ? '~' : encodeURIComponent(group.id).replaceAll('~', '%7E');
+    const photoCount = count => count === 1 ? '1 foto' : count + ' fotos';
+    let selectedSeries = null;
+    let showIndex = false;
+    let returnIndex = 0;
+    let archiveSizeObserver;
+
+    function readCollection() {
+      const [hash, key] = window.location.hash.split('/');
+      currentFilter = filterForHash(hash) || 'retrato';
+      selectedSeries = collections[currentFilter]?.find(group => seriesKey(group) === key) || null;
+    }
+
+    function changeSeries(group, replace = false) {
+      const groups = collections[currentFilter];
+      returnIndex = groups.indexOf(group || selectedSeries);
+      if (group && !selectedSeries) updateFilterHash();
+      selectedSeries = group;
+      if (!group) showIndex = false;
+      const url = categoryHashes[currentFilter] + (group ? '/' + seriesKey(group) : '');
+      try {
+        if (replace || !group) history.replaceState(history.state, '', url);
+        else history.pushState(null, '', url);
+      } catch { /* The in-page controls also work in embedded previews. */ }
+      renderGallery(true);
+      const focus = gallery.querySelector('.series-title') || gallery.querySelectorAll('.album-cover')[returnIndex];
+      focus?.focus({ preventScroll: true });
+      // The gallery is replaced in place. Avoid scrolling through unrelated
+      // sections when switching from the end of a long series.
+      scrollToCollection('instant');
+    }
+
+    function createArchive(groups, total) {
+      const archive = node('div', 'archive');
+      const toolbar = node('div', 'archive-bar');
+      const count = node('span', 'archive-count', groups.length + (groups.length === 1 ? ' serie' : ' series') + ' · ' + photoCount(total));
+      const toggle = node('button', 'index-toggle');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-controls', 'album-list');
+      const list = node('div', 'album-list');
+      list.id = 'album-list';
+      const items = groups.map((group, index) => {
+        const photo = group.photos.find(item => item.id === covers[group.id]) || group.photos[0];
+        const cover = node('button', 'album-cover');
+        cover.type = 'button';
+        cover.setAttribute('aria-label', 'Abrir serie ' + group.title + ', ' + photoCount(group.photos.length));
+        const frame = node('span', 'album-frame');
+        if (group.id === 'vinculos-en-rojo') frame.classList.add('wide-cover');
+        const image = createPhotoImage(photo, frame);
+        image.alt = '';
+        frame.append(image);
+        const copy = node('span', 'album-copy');
+        copy.append(node('span', 'album-title', group.title), node('span', 'album-count', photoCount(group.photos.length)));
+        const arrow = node('span', 'arrow arrow-up');
+        arrow.setAttribute('aria-hidden', 'true');
+        cover.append(frame, copy, arrow);
+        cover.style.setProperty('--delay', (index % 3) * 65 + 'ms');
+        cover.addEventListener('click', () => changeSeries(group));
+        list.append(cover);
+        return cover;
+      });
+
+      const step = () => items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : list.clientWidth;
+      const pageBy = direction => {
+        const stride = step();
+        const perPage = Math.max(1, Math.round(list.clientWidth / stride));
+        const start = Math.round(list.scrollLeft / stride);
+        list.scrollTo({ left: (start + direction * perPage) * stride, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
+      };
+      const previous = seriesControl('Series anteriores', 'left', () => pageBy(-1));
+      const next = seriesControl('Series siguientes', 'right', () => pageBy(1));
+      const controls = node('div', 'archive-controls');
+      controls.append(previous, next);
+      const syncControls = () => {
+        if (showIndex || !list.clientWidth) return;
+        const end = list.scrollWidth - list.clientWidth;
+        previous.disabled = list.scrollLeft <= 1;
+        next.disabled = list.scrollLeft >= end - 1;
+        controls.hidden = end <= 1;
+      };
+      const setView = () => {
+        archive.classList.toggle('archive--index', showIndex);
+        toggle.textContent = showIndex ? 'Portadas' : 'Índice';
+        controls.hidden = showIndex;
+        requestAnimationFrame(() => {
+          if (!list.isConnected || showIndex) return;
+          list.scrollLeft = items[returnIndex]?.offsetLeft || 0;
+          syncControls();
         });
-        image.src = first || photo.src;
-        const objectPosition = safeObjectPosition(photo.objectPosition);
-        if (objectPosition) image.style.objectPosition = objectPosition;
-        if (dimensions) {
-          image.width = dimensions.width;
-          image.height = dimensions.height;
-        }
-        image.addEventListener('error', () => {
-          if (cardVariants.delete(image)) {
-            visibleCards?.unobserve(image);
-            cardSizes?.unobserve(image);
-            image.removeAttribute('srcset');
-            image.src = safeOriginalUrl(photo.originalSrc) || photo.src;
-            return;
-          }
-          article.classList.add('image-unavailable');
-          image.alt = `${photo.title}: no se pudo cargar la imagen`;
-        });
-        const overlay = node('span', 'photo-overlay');
-        overlay.append(node('span', 'view-label', 'Ver imagen'));
-        button.append(image, overlay);
-        button.addEventListener('click', () => openPhoto(seriesPhotos, index, button));
-        const caption = node('div', 'photo-caption');
-        const captionText = node('div');
-        captionText.append(node('h4', '', photo.title), node('p', '', labels[photo.category]));
-        caption.append(captionText, node('span', 'photo-mark', photo.demo ? 'Muestra' : 'Personal'));
-        article.append(button, caption);
-        return article;
+      };
+      toggle.addEventListener('click', () => {
+        if (!showIndex) returnIndex = Math.round(list.scrollLeft / step());
+        showIndex = !showIndex;
+        setView();
+      });
+      list.addEventListener('scroll', syncControls, { passive: true });
+      if ('ResizeObserver' in window) {
+        archiveSizeObserver = new ResizeObserver(syncControls);
+        archiveSizeObserver.observe(list);
+      }
+      toolbar.append(count, toggle, controls);
+      archive.append(toolbar, list);
+      setView();
+      return archive;
     }
 
     function createPhotoSeries(group, groupIndex) {
+      const groups = collections[currentFilter];
       const section = node('section', 'portrait-series');
-      const titleId = `${currentFilter}-series-title-${groupIndex + 1}`;
-      section.setAttribute('aria-labelledby', titleId);
-      const header = node('div', 'portrait-series-header reveal');
-      const index = node('span', 'series-index', String(groupIndex + 1).padStart(2, '0'));
-      index.setAttribute('aria-hidden', 'true');
-      const text = node('div', 'series-heading');
-      const title = node('h3', 'series-title', group.title);
-      title.id = titleId;
-      text.append(title);
-      if (group.description) text.append(node('p', 'series-description', group.description));
-      const count = group.photos.length;
-      const noun = currentFilter === 'retrato' ? count === 1 ? 'retrato' : 'retratos' : count === 1 ? 'fotografía' : 'fotografías';
-      header.append(index, text, node('span', 'series-count', `${count} ${noun}`));
-      section.append(header);
-
-      if (group.id === 'miradas-del-aula') {
-        const grid = node('div', 'portrait-series-grid aula-grid');
-        group.photos.forEach((photo, index) => grid.append(createPhotoCard(group.photos, index)));
-        section.append(grid);
-        return section;
+      section.setAttribute('aria-labelledby', 'series-title');
+      const back = node('button', 'series-back', 'Ver series');
+      back.type = 'button';
+      back.prepend(node('span', 'arrow arrow-left'));
+      back.addEventListener('click', () => changeSeries(null));
+      const toolbar = node('div', 'archive-bar');
+      toolbar.append(back);
+      const move = offset => changeSeries(groups[(groupIndex + offset + groups.length) % groups.length], true);
+      if (groups.length > 1) {
+        toolbar.append(node('span', 'series-position', (groupIndex + 1) + ' / ' + groups.length),
+          seriesControl('Serie anterior', 'left', () => move(-1)),
+          seriesControl('Serie siguiente', 'right', () => move(1)));
       }
+      const header = node('div', 'portrait-series-header');
+      const title = node('h3', 'series-title', group.title);
+      title.id = 'series-title';
+      title.tabIndex = -1;
+      header.append(title, node('span', 'series-count', photoCount(group.photos.length)));
+      if (group.description) header.append(node('p', 'series-description', group.description));
+      section.append(toolbar, header);
 
-      // Split the final four into pairs while preserving every reading order.
+      // Keep the authored order and group the last four shots into two pairs.
+      const grid = node('div', 'series-grid');
       for (let start = 0; start < group.photos.length;) {
         const remaining = group.photos.length - start;
         const rowSize = remaining === 4 ? 2 : Math.min(3, remaining);
-        const rowPhotos = group.photos.slice(start, start + rowSize);
-        const orientations = new Set(rowPhotos.map((photo) => layoutFor(photo) || 'portrait'));
-        const mixed = orientations.size > 1;
-        const row = node('div', `portrait-series-grid${rowPhotos.length === 2 ? ' portrait-series-grid--pair' : ''}${mixed ? ' portrait-series-grid--mixed' : ''}`);
-        if (mixed) row.style.setProperty('--series-columns', rowPhotos.map((photo) => `${frameRatioFor(photo) || 0.8}fr`).join(' '));
-        for (let index = start; index < start + rowSize; index++) {
-          row.append(createPhotoCard(group.photos, index));
-        }
-        section.append(row);
+        const row = node('div', 'series-row');
+        const photos = group.photos.slice(start, start + rowSize);
+        row.style.gridTemplateColumns = photos.map(photo => (frameRatioFor(photo) || 0.8) + 'fr').join(' ');
+        photos.forEach((photo, index) => {
+          const button = createPhotoButton(group.photos, start + index);
+          button.style.setProperty('--delay', index * 65 + 'ms');
+          row.append(button);
+        });
+        grid.append(row);
         start += rowSize;
       }
+      // On narrow screens, pair adjacent portraits at the same height.
+      const buttons = grid.querySelectorAll('.photo-open');
+      for (let i = 0; i + 1 < buttons.length; i++) {
+        const left = frameRatioFor(group.photos[i]) || 0.8;
+        const right = frameRatioFor(group.photos[i + 1]) || 0.8;
+        if (left > 1 || right > 1) continue;
+        buttons[i].style.setProperty('--share', left / (left + right));
+        buttons[i + 1].style.setProperty('--share', right / (left + right));
+        i++;
+      }
+      section.append(grid);
+      const footer = node('div', 'series-footer');
+      const close = node('button', 'series-back', 'Volver a las series');
+      close.type = 'button';
+      close.prepend(node('span', 'arrow arrow-left'));
+      close.addEventListener('click', () => changeSeries(null));
+      footer.append(close);
+      if (groups.length > 1) {
+        const next = node('button', 'series-back', 'Siguiente serie');
+        next.type = 'button';
+        next.append(node('span', 'arrow arrow-right'));
+        next.addEventListener('click', () => move(1));
+        footer.append(next);
+      }
+      section.append(footer);
       return section;
     }
 
@@ -303,64 +462,106 @@
     }
 
     function renderGallery(announce = false) {
-      visibleCards?.disconnect();
-      cardSizes?.disconnect();
+      for (const image of gallery.querySelectorAll('img')) {
+        visibleCards?.unobserve(image);
+        cardSizes?.unobserve(image);
+      }
+      archiveSizeObserver?.disconnect();
       if (openingPhoto) clearViewerSelection();
       if (lightbox?.open) lightbox.close();
-      const isFilms = currentFilter === 'filmes';
-      const categoryPhotos = publishedPhotos.filter((photo) => photo.category === currentFilter);
-      const groups = isFilms ? [] : groupPhotos(categoryPhotos, currentFilter);
-      const fragment = document.createDocumentFragment();
-      gallery.classList.toggle('gallery--series', !isFilms);
-      gallery.classList.toggle('gallery--films', isFilms);
-      if (isFilms) {
-        fragment.append(createFilmsCollection());
+      syncFilterButtons();
+      const groups = collections[currentFilter] || [];
+      let content;
+      let status;
+      if (currentFilter === 'filmes') {
+        content = createFilmsCollection();
+        status = 'En movimiento. Próximamente.';
+      } else if (selectedSeries) {
+        content = createPhotoSeries(selectedSeries, groups.indexOf(selectedSeries));
+        status = selectedSeries.title + ', ' + photoCount(selectedSeries.photos.length);
+      } else if (groups.length) {
+        const total = groups.reduce((sum, group) => sum + group.photos.length, 0);
+        content = createArchive(groups, total);
+        status = categoryTitles[currentFilter] + ', ' + photoCount(total);
       } else {
-        groups.forEach((group, groupIndex) => {
-          fragment.append(createPhotoSeries(group, groupIndex));
-        });
+        content = node('p', 'gallery-empty', 'Todavía no hay fotografías en esta categoría.');
+        status = content.textContent;
       }
-
-      if (!isFilms && categoryPhotos.length === 0) {
-        const empty = node('div', 'gallery-empty');
-        empty.append(node('h3', '', 'Un espacio para otra mirada.'), node('p', '', 'Todavía no hay fotografías en esta categoría. Explora las otras colecciones.'));
-        fragment.append(empty);
-      }
-
-      gallery.replaceChildren(fragment);
-      const total = categoryPhotos.length;
-      const countText = `${total} ${currentFilter === 'retrato' ? total === 1 ? 'retrato' : 'retratos' : total === 1 ? 'imagen' : 'imágenes'}`;
-      setText('photo-count', isFilms ? 'Filmes & multimedia' : countText);
-      setText('selection-label', isFilms ? 'Otra forma de mirar' : `${categoryTitles[currentFilter]} por Ayacx Ph`);
-      if (announce) {
-        setText('gallery-status', isFilms
-          ? 'En movimiento: filmes, contenido y multimedia. Próximamente.'
-          : `${countText} en ${groups.length} ${groups.length === 1 ? 'serie' : 'series'} de ${categoryTitles[currentFilter].toLowerCase()}.`);
-      }
+      gallery.replaceChildren(content);
+      if (announce) setText('gallery-status', status);
       document.dispatchEvent(new CustomEvent('gallery:render'));
     }
 
-    filters.forEach((button) => {
+    filters.forEach(button => {
       button.addEventListener('click', () => {
-        const requestedFilter = button.dataset.filter;
-        if (!Object.hasOwn(categoryTitles, requestedFilter)) return;
-        currentFilter = requestedFilter;
-        syncFilterButtons();
+        const category = button.dataset.filter;
+        if (category === currentFilter && !selectedSeries) return;
+        currentFilter = category;
+        selectedSeries = null;
+        returnIndex = 0;
+        showIndex = false;
         updateFilterHash();
         renderGallery(true);
       });
-      button.setAttribute('aria-pressed', String(button.dataset.filter === currentFilter));
-      button.classList.toggle('is-active', button.dataset.filter === currentFilter);
     });
 
     window.addEventListener('hashchange', () => {
-      const requestedFilter = filterForHash(window.location.hash);
-      if (!requestedFilter) return;
-      currentFilter = requestedFilter;
-      syncFilterButtons();
+      const hash = window.location.hash.split('/')[0];
+      if (hash !== '#portafolio' && !filterForHash(hash)) return;
+      const previous = selectedSeries;
+      if (hash === '#portafolio' && !previous) {
+        scrollToCollection();
+        return;
+      }
+      showIndex = false;
+      if (hash === '#portafolio') selectedSeries = null;
+      else readCollection();
+      returnIndex = Math.max(0, collections[currentFilter]?.indexOf(previous) ?? 0);
       renderGallery(true);
       scrollToCollection();
     });
+
+    // Featured photographs share the same responsive sources and series-local viewer.
+    function featuredPhoto(id) {
+      for (const groups of Object.values(collections)) {
+        for (const group of groups) {
+          const index = group.photos.findIndex(photo => photo.id === id);
+          if (index >= 0) return createPhotoButton(group.photos, index);
+        }
+      }
+      return null;
+    }
+
+    const highlights = [
+      'retrato-dsc05135', 'retrato-dsc02712', 'retrato-dsc02222-1-1',
+      'retrato-dsc03164', 'evento-coctel-juanfe-fondo-negro', 'retrato-dsc02520',
+      'retrato-dsc02368-2',
+    ];
+    highlights.forEach((id, index) => {
+      const photo = featuredPhoto(id);
+      if (!photo) return;
+      photo.style.setProperty('--delay', index * 55 + 'ms');
+      $('contact-strip').append(photo);
+    });
+    document.querySelectorAll('[data-photo]').forEach(slot => {
+      const photo = featuredPhoto(slot.dataset.photo);
+      if (photo) slot.append(photo);
+      else slot.hidden = true;
+    });
+
+    const serviceFilters = $('service-filters');
+    const serviceButtons = [...serviceFilters.querySelectorAll('button')];
+    function chooseService(selected) {
+      for (const button of serviceButtons) {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('is-active', active);
+        $(button.getAttribute('aria-controls')).hidden = !active;
+      }
+      scheduleSectionNavigation();
+    }
+    for (const button of serviceButtons) button.addEventListener('click', () => chooseService(button));
+    serviceFilters.hidden = false;
 
     function updateModalState() {
       document.body.classList.toggle('modal-open', Boolean(lightbox?.open));
@@ -469,7 +670,7 @@
           openingPhoto = false;
           lightbox.showModal();
           updateModalState();
-          $('lightbox-close')?.focus();
+          $('lightbox-close')?.focus({ preventScroll: true });
         }
       };
 
@@ -584,6 +785,33 @@
       if (lightboxFocus?.isConnected) lightboxFocus.focus({ preventScroll: true });
     });
 
+    // A landscape photo can occupy only a small part of a phone screen.
+    // Accept swipes across the viewer, keeping taps, scrolling and pinch zoom native.
+    let touchStart = null;
+    lightbox.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1 ? event.touches[0] : null;
+    }, { passive: true });
+    lightbox.addEventListener('touchcancel', () => { touchStart = null; });
+    // During scroll inertia some browsers suppress the next synthetic click.
+    // Only consume a stationary tap inside Close, never a swipe or a pinch.
+    $('lightbox-close').addEventListener('touchend', event => {
+      if (!touchStart || !event.cancelable) return;
+      const end = event.changedTouches[0];
+      if (Math.hypot(end.clientX - touchStart.clientX, end.clientY - touchStart.clientY) > 9) return;
+      if (!event.currentTarget.contains(document.elementFromPoint(end.clientX, end.clientY))) return;
+      event.preventDefault();
+      touchStart = null;
+      lightbox.close();
+    }, { passive: false });
+    lightbox.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - touchStart.clientX;
+      const dy = end.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > 2 * Math.abs(dy)) movePhoto(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
     function closeOnBackdrop(dialog) {
       if (!dialog) return;
       let pressedOnBackdrop = false;
@@ -614,6 +842,7 @@
       .filter(Boolean)
       .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
       .filter(({ section }) => section);
+    const readingProgress = document.querySelector('.reading-progress');
     let navigationFrame = 0;
     const syncSectionNavigation = () => {
       navigationFrame = 0;
@@ -622,6 +851,12 @@
       sectionNavigation.forEach((entry) => {
         if (entry.section.getBoundingClientRect().top <= readingLine) current = entry;
       });
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      if (distance > 0 && scrollY >= distance - 2) {
+        current = sectionNavigation.at(-1);
+      }
+      const progress = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
+      readingProgress.style.transform = 'scaleX(' + progress + ')';
       sectionNavigation.forEach((entry) => {
         const selected = entry === current;
         entry.link.classList.toggle('nav-active', selected);
@@ -636,6 +871,7 @@
     window.addEventListener('resize', scheduleSectionNavigation, { passive: true });
     window.addEventListener('hashchange', scheduleSectionNavigation);
     document.addEventListener('gallery:render', scheduleSectionNavigation);
+    if ('ResizeObserver' in window) new ResizeObserver(scheduleSectionNavigation).observe(document.body);
     scheduleSectionNavigation();
     document.addEventListener('click', (event) => {
       if (menuToggle?.getAttribute('aria-expanded') === 'true' && !navLinks?.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
@@ -651,7 +887,7 @@
         menuToggle.focus();
       }
     });
-    window.matchMedia('(min-width: 641px)').addEventListener('change', (event) => {
+    window.matchMedia('(min-width: 821px)').addEventListener('change', (event) => {
       if (event.matches) setMenu(false);
     });
 
@@ -684,8 +920,13 @@
       }
     }
 
+    const initialPlan = $(location.hash.slice(1));
+    const initialService = serviceButtons.find(button => $(button.getAttribute('aria-controls')).contains(initialPlan));
+    chooseService(initialService || serviceButtons[0]);
+    if (initialPlan instanceof HTMLDetailsElement) initialPlan.open = true;
+    readCollection();
     renderGallery();
-    if (filterForHash(window.location.hash)) scrollToCollection();
+    if (filterForHash(window.location.hash.split('/')[0])) scrollToCollection();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
