@@ -126,21 +126,31 @@
       if (!result) { shaderLogs.push(`${stage}: unable to create shader`); return null; }
       gl.shaderSource(result, source);
       gl.compileShader(result);
-      if (!gl.getShaderParameter(result, gl.COMPILE_STATUS)) {
-        shaderLogs.push(`${stage}: ${gl.getShaderInfoLog(result) || 'compilation failed without a log'}`);
-        gl.deleteShader(result);
-        return null;
-      }
       return result;
     };
+    // Submit both stages before waiting on the GPU. A successful link also
+    // confirms compilation, so individual status reads are only for errors.
     const vs = shader(gl.VERTEX_SHADER, vertexSource);
     const fs = shader(gl.FRAGMENT_SHADER, fragmentSource);
     if (!vs || !fs) { stopRenderer('shader', shaderLogs.join('\n')); sync(); return; }
     const program = gl.createProgram();
     if (!program) { stopRenderer('program', 'Unable to create program.'); sync(); return; }
     gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
+    const linked = gl.getProgramParameter(program, gl.LINK_STATUS);
+    if (!linked) {
+      for (const [stage, part] of [['vertex', vs], ['fragment', fs]]) {
+        if (!gl.getShaderParameter(part, gl.COMPILE_STATUS)) {
+          shaderLogs.push(`${stage}: ${gl.getShaderInfoLog(part) || 'compilation failed without a log'}`);
+        }
+      }
+    }
     gl.deleteShader(vs); gl.deleteShader(fs);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { stopRenderer('program', gl.getProgramInfoLog(program)); sync(); return; }
+    if (!linked) {
+      stopRenderer(shaderLogs.length ? 'shader' : 'program', shaderLogs.join('\n') || gl.getProgramInfoLog(program));
+      gl.deleteProgram(program);
+      sync();
+      return;
+    }
     gl.useProgram(program);
     const attrPosition = gl.getAttribLocation(program, 'a_position');
     const attrNormal = gl.getAttribLocation(program, 'a_normal');
@@ -306,6 +316,9 @@
     delete art.dataset.rendererReason;
     sync();
   };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});
-  else boot();
+  // Creating a cold WebGL context can block for hundreds of milliseconds.
+  // Let the browser paint the header, text and strip before that first call.
+  const schedule = () => requestAnimationFrame(() => setTimeout(boot, 0));
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
+  else schedule();
 })();

@@ -1,5 +1,7 @@
 """Package an assets-only Worker and audit its local or published photographs."""
 import argparse
+import base64
+import gzip
 import hashlib
 import http.client
 import json
@@ -91,10 +93,16 @@ def fast_home(html, folder):
                   lambda match: inline("style", match[1]), html)
     html = html.replace('<script src="./navigation-reset.js"></script>', inline("script", "navigation-reset.js"))
     font_links = "".join(
-        f'<link rel="preload" href="./assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin>\n  '
+        f'<link rel="preload" href="./assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">\n  '
         for name in ("space-grotesk-latin", "dm-sans-latin")
     )
     html = html.replace("<!-- strip:start -->", font_links + "<!-- strip:start -->")
+    # The tiny header mark should not queue behind hundreds of KB of photos.
+    # Keep its external, versioned address for the browser tab.
+    mark = (folder / "assets/ayacx-ay.svg").read_bytes()
+    if len(mark) <= 1024:
+        data = base64.b64encode(mark).decode("ascii")
+        html = html.replace('src="./assets/ayacx-ay.svg"', f'src="data:image/svg+xml;base64,{data}"')
 
     # Version both the preload and the CSS URL. A second visit can start the
     # gallery and animations from cache without revalidating each dependency.
@@ -169,10 +177,11 @@ def build(folder, preview):
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 """
-    # Keep the exact verified HTML, without edge-injected analytics scripts.
+    # Allow lossless HTTP compression on documents. The zone configuration
+    # disables RUM injection separately. Image bytes stay protected above.
     for path in ("/credits", "/servicios"):
-        headers += f"{path}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n"
-    headers += "/\n  Cache-Control: public, max-age=60, no-transform\n"
+        headers += f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n"
+    headers += "/\n  Cache-Control: public, max-age=60\n"
     hints = [f'<{url}>; rel=preload; as=font; type="font/woff2"; crossorigin'
              for path, url in urls.items() if path.endswith(".woff2")]
     hints.extend(f'<{urls[name]}>; rel=preload; as=script'
@@ -194,6 +203,7 @@ def check_remote(url, folder, checks):
     # Avoid establishing hundreds of independent TLS connections for one audit.
     local = threading.local()
     host = urlsplit(url).hostname
+    documents = {path: digest(folder / f"{path or 'index'}.html") for path in ("", "credits", "servicios")}
     preview = "noindex" in (folder / "_headers").read_text("utf-8")
     if preview == (url == SITE):
         raise ValueError("Se debe comprobar producción con el paquete live y la prueba con el paquete preview")
@@ -205,19 +215,27 @@ def check_remote(url, folder, checks):
                 local.connection = http.client.HTTPSConnection(host, timeout=60)
             conn = local.connection
             try:
-                conn.request("GET", "/" + quote(path), headers={"Accept-Encoding": "identity"})
+                encoding = "gzip" if path in documents else "identity"
+                conn.request("GET", "/" + quote(path), headers={"Accept-Encoding": encoding})
                 with conn.getresponse() as response:
                     robots = response.getheader("X-Robots-Tag", "").lower()
                     if ("noindex" in robots) != preview or (not preview and "noimageindex" in robots):
                         raise ValueError(f"Cabecera de indexación inesperada en /{path}: {robots}")
                     if path in checks and "no-transform" not in response.getheader("Cache-Control", ""):
                         raise ValueError(f"Falta la protección de calidad en /{path}")
+                    compressed = response.getheader("Content-Encoding", "").lower() == "gzip"
+                    if not path and not compressed:
+                        raise ValueError("La portada no se entregó comprimida al solicitar gzip")
+                    if path in documents and compressed:
+                        actual = hashlib.sha256(gzip.decompress(response.read())).hexdigest()
+                    else:
+                        actual = hashlib.file_digest(response, "sha256").hexdigest()
                     if (response.status != 200
                             or (path in checks and not response.headers.get_content_type().startswith("image/"))
-                            or hashlib.file_digest(response, "sha256").hexdigest() != expected):
+                            or actual != expected):
                         raise ValueError(f"Verificar estado, MIME y SHA-256: {path} (HTTP {response.status})")
                 return
-            except (OSError, ValueError, http.client.HTTPException):
+            except (OSError, EOFError, ValueError, http.client.HTTPException):
                 conn.close()
                 if retry == 3:
                     raise
@@ -225,7 +243,7 @@ def check_remote(url, folder, checks):
 
     controls = ("config.js", "asset-manifest.json", "sitemap.xml", "robots.txt",
                 *[p.relative_to(folder).as_posix() for p in (folder / "static").glob("*/*")])
-    targets = {"": digest(folder / "index.html"), **{p: digest(folder / p) for p in controls}, **checks}
+    targets = {**documents, **{p: digest(folder / p) for p in controls}, **checks}
     with ThreadPoolExecutor(max_workers=4) as pool:
         for count, _ in enumerate(pool.map(verify, targets.items()), 1):
             if count % 100 == 0:

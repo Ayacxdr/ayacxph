@@ -225,9 +225,14 @@
 .contact-strip {
   --gap: clamp(4px, .5vw, 9px);
   --loop: 100%;
+  --strip-height: clamp(160px, 15.4vw, 270px);
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-inline: contain;
+}
+/* Reserve the final frame height while the deferred gallery script loads. */
+@media (scripting: enabled) {
+  .contact-strip:empty { height: var(--strip-height); }
 }
 .contact-strip.loops { overflow: clip; touch-action: pan-y pinch-zoom; user-select: none; }
 .strip-track { display: flex; width: var(--loop); }
@@ -238,7 +243,7 @@
 .loops .strip-lap { flex-basis: 50%; }
 .strip-lap .photo-open {
   flex: 1 0 0;
-  height: clamp(160px, 15.4vw, 270px);
+  height: var(--strip-height);
   aspect-ratio: auto;
   border-radius: 0;
   touch-action: pan-y pinch-zoom;
@@ -322,8 +327,7 @@
   .series-row { display: contents; }
   .series-grid { display: flex; flex-wrap: wrap; gap: 8px; align-items: start; }
   .series-grid .photo-open { width: calc((100% - 8px) * var(--share, 1) - .1px); flex-grow: 1; }
-  .contact-strip { --loop: 1020px; }
-  .strip-lap .photo-open { height: 145px; }
+  .contact-strip { --loop: 1020px; --strip-height: 145px; }
   .strip-control { inset: 6px 6px auto auto; width: 38px; height: 38px; }
   .shuffle { margin: 0; }
   .shuffle span { display: none; }
