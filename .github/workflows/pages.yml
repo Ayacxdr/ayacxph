@@ -13,7 +13,7 @@ permissions: {}
 
 jobs:
   package:
-    if: github.ref == 'refs/heads/Ayacxdr.github.io'
+    if: github.ref == 'refs/heads/Ayacxdr.github.io' && vars.AYACX_HOSTING != 'cloudflare'
     runs-on: ubuntu-latest
     permissions:
       contents: read

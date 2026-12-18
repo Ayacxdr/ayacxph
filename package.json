@@ -1,0 +1,9 @@
+{
+	"name": "ayacxph",
+	"type": "module",
+	"private": true,
+	"packageManager": "pnpm@11.25.0",
+	"devDependencies": {
+		"cf": "1.1.0"
+	}
+}

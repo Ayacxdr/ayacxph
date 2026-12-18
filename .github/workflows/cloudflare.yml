@@ -1,0 +1,46 @@
+name: Publicar Ayacx Ph en Workers Free
+
+on:
+  push:
+    branches: [Ayacxdr.github.io]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ayacxph-workers
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/Ayacxdr.github.io' && vars.AYACX_HOSTING == 'cloudflare'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm install --global pnpm@11.25.0
+          pnpm install --ignore-scripts --frozen-lockfile
+          python -m pip install Pillow==11.3.0
+      - name: Generar vistas nuevas y verificar integridad antes de publicar
+        run: |
+          python scripts/generate-gallery-variants.py
+          python scripts/cloudflare.py .cf-live --mode live
+          pnpm exec cf deploy .cf-live --mode live --no-provision --dry-run
+      - name: Publicar únicamente los archivos verificados
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || exit 1
+          pnpm exec cf deploy --prebuilt --mode live --no-provision
+      - name: Contrastar el dominio con el paquete y sus fotografías
+        run: python scripts/cloudflare.py .cf-live --verify-url https://ayacxph.com

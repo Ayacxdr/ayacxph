@@ -1,0 +1,52 @@
+# Publicación de Ayacx Ph
+
+El origen de las fotos sigue siendo la rama `Ayacxdr.github.io`. El paquete de Workers contiene los originales y las vistas bajo el mismo dominio. Solo se publica contenido estático. No hace falta R2, Images ni una suscripción de pago.
+
+## Prueba sin cambios de DNS
+
+Usar Node 24 actualizado, pnpm 11.25.0 y Python 3.12. Ejecutar en un checkout limpio. La generación conserva las vistas existentes. No usar `--accept-changes` durante la migración.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+python -m pip install Pillow==11.3.0
+python scripts/generate-gallery-variants.py
+python scripts/cloudflare.py .cf-preview
+pnpm exec cf deploy .cf-preview --mode preview --no-provision --dry-run
+pnpm exec cf deploy --prebuilt --mode preview --no-provision
+```
+
+Usar una carpeta nueva en cada ejecución. Comprobar el nombre `ayacxph-prueba` y la ausencia de rutas de producción en el resultado de la compilación antes de publicar. El subdominio de pruebas es público y envía `X-Robots-Tag: noindex, nofollow, noimageindex`. En este ejemplo, sustituir ORIGEN por la dirección HTTPS que devuelva Cloudflare.
+
+```sh
+python scripts/cloudflare.py .cf-preview --verify-url ORIGEN
+```
+
+La auditoría compara por SHA-256 la portada, robots, mapa de imágenes, catálogo, manifiesto, dependencias versionadas y todas las fotos. Comprueba también la política de indexación y la directiva `no-transform` en las fotografías. Abrir las colecciones y el visor en móvil y escritorio, comprobar el avance rápido, los enlaces originales, ambos lienzos, controles de movimiento, servicios y contacto. Revisar que las solicitudes de fotos sean del mismo origen.
+
+La portada integra las hojas de estilo en el orden original y se reutiliza durante 60 segundos. El empaquetador reúne los seis scripts de interfaz en su orden de ejecución y conserva el catálogo por separado para que agregar fotos no invalide la caché del código. Si cambia la secuencia de etiquetas, mantiene las descargas independientes. El código, el catálogo, las fuentes y el símbolo usan rutas con huella en `/static/`. Las vistas conservan sus propias rutas con huella. Los originales mantienen las direcciones existentes y se revalidan.
+
+En la zona Free, elegir **Respect Existing Headers** en Browser Cache TTL y activar Early Hints para las dos fuentes y los scripts. La selección de imágenes sigue a cargo del navegador según el ancho de pantalla y la densidad de píxeles. Comprobar HTTP/3 y Brotli. Dejar desactivadas la optimización de fotos, la ofuscación de correo y la reescritura de scripts.
+
+Conservar `no-transform` en la portada, los créditos y los servicios. En el dominio propio la red puede [insertar un script de analítica](https://developers.cloudflare.com/web-analytics/get-started/) que altera la huella del HTML. Esta protección también puede impedir la compresión de esos tres documentos. Renovar la prueba desde el dominio real si cambia algún ajuste de la zona. Los scripts y las fuentes conservan sus rutas versionadas.
+
+Para comparar tiempos, alternar visitas sin caché y visitas repetidas desde la misma red de Ecuador y los mismos perfiles de pantalla. Anotar la mediana del primer byte, del mayor elemento visible y de la descarga de las tres primeras vistas. Registrar el centro de datos con `CF-Ray` o `X-Served-By`. Repetir sobre el dominio real antes de dar por cerrado el cambio. Si empeora la experiencia, conservar Pages y revisar la ruta y la caché.
+
+## Activación
+
+1. Conservar el respaldo del código, la versión exitosa de Pages y la zona completa exportada desde Spaceship. Un escaneo DNS público puede omitir subdominios y verificaciones.
+2. Tras validar la prueba, añadir el dominio a Cloudflare Free sin transferir su registro. Cotejar registro por registro, incluidos MX, TXT, CAA, verificaciones y correo si existen. Conservar los cuatro A de GitHub en la raíz y el CNAME de www. Dejar inicialmente los registros en modo DNS únicamente. El SOA y los NS de autoridad serán propios de Cloudflare.
+3. Si hay DNSSEC, retirar el DS antiguo en el registrador siguiendo el procedimiento de Spaceship. Confirmar en el registro padre que ha desaparecido y esperar a que expire su TTL en las cachés antes de modificar la delegación. El 17 de diciembre de 2026 la autoridad de .com indicaba 86 400 segundos. Verificarlo de nuevo antes de retirar el DS, registrar el momento en que ya no aparezca en la zona padre y contar el plazo desde ese momento. No reutilizar claves ni firmas de otro proveedor.
+4. Usar únicamente el par de NS que asigne la zona. Verificar delegación, respuestas, HTTPS y certificados. Mantener GitHub Pages como origen. Al activar el proxy en la raíz y www usar TLS completo estricto. No activar transformaciones de imagen, ofuscación de correo ni reescritura de scripts. Verificar que las políticas de bots permitan Googlebot, Bingbot y OAI-SearchBot.
+   Se preparó una sola [regla de redirección de la zona](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/) en la fase `http_request_dynamic_redirect`. La expresión `(http.host eq "www.ayacxph.com") or (http.host eq "ayacxph.com" and not ssl)` redirige a `concat("https://ayacxph.com", http.request.uri.path)` con estado 301 y conservación de la consulta. Evitar una segunda regla equivalente. Solo actúa con el proxy habilitado. El Worker controla la raíz.
+5. En GitHub → Settings → Secrets and variables → Actions, comprobar los secretos `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`. La cuenta tiene un token específico de CI con `Individual Workers Editor` solo para el Worker existente `ayacxph` y los permisos `Zone Read` y `Workers Routes Write` solo para ayacxph.com. El token no permite crear el Worker desde cero. En caso de reconstrucción, crear primero el Worker privado sin rutas y actualizar el alcance del token. No incluir facturación, R2 ni edición de registros DNS. No escribir credenciales en el repositorio.
+6. Para publicar desde una sesión autorizada, preparar `python scripts/cloudflare.py .cf-live --mode live`, ejecutar `pnpm exec cf deploy .cf-live --mode live --no-provision --dry-run` y contrastar el paquete. Solo tras completar los pasos anteriores, publicar esa misma compilación con `pnpm exec cf deploy --prebuilt --mode live --no-provision`. La modalidad live crea rutas delante de Pages y conserva sus registros. La raíz es canónica y www redirige a ella.
+7. Contrastar `python scripts/cloudflare.py .cf-live --verify-url https://ayacxph.com`, comprobar que no exista noindex en producción y verificar las rutas, la redirección www, el certificado y la navegación. Para restablecer DNSSEC, verificar la delegación de la zona en el registro padre y la firma de Cloudflare en ambos servidores. Anotar la hora de publicación de los NS nuevos. Tener en cuenta que el 18 de diciembre el TTL de los NS anteriores en .com era de 172 800 segundos. Evitar publicar el nuevo DS en Spaceship mientras los resolutores puedan consultar la zona anterior sin la nueva firma. Validar el DS de Cloudflare contra la DNSKEY vigente y verificar la cadena y el indicador AD en resolutores validadores.
+8. Una vez estable, establecer la variable de repositorio `AYACX_HOSTING` en `cloudflare`. Cada push a la rama principal desplegará el paquete mediante GitHub Actions. Mantener Pages disponible. Enviar el sitemap del dominio a las herramientas de Google y Bing si se dispone de propiedades verificadas. La decisión de indexar pertenece a cada buscador.
+
+## Reversión
+
+- Si solo falla la prueba, mantener intactos los DNS y la variable de alojamiento.
+- Si se retiró el DS y se cancela el cambio antes de delegar, verificar que Spaceship siga como autoridad y restaurar allí la firma automática. Validar el DS publicado y la resolución con DNSSEC antes de cerrar la incidencia.
+- Para un problema posterior con los archivos, en Workers & Pages → ayacxph → Deployments, volver a la última versión comprobada. Si aún no hay versión buena, retirar las rutas del Worker y dejar los registros de GitHub en modo DNS únicamente. La copia que ya sirve Pages queda disponible sin volver a publicar. Comprobar primero su certificado y el dominio personalizado.
+- Para nuevos despliegues en Pages, establecer `AYACX_HOSTING=pages` y ejecutar el flujo de Pages solo si el paquete sigue cabiendo. Conservar el artefacto anterior si el catálogo ha crecido. La referencia inicial es `2798d26cc81c1aaa21599dff04e0d4ac421833c2`. Para recuperar la copia, usar `git bundle verify ayacxph.git.bundle` y `git clone ayacxph.git.bundle recuperacion` en una ruta nueva. No reescribir la historia.
+- Solo si falla la delegación, confirmar que la zona guardada en Spaceship sigue completa y que el DS de Cloudflare se retiró y expiró. Restaurar `launch1.spaceship.net` y `launch2.spaceship.net`, esperar la propagación y volver a habilitar DNSSEC con las claves válidas de Spaceship. Comprobar HTTPS, correo, verificaciones, visor y hashes de referencia.

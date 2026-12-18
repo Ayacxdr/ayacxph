@@ -181,11 +181,11 @@ python3 -m http.server 8000
 
 Después abre `http://localhost:8000`.
 
-## GitHub Pages
+## Alojamiento y reversión
 
-El sitio utiliza rutas relativas y `.nojekyll`, por lo que admite GitHub Pages desde la raíz de esta rama. Si Pages no está configurado, en los ajustes del repositorio selecciona **Pages → Deploy from a branch**, la rama **Ayacxdr.github.io** y **/(root)**. Esto depende de los permisos y configuración de tu cuenta. La presencia del código en el repositorio no confirma que GitHub Pages esté activado.
+Los dos destinos usan GitHub Actions en la rama `Ayacxdr.github.io`. La variable de repositorio `AYACX_HOSTING=cloudflare` activa Workers Static Assets. Si falta o tiene el valor `pages`, se mantiene el flujo de GitHub Pages. Cambiarla por sí solo no altera el DNS, las rutas ni la versión ya publicada.
 
-No se requiere instalar paquetes, compilar ni ejecutar GitHub Actions para servir estos archivos estáticos.
+Consulta [el procedimiento de prueba, publicación y vuelta a GitHub Pages](MIGRACION.md). Conserva la configuración de Pages con GitHub Actions para poder recuperar la versión anterior.
 
 ## Archivos principales
 
