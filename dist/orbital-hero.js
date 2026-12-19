@@ -316,9 +316,24 @@
     delete art.dataset.rendererReason;
     sync();
   };
-  // Creating a cold WebGL context can block for hundreds of milliseconds.
-  // Let the browser paint the header, text and strip before that first call.
-  const schedule = () => requestAnimationFrame(() => setTimeout(boot, 0));
+  // A cold WebGL context can block the main thread. Give the visible phone
+  // frames a paint first, with a deadline even if a transfer stalls.
+  const schedule = async () => {
+    if (matchMedia('(max-width: 640px)').matches) {
+      const strip = document.getElementById('contact-strip');
+      if (strip && strip.getBoundingClientRect().top < innerHeight) {
+        const frames = [...strip.querySelectorAll('.strip-lap:first-child img')].slice(0, 3);
+        const pending = frames.filter(img => img.srcset && !img.complete && img.decode);
+        if (pending.length) {
+          await Promise.race([
+            Promise.allSettled(pending.map(img => img.decode())),
+            new Promise(resolve => setTimeout(resolve, 350)),
+          ]);
+        }
+      }
+    }
+    requestAnimationFrame(() => setTimeout(boot, 0));
+  };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});
   else schedule();
 })();

@@ -4,6 +4,7 @@ import hashlib
 import html
 import io
 import json
+import math
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -19,7 +20,7 @@ STRIP_WIDTHS = (168, 208, 264, 320, 448, 568, 664)
 ASSIGNMENT = "window.AYACX_CONFIG = "
 
 
-def prepare(photo, previous, accept_changes, sizes):
+def prepare(photo, previous, accept_changes, sizes, share, count):
     local = photo["originalSrc"]
     if not local.startswith(("./assets/", "./originales/")):
         raise ValueError(f"Original local requerido para {photo['id']}: {local}")
@@ -36,6 +37,8 @@ def prepare(photo, previous, accept_changes, sizes):
             width, height = height, width
         folder = SITE / "vistas" / f"{RECIPE}-{digest[:20]}"
         folder.mkdir(parents=True, exist_ok=True)
+        if share:
+            sizes += STRIP_WIDTHS + tuple(phone_widths(share, count, width / height))
         widths = sorted({min(w, width) for w in sizes})
         image = None
         for w in widths:
@@ -66,14 +69,31 @@ def prepare(photo, previous, accept_changes, sizes):
                 sha256=digest, bytes=path.stat().st_size, dimensions=[width, height])
 
 
+def strip_shares(highlights):
+    """Flex weights of the frames in one lap, in the order used by portfolio.css."""
+    weights = [1.52 if i in (2, 4) else 1.3 if i == 5 else 1 for i in range(len(highlights))]
+    return {key: weight / sum(weights) for key, weight in zip(highlights, weights)}
+
+
+def phone_widths(share, count, ratio):
+    # At <=640px the lap is 1020px with a 4px gap after each shot. Cover
+    # can need more pixels than the frame width for a landscape photograph.
+    slot = math.ceil(max((1020 - count * 4) * share, 145 * ratio))
+    # Keep the existing ladder for other densities and avoid near duplicates.
+    for density in (1, 1.5, 2, 2.625, 3, 4):
+        width = math.ceil(slot * density)
+        if not any(width <= old <= width * 1.05 for old in WIDTHS + STRIP_WIDTHS):
+            yield width
+
+
 def strip_preloads(highlights, photos):
     """Start visible shots during HTML parsing, using the cover geometry in portfolio.css."""
-    weights = [1.52 if i in (2, 4) else 1.3 if i == 5 else 1 for i in range(len(highlights))]
-    gap = f"{len(weights)} * clamp(4px, .5vw, 9px)"
+    shares = strip_shares(highlights)
+    gap = f"{len(highlights)} * clamp(4px, .5vw, 9px)"
     links = []
     for index, key in enumerate(highlights):
         photo = photos[key]
-        share = weights[index] / sum(weights)
+        share = shares[key]
         ratio = photo["width"] / photo["height"]
 
         def cover(width, height):
@@ -105,7 +125,8 @@ def main():
     if len({p["originalSrc"] for p in photos}) != len(photos) or len({p["id"] for p in photos}) != len(photos):
         raise ValueError("Hay identificadores o rutas de originales duplicados")
     # Use the same selections as the site, including the first shot of a new series.
-    highlights = set(config.get("highlights", []))
+    highlights = config.get("highlights", [])
+    shares = strip_shares(highlights)
     covers = {}
     for p in photos:
         key = (p["category"], p.get("series"))
@@ -116,12 +137,12 @@ def main():
         sizes = WIDTHS
         if photo["id"] in covers.values():
             sizes += (900,)
-        if photo["id"] in highlights:
-            sizes += STRIP_WIDTHS
         return sizes
 
     with ThreadPoolExecutor(max_workers=2) as workers:
-        jobs = [workers.submit(prepare, p, previous.get(p["originalSrc"].removeprefix("./")), args.accept_changes, sizes_for(p)) for p in photos]
+        jobs = [workers.submit(prepare, p, previous.get(p["originalSrc"].removeprefix("./")),
+                               args.accept_changes, sizes_for(p), shares.get(p["id"]), len(highlights))
+                for p in photos]
         files = [job.result() for job in jobs]
     by_path = {item["path"]: item for item in files}
     files = [by_path.pop(key) for key in previous if key in by_path] + list(by_path.values())

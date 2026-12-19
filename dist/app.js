@@ -81,7 +81,9 @@
       }
     }, options) : null;
     const visibleCards = observeCards({ rootMargin: '195px 0px', scrollMargin: '0px 130px' });
-    const stripCards = observeCards({ root: $('contact-strip'), rootMargin: '0px 38%' });
+    // On phones 90px already provides four seconds of automatic travel.
+    // Avoid fetching the fifth frame while the first three are still in view.
+    const stripCards = observeCards({ root: $('contact-strip'), rootMargin: '0px 90px' });
     const preparedPreviews = new Map();
     const preparedPhotos = new Map();
     const canHover = matchMedia('(hover: hover) and (pointer: fine)');
@@ -713,6 +715,9 @@
           setText('lightbox-status', '');
         }
         quality = rank;
+        const full = rank === Infinity;
+        $('photo-quality').classList.toggle('original', full);
+        setText('photo-quality', full ? 'Original en pantalla' : 'Vista previa');
         const width = photo.width || image?.naturalWidth || 600;
         const height = photo.height || image?.naturalHeight || 400;
         media.style.setProperty('--photo-aspect', String(width / height));
@@ -767,14 +772,43 @@
       if (!quality) await Promise.all(previews);
       if (!isCurrent()) return;
       if (!quality) present(null, 1);
+      setText('photo-quality', 'Original no disponible');
       setText('lightbox-status', originalUrl ? 'No se pudo cargar el original de esta fotografía.' : 'El original de esta fotografía no está disponible.');
       $('lightbox-retry').hidden = !originalUrl;
     }
+
+    const infoButton = $('photo-info');
+    const facts = $('photo-facts');
+    function toggleFacts(open) {
+      facts.hidden = !open;
+      infoButton.setAttribute('aria-expanded', String(open));
+    }
+    infoButton.addEventListener('click', () => toggleFacts(facts.hidden));
+    lightbox.addEventListener('click', event => {
+      if (!facts.hidden && !facts.contains(event.target) && !infoButton.contains(event.target)) toggleFacts(false);
+    });
+    lightbox.addEventListener('cancel', event => {
+      if (facts.hidden) return;
+      event.preventDefault();
+      toggleFacts(false);
+      infoButton.focus({ preventScroll: true });
+    });
 
     function updateViewerDetails(photo, originalUrl) {
       setText('lightbox-title', photo.title);
       setText('lightbox-category', `${categoryTitles[photo.category]} · ${seriesFor(photo).title}`);
       setText('lightbox-counter', `${activePhotoIndex + 1} / ${lightboxPhotos.length}`);
+      const size = imageDimensions(photo);
+      infoButton.hidden = !size || !originalUrl;
+      if (infoButton.hidden) toggleFacts(false);
+      else {
+        const { width, height } = size;
+        const mp = (width * height / 1e6).toLocaleString('es-EC', { maximumFractionDigits: 1 });
+        const type = new URL(originalUrl).pathname.split('.').pop().toUpperCase().replace(/^JPG$/, 'JPEG');
+        const orientation = width === height ? 'Cuadrada' : width > height ? 'Horizontal' : 'Vertical';
+        setText('photo-resolution', `${width} × ${height} px`);
+        setText('photo-format', `${mp} MP · ${type} · ${orientation}`);
+      }
       const originalLink = $('lightbox-original');
       if (originalLink) {
         originalLink.hidden = !originalUrl;
@@ -832,6 +866,7 @@
     $('lightbox-prev')?.addEventListener('click', () => movePhoto(-1));
     $('lightbox-next')?.addEventListener('click', () => movePhoto(1));
     function clearViewerSelection() {
+      toggleFacts(false);
       viewerSelection++;
       openingPhoto = false;
       keepPrepared(preparedPhotos, []);

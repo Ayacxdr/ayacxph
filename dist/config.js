@@ -711,7 +711,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 78%",
       "series": "bajo-el-neon",
-      "srcset": "./vistas/v1-efc0d542bf3f130de81e/168.webp 168w, ./vistas/v1-efc0d542bf3f130de81e/208.webp 208w, ./vistas/v1-efc0d542bf3f130de81e/264.webp 264w, ./vistas/v1-efc0d542bf3f130de81e/320.webp 320w, ./vistas/v1-efc0d542bf3f130de81e/360.webp 360w, ./vistas/v1-efc0d542bf3f130de81e/448.webp 448w, ./vistas/v1-efc0d542bf3f130de81e/528.webp 528w, ./vistas/v1-efc0d542bf3f130de81e/568.webp 568w, ./vistas/v1-efc0d542bf3f130de81e/664.webp 664w, ./vistas/v1-efc0d542bf3f130de81e/720.webp 720w, ./vistas/v1-efc0d542bf3f130de81e/900.webp 900w, ./vistas/v1-efc0d542bf3f130de81e/1152.webp 1152w, ./vistas/v1-efc0d542bf3f130de81e/1728.webp 1728w"
+      "srcset": "./vistas/v1-efc0d542bf3f130de81e/119.webp 119w, ./vistas/v1-efc0d542bf3f130de81e/168.webp 168w, ./vistas/v1-efc0d542bf3f130de81e/179.webp 179w, ./vistas/v1-efc0d542bf3f130de81e/208.webp 208w, ./vistas/v1-efc0d542bf3f130de81e/238.webp 238w, ./vistas/v1-efc0d542bf3f130de81e/264.webp 264w, ./vistas/v1-efc0d542bf3f130de81e/320.webp 320w, ./vistas/v1-efc0d542bf3f130de81e/360.webp 360w, ./vistas/v1-efc0d542bf3f130de81e/448.webp 448w, ./vistas/v1-efc0d542bf3f130de81e/476.webp 476w, ./vistas/v1-efc0d542bf3f130de81e/528.webp 528w, ./vistas/v1-efc0d542bf3f130de81e/568.webp 568w, ./vistas/v1-efc0d542bf3f130de81e/664.webp 664w, ./vistas/v1-efc0d542bf3f130de81e/720.webp 720w, ./vistas/v1-efc0d542bf3f130de81e/900.webp 900w, ./vistas/v1-efc0d542bf3f130de81e/1152.webp 1152w, ./vistas/v1-efc0d542bf3f130de81e/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05136",
@@ -1068,7 +1068,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "umbral",
-      "srcset": "./vistas/v1-9bf85bac4f26dd373fa2/168.webp 168w, ./vistas/v1-9bf85bac4f26dd373fa2/208.webp 208w, ./vistas/v1-9bf85bac4f26dd373fa2/264.webp 264w, ./vistas/v1-9bf85bac4f26dd373fa2/320.webp 320w, ./vistas/v1-9bf85bac4f26dd373fa2/360.webp 360w, ./vistas/v1-9bf85bac4f26dd373fa2/448.webp 448w, ./vistas/v1-9bf85bac4f26dd373fa2/528.webp 528w, ./vistas/v1-9bf85bac4f26dd373fa2/568.webp 568w, ./vistas/v1-9bf85bac4f26dd373fa2/664.webp 664w, ./vistas/v1-9bf85bac4f26dd373fa2/720.webp 720w, ./vistas/v1-9bf85bac4f26dd373fa2/900.webp 900w, ./vistas/v1-9bf85bac4f26dd373fa2/1152.webp 1152w, ./vistas/v1-9bf85bac4f26dd373fa2/1728.webp 1728w"
+      "srcset": "./vistas/v1-9bf85bac4f26dd373fa2/168.webp 168w, ./vistas/v1-9bf85bac4f26dd373fa2/208.webp 208w, ./vistas/v1-9bf85bac4f26dd373fa2/218.webp 218w, ./vistas/v1-9bf85bac4f26dd373fa2/264.webp 264w, ./vistas/v1-9bf85bac4f26dd373fa2/320.webp 320w, ./vistas/v1-9bf85bac4f26dd373fa2/327.webp 327w, ./vistas/v1-9bf85bac4f26dd373fa2/360.webp 360w, ./vistas/v1-9bf85bac4f26dd373fa2/448.webp 448w, ./vistas/v1-9bf85bac4f26dd373fa2/528.webp 528w, ./vistas/v1-9bf85bac4f26dd373fa2/568.webp 568w, ./vistas/v1-9bf85bac4f26dd373fa2/573.webp 573w, ./vistas/v1-9bf85bac4f26dd373fa2/664.webp 664w, ./vistas/v1-9bf85bac4f26dd373fa2/720.webp 720w, ./vistas/v1-9bf85bac4f26dd373fa2/872.webp 872w, ./vistas/v1-9bf85bac4f26dd373fa2/900.webp 900w, ./vistas/v1-9bf85bac4f26dd373fa2/1152.webp 1152w, ./vistas/v1-9bf85bac4f26dd373fa2/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02091-1",
@@ -1187,7 +1187,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.70751953125,
       "objectPosition": "50% 50%",
       "series": "lineas-de-luz",
-      "srcset": "./vistas/v1-4f710db1658de037f91f/168.webp 168w, ./vistas/v1-4f710db1658de037f91f/208.webp 208w, ./vistas/v1-4f710db1658de037f91f/264.webp 264w, ./vistas/v1-4f710db1658de037f91f/320.webp 320w, ./vistas/v1-4f710db1658de037f91f/360.webp 360w, ./vistas/v1-4f710db1658de037f91f/448.webp 448w, ./vistas/v1-4f710db1658de037f91f/528.webp 528w, ./vistas/v1-4f710db1658de037f91f/568.webp 568w, ./vistas/v1-4f710db1658de037f91f/664.webp 664w, ./vistas/v1-4f710db1658de037f91f/720.webp 720w, ./vistas/v1-4f710db1658de037f91f/1152.webp 1152w, ./vistas/v1-4f710db1658de037f91f/1728.webp 1728w"
+      "srcset": "./vistas/v1-4f710db1658de037f91f/119.webp 119w, ./vistas/v1-4f710db1658de037f91f/168.webp 168w, ./vistas/v1-4f710db1658de037f91f/179.webp 179w, ./vistas/v1-4f710db1658de037f91f/208.webp 208w, ./vistas/v1-4f710db1658de037f91f/238.webp 238w, ./vistas/v1-4f710db1658de037f91f/264.webp 264w, ./vistas/v1-4f710db1658de037f91f/320.webp 320w, ./vistas/v1-4f710db1658de037f91f/360.webp 360w, ./vistas/v1-4f710db1658de037f91f/448.webp 448w, ./vistas/v1-4f710db1658de037f91f/476.webp 476w, ./vistas/v1-4f710db1658de037f91f/528.webp 528w, ./vistas/v1-4f710db1658de037f91f/568.webp 568w, ./vistas/v1-4f710db1658de037f91f/664.webp 664w, ./vistas/v1-4f710db1658de037f91f/720.webp 720w, ./vistas/v1-4f710db1658de037f91f/1152.webp 1152w, ./vistas/v1-4f710db1658de037f91f/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02374",
@@ -1221,7 +1221,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.3333333333333333,
       "objectPosition": "50% 50%",
       "series": "ultima-luz",
-      "srcset": "./vistas/v1-da1324fce7f551a20c25/168.webp 168w, ./vistas/v1-da1324fce7f551a20c25/208.webp 208w, ./vistas/v1-da1324fce7f551a20c25/264.webp 264w, ./vistas/v1-da1324fce7f551a20c25/320.webp 320w, ./vistas/v1-da1324fce7f551a20c25/360.webp 360w, ./vistas/v1-da1324fce7f551a20c25/448.webp 448w, ./vistas/v1-da1324fce7f551a20c25/528.webp 528w, ./vistas/v1-da1324fce7f551a20c25/568.webp 568w, ./vistas/v1-da1324fce7f551a20c25/664.webp 664w, ./vistas/v1-da1324fce7f551a20c25/720.webp 720w, ./vistas/v1-da1324fce7f551a20c25/900.webp 900w, ./vistas/v1-da1324fce7f551a20c25/1152.webp 1152w, ./vistas/v1-da1324fce7f551a20c25/1728.webp 1728w"
+      "srcset": "./vistas/v1-da1324fce7f551a20c25/168.webp 168w, ./vistas/v1-da1324fce7f551a20c25/208.webp 208w, ./vistas/v1-da1324fce7f551a20c25/209.webp 209w, ./vistas/v1-da1324fce7f551a20c25/264.webp 264w, ./vistas/v1-da1324fce7f551a20c25/320.webp 320w, ./vistas/v1-da1324fce7f551a20c25/360.webp 360w, ./vistas/v1-da1324fce7f551a20c25/418.webp 418w, ./vistas/v1-da1324fce7f551a20c25/448.webp 448w, ./vistas/v1-da1324fce7f551a20c25/528.webp 528w, ./vistas/v1-da1324fce7f551a20c25/568.webp 568w, ./vistas/v1-da1324fce7f551a20c25/627.webp 627w, ./vistas/v1-da1324fce7f551a20c25/664.webp 664w, ./vistas/v1-da1324fce7f551a20c25/720.webp 720w, ./vistas/v1-da1324fce7f551a20c25/836.webp 836w, ./vistas/v1-da1324fce7f551a20c25/900.webp 900w, ./vistas/v1-da1324fce7f551a20c25/1152.webp 1152w, ./vistas/v1-da1324fce7f551a20c25/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02228-1",
@@ -1255,7 +1255,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 1.5,
       "objectPosition": "50% 50%",
       "series": "brindis",
-      "srcset": "./vistas/v1-8a007311c4d9721baef3/168.webp 168w, ./vistas/v1-8a007311c4d9721baef3/208.webp 208w, ./vistas/v1-8a007311c4d9721baef3/264.webp 264w, ./vistas/v1-8a007311c4d9721baef3/320.webp 320w, ./vistas/v1-8a007311c4d9721baef3/360.webp 360w, ./vistas/v1-8a007311c4d9721baef3/448.webp 448w, ./vistas/v1-8a007311c4d9721baef3/528.webp 528w, ./vistas/v1-8a007311c4d9721baef3/568.webp 568w, ./vistas/v1-8a007311c4d9721baef3/664.webp 664w, ./vistas/v1-8a007311c4d9721baef3/720.webp 720w, ./vistas/v1-8a007311c4d9721baef3/1152.webp 1152w, ./vistas/v1-8a007311c4d9721baef3/1390.webp 1390w"
+      "srcset": "./vistas/v1-8a007311c4d9721baef3/168.webp 168w, ./vistas/v1-8a007311c4d9721baef3/181.webp 181w, ./vistas/v1-8a007311c4d9721baef3/208.webp 208w, ./vistas/v1-8a007311c4d9721baef3/264.webp 264w, ./vistas/v1-8a007311c4d9721baef3/272.webp 272w, ./vistas/v1-8a007311c4d9721baef3/320.webp 320w, ./vistas/v1-8a007311c4d9721baef3/360.webp 360w, ./vistas/v1-8a007311c4d9721baef3/362.webp 362w, ./vistas/v1-8a007311c4d9721baef3/448.webp 448w, ./vistas/v1-8a007311c4d9721baef3/476.webp 476w, ./vistas/v1-8a007311c4d9721baef3/528.webp 528w, ./vistas/v1-8a007311c4d9721baef3/568.webp 568w, ./vistas/v1-8a007311c4d9721baef3/664.webp 664w, ./vistas/v1-8a007311c4d9721baef3/720.webp 720w, ./vistas/v1-8a007311c4d9721baef3/724.webp 724w, ./vistas/v1-8a007311c4d9721baef3/1152.webp 1152w, ./vistas/v1-8a007311c4d9721baef3/1390.webp 1390w"
     },
     {
       "id": "evento-dsc01808",
@@ -1578,7 +1578,7 @@ window.AYACX_CONFIG = {
       "frameRatio": 0.8,
       "objectPosition": "50% 50%",
       "series": "entre-palmas",
-      "srcset": "./vistas/v1-88ad90f84563081d13d5/168.webp 168w, ./vistas/v1-88ad90f84563081d13d5/208.webp 208w, ./vistas/v1-88ad90f84563081d13d5/264.webp 264w, ./vistas/v1-88ad90f84563081d13d5/320.webp 320w, ./vistas/v1-88ad90f84563081d13d5/360.webp 360w, ./vistas/v1-88ad90f84563081d13d5/448.webp 448w, ./vistas/v1-88ad90f84563081d13d5/528.webp 528w, ./vistas/v1-88ad90f84563081d13d5/568.webp 568w, ./vistas/v1-88ad90f84563081d13d5/664.webp 664w, ./vistas/v1-88ad90f84563081d13d5/720.webp 720w, ./vistas/v1-88ad90f84563081d13d5/900.webp 900w, ./vistas/v1-88ad90f84563081d13d5/1152.webp 1152w, ./vistas/v1-88ad90f84563081d13d5/1728.webp 1728w"
+      "srcset": "./vistas/v1-88ad90f84563081d13d5/119.webp 119w, ./vistas/v1-88ad90f84563081d13d5/168.webp 168w, ./vistas/v1-88ad90f84563081d13d5/179.webp 179w, ./vistas/v1-88ad90f84563081d13d5/208.webp 208w, ./vistas/v1-88ad90f84563081d13d5/238.webp 238w, ./vistas/v1-88ad90f84563081d13d5/264.webp 264w, ./vistas/v1-88ad90f84563081d13d5/320.webp 320w, ./vistas/v1-88ad90f84563081d13d5/360.webp 360w, ./vistas/v1-88ad90f84563081d13d5/448.webp 448w, ./vistas/v1-88ad90f84563081d13d5/476.webp 476w, ./vistas/v1-88ad90f84563081d13d5/528.webp 528w, ./vistas/v1-88ad90f84563081d13d5/568.webp 568w, ./vistas/v1-88ad90f84563081d13d5/664.webp 664w, ./vistas/v1-88ad90f84563081d13d5/720.webp 720w, ./vistas/v1-88ad90f84563081d13d5/900.webp 900w, ./vistas/v1-88ad90f84563081d13d5/1152.webp 1152w, ./vistas/v1-88ad90f84563081d13d5/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc02715",
@@ -1697,7 +1697,7 @@ window.AYACX_CONFIG = {
       "layout": "portrait",
       "frameRatio": 0.666504,
       "objectPosition": "50% 45%",
-      "srcset": "./vistas/v1-7ebaa7442ea2b79a59c5/168.webp 168w, ./vistas/v1-7ebaa7442ea2b79a59c5/208.webp 208w, ./vistas/v1-7ebaa7442ea2b79a59c5/264.webp 264w, ./vistas/v1-7ebaa7442ea2b79a59c5/320.webp 320w, ./vistas/v1-7ebaa7442ea2b79a59c5/360.webp 360w, ./vistas/v1-7ebaa7442ea2b79a59c5/448.webp 448w, ./vistas/v1-7ebaa7442ea2b79a59c5/528.webp 528w, ./vistas/v1-7ebaa7442ea2b79a59c5/568.webp 568w, ./vistas/v1-7ebaa7442ea2b79a59c5/664.webp 664w, ./vistas/v1-7ebaa7442ea2b79a59c5/720.webp 720w, ./vistas/v1-7ebaa7442ea2b79a59c5/1152.webp 1152w, ./vistas/v1-7ebaa7442ea2b79a59c5/1728.webp 1728w"
+      "srcset": "./vistas/v1-7ebaa7442ea2b79a59c5/119.webp 119w, ./vistas/v1-7ebaa7442ea2b79a59c5/168.webp 168w, ./vistas/v1-7ebaa7442ea2b79a59c5/179.webp 179w, ./vistas/v1-7ebaa7442ea2b79a59c5/208.webp 208w, ./vistas/v1-7ebaa7442ea2b79a59c5/238.webp 238w, ./vistas/v1-7ebaa7442ea2b79a59c5/264.webp 264w, ./vistas/v1-7ebaa7442ea2b79a59c5/320.webp 320w, ./vistas/v1-7ebaa7442ea2b79a59c5/360.webp 360w, ./vistas/v1-7ebaa7442ea2b79a59c5/448.webp 448w, ./vistas/v1-7ebaa7442ea2b79a59c5/476.webp 476w, ./vistas/v1-7ebaa7442ea2b79a59c5/528.webp 528w, ./vistas/v1-7ebaa7442ea2b79a59c5/568.webp 568w, ./vistas/v1-7ebaa7442ea2b79a59c5/664.webp 664w, ./vistas/v1-7ebaa7442ea2b79a59c5/720.webp 720w, ./vistas/v1-7ebaa7442ea2b79a59c5/1152.webp 1152w, ./vistas/v1-7ebaa7442ea2b79a59c5/1728.webp 1728w"
     },
     {
       "id": "retrato-dsc05030",

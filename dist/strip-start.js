@@ -17,6 +17,7 @@
     const image = new Image();
     image.alt = '';
     image.decoding = 'async';
+    image.fetchPriority = hint.fetchPriority || 'auto';
     image.style.objectPosition = hint.dataset.stripPosition;
     image.sizes = hint.getAttribute('imagesizes');
     image.srcset = hint.getAttribute('imagesrcset');
