@@ -215,7 +215,7 @@ def fast_home(html, folder):
         r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg)(?:\?v=[\w.-]+)?(?=['"])""",
         versioned, html,
     )
-    return html, urls
+    return html
 
 
 def build(folder, preview):
@@ -235,7 +235,7 @@ def build(folder, preview):
     if "raw.githubusercontent.com" in html or './config.js?v=' not in html:
         raise ValueError("Revisar los recursos de la portada")
     html = pack_strip(folder, html)
-    html, urls = fast_home(html, folder)
+    html = fast_home(html, folder)
     home.write_text(html, encoding="utf-8", newline="\n")
     headers = "/*\n  X-Content-Type-Options: nosniff\n"
     if preview:
@@ -255,11 +255,10 @@ def build(folder, preview):
     # disables RUM injection separately. Image bytes stay protected above.
     for path in ("/credits", "/servicios"):
         headers += f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n"
+    # Let the browser see the viewport and responsive photo hints first.
+    # HTTP Link preloads for deferred scripts compete with the visible frames
+    # before the HTML can select the correct image for the device.
     headers += "/\n  Cache-Control: public, max-age=60\n"
-    hints = [f'<{urls[name]}>; rel=preload; as=script'
-             for name in ("config.js", "interfaz.js") if name in urls]
-    if hints:
-        headers += "  Link: " + ", ".join(hints) + "\n"
     (folder / "_headers").write_text(headers, encoding="utf-8", newline="\n")
     files = [f for f in folder.rglob("*") if f.is_file() and f.name not in ("_headers", "_redirects")]
     if len(files) > 20000:
@@ -298,6 +297,8 @@ def check_remote(url, folder, checks):
                     compressed = response.getheader("Content-Encoding", "").lower() == "gzip"
                     if not path and not compressed:
                         raise ValueError("La portada no se entregó comprimida al solicitar gzip")
+                    if not path and re.search(r'\bas\s*=\s*"?script\b', response.getheader("Link", ""), re.I):
+                        raise ValueError("La portada volvió a adelantar scripts a las fotos de la cinta")
                     if path in documents and compressed:
                         actual = hashlib.sha256(gzip.decompress(response.read())).hexdigest()
                     else:
