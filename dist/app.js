@@ -174,13 +174,18 @@
       });
     }
 
-    function createPhotoImage(photo, frame, observer = visibleCards) {
+    // Reuse early images only for the matching shot and only in the first lap.
+    const earlyStrip = new Map(Array.from(document.querySelectorAll('#contact-strip img[srcset]'),
+      image => [image.srcset, image]));
+    function createPhotoImage(photo, frame, observer = visibleCards, inStrip = false) {
       const dimensions = imageDimensions(photo);
-      const image = node('img');
+      const early = inStrip && earlyStrip.get(photo.srcset);
+      if (early) earlyStrip.delete(photo.srcset);
+      const image = early || node('img');
       image.alt = photo.alt;
       image.loading = observer ? 'eager' : 'lazy';
       image.decoding = 'async';
-      image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
+      if (!early) image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
       const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
       if (first) {
         const original = safeOriginalUrl(photo.originalSrc);
@@ -195,7 +200,12 @@
         loadedCards.set(photo, image.currentSrc);
       });
       if (!first) image.src = photo.src;
-      else if (observer) observer.observe(image);
+      else if (early) {
+        cardSizes?.observe(image);
+        if (image.complete && image.naturalWidth) loadedCards.set(photo, image.currentSrc);
+        const { sources } = cardVariants.get(image);
+        if (image.srcset !== sources) image.srcset = sources;
+      } else if (observer) observer.observe(image);
       else requestAnimationFrame(() => loadCard(image));
       const objectPosition = safeObjectPosition(photo.objectPosition);
       if (objectPosition) image.style.objectPosition = objectPosition;
@@ -203,7 +213,7 @@
         image.width = dimensions.width;
         image.height = dimensions.height;
       }
-      image.addEventListener('error', () => {
+      const onError = () => {
         if (cardVariants.delete(image)) {
           observer?.unobserve(image);
           cardSizes?.unobserve(image);
@@ -213,7 +223,9 @@
         }
         frame.classList.add('image-unavailable');
         image.alt = `${photo.title}: no se pudo cargar la imagen`;
-      });
+      };
+      image.addEventListener('error', onError);
+      if (early && image.complete && !image.naturalWidth) onError();
       return image;
     }
 
@@ -226,7 +238,7 @@
       const overlay = node('span', 'photo-overlay');
       overlay.setAttribute('aria-hidden', 'true');
       overlay.append(node('span', 'expand-icon'));
-      button.append(createPhotoImage(photo, button, inStrip ? stripCards : visibleCards), overlay);
+      button.append(createPhotoImage(photo, button, inStrip ? stripCards : visibleCards, inStrip), overlay);
       if (inStrip) {
         const label = node('span', 'strip-caption', seriesFor(photo).title);
         label.setAttribute('aria-hidden', 'true');
@@ -562,7 +574,6 @@
     const highlights = config.highlights || [];
     const strip = $('contact-strip');
     const track = node('div', 'strip-track');
-    strip.append(track);
     // The second lap shares the same image URLs and viewer. Only the first
     // is exposed to keyboard navigation and screen readers.
     for (const repeat of [false, true]) {
@@ -576,6 +587,8 @@
       });
       track.append(lap);
     }
+    strip.replaceChildren(track);
+    earlyStrip.clear();
     document.querySelectorAll('[data-photo]').forEach(slot => {
       const photo = featuredPhoto(slot.dataset.photo);
       if (photo) slot.append(photo);

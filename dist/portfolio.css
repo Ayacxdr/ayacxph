@@ -222,10 +222,30 @@
 
 /* Two equal laps include their trailing gutter so the join is invisible. */
 .filmstrip { position: relative; }
+:root { --strip-height: clamp(160px, 15.4vw, 270px); }
+/* Fit the whole strip below the cover, including the header border and
+   a little breathing room. Keep the photo frames at their original size. */
+@media (min-width: 951px) {
+  .hero {
+    --room: calc(100svh - var(--header) - 1px - var(--strip-height) - clamp(12px, 2svh, 24px));
+    --edge: clamp(8px, (var(--room) - 400px) / 9, 24px);
+    --space: clamp(10px, (var(--room) - 260px) * .075, 24px);
+    padding-block: var(--edge);
+  }
+  .hero .hero-art.orbital-art {
+    height: clamp(250px, var(--room) - 2 * var(--edge), min(43vw, 63svh, 660px));
+  }
+  .hero-copy { padding-block: 6px; }
+  .hero-eyebrow { margin-bottom: var(--space); }
+  .hero-description, .hero-actions { margin-top: var(--space); }
+  .hero h1 {
+    /* The title takes three lines. Bound its size only when space is tight. */
+    font-size: clamp(3rem, min(7.6vw, 12.1svh, (var(--room) - 116px - 2 * var(--edge) - 3 * var(--space)) / 2.96), 7.75rem);
+  }
+}
 .contact-strip {
   --gap: clamp(4px, .5vw, 9px);
   --loop: 100%;
-  --strip-height: clamp(160px, 15.4vw, 270px);
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-inline: contain;

@@ -3,7 +3,9 @@ import argparse
 import base64
 import gzip
 import hashlib
+from html import escape
 import http.client
+import io
 import json
 import re
 import shutil
@@ -13,6 +15,8 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, urlsplit
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "dist"
@@ -33,14 +37,74 @@ def catalog(folder):
     return json.loads(script.split("window.AYACX_CONFIG = ", 1)[1].strip().removesuffix(";"))
 
 
+def check_pixels(source, copy):
+    """Only the WebP encoding may change, never the decoded shot or its profile."""
+    with Image.open(source) as a, Image.open(copy) as b:
+        if (a.format != b.format or a.size != b.size or a.mode != b.mode
+                or a.tobytes() != b.tobytes()
+                or any(a.info.get(k) != b.info.get(k) for k in ("icc_profile", "exif", "xmp"))):
+            raise ValueError(f"La entrega de la cinta no coincide con {source}")
+
+
+def pack_strip(folder, html):
+    """Keep every published URL and add smaller lossless encodings for hot sizes."""
+    config = catalog(folder)
+    highlights = set(config["highlights"])
+    for photo in config["photos"]:
+        if photo["id"] not in highlights:
+            continue
+        hint = f'imagesrcset="{escape(photo["srcset"])}"'
+        if hint not in html:
+            raise ValueError(f"Actualiza la precarga de {photo['id']} con generate-gallery-variants.py")
+        position = escape(photo.get("objectPosition") or "50% 50%")
+        html = html.replace(hint, f'data-strip-position="{position}" {hint}')
+    paths = {item.split(" ")[0] for p in config["photos"] if p["id"] in highlights
+             for item in p["srcset"].split(", ")}
+
+    def compact(path):
+        if not re.fullmatch(r"\./vistas/[\w-]+/\d+\.webp", path):
+            raise ValueError(f"Ruta de cinta inesperada: {path}")
+        source = folder / path
+        if int(source.stem) > 664:
+            return path, path
+        data = io.BytesIO()
+        with Image.open(source) as image:
+            metadata = {k: image.info[k] for k in ("icc_profile", "exif", "xmp") if k in image.info}
+            image.save(data, "WEBP", lossless=True, exact=True, method=5, quality=90, **metadata)
+        payload = data.getvalue()
+        if len(payload) >= source.stat().st_size:
+            return path, path
+        key = hashlib.sha256(payload).hexdigest()[:20]
+        target = f"./vistas/cinta-{key}/{source.name}"
+        (folder / target).parent.mkdir(parents=True, exist_ok=True)
+        (folder / target).write_bytes(payload)
+        return path, target
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        replacements = dict(pool.map(compact, sorted(paths)))
+    # Both discovery in <head> and the viewer use the very same candidate URL.
+    script = folder / "config.js"
+    content = script.read_text("utf-8")
+    for source, target in replacements.items():
+        if source != target:
+            html = html.replace(source, target)
+            content = content.replace(source, target)
+    script.write_text(content, encoding="utf-8", newline="\n")
+    return html
+
+
 def audit(folder):
     manifest = json.loads((folder / "asset-manifest.json").read_text("utf-8"))
     entries = {entry["path"]: entry for entry in manifest["files"]}
     if not entries or len(entries) != manifest["count"] or len(entries) != len(manifest["files"]):
         raise ValueError("Manifiesto incompleto o duplicado")
-    photos = [p for p in catalog(folder)["photos"] if not p.get("demo")]
-    originals, views = {}, {}
+    photos = [p for p in catalog(SRC)["photos"] if not p.get("demo")]
+    published = {p["id"]: p for p in catalog(folder)["photos"] if not p.get("demo")}
+    originals, views, extra = {}, {}, {}
     for photo in photos:
+        live = published.pop(photo["id"])
+        if {**live, "srcset": photo["srcset"]} != photo:
+            raise ValueError(f"Cambió la ficha de {photo['id']}")
         path = photo["originalSrc"].removeprefix("./")
         entry = entries.pop(path)
         file = folder / path
@@ -48,7 +112,7 @@ def audit(folder):
                 or entry["dimensions"] != [photo["width"], photo["height"]]):
             raise ValueError(f"El original no coincide con el manifiesto: {path}")
         originals[path] = entry["sha256"]
-        for item in photo["srcset"].split(", "):
+        for item, delivered in zip(photo["srcset"].split(", "), live["srcset"].split(", "), strict=True):
             source, width = item.rsplit(" ", 1)
             view = source.removeprefix("./")
             if (not source.startswith("./vistas/") or ".." in Path(view).parts
@@ -58,10 +122,20 @@ def audit(folder):
             views[view] = digest(folder / view)
             if views[view] != digest(SRC / view):
                 raise ValueError(f"La copia de la vista ha cambiado: {view}")
-    if entries:
+            if delivered != item:
+                dest, descriptor = delivered.rsplit(" ", 1)
+                if descriptor != width or not re.fullmatch(r"\./vistas/cinta-[0-9a-f]{20}/\d+\.webp", dest):
+                    raise ValueError(f"Variante inesperada: {dest}")
+                path = dest.removeprefix("./")
+                extra[path] = digest(folder / path)
+                if path != f"vistas/cinta-{extra[path][:20]}/{Path(view).name}":
+                    raise ValueError(f"Huella de la cinta incorrecta: {dest}")
+                check_pixels(folder / view, folder / path)
+    if entries or published:
         raise ValueError(f"Originales ausentes del catálogo: {list(entries)}")
     print(f"{len(originals)} originales y {len(views)} vistas verificados por SHA-256")
-    return originals | views
+    print(f"{len(extra)} copias de entrega verificadas píxel por píxel, incluidos sus perfiles")
+    return originals | views | extra
 
 
 def sitemap(files):
@@ -92,11 +166,10 @@ def fast_home(html, folder):
     html = re.sub(r'<link rel="stylesheet" href="\./([\w.-]+\.css)(?:\?[^"]*)?">',
                   lambda match: inline("style", match[1]), html)
     html = html.replace('<script src="./navigation-reset.js"></script>', inline("script", "navigation-reset.js"))
-    font_links = "".join(
-        f'<link rel="preload" href="./assets/fonts/{name}.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high">\n  '
-        for name in ("space-grotesk-latin", "dm-sans-latin")
-    )
-    html = html.replace("<!-- strip:start -->", font_links + "<!-- strip:start -->")
+    strip = '<div class="contact-strip" id="contact-strip"></div>'
+    html = html.replace(strip, strip + inline("script", "strip-start.js"))
+    # Inline @font-face already uses swap. Font preloads can hold back paint
+    # and compete with the responsive image hints at the start of the head.
     # The tiny header mark should not queue behind hundreds of KB of photos.
     # Keep its external, versioned address for the browser tab.
     mark = (folder / "assets/ayacx-ay.svg").read_bytes()
@@ -104,7 +177,7 @@ def fast_home(html, folder):
         data = base64.b64encode(mark).decode("ascii")
         html = html.replace('src="./assets/ayacx-ay.svg"', f'src="data:image/svg+xml;base64,{data}"')
 
-    # Version both the preload and the CSS URL. A second visit can start the
+    # Version the CSS and script URLs. A second visit can start the
     # gallery and animations from cache without revalidating each dependency.
     urls = {}
 
@@ -161,6 +234,7 @@ def build(folder, preview):
     html = home.read_text("utf-8")
     if "raw.githubusercontent.com" in html or './config.js?v=' not in html:
         raise ValueError("Revisar los recursos de la portada")
+    html = pack_strip(folder, html)
     html, urls = fast_home(html, folder)
     home.write_text(html, encoding="utf-8", newline="\n")
     headers = "/*\n  X-Content-Type-Options: nosniff\n"
@@ -182,10 +256,8 @@ def build(folder, preview):
     for path in ("/credits", "/servicios"):
         headers += f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n"
     headers += "/\n  Cache-Control: public, max-age=60\n"
-    hints = [f'<{url}>; rel=preload; as=font; type="font/woff2"; crossorigin'
-             for path, url in urls.items() if path.endswith(".woff2")]
-    hints.extend(f'<{urls[name]}>; rel=preload; as=script'
-                 for name in ("config.js", "interfaz.js") if name in urls)
+    hints = [f'<{urls[name]}>; rel=preload; as=script'
+             for name in ("config.js", "interfaz.js") if name in urls]
     if hints:
         headers += "  Link: " + ", ".join(hints) + "\n"
     (folder / "_headers").write_text(headers, encoding="utf-8", newline="\n")
