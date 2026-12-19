@@ -57,7 +57,7 @@
   .hero::before { inset: 38% 0 4%; }
 }
 
-/* A split rule marks each new chapter. The lens tracks the entrance independently. */
+/* A split rule marks each new chapter. */
 @media (prefers-reduced-motion: no-preference) {
   [data-motion="on"] .section-break.is-visible::before,
   [data-motion="on"] .section-break.is-visible::after { animation: extend-rule .9s var(--ease) both; }
@@ -66,12 +66,11 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(280px circle at var(--fx-x,50%) var(--fx-y,50%), #dae5ff14, transparent);
+    background: radial-gradient(280px circle at var(--fx-x,50%) var(--fx-y,50%), #ffffff14, transparent);
     opacity: 0;
     transition: opacity .5s;
   }
   [data-motion="on"] .contact.fx-hover .contact-glow::after { opacity: 1; }
-  [data-motion="on"] .galaxy { transform: translateY(calc(var(--entry, 0) * 12%)); }
   [data-motion="on"] .contact-copy.is-visible h2 { animation: focus-in .65s var(--ease) backwards; }
   [data-motion="on"] .contact-copy.is-visible .contact-actions { animation: enter-actions .62s var(--ease) backwards; }
 }

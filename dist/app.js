@@ -343,8 +343,9 @@
         cover.type = 'button';
         cover.setAttribute('aria-label', 'Abrir serie ' + group.title + ', ' + photoCount(group.photos.length));
         const frame = node('span', 'album-frame');
-        if (group.id === 'vinculos-en-rojo') frame.classList.add('wide-cover');
         const image = createPhotoImage(photo, frame);
+        const focus = safeObjectPosition(photo.coverPosition);
+        if (focus) image.style.objectPosition = focus;
         image.alt = '';
         frame.append(image);
         const copy = node('span', 'album-copy');
@@ -938,26 +939,34 @@
       .filter(Boolean)
       .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
       .filter(({ section }) => section);
-    const galaxy = $('galaxy');
+    const astronaut = $('astronaut');
+    if (astronaut) {
+      // Resolve relative to the page, including in the versioned production bundle.
+      const prepare = () => import(new URL(astronaut.dataset.scene, document.baseURI).href)
+        .then(scene => scene.mount(astronaut))
+        .catch(() => { astronaut.dataset.renderer = 'poster'; });
+      if ('IntersectionObserver' in window) {
+        const nearby = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          nearby.disconnect();
+          prepare();
+        }, { rootMargin: '540px' });
+        nearby.observe(astronaut);
+      } else prepare();
+    }
     const readingProgress = document.querySelector('.reading-progress');
     let navigationFrame = 0;
     const syncSectionNavigation = () => {
       navigationFrame = 0;
       const readingLine = Math.min(180, window.innerHeight * 0.25);
       let current = sectionNavigation[0];
-      let contactTop;
       sectionNavigation.forEach((entry) => {
         const top = entry.section.getBoundingClientRect().top;
         if (top <= readingLine) current = entry;
-        if (entry.section.id === 'contacto') contactTop = top;
       });
       const distance = document.documentElement.scrollHeight - window.innerHeight;
       if (distance > 0 && scrollY >= distance - 2) {
         current = sectionNavigation.at(-1);
-      }
-      if (galaxy && contactTop < innerHeight && document.body.dataset.motion === 'on') {
-        const entryRatio = Math.max(0, (contactTop - readingLine) / (innerHeight - readingLine));
-        galaxy.style.setProperty('--entry', entryRatio.toFixed(4));
       }
       const progress = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
       readingProgress.style.transform = 'scaleX(' + progress + ')';
@@ -1006,7 +1015,34 @@
     const chat = 'https://wa.me/' + whatsapp;
     if (emailLink) {
       emailLink.hidden = !hasEmail || !hasWhatsApp;
-      if (hasEmail) emailLink.href = mailto;
+      if (hasEmail) {
+        const dialog = $('inquiry');
+        const closeInquiry = () => {
+          if (dialog.classList.contains('closing')) return;
+          const finish = () => { dialog.close(); dialog.classList.remove('closing'); };
+          if (document.body.dataset.motion !== 'on') return finish();
+          dialog.classList.add('closing');
+          setTimeout(finish, 160);
+        };
+        $('inquiry-close').addEventListener('click', closeInquiry);
+        dialog.addEventListener('cancel', event => { event.preventDefault(); closeInquiry(); });
+        dialog.addEventListener('click', event => { if (event.target === dialog) closeInquiry(); });
+        let form;
+        emailLink.addEventListener('click', async () => {
+          if (dialog.open) return;
+          const topic = $('contact-topics')?.querySelector('[aria-pressed=true]');
+          const submit = dialog.querySelector('[type=submit]');
+          if (!form) submit.disabled = true;
+          dialog.showModal();
+          try {
+            const { setup } = await import(new URL(emailLink.dataset.module, document.baseURI).href);
+            form ||= setup(dialog);
+            form.open(topic?.textContent || 'Otra idea');
+          } catch {
+            $('inquiry-status').textContent = 'No se pudo cargar el formulario. Vuelve a intentarlo o escríbeme por WhatsApp.';
+          }
+        });
+      }
     }
     if (contactLink && (hasWhatsApp || hasEmail)) {
       contactLink.href = hasWhatsApp ? chat : mailto;
@@ -1023,9 +1059,8 @@
           const message = encodeURIComponent('Hola Anthony, ' + choice.dataset.message);
           const subject = encodeURIComponent('Consulta de fotografía · ' + choice.textContent);
           if (hasWhatsApp) contactLink.href = chat + (selected ? '?text=' + message : '');
-          const mail = hasWhatsApp ? emailLink : contactLink;
-          if (mail && hasEmail) mail.href = mailto + (selected ? '?subject=' + subject + '&body=' + message : '');
-          galaxy?.dispatchEvent(new CustomEvent('galaxy:light', { detail: selected ? index + 1 : 0 }));
+          if (!hasWhatsApp && hasEmail) contactLink.href = mailto + (selected ? '?subject=' + subject + '&body=' + message : '');
+          astronaut?.dispatchEvent(new CustomEvent('scene:light', { detail: selected ? index + 1 : 0 }));
         }));
         topics.hidden = false;
       }

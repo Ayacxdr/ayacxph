@@ -1,6 +1,6 @@
 # Publicación de Ayacx Ph
 
-El origen de las fotos sigue siendo la rama `Ayacxdr.github.io`. El paquete de Workers contiene los originales y las vistas bajo el mismo dominio. Solo se publica contenido estático. No hace falta R2, Images ni una suscripción de pago.
+El origen de las fotos sigue siendo la rama `Ayacxdr.github.io`. Los originales y las vistas se sirven como archivos estáticos bajo el mismo dominio. La ruta `/api/contacto` ejecuta el Worker de correo. No hace falta R2, Images ni una suscripción de pago.
 
 ## Prueba sin cambios de DNS
 
@@ -12,6 +12,7 @@ python -m pip install Pillow==11.3.0
 python scripts/generate-gallery-variants.py
 python scripts/cloudflare.py .cf-preview
 pnpm exec cf deploy .cf-preview --mode preview --no-provision --dry-run
+node scripts/package-contact.mjs
 pnpm exec cf deploy --prebuilt --mode preview --no-provision
 ```
 
@@ -49,9 +50,17 @@ Para comparar tiempos, alternar visitas sin caché desde la misma red de Ecuador
 4. Usar únicamente el par de NS que asigne la zona. Verificar delegación, respuestas, HTTPS y certificados. Mantener GitHub Pages como origen. Al activar el proxy en la raíz y www usar TLS completo estricto. No activar transformaciones de imagen, ofuscación de correo ni reescritura de scripts. Verificar que las políticas de bots permitan Googlebot, Bingbot y OAI-SearchBot.
    Se preparó una sola [regla de redirección de la zona](https://developers.cloudflare.com/rules/url-forwarding/examples/redirect-www-to-root/) en la fase `http_request_dynamic_redirect`. La expresión `(http.host eq "www.ayacxph.com") or (http.host eq "ayacxph.com" and not ssl)` redirige a `concat("https://ayacxph.com", http.request.uri.path)` con estado 301 y conservación de la consulta. Evitar una segunda regla equivalente. Solo actúa con el proxy habilitado. El Worker controla la raíz.
 5. En GitHub → Settings → Secrets and variables → Actions, comprobar los secretos `CLOUDFLARE_ACCOUNT_ID` y `CLOUDFLARE_API_TOKEN`. La cuenta tiene un token específico de CI con `Individual Workers Editor` solo para el Worker existente `ayacxph` y los permisos `Zone Read` y `Workers Routes Write` solo para ayacxph.com. El token no permite crear el Worker desde cero. En caso de reconstrucción, crear primero el Worker privado sin rutas y actualizar el alcance del token. No incluir facturación, R2 ni edición de registros DNS. No escribir credenciales en el repositorio.
-6. Para publicar desde una sesión autorizada, preparar `python scripts/cloudflare.py .cf-live --mode live`, ejecutar `pnpm exec cf deploy .cf-live --mode live --no-provision --dry-run` y contrastar el paquete. Solo tras completar los pasos anteriores, publicar esa misma compilación con `pnpm exec cf deploy --prebuilt --mode live --no-provision`. La modalidad live crea rutas delante de Pages y conserva sus registros. La raíz es canónica y www redirige a ella.
+6. Para publicar desde una sesión autorizada, preparar `python scripts/cloudflare.py .cf-live --mode live`, ejecutar `pnpm exec cf deploy .cf-live --mode live --no-provision --dry-run`, añadir el Worker con `node scripts/package-contact.mjs --email` y contrastar el paquete. Tras completar las pruebas, publicar con `pnpm exec cf deploy --prebuilt --mode live --no-provision`. La modalidad live crea rutas delante de Pages y conserva sus registros. La raíz es canónica y www redirige a ella.
 7. Contrastar `python scripts/cloudflare.py .cf-live --verify-url https://ayacxph.com`, comprobar que no exista noindex en producción y verificar las rutas, la redirección www, el certificado y la navegación. Para restablecer DNSSEC, verificar la delegación de la zona en el registro padre y la firma de Cloudflare en ambos servidores. Anotar la hora de publicación de los NS nuevos. Tener en cuenta que el 18 de diciembre el TTL de los NS anteriores en .com era de 172 800 segundos. Evitar publicar el nuevo DS en Spaceship mientras los resolutores puedan consultar la zona anterior sin la nueva firma. Validar el DS de Cloudflare contra la DNSKEY vigente y verificar la cadena y el indicador AD en resolutores validadores.
 8. Una vez estable, establecer la variable de repositorio `AYACX_HOSTING` en `cloudflare`. Cada push a la rama principal desplegará el paquete mediante GitHub Actions. Mantener Pages disponible. Enviar el sitemap del dominio a las herramientas de Google y Bing si se dispone de propiedades verificadas. La decisión de indexar pertenece a cada buscador.
+
+## Envío de consultas
+
+Cloudflare Email Sending en Workers Free requiere un destinatario verificado en la cuenta y un dominio de envío activo. El enlace EMAIL de producción solo permite enviar desde `contacto@avisos.ayacxph.com` hacia `ayacx75@gmail.com`. La verificación y los registros de autenticación se gestionan en Cloudflare por separado. GitHub Actions no modifica el DNS. La prueba aislada no lleva EMAIL y no puede enviar mensajes reales.
+
+Tras generar los recursos, `scripts/package-contact.mjs` incorpora los dos módulos al formato Build Output v1 fuera del directorio público. La ruta de escritura acepta únicamente solicitudes JSON desde el dominio canónico. Se aplican un campo trampa, validación, seis intentos por minuto y dirección IP, y un límite de repetición por contenido. El recibo local de éxito caduca en cinco minutos. Estos controles de Cloudflare son locales al centro de datos y no garantizan una exclusión global entre regiones. El sitio no guarda los datos del formulario en una base de datos ni los registra en consola.
+
+Ejecutar `node --test tests/contact.test.js` para las pruebas aisladas. Un GET a `/api/contacto` debe devolver 405. Para confirmar la entrega real, usar el diálogo publicado con un mensaje de prueba autorizado y comprobar la recepción y el encabezado Reply-To en la bandeja de destino. Si falta una verificación o el proveedor rechaza el mensaje, no se muestra el estado de éxito.
 
 ## Reversión
 

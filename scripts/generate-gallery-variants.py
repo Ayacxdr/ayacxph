@@ -111,6 +111,26 @@ def strip_preloads(highlights, photos):
     return "\n  ".join(links)
 
 
+def warn_about_borders(photo):
+    """Flag matching, near-solid black borders. Never crop a dark photograph automatically."""
+    path = photo["srcset"].split(" ", 1)[0]
+    with Image.open(SITE / path) as view:
+        gray = view.convert("L")
+    for edge in ("horizontal", "vertical"):
+        width, height = gray.size
+        def bar(reverse):
+            for offset in range(height // 3):
+                row = height - offset - 1 if reverse else offset
+                low, high = gray.crop((0, row, width, row + 1)).getextrema()
+                if high > 9 or high - low > 4:
+                    return offset if high - low > 24 else 0
+            return 0
+        first, last = bar(False), bar(True)
+        if min(first, last) >= max(3, height * .03) and abs(first - last) <= 2:
+            print(f"Revisar portada de {photo['id']}: posibles bandas ({edge}). Se conserva la toma.")
+        gray = gray.transpose(Image.Transpose.TRANSPOSE)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--accept-changes", action="store_true", help="Registrar sustituciones de originales ya verificados.")
@@ -144,6 +164,9 @@ def main():
                                args.accept_changes, sizes_for(p), shares.get(p["id"]), len(highlights))
                 for p in photos]
         files = [job.result() for job in jobs]
+    for photo in photos:
+        if photo["id"] in covers.values():
+            warn_about_borders(photo)
     by_path = {item["path"]: item for item in files}
     files = [by_path.pop(key) for key in previous if key in by_path] + list(by_path.values())
     inventory.update(count=len(files), portraits=sum(p["category"] == "retrato" for p in photos),

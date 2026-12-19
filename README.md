@@ -155,7 +155,9 @@ La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostud
 
 ## Contacto
 
-En «¿Hablamos?» se puede elegir un tema para preparar el mensaje de WhatsApp y el borrador de correo. Al pulsar de nuevo el mismo tema se limpian ambos mensajes. La galaxia de bloques responde al puntero, al tacto y al teclado. Cambia de luz al elegir tema y respeta el ajuste de movimiento del sitio y del dispositivo.
+En «¿Hablamos?» el tema personaliza WhatsApp y la sesión del formulario. La escena del astronauta responde al puntero, al tacto y al teclado. El módulo se carga cerca del contacto. Con movimiento reducido o sin WebGL, el sitio muestra la composición estática. La textura del traje se proyecta sobre una malla articulada en relieve. El visor y el letrero comparten una textura tipográfica.
+
+Las portadas usan un marco común y `object-fit: cover`. En cada ficha se puede añadir `"coverPosition": "40% 50%"` para mover el encuadre solo en la portada. Se aceptan dos porcentajes entre 0 y 100. Sin este ajuste se utiliza `objectPosition` o el centro. El generador avisa si detecta bandas negras uniformes y simétricas en las portadas. Conviene revisar la toma antes de elegir otro encuadre. Las sombras y los originales se conservan.
 
 El botón **Escribir por WhatsApp** abre un chat de WhatsApp con el número **+593 939666272**. El enlace utiliza `https://wa.me/593939666272`, con el código de país y sin el cero inicial del número nacional. Abrir el enlace no envía ningún mensaje automáticamente.
 
@@ -169,7 +171,7 @@ contact: {
 }
 ```
 
-El botón **Enviar correo** abre la aplicación de correo del visitante. Si solo hay un canal configurado se muestra ese canal. Si faltan ambos y defines Instagram, se enlaza a Instagram. Conserva actualizados los enlaces de WhatsApp y correo de `index.html` para el uso sin JavaScript.
+El botón **Enviar correo** abre un diálogo sin salir del sitio. El Worker valida cada solicitud en `/api/contacto` y envía texto plano a una sola dirección verificada. El remitente pertenece al dominio de envío y la respuesta se dirige al visitante. Si el envío falla, se conserva el borrador en el diálogo. La integración y el procedimiento de prueba se describen en [MIGRACION.md](MIGRACION.md).
 
 ## Ejecutar localmente
 
@@ -198,7 +200,8 @@ Consulta [el procedimiento de prueba, publicación y vuelta a GitHub Pages](MIGR
 | `navigation-reset.js` | Retorno a Inicio y eliminación del fragmento de URL al recargar |
 | `filmstrip.js` | Tira continua de la portada y controles de movimiento |
 | `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
-| `galaxy.js` | Galaxia interactiva en Contacto, con proyección isométrica y animación solo en pantalla |
+| `astronaut.js` | Escena WebGL, partículas por profundidad, reflejos e iluminación del visor |
+| `inquiry.js` | Formulario de contacto y validación compartida con el Worker |
 | `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento y respuesta al cursor |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |
 | `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |

@@ -116,7 +116,7 @@ Los encuadres de miniatura se aplican mediante CSS. Las vistas conservan el colo
 
 La portada actual utiliza geometría creada para este proyecto: un planeta con anillos, una estrella con volumen y el monograma AY con biseles. `orbital-hero.js` dibuja los símbolos en WebGL, con materiales en negro y plata, flotación, rotación y respuesta al cursor. `orbital-hero.css` define su presentación y sus efectos complementarios.
 
-La galaxia de bloques de Contacto se genera localmente con `galaxy.js`. Los planetas, las órbitas y la nebulosa se dibujan con Canvas a partir de geometría y texturas procedurales.
+El astronauta en Contacto usa una textura fotográfica generada con IA para AYACX PH. La malla en relieve, la animación, las partículas, la iluminación y los reflejos se calculan con WebGL en `astronaut.js`. El letrero utiliza Space Grotesk.
 
 La escena se integra en el control de movimiento de la página y respeta la preferencia de movimiento reducido. Los símbolos son elementos gráficos del sitio; no se presentan como fotografías del portafolio.
 

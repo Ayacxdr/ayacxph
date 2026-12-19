@@ -32,9 +32,12 @@ jobs:
           python -m pip install Pillow==11.3.0
       - name: Generar vistas nuevas y verificar integridad antes de publicar
         run: |
+          node --test tests/contact.test.js
           python scripts/generate-gallery-variants.py
           python scripts/cloudflare.py .cf-live --mode live
           pnpm exec cf deploy .cf-live --mode live --no-provision --dry-run
+          node scripts/package-contact.mjs --email
+          pnpm exec cf deploy --prebuilt --mode live --no-provision --dry-run
       - name: Publicar únicamente los archivos verificados
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -43,4 +46,6 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || exit 1
           pnpm exec cf deploy --prebuilt --mode live --no-provision
       - name: Contrastar el dominio con el paquete y sus fotografías
-        run: python scripts/cloudflare.py .cf-live --verify-url https://ayacxph.com
+        run: |
+          python scripts/cloudflare.py .cf-live --verify-url https://ayacxph.com
+          test "$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' https://ayacxph.com/api/contacto)" = 405

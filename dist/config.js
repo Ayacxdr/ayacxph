@@ -1701,6 +1701,7 @@ window.AYACX_CONFIG = {
     },
     {
       "id": "retrato-dsc05030",
+      "coverPosition": "40% 50%",
       "title": "Vínculos en rojo I",
       "category": "retrato",
       "series": "vinculos-en-rojo",

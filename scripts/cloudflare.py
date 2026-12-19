@@ -1,4 +1,4 @@
-"""Package an assets-only Worker and audit its local or published photographs."""
+"""Package the static assets and audit the local or published photographs."""
 import argparse
 import base64
 import gzip
@@ -181,13 +181,13 @@ def fast_home(html, folder):
     # gallery and animations from cache without revalidating each dependency.
     urls = {}
 
-    # These six scripts are independent IIFEs, loaded together with defer.
+    # These scripts are independent IIFEs, loaded together with defer.
     # Keep the changing photo catalog separate. If their order or loading
     # semantics change, leave the original script tags in place.
-    scripts = ("app", "filmstrip", "motion", "effects", "orbital-hero", "galaxy")
+    scripts = ("app", "filmstrip", "motion", "effects", "orbital-hero")
     tags = r"\s+".join(
         rf'<script src="\./{name}\.js(?:\?v=[\w.-]+)?"'
-        + (' fetchpriority="low"' if name == "galaxy" else '') + ' defer></script>'
+        + ' defer></script>'
         for name in scripts
     )
     if re.search(tags, html):
@@ -212,7 +212,7 @@ def fast_home(html, folder):
         return "." + urls[path]
 
     html = re.sub(
-        r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg)(?:\?v=[\w.-]+)?(?=['"])""",
+        r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg|assets/astronauta\.webp)(?:\?v=[\w.-]+)?(?=['"])""",
         versioned, html,
     )
     return html

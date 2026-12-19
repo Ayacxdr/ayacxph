@@ -100,13 +100,11 @@
   position: relative;
   grid-column: 1/-1;
   width: 100%;
-  aspect-ratio: 4/5;
+  aspect-ratio: 12/13;
   background: var(--panel);
   overflow: hidden;
   border-radius: 4px;
 }
-.album-frame.wide-cover { background: #030405; }
-.album-frame.wide-cover img { object-fit: contain; }
 @media (min-width: 951px) {
   .archive:not(.archive--index) .album-frame { max-height: max(340px, 100svh - 380px); }
 }
