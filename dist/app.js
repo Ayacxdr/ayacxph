@@ -600,6 +600,14 @@
 
     const serviceFilters = $('service-filters');
     const serviceButtons = [...serviceFilters.querySelectorAll('button')];
+    let selection;
+    const pickService = group => {
+      const topic = group.id === 'planes-eventos' ? 'Evento' : 'Retrato';
+      selection = {topic};
+      // Keep both contact channels in sync with the last explicit choice.
+      const choice = [...document.querySelectorAll('#contact-topics button')].find(b=>b.textContent===topic);
+      if (choice && choice.getAttribute('aria-pressed')!=='true') choice.click();
+    };
     function chooseService(selected) {
       for (const button of serviceButtons) {
         const active = button === selected;
@@ -609,7 +617,13 @@
       }
       scheduleSectionNavigation();
     }
-    for (const button of serviceButtons) button.addEventListener('click', () => chooseService(button));
+    for (const button of serviceButtons) button.addEventListener('click', () => {
+      chooseService(button);
+      pickService($(button.getAttribute('aria-controls')));
+    });
+    document.querySelectorAll('.service-group').forEach(group => group.addEventListener('click', event => {
+      if (event.target.closest('summary,.service-button')) pickService(group);
+    }));
     serviceFilters.hidden = false;
 
     function updateModalState() {
@@ -940,18 +954,17 @@
       .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
       .filter(({ section }) => section);
     const oni = $('oni');
-    if (oni) {
-      // Resolve relative to the page, including in the versioned production bundle.
-      const prepare = () => import(new URL(oni.dataset.scene, document.baseURI).href)
-        .then(scene => scene.mount(oni))
-        .catch(() => { oni.dataset.renderer = 'poster'; });
+    for (const scene of document.querySelectorAll('[data-scene]')) {
+      const prepare = () => import(new URL(scene.dataset.scene, document.baseURI).href)
+        .then(module => module.mount(scene))
+        .catch(() => { scene.dataset.renderer = 'poster'; });
       if ('IntersectionObserver' in window) {
         const nearby = new IntersectionObserver(([entry]) => {
           if (!entry.isIntersecting) return;
           nearby.disconnect();
           prepare();
         }, { rootMargin: '540px' });
-        nearby.observe(oni);
+        nearby.observe(scene);
       } else prepare();
     }
     const readingProgress = document.querySelector('.reading-progress');
@@ -1030,14 +1043,13 @@
         let form;
         emailLink.addEventListener('click', async () => {
           if (dialog.open) return;
-          const topic = $('contact-topics')?.querySelector('[aria-pressed=true]');
           const submit = dialog.querySelector('[type=submit]');
           if (!form) submit.disabled = true;
           dialog.showModal();
           try {
             const { setup } = await import(new URL(emailLink.dataset.module, document.baseURI).href);
             form ||= setup(dialog);
-            form.open(topic?.textContent || 'Otra idea');
+            form.open(selection);
           } catch {
             $('inquiry-status').textContent = 'No se pudo cargar el formulario. Vuelve a intentarlo o escríbeme por WhatsApp.';
           }
@@ -1055,6 +1067,7 @@
         const choices = [...topics.querySelectorAll('button[data-message]')];
         choices.forEach((choice, index) => choice.addEventListener('click', () => {
           const selected = choice.getAttribute('aria-pressed') !== 'true';
+          selection = {topic: selected ? choice.textContent : 'Otra idea'};
           for (const item of choices) item.setAttribute('aria-pressed', String(selected && choice === item));
           const message = encodeURIComponent('Hola Anthony, ' + choice.dataset.message);
           const subject = encodeURIComponent('Consulta de fotografía · ' + choice.textContent);
@@ -1085,6 +1098,7 @@
     const initialPlan = $(location.hash.slice(1));
     const initialService = serviceButtons.find(button => $(button.getAttribute('aria-controls')).contains(initialPlan));
     chooseService(initialService || serviceButtons[0]);
+    if (initialService) pickService($(initialService.getAttribute('aria-controls')));
     if (initialPlan instanceof HTMLDetailsElement) initialPlan.open = true;
     readCollection();
     renderGallery();

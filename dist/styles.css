@@ -136,7 +136,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 .menu-toggle { display: none; }
 .reading-progress { position: absolute; inset: auto 0 -1px; height: 1px; background: #d5dce8; transform-origin: left; transform: scaleX(0); }
 
-/* The sole cover artwork is the existing WebGL scene. */
+/* Cover layout */
 .ambient { position: absolute; inset: 0 0 auto; height: 85svh; z-index: -1; background: radial-gradient(ellipse at 73% 48%,#24272c55,transparent 46%); }
 .hero {
   position: relative;
@@ -292,7 +292,28 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   color: white;
   background: #18191b;
 }
-.inquiry-grid textarea { min-height: 100px; resize: vertical; }
+.inquiry-grid textarea { min-height: 124px; resize: vertical; }
+.template-actions, #inquiry-review { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
+.template-actions { margin-block: -8px; }
+.template-actions button { min-height: 38px; color: #c8cbd0; font-size: .84rem; text-decoration: underline; text-underline-offset: .28em; text-decoration-color: #ffffff40; }
+.template-actions button:hover { color: white; text-decoration-color: currentColor; }
+#idea-hint { display: block; margin-top: 5px; font-size: .8rem; }
+#inquiry-review { width: 100%; justify-content: space-between; gap: 8px; }
+#inquiry-edit { box-shadow: inset 0 0 0 1px #ffffff50; }
+.inquiry-grid :disabled { opacity: 1; -webkit-text-fill-color: #eee; }
+#inquiry-title { padding-right: 18px; }
+@media (max-width: 550px) {
+  #inquiry-review .button { padding-inline: 14px; }
+  .inquiry-grid label { min-width: 0; }
+  #inquiry-form { padding: 17px 19px max(17px,env(safe-area-inset-bottom)); }
+  #inquiry .eyebrow { margin: 4px 0 16px; }
+  #inquiry-title { margin-bottom: 15px; font-size: clamp(1.6rem,7.8vw,2rem); }
+  #inquiry .inquiry-grid { gap: 7px; }
+  #inquiry .inquiry-end { margin-top: 14px; }
+  .inquiry-grid :is(input,select,textarea) { margin-top: 3px; padding: 8px 11px; font-size: 16px; }
+  .template-actions { margin-block: -2px; gap: 0 14px; }
+  .template-actions button { font-size: .8rem; }
+}
 .inquiry-grid :focus { outline-offset: 1px; outline: 1px solid #ddd; }
 .inquiry-end { display: flex; gap: 18px; align-items: center; margin-top: 22px; }
 .inquiry-end .button { flex-shrink: 0; }

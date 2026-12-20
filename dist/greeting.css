@@ -1,0 +1,50 @@
+.hero-art.greeting {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: clamp(405px, min(43vw, 63svh), 660px);
+  isolation: isolate;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.greeting::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse closest-side at 50% 47%, #fff2, transparent);
+}
+.greeting img, .greeting canvas {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: none;
+}
+.greeting img { height: 91%; top: 4.5%; filter: grayscale(1); }
+.greeting canvas { top: 0; height: 100%; aspect-ratio: 1.1; visibility: hidden; }
+.greeting[data-renderer=webgl] canvas { visibility: visible; }
+.greeting[data-renderer=webgl] img, .greeting[data-renderer=webgl]::before { visibility: hidden; }
+@media (max-width: 640px) {
+  .hero-art.greeting { height: clamp(302px, 93vw, 425px); margin: 0 auto 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero .outline-word { position: relative; }
+  [data-motion=on] .hero[data-active=true] .outline-word::after {
+    content: attr(data-reflection);
+    position: absolute;
+    inset: 0;
+    width: max-content;
+    -webkit-text-stroke: 0;
+    color: transparent;
+    background: linear-gradient(108deg, transparent 38%, #fff2 46%, #ffffffa6 50%, #fff2 54%, transparent 62%) 125% 50% / 400% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: forma-sweep 9s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+@keyframes forma-sweep {
+  0%, 6% { background-position-x: 114%; }
+  42%, 100% { background-position-x: -15%; }
+}
