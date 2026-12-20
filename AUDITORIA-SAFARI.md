@@ -1,6 +1,6 @@
 # AYACX PH · Auditoría de Safari y privacidad
 
-Referencia publicada `aae165b` · Código evaluado [`0834ff8`](https://github.com/Ayacxdr/ayacxph/commit/0834ff87402621c4165bd877ad7064e714efb30f) · 20 de diciembre de 2026, Quito
+Referencia publicada `aae165b` · Prueba inicial de [`0834ff8`](https://github.com/Ayacxdr/ayacxph/commit/0834ff87402621c4165bd877ad7064e714efb30f) · 20 de diciembre de 2026, Quito
 
 ## Diagnóstico
 
@@ -38,6 +38,14 @@ El primer paso valida y abre la revisión. Cerrar el diálogo o abandonar la pá
 - **Interacción.** Atrás y Adelante, recarga con parámetros, pausa manual, elección de Evento y Retrato, las seis plantillas, edición, cierre y reapertura, WhatsApp, rechazo de confirmación sintética y recuperación ante un HTTP 503 simulado. Enter abrió la revisión sin enviar. La prueba positiva interceptó una sola solicitud tras la confirmación.
 - **Imágenes.** En móvil y escritorio, con el paquete local de Workers, se abrieron los 114 originales de las 24 series y se contrastaron título, URL y dimensiones. El empaquetado comprobó por SHA-256 los 114 originales y 672 vistas. También verificó los píxeles y perfiles de 87 copias de entrega. Sin cambios en el catálogo ni en los archivos fotográficos.
 - **Servidor.** Las cuatro pruebas de `node --test tests/contact.test.js` pasaron, incluidas la validación de las plantillas, las respuestas del proveedor y la prevención del envío duplicado.
+
+## Prueba adicional con conexión lenta
+
+En el primer despliegue, la espera del módulo de contacto permitía editar el mensaje antes de recibir la plantilla. Al simular 1,8 segundos de demora en WebKit, se mostró temporalmente Retrato aunque el visitante había elegido Evento y la plantilla sustituyó el texto escrito durante la descarga. Se corrigió la apertura para mostrar inmediatamente el servicio elegido. Mientras se carga el módulo, se reservan el asunto, el mensaje y los controles de plantilla. Los datos de contacto permanecen editables. Al reabrir el diálogo se usa el módulo ya cargado.
+
+Con la demora simulada en WebKit y Edge, la selección fue Evento desde la apertura, los campos editables quedaron disponibles al recibir la plantilla y las seis categorías superaron el recorrido. Se añadió una comprobación de regresión en `tests/safari.js`. Los envíos siguieron interceptados. Esta comprobación complementa la prueba de Safari para iOS sobre el código inicial.
+
+La publicación inicial en Workers validó [889 respuestas HTTPS](https://github.com/Ayacxdr/ayacxph/actions/runs/50585975293), entre ellas todos los originales y sus vistas. La compilación de producción seleccionó 86 copias adicionales de la cinta frente a las 87 del entorno local. El empaquetador solo incluye una copia extra si ocupa menos y comprueba su igualdad de píxeles y perfiles. El catálogo de producción conservó su huella previa.
 
 ## Cómo repetir la comprobación
 

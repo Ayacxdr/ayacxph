@@ -40,6 +40,10 @@
       await wait(()=>['webgl','poster'].includes($('#oni').dataset.renderer),'Oni');
       result.contact=$('#oni').dataset.renderer;
       $('#email-link').click();
+      const loading=$('#inquiry select');
+      if (!loading.disabled || loading.value!=='Evento' || !$('#inquiry textarea').disabled ||
+          !$('#inquiry [name=subject]').disabled || !$('#inquiry-reset').disabled ||
+          !$('#inquiry [type=submit]').disabled) throw Error('Edición antes de recibir las plantillas');
       await wait(()=>$('#inquiry[open] select').value==='Evento' && $('#inquiry textarea').value.includes('evento'),'Plantilla');
       const form=$('#inquiry-form'), {session:select,subject,message}=form.elements;
       const draft='Un evento en Quito el 15 de abril';

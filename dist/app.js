@@ -1051,13 +1051,23 @@
         let form;
         emailLink.addEventListener('click', async () => {
           if (dialog.open) return;
-          const submit = dialog.querySelector('[type=submit]');
-          if (!form) submit.disabled = true;
+          if (form) {
+            form.open(selection);
+            dialog.showModal();
+            return;
+          }
+          // Only lock fields that the lazy module will populate. Name and address
+          // stay editable even on a slow connection or after a cancelled load.
+          const controls = dialog.querySelectorAll('select, [name=subject], textarea, .template-actions button');
+          for (const control of controls) control.disabled = true;
+          dialog.querySelector('select').value = selection?.topic || 'Otra idea';
+          $('inquiry-status').textContent = 'Cargando plantillas…';
           dialog.showModal();
           try {
             const { setup } = await import(new URL(emailLink.dataset.module, document.baseURI).href);
-            if (!dialog.open || dialog.classList.contains('closing')) return;
-            form ||= setup(dialog);
+            if (form || !dialog.open || dialog.classList.contains('closing')) return;
+            form = setup(dialog);
+            for (const control of controls) control.disabled = false;
             form.open(selection);
           } catch {
             $('inquiry-status').textContent = 'No se pudo cargar el formulario. Vuelve a intentarlo o escríbeme por WhatsApp.';
