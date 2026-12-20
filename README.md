@@ -7,7 +7,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 - Portada con Saturno, estrellas y el monograma AY. Las piezas tridimensionales flotan, giran y responden al puntero.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
 - Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
-- El monograma AY de Anthony Yaguana se comparte entre la cabecera y el icono de pestaña en `assets/ayacx-ay.svg`.
+- El monograma AY de la cabecera está en `dist/assets/ayacx-ay.svg`. Si cambia, exporta el mismo diseño a `dist/favicon.png` (192 × 192) y `dist/favicon.ico` (16, 32 y 48 px), y actualiza la copia de compatibilidad `dist/assets/favicon.svg`. Mantén las URL estables para los buscadores.
 - La tira de la portada toma su selección de `highlights` en `config.js`. Al generar las vistas, el HTML recibe instrucciones de precarga para las tres primeras fotos y, en escritorio, para el resto. Si cambias las proporciones o los puntos de corte de la tira en `portfolio.css`, actualiza también `strip_preloads` en el generador. Se desplaza en bucle, admite arrastre y pausa con el puntero, el tacto, el teclado y el control de movimiento. Cada imagen abre su serie.
 - **Al azar** abre una fotografía de la categoría activa. Las vistas se solicitan al acercarse a la pantalla y se eligen según el encuadre y la densidad de píxeles.
 - Filtros **Retratos**, **Eventos** y **En movimiento**, con Retratos como colección inicial.

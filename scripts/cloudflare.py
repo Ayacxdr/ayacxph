@@ -93,7 +93,26 @@ def pack_strip(folder, html):
     return html
 
 
+def audit_icons(folder):
+    # Keep one stable PNG URL in the HTML and an ICO for clients that request it directly.
+    for page in ("index.html", "credits.html", "servicios.html"):
+        head = (folder / page).read_text("utf-8").split("</head>", 1)[0]
+        if not re.search(r'<link\b(?=[^>]*\brel="icon")(?=[^>]*\bhref="\./favicon\.png")', head):
+            raise ValueError(f"Falta la referencia al icono AY en {page}")
+    with Image.open(folder / "favicon.png") as png:
+        if png.format != "PNG" or png.size != (192, 192):
+            raise ValueError("El icono AY debe ser un PNG de 192 × 192")
+        png.verify()
+    with Image.open(folder / "favicon.ico") as ico:
+        if ico.format != "ICO" or not {(16, 16), (32, 32), (48, 48)} <= ico.info["sizes"]:
+            raise ValueError("Faltan tamaños en favicon.ico")
+    if digest(folder / "assets/favicon.svg") != digest(folder / "assets/ayacx-ay.svg"):
+        raise ValueError("La ruta anterior del icono debe servir el monograma AY")
+    return {path: digest(folder / path) for path in ("favicon.png", "favicon.ico", "assets/favicon.svg")}
+
+
 def audit(folder):
+    icons = audit_icons(folder)
     manifest = json.loads((folder / "asset-manifest.json").read_text("utf-8"))
     entries = {entry["path"]: entry for entry in manifest["files"]}
     if not entries or len(entries) != manifest["count"] or len(entries) != len(manifest["files"]):
@@ -135,7 +154,7 @@ def audit(folder):
         raise ValueError(f"Originales ausentes del catálogo: {list(entries)}")
     print(f"{len(originals)} originales y {len(views)} vistas verificados por SHA-256")
     print(f"{len(extra)} copias de entrega verificadas píxel por píxel, incluidos sus perfiles")
-    return originals | views | extra
+    return originals | views | extra | icons
 
 
 def sitemap(files):
@@ -171,7 +190,7 @@ def fast_home(html, folder):
     # Inline @font-face already uses swap. Font preloads can hold back paint
     # and compete with the responsive image hints at the start of the head.
     # The tiny header mark should not queue behind hundreds of KB of photos.
-    # Keep its external, versioned address for the browser tab.
+    # The separate favicon URLs stay stable for crawlers.
     mark = (folder / "assets/ayacx-ay.svg").read_bytes()
     if len(mark) <= 1024:
         data = base64.b64encode(mark).decode("ascii")
@@ -252,6 +271,10 @@ def build(folder, preview):
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /assets/*
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/favicon.png
+  Cache-Control: public, max-age=3600, no-transform
+/favicon.ico
+  Cache-Control: public, max-age=3600, no-transform
 """
     # Allow lossless HTTP compression on documents. The zone configuration
     # disables RUM injection separately. Image bytes stay protected above.
