@@ -7,8 +7,8 @@ permissions:
 jobs:
   iphone:
     if: github.event.repository.private == false
-    runs-on: macos-15
-    timeout-minutes: 19
+    runs-on: macos-26
+    timeout-minutes: 21
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,25 +36,24 @@ jobs:
           let cover = ["mirar", "forma", "explorar portafolio"].contains { text.contains($0) }
           let banner = ["reduce protections","privacy protections","reducir protecciones","protecciones de privacidad"].contains { text.contains($0) }
           let p = ["private browsing", "navegación privada"].contains { text.contains($0) }
+          let labels = ["ayacxph", "private", "continue", "locked", "safari", "private browsing", "cannot open", "explorar", "protection", "address"].filter { text.contains($0) }
+          print("Referencias=\(labels)")
           print("Portada=\(cover), Aviso=\(banner), InicioPrivado=\(p)")
           SWIFT
+          swiftc "$RUNNER_TEMP/read.swift" -o "$RUNNER_TEMP/read-cover"
           function observe_safari {
             xcrun simctl io "$phone" screenshot "$RUNNER_TEMP/$1.png"
-            swift "$RUNNER_TEMP/read.swift" "$RUNNER_TEMP/$1.png" | tee "$RUNNER_TEMP/$1.txt"
+            "$RUNNER_TEMP/read-cover" "$RUNNER_TEMP/$1.png" | tee "$RUNNER_TEMP/$1.txt"
           }
-          observe_safari normal
-          grep -q 'Portada=true' "$RUNNER_TEMP/normal.txt" || exit 1
+          for i in 1 2 3; do
+            observe_safari normal$i
+            grep -q 'Portada=true' "$RUNNER_TEMP/normal$i.txt" && break
+            sleep 14
+          done
+          grep -q 'Portada=true' "$RUNNER_TEMP/normal$i.txt" || exit 1
           osascript <<'APPLE'
           tell application "Simulator" to activate
-          delay 3
-          tell application "System Events" to tell process "Simulator"
-              if not frontmost then error "Simulator not active"
-              keystroke "r" using command down
-              delay 5
-          end tell
-          APPLE
-          observe_safari recarga
-          osascript <<'APPLE'
+          delay 4
           tell application "System Events" to tell process "Simulator"
               if not frontmost then error "Simulator not active"
               keystroke "n" using {command down,shift down}
@@ -63,19 +62,29 @@ jobs:
           APPLE
           observe_safari pestaña
           grep -q 'InicioPrivado=true' "$RUNNER_TEMP/pestaña.txt" || { echo "No se confirmó una pestaña privada"; exit 1; }
-          osascript <<'APPLE'
+          for i in 1 2 3; do
+            osascript <<'APPLE'
           tell application "System Events" to tell process "Simulator"
               if not frontmost then error "Simulator not active"
               keystroke "l" using command down
+              delay 3
+              keystroke "a" using command down
               delay 1
-              keystroke "https://ayacxph.com/"
-              delay 1
+              repeat with k in characters of "ayacxph.com"
+                  keystroke (contents of k)
+                  delay 0.27
+              end repeat
+              delay 2
               key code 36
-              delay 10
+              delay 18
           end tell
           APPLE
-          observe_safari privada
-          grep -q 'Portada=true' "$RUNNER_TEMP/privada.txt" || exit 1
+            observe_safari privada$i
+            if grep -q 'Portada=true' "$RUNNER_TEMP/privada$i.txt"; then break; fi
+            grep -q 'InicioPrivado=true' "$RUNNER_TEMP/privada$i.txt" || break
+            if grep -q 'locked' "$RUNNER_TEMP/privada$i.txt"; then break; fi
+          done
+          grep -q 'Portada=true' "$RUNNER_TEMP/privada$i.txt" || exit 1
           osascript <<'APPLE'
           tell application "System Events" to tell process "Simulator"
               if not frontmost then error "Simulator not active"
