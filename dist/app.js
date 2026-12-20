@@ -8,6 +8,13 @@
     if (!gallery) return;
 
     const config = window.AYACX_CONFIG || {};
+    // Hints only. Unavailable network information must never prevent opening a photo.
+    const networkHints = () => {
+      try {
+        const connection = navigator.connection;
+        return { saveData: connection?.saveData, effectiveType: connection?.effectiveType };
+      } catch { return {}; }
+    };
     const labels = { retrato: 'Retrato', evento: 'Evento' };
     const categoryTitles = { retrato: 'Retratos', evento: 'Eventos', filmes: 'En movimiento' };
     const categoryHashes = { retrato: '#retratos', evento: '#eventos', filmes: '#filmes' };
@@ -249,8 +256,9 @@
       // A deliberate hover can warm the screen-sized view, never a full original.
       let intent;
       button.addEventListener('pointerenter', event => {
-        if (!canHover.matches || event.pointerType !== 'mouse' || lightbox.open || navigator.connection?.saveData ||
-            ['slow-2g', '2g', '3g'].includes(navigator.connection?.effectiveType)) return;
+        if (!canHover.matches || event.pointerType !== 'mouse' || lightbox.open) return;
+        const connection = networkHints();
+        if (connection.saveData || ['slow-2g', '2g', '3g'].includes(connection.effectiveType)) return;
         intent = setTimeout(() => {
           if (!button.isConnected || lightbox.open || openingPhoto) return;
           keepPrepared(preparedPreviews, [photo]);
@@ -690,7 +698,7 @@
 
     function nearbyPhotos() {
       const count = lightboxPhotos.length;
-      const connection = navigator.connection;
+      const connection = networkHints();
       if (count < 2 || connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType)) return [];
       const next = lightboxPhotos[(activePhotoIndex + 1) % count];
       const previous = lightboxPhotos[(activePhotoIndex + count - 1) % count];
@@ -1048,6 +1056,7 @@
           dialog.showModal();
           try {
             const { setup } = await import(new URL(emailLink.dataset.module, document.baseURI).href);
+            if (!dialog.open || dialog.classList.contains('closing')) return;
             form ||= setup(dialog);
             form.open(selection);
           } catch {

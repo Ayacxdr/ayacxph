@@ -325,14 +325,18 @@ export async function mount(button) {
   const small=matchMedia('(max-width: 720px)');
   const moving=()=>!reduced.matches && document.body.dataset.motion==='on';
   const pointer=[0,0], gaze=[0,0];
-  let visible=false, ready=false, draw, unavailable=false;
+  let suspended=false, visible=false, ready=false, draw, unavailable=false;
   let frame=0, last=0, t=0, illumination=0, intensity=0, pulseTime=10;
   const fallback=()=>{button.dataset.renderer='poster';};
-  const active=()=>visible && moving() && !document.hidden && !document.querySelector('dialog[open]');
+  const active=()=>!suspended && visible && moving() && !document.hidden && !document.querySelector('dialog[open]');
   function render(now) {
     frame=0;
     if(!draw) return;
+    try { paint(now); }
+    catch { unavailable=true; draw=null; fallback(); return; }
     frame=requestAnimationFrame(render);
+  }
+  function paint(now) {
     const elapsed=last ? now-last : 0;
     if (last && elapsed < (small.matches?31:15)) return;
     const dt=Math.min(elapsed*.001,.08);
@@ -401,6 +405,8 @@ export async function mount(button) {
     unavailable=true; draw=null; fallback(); sync();
   });
   canvas.addEventListener('webglcontextrestored',()=>{unavailable=false; sync();});
+  window.addEventListener('pagehide',()=>{suspended=true; reset(); sync();});
+  window.addEventListener('pageshow',()=>{suspended=false; sync();});
   document.addEventListener('visibilitychange',sync);
   reduced.addEventListener('change',sync);
   const control=new MutationObserver(sync);

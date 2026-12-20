@@ -58,7 +58,8 @@ export function setup(dialog) {
   const undo = form.querySelector('#inquiry-undo');
   const drafts = new Map();
   let pending = false, sent = false, prepared = null;
-  let selected, previous, lastSelection;
+  const revisions = new Map();
+  let selected, lastSelection;
   const snapshot = () => ({subject:subject.value, message:message.value});
   function fill(draft) {
     for (const field of [subject,message]) {
@@ -74,11 +75,13 @@ export function setup(dialog) {
     selected = templates.has(topic) ? topic : 'Otra idea';
     session.value = selected;
     fill(drafts.get(selected) || templates.get(selected));
-    undo.hidden = true;
-    previous = null;
+    undo.hidden = !revisions.has(selected);
   }
   function replace(draft) {
-    previous = snapshot();
+    if (prepared || pending || sent) return;
+    if (subject.value === draft.subject && message.value === draft.message) return;
+    // Consecutive preset changes must never overwrite the last personal draft.
+    if (!revisions.has(selected)) revisions.set(selected, snapshot());
     fill(draft);
     undo.hidden = false;
     subject.focus();
@@ -86,10 +89,19 @@ export function setup(dialog) {
   session.addEventListener('change', () => choose(session.value));
   form.querySelector('#inquiry-blank').onclick = () => replace({subject:'',message:''});
   form.querySelector('#inquiry-reset').onclick = () => replace(templates.get(selected));
-  undo.onclick = () => { if (previous) fill(previous); undo.hidden = true; subject.focus(); };
+  function clearUndo() {
+    revisions.delete(selected);
+    undo.hidden = true;
+  }
+  undo.onclick = () => {
+    if (!revisions.has(selected) || prepared || pending || sent) return;
+    fill(revisions.get(selected));
+    clearUndo();
+    subject.focus();
+  };
   form.addEventListener('input', event => {
     event.target.setCustomValidity('');
-    if (event.target===subject || event.target===message) undo.hidden=true;
+    if (event.target===subject || event.target===message) clearUndo();
   });
 
   function reviewing(data) {
@@ -102,10 +114,15 @@ export function setup(dialog) {
     confirm.disabled = edit.disabled = false;
     confirm.textContent = 'Confirmar envío';
   }
+  function cancelReview() {
+    if (prepared && !pending) reviewing(null);
+  }
+  dialog.addEventListener('close', cancelReview);
+  window.addEventListener('pagehide', cancelReview);
   edit.onclick = () => { reviewing(null); message.focus(); };
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (pending || sent || prepared) return;
+    if (!dialog.open || pending || sent || prepared) return;
     const fields = Object.fromEntries(new FormData(form));
     const {field} = validate(fields);
     if (field) {
@@ -119,8 +136,9 @@ export function setup(dialog) {
     edit.focus();
   });
   // Neither Enter in a field, changing a category nor closing the dialog sends mail.
-  confirm.addEventListener('click', async () => {
-    if (!prepared || pending || sent) return;
+  confirm.addEventListener('click', async event => {
+    if (!event.isTrusted || !dialog.open || dialog.classList.contains('closing') ||
+        review.hidden || !prepared || pending || sent) return;
     pending = confirm.disabled = edit.disabled = true;
     confirm.textContent = 'Enviando…';
     const controller = new AbortController();
@@ -134,7 +152,8 @@ export function setup(dialog) {
       sent = true;
       form.reset();
       drafts.clear();
-      previous = selected = prepared = null;
+      revisions.clear();
+      selected = prepared = null;
       review.hidden = true;
       status.textContent = '¡Gracias por escribirme! Me pondré en contacto contigo pronto.';
     } catch {

@@ -7,7 +7,8 @@
     if (!art || !canvas) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
-    let visible = true;
+    let visible = !('IntersectionObserver' in window);
+    let suspended = false;
     let enabled = false;
     let failed = false;
     let frame = 0;
@@ -16,12 +17,13 @@
     let pointer = [0, 0];
     let target = [0, 0];
     let warned = false;
-    let gl;
-    try { gl = canvas.getContext('webgl', { alpha:true, antialias:true, depth:true, premultipliedAlpha:false, powerPreference:'low-power' }); }
-    catch (_) { gl = null; }
-
+    let scene;
     const stopRenderer = (reason, details = '') => {
       failed = true;
+      scene = null;
+      enabled = false;
+      art.dataset.animated = 'false';
+      previous = 0;
       if (frame) cancelAnimationFrame(frame);
       frame = 0;
       art.classList.remove('webgl-ready');
@@ -32,18 +34,57 @@
         console.warn(`[Ayacx orbital] WebGL ${reason}: ${details || 'No diagnostic log was provided.'}`);
       }
     };
-    const sync = () => {
-      enabled = document.body.dataset.motion !== 'off' && !reduce.matches && visible && !document.hidden;
+    const inView = () => visible && !suspended && !document.hidden && !document.querySelector('dialog[open]');
+    function paint() {
+      if (!scene) return;
+      try { scene.render(pointer, time); }
+      catch { stopRenderer('drawing'); }
+    }
+    function tick(now) {
+      frame = 0;
+      if (!enabled) return;
+      if (previous) time += Math.min((now - previous) / 1000, .045);
+      previous = now;
+      pointer[0] += (target[0] - pointer[0]) * .055;
+      pointer[1] += (target[1] - pointer[1]) * .055;
+      paint();
+      if (enabled) frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      const active = inView() && !failed;
+      if (active && !scene) {
+        // Rebuild every buffer and uniform only after WebKit returns a lost context.
+        try {
+          const gl = canvas.getContext('webgl', { alpha:true, antialias:true, depth:true, premultipliedAlpha:false, powerPreference:'low-power' });
+          if (!gl) return stopRenderer('unsupported');
+          scene = createScene(canvas, gl, stopRenderer);
+        } catch { return stopRenderer('initialization'); }
+        if (!scene) return;
+      }
+      if (active) {
+        try { scene.resize(); }
+        catch { return stopRenderer('resize'); }
+        paint();
+        if (!scene) return;
+        art.classList.add('webgl-ready');
+        art.dataset.renderer = 'webgl';
+        delete art.dataset.rendererReason;
+      }
+      enabled = active && document.body.dataset.motion !== 'off' && !reduce.matches;
       art.dataset.animated = String(enabled);
       if (!enabled) {
         target = [0, 0];
         previous = 0;
         if (frame) cancelAnimationFrame(frame);
         frame = 0;
-      } else if (!failed && gl && !frame) frame = requestAnimationFrame(tick);
-    };
+      } else if (!frame) frame = requestAnimationFrame(tick);
+    }
     reduce.addEventListener?.('change', sync);
-    new MutationObserver(sync).observe(document.body, { attributes:true, attributeFilter:['data-motion'] });
+    const control = new MutationObserver(sync);
+    control.observe(document.body, { attributes:true, attributeFilter:['data-motion'] });
+    document.querySelectorAll('dialog').forEach(d => control.observe(d, { attributes:true, attributeFilter:['open'] }));
+    window.addEventListener('pagehide', () => { suspended = true; sync(); });
+    window.addEventListener('pageshow', () => { suspended = false; sync(); });
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
@@ -58,8 +99,16 @@
     }, { passive:true });
     art.addEventListener('pointerleave', () => { target = [0, 0]; }, { passive:true });
     canvas.addEventListener('webglcontextlost', event => { event.preventDefault(); stopRenderer('context-lost'); });
-    if (!gl) { stopRenderer('unsupported'); sync(); return; }
+    canvas.addEventListener('webglcontextrestored', () => {
+      failed = false;
+      sync();
+    });
+    if ('ResizeObserver' in window) new ResizeObserver(sync).observe(canvas);
+    else window.addEventListener('resize', sync, { passive:true });
+    sync();
+  };
 
+  function createScene(canvas, gl, stopRenderer) {
     const vertexSource = `
       attribute vec3 a_position;
       attribute vec3 a_normal;
@@ -132,9 +181,9 @@
     // confirms compilation, so individual status reads are only for errors.
     const vs = shader(gl.VERTEX_SHADER, vertexSource);
     const fs = shader(gl.FRAGMENT_SHADER, fragmentSource);
-    if (!vs || !fs) { stopRenderer('shader', shaderLogs.join('\n')); sync(); return; }
+    if (!vs || !fs) { stopRenderer('shader', shaderLogs.join('\n')); return; }
     const program = gl.createProgram();
-    if (!program) { stopRenderer('program', 'Unable to create program.'); sync(); return; }
+    if (!program) { stopRenderer('program', 'Unable to create program.'); return; }
     gl.attachShader(program, vs); gl.attachShader(program, fs); gl.linkProgram(program);
     const linked = gl.getProgramParameter(program, gl.LINK_STATUS);
     if (!linked) {
@@ -148,7 +197,6 @@
     if (!linked) {
       stopRenderer(shaderLogs.length ? 'shader' : 'program', shaderLogs.join('\n') || gl.getProgramInfoLog(program));
       gl.deleteProgram(program);
-      sync();
       return;
     }
     gl.useProgram(program);
@@ -268,20 +316,21 @@
     };
     let cssWidth=0,cssHeight=0;
     const resize = () => {
-      const rect=canvas.getBoundingClientRect(); cssWidth=rect.width;cssHeight=rect.height;
+      const rect=canvas.getBoundingClientRect();
+      cssWidth=rect.width;cssHeight=rect.height;
       if(!cssWidth || !cssHeight) return;
       const dpr=Math.min(Math.max(window.devicePixelRatio||1,1.25),2);
       const width=Math.round(cssWidth*dpr), height=Math.round(cssHeight*dpr);
-      if (canvas.width===width && canvas.height===height) return;
-      canvas.width=width;canvas.height=height;
+      if (canvas.width!==width || canvas.height!==height) {
+        canvas.width=width;canvas.height=height;
+      }
       gl.viewport(0,0,canvas.width,canvas.height);
       const aspect=cssWidth/cssHeight;
       const f=1/Math.tan(Math.PI/8),near=.1,far=30;
       gl.uniformMatrix4fv(uProjection,false,new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]));
-      render();
     };
-    const render = () => {
-      if(failed || !cssWidth || !cssHeight) return;
+    const render = (pointer, time) => {
+      if(!cssWidth || !cssHeight) return;
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       // Parent tilt introduces depth while each emblem has its own orbit and tempo.
       const aspect=cssWidth/cssHeight;
@@ -300,22 +349,8 @@
       draw(orb,chain(world,translate(-1.39,1.21+Math.sin(time*.53)*.10,-.25),scale(.16)),0);
       draw(spark,chain(world,translate(1.52,-1.32+Math.sin(time*.67+1.2)*.06,-.4),rz(time*-.08),ry(.35),scale(.12)));
     };
-    function tick(now) {
-      frame=0;
-      if(!enabled || failed) return;
-      if(previous)time+=Math.min((now-previous)/1000,.045);
-      previous=now;
-      pointer[0]+=(target[0]-pointer[0])*.055;
-      pointer[1]+=(target[1]-pointer[1])*.055;
-      render();frame=requestAnimationFrame(tick);
-    }
-    if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
-    else window.addEventListener('resize',resize,{passive:true});
-    resize();
-    art.classList.add('webgl-ready');art.dataset.renderer='webgl';
-    delete art.dataset.rendererReason;
-    sync();
-  };
+    return {resize, render};
+  }
   // A cold WebGL context can block the main thread. Give the visible phone
   // frames a paint first, with a deadline even if a transfer stalls.
   const schedule = async () => {

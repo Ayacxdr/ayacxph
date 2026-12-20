@@ -28,9 +28,11 @@
       }
       if (document.documentElement.scrollWidth>innerWidth+1) throw Error('Ancho de portada');
       await wait(()=>$('#contact-strip .photo-open img')?.naturalWidth,'Cinta');
+      await fetch('/cover-ready');
       $('#contact-strip .photo-open').click();
       await wait(()=>$('#lightbox-image')?.naturalWidth,'Original');
       if ($('#lightbox-image').src!==$('#lightbox-original').href) throw Error('Foto distinta');
+      await wait(()=>$('#orbital-art').dataset.animated==='false','Pausa bajo la galería');
       $('#lightbox-close').click();
       await wait(()=>!$('dialog[open]'),'Cerrar foto');
       $('#service-filters button:nth-child(2)').click();
@@ -39,21 +41,52 @@
       result.contact=$('#oni').dataset.renderer;
       $('#email-link').click();
       await wait(()=>$('#inquiry[open] select').value==='Evento' && $('#inquiry textarea').value.includes('evento'),'Plantilla');
-      const select=$('#inquiry select'), message=$('#inquiry textarea');
-      message.value='Texto de prueba';
+      const form=$('#inquiry-form'), {session:select,subject,message}=form.elements;
+      const draft='Un evento en Quito el 15 de abril';
+      subject.value='Mi consulta';
+      message.value=draft;
       const change=value=>{select.value=value;select.dispatchEvent(new Event('change'));};
-      change('Colaboración creativa');
-      if(!message.value.includes('colaboración')) throw Error('Colaboración');
+      const subjects=new Set();
+      for (const [topic,keyword] of [
+        ['Retrato','retrato'],['Fotografía artística','conceptual'],['Proyecto comercial','marca'],
+        ['Colaboración creativa','colaboración'],['Otra idea','portafolio']
+      ]) {
+        change(topic);
+        if (!message.value.startsWith('¡Hola, Anthony!') || !message.value.includes(keyword) || !subject.value)
+          throw Error(topic);
+        subjects.add(subject.value);
+      }
       change('Evento');
-      if(message.value!=='Texto de prueba') throw Error('Borrador');
+      if (message.value!==draft || subject.value!=='Mi consulta') throw Error('Borrador');
       $('#inquiry-blank').click();
-      if(message.value) throw Error('Vaciar');
+      if(message.value || subject.value) throw Error('Vaciar');
+      change('Retrato');
+      change('Evento');
+      if(message.value || subject.value || $('#inquiry-undo').hidden) throw Error('Vacío por categoría');
       $('#inquiry-reset').click();
       if(!message.value.includes('evento')) throw Error('Restaurar');
+      subjects.add(subject.value);
+      if (subjects.size!==6) throw Error('Asuntos distintos');
+      $('#inquiry-undo').click();
+      if (message.value!==draft || subject.value!=='Mi consulta') throw Error('Deshacer');
+      result.templates=subjects.size;
+      form.elements.namedItem('name').value='Prueba local';
+      form.elements.email.value='prueba@example.com';
+      form.requestSubmit();
+      if ($('#inquiry-review').hidden) throw Error('Revisar');
+      $('#inquiry-edit').click();
+      form.requestSubmit();
+      $('#inquiry-close').click();
+      await wait(()=>!$('dialog[open]') && $('#inquiry-review').hidden,'Cancelar revisión');
+      $('#email-link').click();
+      await wait(()=>!select.disabled && message.value===draft && subject.value==='Mi consulta','Reabrir');
       $('#inquiry-close').click();
       await wait(()=>!$('dialog[open]'),'Cerrar formulario');
       if(!$('#contact-link').href.startsWith('https://wa.me/')) throw Error('WhatsApp');
-      result.ok=!result.errors.length;
+      const urls=performance.getEntriesByType('resource').map(e=>new URL(e.name));
+      result.external=urls.filter(u=>/^https?:$/.test(u.protocol) && u.origin!==location.origin).length;
+      result.sends=urls.filter(u=>u.pathname==='/api/contacto').length;
+      result.ok=!result.errors.length && !result.external && !result.sends;
     }catch(e){result.errors.push(String(e));}
     await fetch('/result',{method:'POST',body:JSON.stringify(result)});
   });

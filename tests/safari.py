@@ -64,6 +64,16 @@ class Fixture(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path == "/cover-ready":
+            if mode == "iphone":
+                # The privacy suggestion is outside the DOM. Capture only this fresh simulator.
+                try:
+                    command("xcrun", "simctl", "io", phone, "screenshot", os.path.join(os.environ["RUNNER_TEMP"], "safari-cover.png"))
+                except subprocess.SubprocessError:
+                    print("Captura del simulador no disponible.", flush=True)
+            self.send_response(204)
+            self.end_headers()
+            return
         if self.path != "/":
             return super().do_GET()
         print("Safari conectado", self.headers.get("User-Agent"), flush=True)

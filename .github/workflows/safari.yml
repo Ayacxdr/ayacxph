@@ -29,3 +29,21 @@ jobs:
       - name: Safari de iOS en simulador de iPhone
         if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
         run: python3 tests/safari.py iphone
+      - name: Comprobar la interfaz nativa del simulador con OCR local
+        if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
+        run: |
+          if [[ ! -f "$RUNNER_TEMP/safari-cover.png" ]]; then
+            echo "Sin captura de Safari para analizar."
+            exit 0
+          fi
+          swift - "$RUNNER_TEMP/safari-cover.png" <<'SWIFT'
+          import Vision
+          import Foundation
+          let request = VNRecognizeTextRequest()
+          let url = URL(fileURLWithPath: CommandLine.arguments.last!)
+          try VNImageRequestHandler(url: url, options: [:]).perform([request])
+          let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string.lowercased() }.joined(separator: " ")
+          let cover = ["mirar", "forma", "explorar portafolio"].contains { text.contains($0) }
+          let banner = ["reduce protections","privacy protections","reducir protecciones","protecciones de privacidad"].contains { text.contains($0) }
+          print("Portada reconocida: \(cover), aviso reconocido: \(banner)")
+          SWIFT
