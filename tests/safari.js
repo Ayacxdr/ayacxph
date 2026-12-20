@@ -13,8 +13,19 @@
   window.addEventListener('unhandledrejection', e=>result.errors.push(String(e.reason)));
   document.addEventListener('DOMContentLoaded', async () => {
     try {
-      await wait(()=>$('#greeting img').naturalWidth && $('#greeting').dataset.renderer, 'Portada');
-      result.cover=$('#greeting').dataset.renderer;
+      await wait(()=>$('#orbital-art')?.dataset.renderer, 'Portada');
+      result.cover=$('#orbital-art').dataset.renderer;
+      if(result.cover==='webgl') {
+        if(!$('#orbital-art.webgl-ready #orbital-canvas')?.width) throw Error('Órbita');
+      } else if($('#orbital-art').dataset.rendererReason!=='unsupported') {
+        throw Error('No se pudo dibujar la escena orbital');
+      } else {
+        const bg=getComputedStyle($('.orbital-scene')).backgroundImage;
+        if(!bg.includes('orbital.png')) throw Error('Órbita sin WebGL');
+        const frame=new Image();
+        frame.src=bg.slice(4,-1).replace(/["']/g,'');
+        await frame.decode();
+      }
       if (document.documentElement.scrollWidth>innerWidth+1) throw Error('Ancho de portada');
       await wait(()=>$('#contact-strip .photo-open img')?.naturalWidth,'Cinta');
       $('#contact-strip .photo-open').click();

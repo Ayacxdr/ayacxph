@@ -4,7 +4,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 ## Qué incluye
 
-- Portada con un astronauta que saluda y responde al puntero. La luz de «FORMA» se refleja en el visor.
+- Portada con Saturno, estrellas y el monograma AY. Las piezas tridimensionales flotan, giran y responden al puntero.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
 - Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
 - El monograma AY de Anthony Yaguana se comparte entre la cabecera y el icono de pestaña en `assets/ayacx-ay.svg`.
@@ -89,7 +89,7 @@ El filtro **En movimiento** abre una presentación de filmes, creación de conte
 
 Las categorías de demostración Urbano, Arquitectura, Naturaleza y Experimental se retiraron del portafolio. El render `assets/abstract.jpg` se utiliza como fondo de **Contacto** y está atribuido a Veli Batuhan Aytaç. **No es una fotografía de Ayacx Ph.** Su fuente y las de los recursos antiguos archivados se conservan en `CREDITS.md`.
 
-Los retratos de Inicio y Contacto se presentan primero como imágenes locales. La animación es progresiva. Consulta la [auditoría de Safari y las pruebas de compatibilidad](AUDITORIA-SAFARI.md).
+Inicio usa la escena orbital original de WebGL. Cuando el navegador no la puede dibujar, carga un fotograma de la misma geometría. Contacto mantiene su retrato y animación independientes. Consulta la [auditoría de Safari y las pruebas de compatibilidad](AUDITORIA-SAFARI.md).
 
 ## Publicar tus propias fotos
 
@@ -125,7 +125,7 @@ Incluye el original, `dist/vistas/`, el catálogo, la portada y el manifiesto en
 
 Para crear una serie, añade `{ id, title, description }` a `portraitSeries` o `eventSeries` en `config.js` y asigna ese `id` al campo `series` de sus fotografías. Coloca las variaciones de cada toma consecutivamente. Usa la proporción original (`width / height`) cuando un recorte pueda cortar cabezas, manos o pies.
 
-3. Si sustituyes el render de «Contacto», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Si modificas el encuadre de un personaje, ajusta también las coordenadas de su malla en `portraits.js`.
+3. Si sustituyes el render de «Contacto», actualiza su ruta, dimensiones, texto alternativo y créditos en `index.html`, `credits.html` y `CREDITS.md`. Si modificas el encuadre del retrato oni, ajusta también las coordenadas de su malla en `portraits.js`.
 4. Actualiza los textos y las notas de las colecciones que sustituyas. Conserva los créditos de cualquier recurso de terceros que sigas utilizando.
 5. Confirma los cambios en GitHub. Tu proveedor de alojamiento debe desplegar esa nueva versión para que los visitantes vean las fotografías.
 
@@ -204,7 +204,7 @@ Consulta [el procedimiento de prueba, publicación y vuelta a GitHub Pages](MIGR
 | `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
 | `portraits.js` | Retrato WebGL, profundidad, reflejos, niebla y tipografía luminosa |
 | `inquiry.js` | Formulario de contacto y validación compartida con el Worker |
-| `greeting.css` | Encuadre del astronauta, iluminación de «FORMA» y alternativa estática |
+| `orbital-hero.js` y `orbital-hero.css` | Geometría, luces, trayectorias y movimiento de la portada |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |
 | `photo-glass.css` | Visor transparente, tamaño de la foto y controles sin marco |
 | `portfolio.css` | Portadas, índice, series y composición fotográfica adaptable |

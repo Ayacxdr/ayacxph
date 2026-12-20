@@ -52,47 +52,6 @@ function portrait(cols) {
   return {vertices,faces};
 }
 
-// Reference camera for saludo.webp. Joint coordinates are normalized to the
-// texture. Capsule depths blend at the shoulders, elbows, hips and knees.
-function suit(cols) {
-  const rows=cols*1.5, stride=cols+1, vertices=[], faces=[];
-  const heights=new Float32Array(stride*(rows+1)), weights=[];
-  const segments=[
-    [.32,.242,.07, .17,.356,.17,.086], [.17,.356,.17, .071,.50,.234,.061],
-    [.66,.265,.085, .887,.252,.176,.084],[.887,.252,.176, .883,.096,.295,.077],
-    [.40,.527,.063, .37,.69,.105,.114],[.37,.69,.105, .463,.948,-.003,.089],
-    [.574,.54,.093,.667,.642,.213,.122],[.667,.642,.213,.621,.887,.029,.094],
-    [.502,.257,.10, .50,.493,.038,.19],
-  ];
-  for(let r=0;r<=rows;r++) for(let c=0;c<=cols;c++){
-    const x=c/cols,y=r/rows;
-    let z=-.048;
-    for(const [ax,ay,az,bx,by,bz,radius] of segments) {
-      const dx=bx-ax,dy=1.5*(by-ay);
-      const u=Math.max(0, Math.min(1,((x-ax)*dx+1.5*(y-ay)*dy)/(dx*dx+dy*dy)));
-      const d=((x-ax-u*dx)**2+(1.5*(y-ay)-u*dy)**2)/(radius*radius);
-      const surface=az+u*(bz-az)+radius*Math.sqrt(Math.max(0,1-d))-.14*Math.max(0,d-1);
-      z=Math.max(z,surface)+.014*Math.max(0,1-Math.abs(z-surface)/.056)**2;
-    }
-    const helmet=Math.hypot(x-.498,(y-.103)*1.5);
-    const head=smooth((.206-helmet)/.054);
-    heights[r*stride+c]=z+head*(.20+.16*Math.sqrt(Math.max(0,1-(helmet/.16)**2))-z);
-    const salute=smooth((x-.70)/.115)*smooth((.278-y)/.058);
-    const glove=salute*smooth((.191-y)/.046);
-    const cable=smooth((y-.334)/.067)*smooth((.559-y)/.037)*
-      (smooth((x-.126)/.047)*smooth((.376-x)/.105)-smooth((x-.671)/.08));
-    weights.push([salute,glove,cable,head]);
-  }
-  for(let r=0;r<=rows;r++)for(let c=0;c<=cols;c++){
-    const i=r*stride+c;
-    const nx=(heights[i-(c>0)]-heights[i+(c<cols)])*cols*.5;
-    const ny=(heights[i-(r>0?stride:0)]-heights[i+(r<rows?stride:0)])*cols*.5;
-    vertices.push(c/cols,r/rows,heights[i],nx,ny,...weights[i]);
-    if(c&&r)faces.push(i-stride-1,i-stride,i,i-stride-1,i,i-1);
-  }
-  return {vertices,faces};
-}
-
 const camera = `
 uniform float t, reveal, pulse, energy, sweep, movement;
 uniform vec2 gaze, drift;
@@ -102,82 +61,6 @@ float bell(vec2 d){return exp(-dot(d,d));}
 float lobe(float x){return exp(-x*x);}
 vec4 screen(vec2 p) {return vec4(p.x/0.55-1.,1.-p.y*2.,0.,1.);}
 `;
-
-const greetingVertex = `
-attribute vec3 position;
-attribute vec2 slope;
-attribute vec4 weights;
-varying vec2 uv;
-varying vec3 normal;
-`+camera+`
-void main(){
-  uv=position.xy;
-  vec3 p=vec3(uv.x-.5,(uv.y-.5)*1.5,position.z-.16);
-  vec3 n=normalize(vec3(slope,1.));
-  // Reconstruct the original silhouette before rotating the camera.
-  p.xy*=1.-.12*p.z;
-  float wave=sin(t*2.30+.29*sin(.61*t))*(.67+.33*cos(.72*t));
-  float wrist=weights.y*(.137*wave+.032*gaze.x);
-  float elbow=weights.x*(.052*sin(t*1.43)+.021*gaze.y);
-  vec2 cuff=vec2(.377,-.511),joint=vec2(.369,-.359);
-  p.xy=rot(wrist)*(p.xy-cuff)+cuff;
-  p.xy=rot(elbow)*(p.xy-joint)+joint;
-  n.xy=rot(wrist+elbow)*n.xy;
-  float cable=weights.z;
-  p.xy+=vec2(.013*sin(t*1.14+uv.y*9.),.009*cos(t*1.47+uv.x*6.))*cable;
-  float leg=smoothstep(.56,.81,uv.y);
-  p.x+=leg*.019*sin(.64*t+uv.x*3.);
-  p.z+=leg*.034*cos(t*.69+uv.x*4.);
-  float shoulder=(1.-weights.w)*bell((uv-vec2(.49,.27))*vec2(2.8,9.));
-  p.y-=shoulder*.006*sin(1.07*t);
-  p.yz=rot(angles.x)*p.yz;
-  p.xz=rot(angles.y)*p.xz;
-  p.xy=rot(angles.z)*p.xy;
-  n.yz=rot(angles.x)*n.yz;
-  n.xz=rot(angles.y)*n.xz;
-  normal=n;
-  gl_Position=screen(p.xy*.604/(1.-.12*p.z)+vec2(.55,.5)+drift);
-}`;
-
-const greetingFragment = `
-precision highp float;
-varying vec2 uv;
-varying vec3 normal;
-uniform sampler2D portraitMap,signMap;
-uniform vec3 source;
-`+camera+`
-void main(){
-  vec4 tex=texture2D(portraitMap,uv);
-  if(tex.a<.005) discard;
-  vec3 n=normalize(normal);
-  float lum=dot(tex.rgb,vec3(.299,.587,.114));
-  float key=max(0.,dot(n,normalize(source)));
-  float rim=pow(max(0.,1.-abs(n.z)),2.);
-  float top=1.-smoothstep(.42,1.,uv.y);
-  float value=lum*(.67+.3*key+.14*top+.05*sin(t*.62))+.092*rim*(.2+lum);
-  // Confine the moving highlight to the actual embroidered badge.
-  vec2 badge=(uv-vec2(.448,.306))/vec2(.049,.029);
-  float patch=1.-smoothstep(.87,1.03,max(abs(badge.x),abs(badge.y)));
-  float passLight=lobe(4.*(badge.x+.27*badge.y-4.*(sweep-.5)));
-  value+=patch*(.09*lum+(.11+.48*lum)*passLight);
-  // Convex black chrome. The lower strip of the static type atlas contains
-  // the same outlined FORMA as the heading. Mirror and foreshorten it here.
-  vec2 d=(uv-vec2(.501,.118))/vec2(.12,.070);
-  if(dot(d,d)<1.){
-    vec3 dome=normalize(vec3(d,sqrt(max(.0,1.-dot(d,d)))));
-    dome.xz=rot(angles.y+.046*sin(.50*t))*dome.xz;
-    dome.yz=rot(angles.x+.034*cos(.71*t))*dome.yz;
-    vec3 ray=reflect(vec3(0.,0.,-1.),dome);
-    vec2 coord=vec2(.5-.47*(ray.x+.36),.5+2.18*(ray.y-.125*ray.x*ray.x-.09));
-    float letters=texture2D(signMap,vec2(clamp(coord.x,0.,1.),(2.+clamp(coord.y,.015,.98))/3.)).r;
-    float bounce=smoothstep(.12,.8,ray.z)*letters*(.14+.17*lobe(5.*(coord.x-sweep)));
-    float panel=lobe(12.*(ray.x+.48+.18*sin(t*.51)+.14*ray.y))*smoothstep(-.5,.5,ray.z);
-    float arc=lobe((ray.y+.24+.078*sin(.52*t)+.33*ray.x)*20.);
-    float reflection=lum+bounce+.112*panel+.061*arc+.11*pow(max(0.,dot(ray,normalize(source))),16.);
-    value=mix(value,reflection,1.-smoothstep(.82,1.,length(d)));
-  }
-  gl_FragColor=vec4(vec3(value),tex.a);
-}`;
 
 const bodyVertex = `
 attribute vec3 position;
@@ -340,7 +223,7 @@ void main(){
 }`;
 
 // Four small programs share the camera and the clock. No DOM reads per frame.
-function renderer(gl, lettering, image, compact, greeting) {
+function renderer(gl, lettering, image, compact) {
   const array = gl.ARRAY_BUFFER;
   function buffer(data, target=array) {
     const b=gl.createBuffer();
@@ -397,9 +280,9 @@ function renderer(gl, lettering, image, compact, greeting) {
 
   const quad = buffer([-1,-1,1,-1,-1,1,1,1]);
   const background=pass(planeVertex,sky,quad,{corner:2});
-  const title=greeting ? null : pass(planeVertex,titleFragment,quad,{corner:2});
-  const {vertices,faces}=(greeting ? suit : portrait)(compact?64:96);
-  const actor=pass(greeting?greetingVertex:bodyVertex,greeting?greetingFragment:bodyFragment,
+  const title=pass(planeVertex,titleFragment,quad,{corner:2});
+  const {vertices,faces}=portrait(compact?64:96);
+  const actor=pass(bodyVertex,bodyFragment,
     buffer(vertices),{position:3,slope:2,weights:4});
   buffer(faces,gl.ELEMENT_ARRAY_BUFFER);
   const count=compact?106:182, back=Math.floor(count*.87), specks=[];
@@ -416,7 +299,7 @@ function renderer(gl, lettering, image, compact, greeting) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,128,128,0,gl.RGBA,gl.UNSIGNED_BYTE,noise);
   gl.enable(gl.BLEND);
-  const draw = settings => {
+  return settings => {
     gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
     settings.scale=gl.drawingBufferHeight;
     gl.blendFunc(gl.ONE,gl.ZERO);
@@ -425,24 +308,16 @@ function renderer(gl, lettering, image, compact, greeting) {
     dust(settings); gl.drawArrays(gl.POINTS,0,back);
     gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     actor(settings); gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_SHORT,0);
-    if(title) {
-      gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-      title(settings); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-    }
+    gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    title(settings); gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     gl.blendFunc(gl.ONE,gl.ONE);
     dust(settings); gl.drawArrays(gl.POINTS,back,count-back);
   };
-  draw.refresh = () => {
-    gl.activeTexture(gl.TEXTURE0);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
-  };
-  return draw;
 }
 
-// Both portraits use local files. No Canvas2D, text metrics, pixel readback
+// The portrait uses local files. No Canvas2D, text metrics, pixel readback
 // or renderer identification is needed at runtime.
 export async function mount(button) {
-  const greeting=button.id==='greeting';
   const area=button.closest('section');
   const lettering=new Image();
   const canvas=button.querySelector('canvas'), image=button.querySelector('img');
@@ -468,19 +343,15 @@ export async function mount(button) {
     gaze[0]+=(pointer[0]-gaze[0])*response;
     gaze[1]+=(pointer[1]-gaze[1])*response;
     intensity+=(illumination-intensity)*response;
-    const drift=greeting
-      ? [.014*sin(.51*t)+.021*gaze[0], .018*sin(.74*t)+.004*sin(1.13*t)+.009*gaze[1]]
-      : [.003*sin(t*.44)+.012*gaze[0],.003*cos(t*.62)+.008*gaze[1]];
-    const start=greeting ? 1 : smooth(t/1.48);
+    const drift=[.003*sin(t*.44)+.012*gaze[0],.003*cos(t*.62)+.008*gaze[1]];
+    const start=smooth(t/1.48);
     const pulse=smooth(pulseTime/.48)*Math.exp(-Math.max(0,pulseTime-.48)*1.52);
-    const energy=(greeting ? 1 : smooth((t-.40)/1.18))*(.90+.05*sin(t*1.36)+.032*cos(t*.77)+.22*pulse);
+    const energy=smooth((t-.40)/1.18)*(.90+.05*sin(t*1.36)+.032*cos(t*.77)+.22*pulse);
     draw({
       t, drift, gaze, pulse, energy, reveal:start, ignition:(t-.64)*.79,
       movement:small.matches?1.32:1,
-      sweep:greeting ? ((t%9)-.63)/2.97 : (t*.132)%1.7-.32,
-      angles:greeting
-        ? [.036*cos(.48*t)-.071*gaze[1],.047*sin(.44*t)+.105*gaze[0],.031*sin(.39*t)+.018*gaze[0]]
-        : [.008*cos(.54*t)-.036*gaze[1],.014*sin(.33*t)+.055*gaze[0],.003*sin(.36*t)+gaze[0]*.007],
+      sweep:(t*.132)%1.7-.32,
+      angles:[.008*cos(.54*t)-.036*gaze[1],.014*sin(.33*t)+.055*gaze[0],.003*sin(.36*t)+gaze[0]*.007],
       source:[-.32+.24*sin(.39*t)+gaze[0]*.56+intensity*.46,-.67+gaze[1]*.28,.70],
     });
     if(button.dataset.renderer!=='webgl')button.dataset.renderer='webgl';
@@ -488,26 +359,25 @@ export async function mount(button) {
   function sync() {
     cancelAnimationFrame(frame);
     last=frame=0;
-    if(greeting) area.dataset.active=String(active());
     if(!moving()) { fallback(); t=Math.max(2.4,t); return; }
     if(!ready || unavailable || !active()) return;
     if(!draw){
       try {
         const gl=canvas.getContext('webgl',{alpha:true,antialias:false,depth:false,powerPreference:'low-power'});
         if(!gl) {unavailable=true; fallback(); return;}
-        draw=renderer(gl,lettering,image,small.matches,greeting);
+        draw=renderer(gl,lettering,image,small.matches);
       } catch { unavailable=true; fallback(); return; }
     }
     const w=Math.min(small.matches?960:1440,Math.round(button.clientHeight*1.1*Math.min(2.5,Math.max(1.55,devicePixelRatio||1))));
     if(w && canvas.width!==w){canvas.width=w;canvas.height=Math.round(w/1.1);}
     frame=requestAnimationFrame(render);
   }
-  if(!greeting) button.addEventListener('click',()=>{
+  button.addEventListener('click',()=>{
     button.dataset.lit=String(button.dataset.lit!=='true');
     illumination=button.dataset.lit==='true'?1:-1;
     pulseTime=0;
   });
-  if(!greeting) button.addEventListener('scene:light',e=>{
+  button.addEventListener('scene:light',e=>{
     illumination=[0,-1,1,.35][e.detail];
     button.dataset.lit=String(Boolean(e.detail));
     pulseTime=0;
@@ -526,8 +396,6 @@ export async function mount(button) {
   area.addEventListener('pointerleave',reset);
   area.addEventListener('pointercancel',reset);
   area.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse')reset(); });
-  // A rotation can switch the source selected by <picture>.
-  if(greeting) image.addEventListener('load',()=>draw?.refresh());
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
     unavailable=true; draw=null; fallback(); sync();
@@ -547,7 +415,7 @@ export async function mount(button) {
       sync();
     },{threshold:[0,.13]}).observe(button);
   } else visible=true;
-  if(moving() && !greeting)button.dataset.renderer='waiting';
+  if(moving())button.dataset.renderer='waiting';
   try {
     image.loading='eager';
     lettering.src=button.dataset.type;

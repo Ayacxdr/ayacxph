@@ -230,7 +230,7 @@
     --space: clamp(10px, (var(--room) - 260px) * .075, 24px);
     padding-block: var(--edge);
   }
-  .hero .hero-art.greeting {
+  .hero .hero-art.orbital-art {
     height: clamp(250px, var(--room) - 2 * var(--edge), min(43vw, 63svh, 660px));
   }
   .hero-copy { padding-block: 6px; }

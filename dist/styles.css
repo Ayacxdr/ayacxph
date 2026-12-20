@@ -136,7 +136,10 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 .menu-toggle { display: none; }
 .reading-progress { position: absolute; inset: auto 0 -1px; height: 1px; background: #d5dce8; transform-origin: left; transform: scaleX(0); }
 
-/* Cover layout */
+/* A frame of the original meshes, requested only if WebGL fails. */
+.orbital-art[data-renderer="unavailable"] .orbital-scene {
+  background: url("./assets/orbital.png") center / contain no-repeat;
+}
 .ambient { position: absolute; inset: 0 0 auto; height: 85svh; z-index: -1; background: radial-gradient(ellipse at 73% 48%,#24272c55,transparent 46%); }
 .hero {
   position: relative;

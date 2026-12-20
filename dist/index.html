@@ -44,11 +44,11 @@
     }
   </script>
   <link rel="icon" href="./assets/ayacx-ay.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./styles.css?v=17">
   <link rel="stylesheet" href="./effects.css?v=13">
   <link rel="stylesheet" href="./photo-glass.css?v=5">
   <link rel="stylesheet" href="./services.css?v=4">
-  <link rel="stylesheet" href="./greeting.css?v=1">
+  <link rel="stylesheet" href="./orbital-hero.css?v=4">
   <link rel="stylesheet" href="./films.css">
   <link rel="stylesheet" href="./portfolio.css?v=4">
   <script src="./config.js?v=10" defer></script>
@@ -56,6 +56,7 @@
   <script src="./filmstrip.js?v=1" defer></script>
   <script src="./motion.js?v=4" defer></script>
   <script src="./effects.js?v=11" defer></script>
+  <script src="./orbital-hero.js?v=4" defer></script>
 </head>
 <body data-motion="on">
   <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
@@ -86,18 +87,24 @@
     <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow hero-eyebrow"><span class="line-mark" aria-hidden="true"></span> Fotografía de autor</p>
-        <h1 id="hero-title" aria-label="Otra forma de mirar."><span class="title-line"><span>OTRA</span></span> <span class="title-line"><span class="outline-word" data-reflection="FORMA">FORMA</span></span> <span class="title-line"><span>DE MIRAR<span class="title-dot">.</span></span></span></h1>
+        <h1 id="hero-title"><span class="title-line"><span>OTRA</span></span> <span class="title-line"><span class="outline-word">FORMA</span></span> <span class="title-line"><span>DE MIRAR<span class="title-dot">.</span></span></span></h1>
         <p class="hero-description">Retratos y eventos por Ayacx Ph.</p>
         <div class="hero-actions">
           <a class="button button-light" href="#portafolio">Explorar portafolio <span class="arrow arrow-down" aria-hidden="true"></span></a>
         </div>
       </div>
-      <div class="hero-art greeting" id="greeting" role="img" aria-label="Astronauta de AYACX PH flotando con la mano levantada en señal de saludo" data-scene="./portraits.js?v=1" data-type="./assets/rotulos.webp">
-        <picture>
-          <source media="(max-width: 640px) and (max-resolution: 3dppx)" srcset="./assets/saludo-m.webp">
-          <img src="./assets/saludo.webp" width="1024" height="1536" decoding="async" alt="">
-        </picture>
-        <canvas aria-hidden="true"></canvas>
+      <div class="hero-art orbital-art" id="orbital-art" role="img" aria-label="Símbolos 3D flotantes: un planeta con anillos, una estrella y el monograma AY de Ayacx Ph">
+        <div class="orbital-glow" aria-hidden="true"></div>
+        <svg class="orbital-trails" viewBox="0 0 600 650" fill="none" aria-hidden="true">
+          <ellipse id="orbit-path" pathLength="100" class="orbit-track" cx="315" cy="300" rx="247" ry="183" transform="rotate(-34 315 300)"/>
+          <path id="cross-path" pathLength="100" class="orbit-track" d="M73 183c96-76 350-55 425 76s-5 269-95 310"/>
+          <use class="orbit-light" href="#orbit-path"/>
+          <use class="orbit-light" href="#cross-path"/>
+          <g class="orbit-dust"><circle cx="77" cy="186" r="2"/><circle cx="493" cy="254" r="1.8"/><circle cx="404" cy="565" r="1.5"/><circle cx="240" cy="67" r="1"/><circle cx="553" cy="409" r="1"/><circle cx="83" cy="397" r="1.5"/><circle cx="381" cy="470" r="1"/></g>
+        </svg>
+        <div class="orbital-scene" aria-hidden="true">
+          <canvas id="orbital-canvas" class="orbital-canvas" aria-hidden="true"></canvas>
+        </div>
       </div>
     </section>
 
@@ -263,7 +270,7 @@
             <noscript>Correo · ayacx75@gmail.com</noscript>
           </div>
         </div>
-        <button type="button" class="oni" id="oni" data-scene="./portraits.js?v=1" data-type="./assets/rotulos.webp" aria-label="Cambiar la luz del retrato con máscara oni. Más allá de lo visible.">
+        <button type="button" class="oni" id="oni" data-scene="./portraits.js?v=2" data-type="./assets/rotulos.webp" aria-label="Cambiar la luz del retrato con máscara oni. Más allá de lo visible.">
           <span class="oni-poster" aria-hidden="true">
             <img src="./assets/oni.webp" width="1024" height="1536" alt="" loading="lazy" decoding="async" fetchpriority="low">
             <span>MÁS ALLÁ<br>DE LO VISIBLE.</span>

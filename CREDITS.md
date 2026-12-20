@@ -112,11 +112,11 @@ La carpeta `assets/eventos/` conserva las nueve fotografías de **Voces de un en
 
 Los encuadres de miniatura se aplican mediante CSS. Las vistas conservan el color de las fotografías. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cinco imágenes de **Bajo el neón** forman una fila de tres y otra de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
 
-## Retratos de Inicio y Contacto
+## Símbolos de la portada y retrato de Contacto
 
-El astronauta de Inicio y la figura con máscara oni de Contacto son adaptaciones con IA de referencias proporcionadas por AYACX PH. El parche del astronauta reproduce la identidad AY. Las ilustraciones se integran en la interfaz y se mantienen separadas de las colecciones fotográficas.
+La escena de Inicio utiliza la geometría original de AYACX PH. `orbital-hero.js` dibuja Saturno, los anillos, las estrellas y el monograma AY con biseles. `orbital-hero.css` anima las órbitas y los destellos. Si WebGL no está disponible, se muestra un fotograma de esta misma escena.
 
-`portraits.js` proyecta los retratos sobre mallas con relieve y anima el gesto, los materiales y la luz mediante WebGL. Con movimiento reducido o sin contexto gráfico se conservan las ilustraciones estáticas. Los rótulos se prepararon con Space Grotesk.
+El retrato con máscara oni de Contacto se adaptó con IA a partir de una referencia aportada por AYACX PH. `portraits.js` anima el cabello, la respiración y los reflejos mediante una malla con relieve. Los rótulos se prepararon con Space Grotesk.
 
 ## Render de «Contacto»
 

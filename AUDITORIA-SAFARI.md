@@ -2,6 +2,8 @@
 
 Auditoría previa a la publicación · 19 de diciembre de 2026 (Quito) · Versión de referencia `6dbefab`.
 
+> **Actualización de portada**. La auditoría que sigue documenta la versión histórica `6c03e68`. La portada actual recupera la escena orbital de `6dbefab`. Si WebGL falla, se presenta un fotograma exportado de la misma geometría. Se conservan los ajustes de privacidad, el formulario y la animación de Contacto.
+
 ## Diagnóstico
 
 La captura muestra una recomendación de la interfaz de Safari. No identifica un archivo ni una petición. En el sitio de referencia, los recorridos de Inicio y Contacto en WebKit no reprodujeron un bloqueo de red, un error de consola ni una cookie de seguimiento. **El desencadenante concreto del aviso sigue sin confirmarse.** La corrección cubre los puntos de fallo reproducibles cuando el navegador restringe el almacenamiento o los gráficos.

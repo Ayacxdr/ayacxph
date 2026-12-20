@@ -184,7 +184,7 @@ def fast_home(html, folder):
     # These scripts are independent IIFEs, loaded together with defer.
     # Keep the changing photo catalog separate. If their order or loading
     # semantics change, leave the original script tags in place.
-    scripts = ("app", "filmstrip", "motion", "effects")
+    scripts = ("app", "filmstrip", "motion", "effects", "orbital-hero")
     tags = r"\s+".join(
         rf'<script src="\./{name}\.js(?:\?v=[\w.-]+)?"'
         + ' defer></script>'
@@ -212,7 +212,7 @@ def fast_home(html, folder):
         return "." + urls[path]
 
     html = re.sub(
-        r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg|assets/(?:oni|saludo(?:-m)?|rotulos)\.webp)(?:\?v=[\w.-]+)?(?=['"])""",
+        r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg|assets/orbital\.png|assets/(?:oni|rotulos)\.webp)(?:\?v=[\w.-]+)?(?=['"])""",
         versioned, html,
     )
     return html
