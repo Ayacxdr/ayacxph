@@ -1,42 +1,32 @@
-name: Comprobar Safari
+name: Safari privado de iOS · comprobación aislada
 on:
-  workflow_dispatch:
   push:
-    branches: ['qa/safari-*']
-
+    branches: ['qa/safari-iphone-0834ff8']
 permissions:
   contents: read
-
 jobs:
-  safari:
+  iphone:
     if: github.event.repository.private == false
     runs-on: macos-15
-    timeout-minutes: 22
+    timeout-minutes: 19
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Safari de macOS
-        if: ${{ !cancelled() }}
-        run: python3 tests/safari.py mac
-      - name: Safari privado de macOS
-        if: ${{ !cancelled() }}
-        run: python3 tests/safari.py private
-      # Use qa/safari-mac for targeted checks without a second simulator boot.
+          sparse-checkout: |
+            tests
       - name: Iniciar iPhone
-        if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
         run: python3 tests/safari.py boot
-      - name: Safari de iOS en simulador de iPhone
-        if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
-        run: python3 tests/safari.py iphone
-      - name: Comprobar la interfaz nativa del simulador con OCR local
-        if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
+      - name: Observar Safari en el dominio público sin cambiar ajustes
         run: |
-          if [[ ! -f "$RUNNER_TEMP/safari-cover.png" ]]; then
-            echo "Sin captura de Safari para analizar."
-            exit 0
-          fi
-          swift - "$RUNNER_TEMP/safari-cover.png" <<'SWIFT'
+          set -e
+          phone="$SIMULATOR_UDID"
+          xcrun simctl bootstatus "$phone" -b > /dev/null
+          open -a Simulator --args -CurrentDeviceUDID "$phone"
+          sleep 8
+          xcrun simctl openurl "$phone" 'https://ayacxph.com/'
+          sleep 10
+          cat > "$RUNNER_TEMP/read.swift" <<'SWIFT'
           import Vision
           import Foundation
           let request = VNRecognizeTextRequest()
@@ -45,5 +35,53 @@ jobs:
           let text = (request.results ?? []).compactMap { $0.topCandidates(1).first?.string.lowercased() }.joined(separator: " ")
           let cover = ["mirar", "forma", "explorar portafolio"].contains { text.contains($0) }
           let banner = ["reduce protections","privacy protections","reducir protecciones","protecciones de privacidad"].contains { text.contains($0) }
-          print("Portada reconocida: \(cover), aviso reconocido: \(banner)")
+          let p = ["private browsing", "navegación privada"].contains { text.contains($0) }
+          print("Portada=\(cover), Aviso=\(banner), InicioPrivado=\(p)")
           SWIFT
+          function observe_safari {
+            xcrun simctl io "$phone" screenshot "$RUNNER_TEMP/$1.png"
+            swift "$RUNNER_TEMP/read.swift" "$RUNNER_TEMP/$1.png" | tee "$RUNNER_TEMP/$1.txt"
+          }
+          observe_safari normal
+          grep -q 'Portada=true' "$RUNNER_TEMP/normal.txt" || exit 1
+          osascript <<'APPLE'
+          tell application "Simulator" to activate
+          delay 3
+          tell application "System Events" to tell process "Simulator"
+              if not frontmost then error "Simulator not active"
+              keystroke "r" using command down
+              delay 5
+          end tell
+          APPLE
+          observe_safari recarga
+          osascript <<'APPLE'
+          tell application "System Events" to tell process "Simulator"
+              if not frontmost then error "Simulator not active"
+              keystroke "n" using {command down,shift down}
+              delay 5
+          end tell
+          APPLE
+          observe_safari pestaña
+          grep -q 'InicioPrivado=true' "$RUNNER_TEMP/pestaña.txt" || { echo "No se confirmó una pestaña privada"; exit 1; }
+          osascript <<'APPLE'
+          tell application "System Events" to tell process "Simulator"
+              if not frontmost then error "Simulator not active"
+              keystroke "l" using command down
+              delay 1
+              keystroke "https://ayacxph.com/"
+              delay 1
+              key code 36
+              delay 10
+          end tell
+          APPLE
+          observe_safari privada
+          grep -q 'Portada=true' "$RUNNER_TEMP/privada.txt" || exit 1
+          osascript <<'APPLE'
+          tell application "System Events" to tell process "Simulator"
+              if not frontmost then error "Simulator not active"
+              keystroke "t" using command down
+              delay 4
+          end tell
+          APPLE
+          observe_safari final
+          grep -q 'InicioPrivado=true' "$RUNNER_TEMP/final.txt"
