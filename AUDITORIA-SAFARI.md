@@ -1,5 +1,34 @@
 # AYACX PH · Auditoría de Safari y privacidad
 
+## Seguimiento de la primera visita privada · 20 de diciembre de 2026
+
+**No se reprodujo el aviso al escribir `ayacxph.com` directamente en Safari privado.** La recomendación pertenece a la interfaz de Safari. [WebKit explica el control de compatibilidad](https://webkit.org/blog/15697/private-browsing-2-0/). No se pudo atribuir el aviso del iPhone del usuario a un componente de la página. El sitio no intenta detectar la navegación privada, leer la interfaz del navegador ni cambiar sus protecciones.
+
+### Safari de iPhone antes del despliegue
+
+Las pruebas se realizaron con Safari de Apple en dos simuladores de iPhone 16 nuevos sobre la versión publicada `a320b38`. Se comprobó el inicio privado antes de introducir el dominio, se tecleó la dirección sin prefijo ni parámetros, se reconoció la portada, se solicitó una recarga y se volvió a comprobar el inicio privado en una pestaña nueva. La invitación inicial de iOS a configurar el bloqueo de pestañas con Face ID se distinguió del aviso de compatibilidad. Se conservó la configuración predeterminada.
+
+| Sesión válida | Primera apertura | Tras solicitar la recarga |
+| --- | --- | --- |
+| [iOS 18.6](https://github.com/Ayacxdr/ayacxph/actions/runs/50591266434/job/156105538343) | Portada en 5 capturas, sin aviso reconocido | Portada en 5 capturas, sin aviso reconocido |
+| [iOS 26.2](https://github.com/Ayacxdr/ayacxph/actions/runs/50590628949/job/156103574009) | Portada en 5 capturas, sin aviso reconocido | Portada en 5 capturas, sin aviso reconocido |
+
+En iOS 18.6 se arrancó Safari directamente. En iOS 26.2 se inició con una página de bucle local antes de abrir la pestaña privada, sin visitar aún el dominio. Otros intentos agotaron el tiempo de apertura o captura del simulador y se excluyeron. Los intervalos entre capturas dependen de la carga del ejecutor. El reconocimiento de texto puede omitir mensajes breves y no certifica lo ocurrido en un dispositivo físico.
+
+En una [repetición posterior con ambos simuladores](https://github.com/Ayacxdr/ayacxph/actions/runs/50679905300), el dominio fue la primera dirección introducida. En iOS 18.6 se analizaron 47 fotogramas de la grabación, desde las sugerencias del teclado hasta la portada, reconocida en 34 fotogramas. Safari indicó que estaban disponibles el lector y la traducción. En iOS 26.2 se agotó el tiempo para extraer el vídeo y se utilizó una captura de la portada. Safari presentó la ayuda de su menú de pestañas. En ninguno se reconoció la recomendación de reducir protecciones. Las dos comprobaciones incluyeron otras cinco capturas tras solicitar la recarga.
+
+El flujo **Primera visita en Safari privado de iPhone** se puede repetir desde GitHub Actions en el repositorio público. Usa simuladores desechables, sin credenciales del sitio. El reconocimiento se ejecuta en el Mac de pruebas y las capturas se guardan como artefactos durante un día. El registro indica cuántos fotogramas se pudieron extraer. Si el número es cero, se revisa una captura fija. Ningún script de la prueba se distribuye con el sitio.
+
+### Red y protección de datos
+
+- En dos contextos de WebKit independientes a 393 × 852 puntos y escala 3×, HTTPS devolvió 200 y HTTP hizo una única redirección 301 a HTTPS. En ambos casos se cargó un solo documento final, sin cookies, solicitudes a terceros, recargas automáticas, errores de red ni errores de consola.
+- La traza de primera visita mostró cinco vistas de la cinta y ningún original. Se abrió un contexto de dibujo WebGL para la portada. No se observaron lecturas de píxeles, consultas de identificadores gráficos, extracción de audio ni llamadas a `sendBeacon`. La portada siguió disponible al denegar el acceso al almacenamiento y a la información de navegación.
+- La revisión de Cloudflare y el documento servido no mostró inyección de analítica ni desafíos JavaScript durante la prueba. No se cambiaron los controles de seguridad de la zona.
+- Como prueba independiente se usó el parámetro sintético `?verificacion=prueba-privada`. La cabecera HTTP `Referer` repetía esa consulta en 8 de 8 solicitudes iniciales al mismo dominio en WebKit y 9 de 9 en Edge. **Esto requiere parámetros y no explica la entrada directa del usuario.**
+- Se añadió [`Referrer-Policy: strict-origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy) a las [respuestas estáticas de Workers](https://developers.cloudflare.com/workers/static-assets/headers/). La URL inicial llega al destino solicitado. Las peticiones posteriores omiten la ruta y la consulta en esa cabecera. En el paquete local las repeticiones bajaron a 0 de 8 y 0 de 9. El POST interceptado conservó el origen correcto y solo se produjo tras confirmar. El verificador de despliegue exige la política en Inicio, Servicios y Créditos. Se conservaron la interfaz, el catálogo, los scripts del navegador y el Worker de envío.
+
+## Auditoría inicial
+
 Referencia publicada `aae165b` · Prueba inicial de [`0834ff8`](https://github.com/Ayacxdr/ayacxph/commit/0834ff87402621c4165bd877ad7064e714efb30f) · 20 de diciembre de 2026, Quito
 
 ## Diagnóstico

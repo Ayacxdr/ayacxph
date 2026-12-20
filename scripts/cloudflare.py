@@ -237,7 +237,9 @@ def build(folder, preview):
     html = pack_strip(folder, html)
     html = fast_home(html, folder)
     home.write_text(html, encoding="utf-8", newline="\n")
-    headers = "/*\n  X-Content-Type-Options: nosniff\n"
+    # A landing URL can include private query parameters. Only send the
+    # origin as Referer, even when requesting our own images and scripts.
+    headers = "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin\n"
     if preview:
         headers += "  X-Robots-Tag: noindex, nofollow, noimageindex\n"
     # Only immutable paths containing a digest may use a year-long lifetime.
@@ -292,6 +294,8 @@ def check_remote(url, folder, checks):
                     robots = response.getheader("X-Robots-Tag", "").lower()
                     if ("noindex" in robots) != preview or (not preview and "noimageindex" in robots):
                         raise ValueError(f"Cabecera de indexación inesperada en /{path}: {robots}")
+                    if path in documents and response.getheader("Referrer-Policy", "").lower() != "strict-origin":
+                        raise ValueError(f"Política de referencia inesperada en /{path}")
                     if path in checks and "no-transform" not in response.getheader("Cache-Control", ""):
                         raise ValueError(f"Falta la protección de calidad en /{path}")
                     compressed = response.getheader("Content-Encoding", "").lower() == "gzip"
