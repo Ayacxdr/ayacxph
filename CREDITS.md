@@ -112,13 +112,11 @@ La carpeta `assets/eventos/` conserva las nueve fotografías de **Voces de un en
 
 Los encuadres de miniatura se aplican mediante CSS. Las vistas conservan el color de las fotografías. Las miniaturas de **Complicidad** mantienen la proporción original; **Entre piedra y cielo** utiliza encuadres 4:5 con posicionamiento por fotografía; las cinco imágenes de **Bajo el neón** forman una fila de tres y otra de dos. Estos ajustes no modifican los archivos: el visor muestra las fotografías completas y en color, y **Ver original** abre el JPEG recibido. La marca Ayacx Ph y las fotografías pertenecen a sus titulares. No se asigna una licencia de redistribución a estas fotografías.
 
-## Símbolos espaciales de la portada
+## Retratos de Inicio y Contacto
 
-La portada actual utiliza geometría creada para este proyecto: un planeta con anillos, una estrella con volumen y el monograma AY con biseles. `orbital-hero.js` dibuja los símbolos en WebGL, con materiales en negro y plata, flotación, rotación y respuesta al cursor. `orbital-hero.css` define su presentación y sus efectos complementarios.
+El astronauta de Inicio y la figura con máscara oni de Contacto son adaptaciones con IA de referencias proporcionadas por AYACX PH. El parche del astronauta reproduce la identidad AY. Las ilustraciones se integran en la interfaz y se mantienen separadas de las colecciones fotográficas.
 
-El retrato de Contacto se adaptó con IA a partir de la referencia proporcionada por AYACX PH. La malla en relieve, la niebla, las partículas y las luces sobre la máscara oni se calculan con WebGL en `oni.js`. La tipografía es Space Grotesk.
-
-La escena se integra en el control de movimiento de la página y respeta la preferencia de movimiento reducido. Los símbolos son elementos gráficos del sitio; no se presentan como fotografías del portafolio.
+`portraits.js` proyecta los retratos sobre mallas con relieve y anima el gesto, los materiales y la luz mediante WebGL. Con movimiento reducido o sin contexto gráfico se conservan las ilustraciones estáticas. Los rótulos se prepararon con Space Grotesk.
 
 ## Render de «Contacto»
 
