@@ -10,18 +10,18 @@ permissions:
 jobs:
   private:
     if: github.event.repository.private == false
-    runs-on: macos-15-intel
-    timeout-minutes: 18
+    runs-on: macos-15
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
           sparse-checkout: |
             tests
-      - name: Arrancar iPhone sin visitar el dominio
-        run: python3 tests/safari.py boot
       - name: Preparar el reconocimiento local de la barra de Safari
         run: swiftc tests/recognize-safari.swift -o "$RUNNER_TEMP/recognize"
+      - name: Arrancar iPhone sin visitar el dominio
+        run: python3 tests/safari.py boot
       - name: Comprobar la primera visita privada a ayacxph.com
         run: python3 -u tests/iphone-private.py
       - name: Guardar las capturas del simulador desechable

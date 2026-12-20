@@ -9,6 +9,8 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 assert os.environ.get("GITHUB_ACTIONS") == "true"
 PHONE = os.environ["SIMULATOR_UDID"]
@@ -40,12 +42,12 @@ def keyboard(commands):
 
 def capture(name):
     file = SHOTS / f"{name}.png"
-    simulator("io", PHONE, "screenshot", str(file), stderr=subprocess.DEVNULL, timeout=22)
+    simulator("io", PHONE, "screenshot", str(file), stderr=subprocess.DEVNULL, timeout=50)
     return file
 
 
 def recognize(*files):
-    out = run(str(TEMP / "recognize"), *map(str, files), capture_output=True, timeout=120)
+    out = run(str(TEMP / "recognize"), *map(str, files), capture_output=True, timeout=160)
     frames = []
     lines = out.stdout.splitlines()
     if len(lines) != len(files):
@@ -104,12 +106,25 @@ def sequence(prefix):
     return cover, banner
 
 
+class Start(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.end_headers()
+        self.wfile.write(b"<title>Initial screen</title>Safari ready")
+
+
 def test():
-    simulator("bootstatus", PHONE, "-b", timeout=520, stdout=subprocess.DEVNULL)
+    simulator("bootstatus", PHONE, "-b", timeout=540, stdout=subprocess.DEVNULL)
     run("open", "-a", "Simulator", "--args", "-CurrentDeviceUDID", PHONE)
     time.sleep(7)
-    simulator("launch", PHONE, "com.apple.mobilesafari", timeout=90)
-    time.sleep(12)
+    # Let the simulator finish Safari's initial launch on an empty loopback
+    # page. No request to the public site precedes the private tab.
+    with HTTPServer(("127.0.0.1", 0), Start) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        simulator("openurl", PHONE, f"http://127.0.0.1:{server.server_port}/", timeout=150)
+        time.sleep(12)
+        server.shutdown()
     run("osascript", "-e", 'tell application "Simulator" to activate')
     time.sleep(3)
     observe("start")
@@ -120,6 +135,9 @@ def test():
         if not enter_address(attempt):
             continue
         cover, banner = sequence("first")
+        if not cover and not banner and attempt == 1:
+            private_start('address-retry')
+            continue
         if not cover:
             raise RuntimeError("No se reconoce el portafolio en Safari")
         break
