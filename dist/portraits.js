@@ -416,7 +416,7 @@ function renderer(gl, lettering, image, compact, greeting) {
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,128,128,0,gl.RGBA,gl.UNSIGNED_BYTE,noise);
   gl.enable(gl.BLEND);
-  return settings => {
+  const draw = settings => {
     gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
     settings.scale=gl.drawingBufferHeight;
     gl.blendFunc(gl.ONE,gl.ZERO);
@@ -432,6 +432,11 @@ function renderer(gl, lettering, image, compact, greeting) {
     gl.blendFunc(gl.ONE,gl.ONE);
     dust(settings); gl.drawArrays(gl.POINTS,back,count-back);
   };
+  draw.refresh = () => {
+    gl.activeTexture(gl.TEXTURE0);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+  };
+  return draw;
 }
 
 // Both portraits use local files. No Canvas2D, text metrics, pixel readback
@@ -521,6 +526,8 @@ export async function mount(button) {
   area.addEventListener('pointerleave',reset);
   area.addEventListener('pointercancel',reset);
   area.addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse')reset(); });
+  // A rotation can switch the source selected by <picture>.
+  if(greeting) image.addEventListener('load',()=>draw?.refresh());
   canvas.addEventListener('webglcontextlost',event=>{
     event.preventDefault();
     unavailable=true; draw=null; fallback(); sync();

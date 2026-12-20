@@ -93,7 +93,10 @@
         </div>
       </div>
       <div class="hero-art greeting" id="greeting" role="img" aria-label="Astronauta de AYACX PH flotando con la mano levantada en señal de saludo" data-scene="./portraits.js?v=1" data-type="./assets/rotulos.webp">
-        <img src="./assets/saludo.webp" width="1024" height="1536" decoding="async" alt="">
+        <picture>
+          <source media="(max-width: 640px) and (max-resolution: 3dppx)" srcset="./assets/saludo-m.webp">
+          <img src="./assets/saludo.webp" width="1024" height="1536" decoding="async" alt="">
+        </picture>
         <canvas aria-hidden="true"></canvas>
       </div>
     </section>

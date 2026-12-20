@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../worker/contact.js';
+import {templates, validate} from '../dist/inquiry.js';
 
 const origin='https://ayacxph.com';
 const sample={name:'Prueba local',email:'foto@example.com',phone:'',session:'Evento',
@@ -20,6 +21,19 @@ function post(env, change={}, options={}) {
 const allow={limit:async()=>({success:true})};
 const deny={limit:async()=>({success:false})};
 const env={INQUIRIES:allow,RETRIES:allow,EMAIL:{send:async()=>{throw Error('offline')}}};
+
+test('las seis consultas y sus plantillas son válidas para el Worker', () => {
+  assert.deepEqual([...templates.keys()], ['Retrato','Evento','Fotografía artística',
+    'Proyecto comercial','Colaboración creativa','Otra idea']);
+  for (const [session, draft] of templates) {
+    const request={...sample,...draft,session};
+    const {data}=validate(request);
+    assert.equal(data.session,session);
+    assert.equal(data.subject,draft.subject);
+    assert.equal(data.message,draft.message);
+    assert.ok(data.message.startsWith('¡Hola, Anthony!'));
+  }
+});
 
 test('rechaza entradas inválidas antes de enviar',async()=>{
   for(const fields of [{website:'spam'},{email:'test@example.com\r\nBcc: foo@example.com'},

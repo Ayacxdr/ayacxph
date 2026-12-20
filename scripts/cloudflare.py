@@ -212,7 +212,7 @@ def fast_home(html, folder):
         return "." + urls[path]
 
     html = re.sub(
-        r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg|assets/(?:oni|saludo|rotulos)\.webp)(?:\?v=[\w.-]+)?(?=['"])""",
+        r"""\./([\w.-]+\.js|assets/fonts/[\w.-]+\.woff2|assets/ayacx-ay\.svg|assets/(?:oni|saludo(?:-m)?|rotulos)\.webp)(?:\?v=[\w.-]+)?(?=['"])""",
         versioned, html,
     )
     return html

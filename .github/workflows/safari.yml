@@ -11,13 +11,19 @@ jobs:
   safari:
     if: github.event.repository.private == false
     runs-on: macos-15
-    timeout-minutes: 13
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Iniciar iPhone
+        run: python3 tests/safari.py boot
       - name: Safari de macOS
+        if: ${{ !cancelled() }}
         run: python3 tests/safari.py mac
+      - name: Comprobar la ventana privada de macOS si está disponible
+        if: ${{ !cancelled() }}
+        run: python3 tests/safari.py private
       - name: Safari de iOS en simulador de iPhone
         if: ${{ !cancelled() }}
         run: python3 tests/safari.py iphone

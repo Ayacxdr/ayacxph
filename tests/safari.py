@@ -4,6 +4,7 @@ The loopback fixture never serves the Worker and cannot deliver messages.
 Only the test document knows about the verification script and result path.
 """
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -19,14 +20,34 @@ def command(*args):
     return subprocess.check_output(args, text=True, timeout=180).strip()
 
 
-def boot_phone():
+def start_phone():
     devices = json.loads(command("xcrun", "simctl", "list", "devices", "available", "-j"))
     candidates = [(runtime, d["name"], d["udid"]) for runtime, group in devices["devices"].items()
                   if ".iOS-" in runtime for d in group if d["name"].startswith("iPhone")]
-    runtime, name, udid = sorted(candidates)[-1]
+    runtime, name, udid = max(candidates, key=lambda d: (d[0], d[1] == "iPhone 16", d[1]))
     print(runtime, name, flush=True)
-    command("xcrun", "simctl", "bootstatus", udid, "-b")
-    return udid
+    subprocess.run(["xcrun", "simctl", "boot", udid], check=True, timeout=120)
+    with open(os.environ["GITHUB_ENV"], "a") as env:
+        print("SIMULATOR_UDID=" + udid, file=env)
+
+
+def private_window(url):
+    # Use a private window only when the runner permits menu automation.
+    # Check the window's title before navigating. Never change system permissions.
+    script = f'''
+        tell application "Safari" to activate
+        tell application "System Events" to tell process "Safari"
+            keystroke "n" using {{shift down, command down}}
+            delay 2
+            if name of front window does not contain "Private" then error "Private window unavailable"
+        end tell
+        tell application "Safari" to set URL of front document to "{url}"
+    '''
+    try:
+        command("osascript", "-e", script)
+    except (subprocess.SubprocessError, OSError):
+        print("::warning::El ejecutor no permite confirmar una ventana privada de Safari.")
+        sys.exit(0)
 
 
 class Fixture(SimpleHTTPRequestHandler):
@@ -39,6 +60,7 @@ class Fixture(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path != "/":
             return super().do_GET()
+        print("Safari conectado", self.headers.get("User-Agent"), flush=True)
         page = (ROOT / "dist/index.html").read_text(encoding="utf8")
         test = (ROOT / "tests/safari.js").read_text(encoding="utf8")
         page = page.replace("</head>", "<script>" + test + "</script></head>")
@@ -60,12 +82,30 @@ class Fixture(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    phone = boot_phone() if sys.argv[1] == "iphone" else None
+    mode = sys.argv[1]
+    if mode == "boot":
+        start_phone()
+        sys.exit(0)
+    if mode == "iphone":
+        phone = os.environ["SIMULATOR_UDID"]
+        subprocess.run(["xcrun", "simctl", "bootstatus", phone, "-b"],
+                       check=True, timeout=360, stdout=subprocess.DEVNULL)
     with ThreadingHTTPServer(("127.0.0.1", 0), Fixture) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        if phone:
-            command("xcrun", "simctl", "openurl", phone, url)
+        if mode == "iphone":
+            for attempt in range(3):
+                if done.is_set():
+                    break
+                try:
+                    command("xcrun", "simctl", "openurl", phone, url)
+                    if done.wait(55):
+                        break
+                except subprocess.SubprocessError as error:
+                    print("Safari iOS", attempt + 1, str(error), flush=True)
+                    done.wait(10)
+        elif mode == "private":
+            private_window(url)
         else:
             command("open", "-a", "Safari", url)
         if not done.wait(85):
