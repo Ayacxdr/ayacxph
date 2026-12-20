@@ -9,8 +9,6 @@ from pathlib import Path
 import re
 import subprocess
 import time
-import threading
-from http.server import BaseHTTPRequestHandler, HTTPServer
 
 assert os.environ.get("GITHUB_ACTIONS") == "true"
 PHONE = os.environ["SIMULATOR_UDID"]
@@ -89,7 +87,7 @@ def enter_address(attempt):
         keyboard('keystroke "v" using command down')
     time.sleep(1.2)
     text = observe("address" + str(attempt))
-    if "ayacxph.com" not in text.replace(" ", ""):
+    if DOMAIN not in text.replace(" ", ""):
         return False
     keyboard("key code 36")
     return True
@@ -108,25 +106,21 @@ def sequence(prefix):
     return cover, banner
 
 
-class Start(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header("Content-Type", "text/html")
-        self.end_headers()
-        self.wfile.write(b"<title>Initial screen</title>Safari ready")
-
-
 def test():
     simulator("bootstatus", PHONE, "-b", timeout=540, stdout=subprocess.DEVNULL)
     run("open", "-a", "Simulator", "--args", "-CurrentDeviceUDID", PHONE)
     time.sleep(7)
-    # Let the simulator finish Safari's initial launch on an empty loopback
-    # page. No request to the public site precedes the private tab.
-    with HTTPServer(("127.0.0.1", 0), Start) as server:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        simulator("openurl", PHONE, f"http://127.0.0.1:{server.server_port}/", timeout=150)
-        time.sleep(12)
-        server.shutdown()
+    # Launch into a blank profile. Opening even a loopback page can stall
+    # during first-run registration of the simulator's URL handler.
+    for attempt in range(2):
+        try:
+            simulator("launch", PHONE, "com.apple.mobilesafari", timeout=165)
+            break
+        except subprocess.SubprocessError:
+            if attempt:
+                raise
+            time.sleep(8)
+    time.sleep(16)
     run("osascript", "-e", 'tell application "Simulator" to activate')
     time.sleep(3)
     # Route host keystrokes to the ephemeral iPhone. No Safari settings are changed.
