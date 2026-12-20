@@ -54,7 +54,7 @@ def recognize(*files):
         raise RuntimeError('Reconocimiento incompleto')
     for file, line in zip(files, lines):
         text = " ".join(json.loads(line)).lower()
-        print(file.stem, text[:380])
+        print(file.stem, text[:900])
         frames.append(text)
     return frames
 
@@ -76,14 +76,16 @@ def private_start(name):
 
 
 def enter_address(attempt):
-    keyboard('keystroke "l" using command down\ndelay 2\nkeystroke "a" using command down')
+    time.sleep(1.5)
     if attempt == 1:
         keyboard(f'''repeat with k in characters of "{DOMAIN}"
             keystroke (contents of k)
             delay 0.2
         end repeat''')
     else:
-        simulator("pbcopy", PHONE, input="https://" + DOMAIN + "/")
+        run("pbcopy", input=DOMAIN)
+        simulator("pbcopy", PHONE, input=DOMAIN)
+        keyboard('keystroke "a" using command down')
         keyboard('keystroke "v" using command down')
     time.sleep(1.2)
     text = observe("address" + str(attempt))
@@ -127,7 +129,11 @@ def test():
         server.shutdown()
     run("osascript", "-e", 'tell application "Simulator" to activate')
     time.sleep(3)
-    # The simulator starts with a new profile, before any public visit.
+    # Route host keystrokes to the ephemeral iPhone. No Safari settings are changed.
+    keyboard('''try
+        set connection to menu item "Connect Hardware Keyboard" of menu 1 of menu item "Keyboard" of menu 1 of menu bar item "I/O" of menu bar 1
+        if (value of attribute "AXMenuItemMarkChar" of connection) is missing value then click connection
+    end try''')
     keyboard('keystroke "n" using {command down, shift down}')
     time.sleep(5)
     first = observe("onboarding")
