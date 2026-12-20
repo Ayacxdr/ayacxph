@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import signal
 import subprocess
 import time
 
@@ -40,7 +41,13 @@ def keyboard(commands):
 
 def capture(name):
     file = SHOTS / f"{name}.png"
-    simulator("io", PHONE, "screenshot", str(file), stderr=subprocess.DEVNULL, timeout=150)
+    try:
+        simulator("io", PHONE, "screenshot", str(file), timeout=90)
+    except subprocess.TimeoutExpired:
+        # Retry only the capture, never the navigation being measured.
+        file = SHOTS / f"{name}.png"
+        file.unlink(missing_ok=True)
+        simulator("io", PHONE, "screenshot", str(file), timeout=150)
     return file
 
 
@@ -89,17 +96,47 @@ def enter_address(attempt):
     text = observe("address" + str(attempt))
     if DOMAIN not in text.replace(" ", ""):
         return False
-    keyboard("key code 36")
     return True
 
 
-def sequence(prefix):
-    start = time.monotonic()
+def first_visit():
+    # Only record the test device, never a host display or real user session.
+    video = SHOTS / "first.mov"
+    with subprocess.Popen(["xcrun", "simctl", "io", PHONE, "recordVideo",
+                           "--codec=h264", str(video)]) as process:
+        try:
+            time.sleep(4)
+            keyboard("key code 36")
+            time.sleep(12)
+        finally:
+            process.send_signal(signal.SIGINT)
+            try:
+                process.wait(timeout=55)
+            except subprocess.TimeoutExpired:
+                process.kill()
     frames = []
-    for second in (.4, 1.5, 3, 6, 11):
-        time.sleep(max(0, start + second - time.monotonic()))
-        frames.append(capture(f"{prefix}-{second}"))
-    texts = recognize(*frames)
+    if video.exists():
+        try:
+            run(str(TEMP / "recognize"), "--frames", str(video), timeout=120)
+            frames = sorted(SHOTS.glob("first-*.png"))
+        except subprocess.SubprocessError as error:
+            print("Vídeo no disponible", error)
+    print("Fotogramas de la primera visita:", len(frames))
+    return frames or [capture("first-still")]
+
+
+def sequence(prefix):
+    if prefix == "first":
+        frames = first_visit()
+    else:
+        start = time.monotonic()
+        frames = []
+        for second in (.4, 1.5, 3, 6, 11):
+            time.sleep(max(0, start + second - time.monotonic()))
+            frames.append(capture(f"{prefix}-{second}"))
+    texts = []
+    for index in range(0, len(frames), 5):
+        texts.extend(recognize(*frames[index:index + 5]))
     cover = any(is_cover(t) for t in texts)
     banner = any(BANNER.search(t) for t in texts)
     print(f"{prefix} portada={cover} aviso={banner}")
@@ -134,18 +171,11 @@ def test():
     if "locked private browsing" in first and "not now" in first:
         time.sleep(3)
     private_start("private-start")
-    for attempt in (1, 2):
-        if not enter_address(attempt):
-            continue
-        cover, banner = sequence("first")
-        if not cover and not banner and attempt == 1:
-            private_start('address-retry')
-            continue
-        if not cover:
-            raise RuntimeError("No se reconoce el portafolio en Safari")
-        break
-    else:
+    if not any(enter_address(attempt) for attempt in (1, 2)):
         raise RuntimeError("No se pudo escribir la dirección")
+    cover, banner = sequence("first")
+    if not cover:
+        raise RuntimeError("No se reconoce el portafolio en Safari")
     keyboard('keystroke "r" using command down')
     reloaded, again = sequence("reload")
     keyboard('keystroke "t" using command down')

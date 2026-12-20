@@ -1,6 +1,32 @@
 // Local OCR on a fresh Simulator only. No page scripts inspect the browser UI.
 import AppKit
+import AVFoundation
 import Vision
+
+// Sample the simulator recording locally. Launching a separate simctl process
+// per frame can miss short-lived notices on a busy runner.
+if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--frames" {
+    let url = URL(fileURLWithPath: CommandLine.arguments[2])
+    let movie = AVURLAsset(url: url)
+    let frames = AVAssetImageGenerator(asset: movie)
+    frames.appliesPreferredTrackTransform = true
+    frames.maximumSize = CGSize(width: 800, height: 1800)
+    frames.requestedTimeToleranceBefore = CMTime(seconds: 0.25, preferredTimescale: 600)
+    frames.requestedTimeToleranceAfter = frames.requestedTimeToleranceBefore
+    let duration = movie.duration.seconds
+    guard duration.isFinite && duration > 0 else { exit(1) }
+    for tick in 0..<min(48, Int(duration * 2)) {
+        try autoreleasepool {
+            let time = CMTime(value: Int64(tick), timescale: 2)
+            var actual = CMTime.invalid
+            guard let image = try? frames.copyCGImage(at: time, actualTime: &actual) else { return }
+            let file = url.deletingLastPathComponent().appendingPathComponent(
+                String(format: "first-%06d.png", Int(actual.seconds * 1000)))
+            try NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: file)
+        }
+    }
+    exit(0)
+}
 
 for file in CommandLine.arguments.dropFirst() {
     let request = VNRecognizeTextRequest()
