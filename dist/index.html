@@ -14,33 +14,53 @@
   <!-- strip:end -->
   <script src="./navigation-reset.js"></script>
   <meta name="theme-color" content="#08090b">
-  <meta name="description" content="Fotografía de retratos y eventos en Quito, Ecuador. Explora el portafolio de Anthony Yaguana, conoce sus sesiones y reserva una fecha con Ayacx Ph.">
+  <meta name="description" content="Fotografía profesional en Quito, Ecuador, con Anthony Yaguana. Explora retratos y coberturas de eventos, consulta las tarifas y reserva tu fecha con Ayacx Ph.">
   <link rel="canonical" href="https://ayacxph.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Anthony Yaguana">
   <meta property="og:url" content="https://ayacxph.com/">
   <meta property="og:site_name" content="Ayacx Ph">
-  <meta property="og:title" content="Ayacx Ph — Otra forma de mirar">
-  <meta property="og:description" content="Fotografía, luz y perspectiva. Explora el universo visual de Ayacx Ph.">
+  <meta property="og:title" content="Fotógrafo en Quito | Retratos y eventos · Ayacx Ph">
+  <meta property="og:description" content="Conoce el trabajo de Anthony Yaguana en Quito. Explora sesiones de retrato y coberturas de eventos, consulta las tarifas y reserva tu fecha.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_EC">
   <meta property="og:image" content="https://ayacxph.com/assets/retratos/DSC05135.jpg">
-  <meta property="og:image:alt" content="Retrato de la serie Bajo el neón de Ayacx Ph">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1365">
+  <meta property="og:image:height" content="2048">
+  <meta property="og:image:alt" content="Retrato con gafas, gorra negra y luces desenfocadas de la serie Bajo el neón de Ayacx Ph.">
   <meta name="twitter:card" content="summary_large_image">
-  <title>Ayacx Ph — Otra forma de mirar | Fotógrafo en Quito</title>
+  <title>Fotógrafo en Quito | Retratos y eventos · Ayacx Ph</title>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Ayacx Ph",
-      "url": "https://ayacxph.com/",
-      "inLanguage": "es-EC",
-      "creator": {
-        "@type": "Person",
-        "name": "Anthony Yaguana",
-        "jobTitle": "Fotógrafo",
-        "homeLocation": { "@type": "Place", "name": "Quito, Ecuador" }
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://ayacxph.com/#sitio",
+          "name": "Ayacx Ph",
+          "url": "https://ayacxph.com/",
+          "inLanguage": "es-EC",
+          "creator": { "@id": "https://ayacxph.com/#vision" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://ayacxph.com/#vision",
+          "name": "Anthony Yaguana",
+          "jobTitle": "Fotógrafo",
+          "url": "https://ayacxph.com/",
+          "homeLocation": { "@type": "City", "name": "Quito", "containedInPlace": { "@type": "Country", "name": "Ecuador" } }
+        },
+        {
+          "@type": "Service",
+          "@id": "https://ayacxph.com/#servicios",
+          "name": "Fotografía profesional en Quito",
+          "serviceType": ["Sesiones de retrato", "Cobertura fotográfica de eventos"],
+          "areaServed": { "@type": "City", "name": "Quito" },
+          "provider": { "@id": "https://ayacxph.com/#vision" },
+          "url": "https://ayacxph.com/"
+        }
+      ]
     }
   </script>
   <link rel="icon" href="./favicon.png" type="image/png" sizes="192x192">
@@ -285,7 +305,7 @@
   <footer class="site-footer section-shell">
     <a href="#inicio" class="brand footer-brand">AYACX<span class="brand-ph">PH</span></a>
     <p>© 2026 Ayacx Ph · Una mirada propia.</p>
-    <div class="footer-links"><a href="./credits.html">Créditos</a><a href="#inicio">Volver arriba ↑</a></div>
+      <div class="footer-links"><a href="./credits">Créditos</a><a href="#inicio">Volver arriba ↑</a></div>
   </footer>
 
 

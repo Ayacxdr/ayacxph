@@ -354,7 +354,6 @@
         const image = createPhotoImage(photo, frame);
         const focus = safeObjectPosition(photo.coverPosition);
         if (focus) image.style.objectPosition = focus;
-        image.alt = '';
         frame.append(image);
         const copy = node('span', 'album-copy');
         copy.append(node('span', 'album-title', group.title), node('span', 'album-count', photoCount(group.photos.length)));

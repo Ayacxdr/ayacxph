@@ -17,10 +17,10 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from PIL import Image
+from seo import SITE, check_redirects, check_seo, gallery_markup
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "dist"
-SITE = "https://ayacxph.com"
 LIMIT = 25 * 1024 * 1024
 IMAGES = "http://www.google.com/schemas/sitemap-image/1.1"
 
@@ -152,6 +152,7 @@ def audit(folder):
                 check_pixels(folder / view, folder / path)
     if entries or published:
         raise ValueError(f"Originales ausentes del catálogo: {list(entries)}")
+    check_seo(folder, originals)
     print(f"{len(originals)} originales y {len(views)} vistas verificados por SHA-256")
     print(f"{len(extra)} copias de entrega verificadas píxel por píxel, incluidos sus perfiles")
     return originals | views | extra | icons
@@ -255,6 +256,8 @@ def build(folder, preview):
         raise ValueError("Revisar los recursos de la portada")
     html = pack_strip(folder, html)
     html = fast_home(html, folder)
+    # Put metadata after the visible content, away from the first image hints.
+    html = html.replace("</body>", gallery_markup(catalog(folder)["photos"]) + "\n</body>")
     home.write_text(html, encoding="utf-8", newline="\n")
     # A landing URL can include private query parameters. Only send the
     # origin as Referer, even when requesting our own images and scripts.
@@ -299,10 +302,12 @@ def check_remote(url, folder, checks):
     # Avoid establishing hundreds of independent TLS connections for one audit.
     local = threading.local()
     host = urlsplit(url).hostname
-    documents = {path: digest(folder / f"{path or 'index'}.html") for path in ("", "credits", "servicios")}
     preview = "noindex" in (folder / "_headers").read_text("utf-8")
     if preview == (url == SITE):
         raise ValueError("Se debe comprobar producción con el paquete live y la prueba con el paquete preview")
+    # The production zone redirects /servicios before Workers receives it.
+    pages = ("", "credits", "servicios") if preview else ("", "credits")
+    documents = {path: digest(folder / f"{path or 'index'}.html") for path in pages}
 
     def verify(item):
         path, expected = item
@@ -349,6 +354,8 @@ def check_remote(url, folder, checks):
             if count % 100 == 0:
                 print(f"{count}/{len(targets)} respuestas correctas", flush=True)
     print(f"{len(targets)} respuestas verificadas en {url}")
+    if not preview:
+        check_redirects()
 
 
 if __name__ == "__main__":
