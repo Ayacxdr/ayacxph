@@ -42,7 +42,7 @@ def keyboard(commands):
 
 def capture(name):
     file = SHOTS / f"{name}.png"
-    simulator("io", PHONE, "screenshot", str(file), stderr=subprocess.DEVNULL, timeout=50)
+    simulator("io", PHONE, "screenshot", str(file), stderr=subprocess.DEVNULL, timeout=150)
     return file
 
 
@@ -71,7 +71,7 @@ def private_start(name):
     text = observe(name)
     if not PRIVATE.search(text) or is_cover(text):
         raise RuntimeError("No se identifica el inicio privado")
-    if "is locked" in text:
+    if "is locked" in text or "locked private browsing" in text:
         raise RuntimeError("La pestaña privada está bloqueada")
 
 
@@ -87,7 +87,7 @@ def enter_address(attempt):
         keyboard('keystroke "v" using command down')
     time.sleep(1.2)
     text = observe("address" + str(attempt))
-    if "ayacx" not in text.replace(" ", ""):
+    if "ayacxph.com" not in text.replace(" ", ""):
         return False
     keyboard("key code 36")
     return True
@@ -127,9 +127,12 @@ def test():
         server.shutdown()
     run("osascript", "-e", 'tell application "Simulator" to activate')
     time.sleep(3)
-    observe("start")
+    # The simulator starts with a new profile, before any public visit.
     keyboard('keystroke "n" using {command down, shift down}')
     time.sleep(5)
+    first = observe("onboarding")
+    if "locked private browsing" in first and "not now" in first:
+        time.sleep(3)
     private_start("private-start")
     for attempt in (1, 2):
         if not enter_address(attempt):

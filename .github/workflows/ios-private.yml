@@ -10,7 +10,13 @@ permissions:
 jobs:
   private:
     if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        ios: ['18', '26']
     runs-on: macos-15
+    env:
+      IOS_MAJOR: ${{ matrix.ios }}
     timeout-minutes: 23
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +34,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
-          name: safari-privado
+          name: safari-privado-${{ matrix.ios }}
           path: ${{ runner.temp }}/safari/*.png
           retention-days: 1
           if-no-files-found: ignore

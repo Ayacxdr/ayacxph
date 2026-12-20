@@ -24,6 +24,8 @@ def start_phone():
     devices = json.loads(command("xcrun", "simctl", "list", "devices", "available", "-j"))
     candidates = [(runtime, d["name"], d["udid"]) for runtime, group in devices["devices"].items()
                   if ".iOS-" in runtime for d in group if d["name"].startswith("iPhone")]
+    if major := os.environ.get("IOS_MAJOR"):
+        candidates = [d for d in candidates if f".iOS-{major}-" in d[0]]
     runtime, name, udid = max(candidates, key=lambda d: (d[0], d[1] == "iPhone 16", d[1]))
     print(runtime, name, flush=True)
     subprocess.run(["xcrun", "simctl", "boot", udid], check=True, timeout=120)
