@@ -939,19 +939,19 @@
       .filter(Boolean)
       .map((link) => ({ link, section: $(link.getAttribute('href').slice(1)) }))
       .filter(({ section }) => section);
-    const astronaut = $('astronaut');
-    if (astronaut) {
+    const oni = $('oni');
+    if (oni) {
       // Resolve relative to the page, including in the versioned production bundle.
-      const prepare = () => import(new URL(astronaut.dataset.scene, document.baseURI).href)
-        .then(scene => scene.mount(astronaut))
-        .catch(() => { astronaut.dataset.renderer = 'poster'; });
+      const prepare = () => import(new URL(oni.dataset.scene, document.baseURI).href)
+        .then(scene => scene.mount(oni))
+        .catch(() => { oni.dataset.renderer = 'poster'; });
       if ('IntersectionObserver' in window) {
         const nearby = new IntersectionObserver(([entry]) => {
           if (!entry.isIntersecting) return;
           nearby.disconnect();
           prepare();
         }, { rootMargin: '540px' });
-        nearby.observe(astronaut);
+        nearby.observe(oni);
       } else prepare();
     }
     const readingProgress = document.querySelector('.reading-progress');
@@ -1060,7 +1060,7 @@
           const subject = encodeURIComponent('Consulta de fotografía · ' + choice.textContent);
           if (hasWhatsApp) contactLink.href = chat + (selected ? '?text=' + message : '');
           if (!hasWhatsApp && hasEmail) contactLink.href = mailto + (selected ? '?subject=' + subject + '&body=' + message : '');
-          astronaut?.dispatchEvent(new CustomEvent('scene:light', { detail: selected ? index + 1 : 0 }));
+          oni?.dispatchEvent(new CustomEvent('scene:light', { detail: selected ? index + 1 : 0 }));
         }));
         topics.hidden = false;
       }

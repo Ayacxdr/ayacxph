@@ -56,7 +56,9 @@ Para comparar tiempos, alternar visitas sin caché desde la misma red de Ecuador
 
 ## Envío de consultas
 
-Cloudflare Email Sending en Workers Free requiere un destinatario verificado en la cuenta. El enlace EMAIL de producción solo permite enviar desde `contacto@avisos.ayacxph.com` hacia `ayacx75@gmail.com`. La entrega a un destino verificado no garantiza que el remitente esté autenticado ni que el mensaje llegue a la bandeja principal. Comprobar SPF y DKIM en las cabeceras recibidas. La autenticación de `avisos.ayacxph.com` se gestiona por separado, con autorización del propietario. GitHub Actions no modifica el DNS. La prueba aislada no lleva EMAIL y no puede enviar mensajes reales.
+Cloudflare Email Sending en Workers Free requiere un destinatario verificado en la cuenta. El enlace EMAIL de producción solo permite enviar desde `contacto@avisos.ayacxph.com` hacia `ayacx75@gmail.com`. GitHub Actions no modifica el DNS. La prueba aislada no lleva EMAIL y no puede enviar mensajes reales.
+
+El remitente está autenticado en el subdominio `avisos.ayacxph.com`. Conservar los tres MX y el TXT de SPF en `cf-bounce.avisos`, el TXT de DKIM en `cf-bounce._domainkey.avisos` y el TXT de DMARC en `_dmarc.avisos`. Al revisar entregas, consultar el estado del subdominio y comprobar SPF, DKIM y DMARC en las cabeceras recibidas, además de la carpeta de Gmail. La clasificación de futuros mensajes depende del proveedor.
 
 Tras generar los recursos, `scripts/package-contact.mjs` incorpora los dos módulos al formato Build Output v1 fuera del directorio público. La ruta de escritura acepta únicamente solicitudes JSON desde el dominio canónico. Se aplican un campo trampa, validación, seis intentos por minuto y dirección IP, y un límite de repetición por contenido. El recibo local de éxito caduca en cinco minutos. Estos controles de Cloudflare son locales al centro de datos y no garantizan una exclusión global entre regiones. El sitio no guarda los datos del formulario en una base de datos ni los registra en consola.
 

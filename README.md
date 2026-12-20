@@ -155,7 +155,7 @@ La referencia de precios publicada por [PhotoStudio Jasam](https://www.photostud
 
 ## Contacto
 
-En «¿Hablamos?» el tema personaliza WhatsApp y la sesión del formulario. La escena del astronauta responde al puntero, al tacto y al teclado. El módulo se carga cerca del contacto. Con movimiento reducido o sin WebGL, el sitio muestra la composición estática. La textura del traje se proyecta sobre una malla articulada en relieve. El visor y el letrero comparten una textura tipográfica.
+En «¿Hablamos?» el tema personaliza WhatsApp y la sesión del formulario. El retrato con máscara oni responde al puntero, al tacto y al teclado. El módulo se carga cerca del contacto. Con movimiento reducido o sin WebGL, el sitio presenta el mismo retrato estático. La profundidad y las máscaras de materiales en `oni.js` corresponden a los rasgos y accesorios de `assets/oni.webp`. Si cambia el encuadre, hay que reajustar esos puntos de referencia.
 
 Las portadas usan un marco común y `object-fit: cover`. En cada ficha se puede añadir `"coverPosition": "40% 50%"` para mover el encuadre solo en la portada. Se aceptan dos porcentajes entre 0 y 100. Sin este ajuste se utiliza `objectPosition` o el centro. El generador avisa si detecta bandas negras uniformes y simétricas en las portadas. Conviene revisar la toma antes de elegir otro encuadre. Las sombras y los originales se conservan.
 
@@ -200,7 +200,7 @@ Consulta [el procedimiento de prueba, publicación y vuelta a GitHub Pages](MIGR
 | `navigation-reset.js` | Retorno a Inicio y eliminación del fragmento de URL al recargar |
 | `filmstrip.js` | Tira continua de la portada y controles de movimiento |
 | `motion.js` | Preferencia de movimiento, inclinación y animaciones de entrada |
-| `astronaut.js` | Escena WebGL, partículas por profundidad, reflejos e iluminación del visor |
+| `oni.js` | Retrato WebGL, profundidad, reflejos, niebla y tipografía luminosa |
 | `inquiry.js` | Formulario de contacto y validación compartida con el Worker |
 | `orbital-hero.js` / `orbital-hero.css` | Geometría WebGL de los símbolos, movimiento y respuesta al cursor |
 | `films.css` | Presentación adaptable de En movimiento y sus efectos decorativos |

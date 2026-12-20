@@ -307,7 +307,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   [data-motion=on] #inquiry.closing { animation: inquiry-in .16s ease-in reverse both; }
 }
 @keyframes inquiry-in { from { opacity: 0; transform: translateY(12px) scale(.985); } }
-.astronaut {
+.oni {
   position: absolute;
   width: 50%;
   right: -1%;
@@ -316,25 +316,37 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   border-radius: 12%;
   touch-action: pan-y pinch-zoom;
   user-select: none;
+  overflow: hidden;
 }
-.astronaut canvas, .orbit-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
-.astronaut canvas, .astronaut:is([data-renderer=webgl],[data-renderer=waiting]) .orbit-poster { visibility: hidden; }
-.js-motion [data-motion=on] .astronaut:not([data-renderer]) .orbit-poster { visibility: hidden; }
-.astronaut[data-renderer=webgl] canvas { visibility: visible; }
-.orbit-poster {
-  background: radial-gradient(ellipse closest-side at 55% 42%, #fff4, #fff1 50%, transparent);
+.oni canvas, .oni-poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.oni canvas, .oni:is([data-renderer=webgl],[data-renderer=waiting]) .oni-poster { visibility: hidden; }
+.js-motion [data-motion=on] .oni:not([data-renderer]) .oni-poster { visibility: hidden; }
+.oni[data-renderer=webgl] canvas { visibility: visible; }
+.oni-poster {
+  background: radial-gradient(ellipse closest-side at 51% 42%, #fff4, #ffffff0f 68%, transparent);
 }
-.orbit-poster span {
+.oni-poster img {
   position: absolute;
-  inset: 11% 0 auto;
-  font: 600 5cqw/1.16 var(--display);
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  text-shadow: 0 0 .3em #fffa, 0 0 1.1em #ffffff80;
-  transform: perspective(700px) rotateX(12deg) rotateZ(-4deg);
+  width: 69.1%;
+  height: auto;
+  top: 4%;
+  left: 24%;
+  filter: grayscale(1);
+  mask-image: linear-gradient(black 47%, #000b 62%, transparent 84%);
 }
-.orbit-poster img { position: absolute; width: 56%; height: auto; top: 32%; left: 22%; filter: grayscale(1); }
-.astronaut[data-lit=true] .orbit-poster { background: radial-gradient(closest-side at 55% 42%, #fff7, transparent); }
+.oni-poster span {
+  position: absolute;
+  left: 8%;
+  top: 67%;
+  text-align: left;
+  white-space: nowrap;
+  font: 500 4.05cqw/1.35 var(--display);
+  letter-spacing: .17em;
+  color: #fff;
+  text-shadow: 0 0 .22em #fffa, 0 0 .92em #ffffff78, 0 0 1.4em #000;
+}
+.oni-poster span::first-line { font-size: 1.21em; }
+.oni[data-lit=true] .oni-poster { background: radial-gradient(closest-side at 55% 42%, #fff7, transparent); }
 .contact-copy { z-index: 1; }
 @media (max-width: 990px) {
   .contact-copy { width: 56%; }
@@ -342,7 +354,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 }
 @media (max-width: 720px) {
   .contact-inner { min-height: auto; flex-direction: column-reverse; gap: 16px; padding-top: 30px; }
-  .astronaut { position: relative; right: auto; width: min(108%, 408px); }
+  .oni { position: relative; right: auto; width: min(108%, 420px); flex: none; }
   .contact-copy { width: 100%; text-align: center; }
   .contact h2 { font-size: clamp(2.85rem, 14.2vw, 5rem); }
   .contact-lead { margin: 16px auto 0; max-width: 33ch; }
