@@ -40,14 +40,20 @@ def private_window(url):
             keystroke "n" using {{shift down, command down}}
             delay 2
             if name of front window does not contain "Private" then error "Private window unavailable"
+            keystroke "l" using command down
+            delay 0.5
+            keystroke "{url}"
+            delay 0.5
+            key code 36
+            delay 2
+            if name of front window does not contain "Private" then error "Private window changed"
         end tell
-        tell application "Safari" to set URL of front document to "{url}"
     '''
     try:
         command("osascript", "-e", script)
+        print("Ventana privada confirmada antes y después de navegar.", flush=True)
     except (subprocess.SubprocessError, OSError):
-        print("::warning::El ejecutor no permite confirmar una ventana privada de Safari.")
-        sys.exit(0)
+        sys.exit("El ejecutor no pudo confirmar una ventana privada de Safari.")
 
 
 class Fixture(SimpleHTTPRequestHandler):

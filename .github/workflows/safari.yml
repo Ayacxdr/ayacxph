@@ -16,14 +16,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Iniciar iPhone
-        run: python3 tests/safari.py boot
       - name: Safari de macOS
         if: ${{ !cancelled() }}
         run: python3 tests/safari.py mac
-      - name: Comprobar la ventana privada de macOS si está disponible
+      - name: Safari privado de macOS
         if: ${{ !cancelled() }}
         run: python3 tests/safari.py private
+      # Use qa/safari-mac for targeted checks without a second simulator boot.
+      - name: Iniciar iPhone
+        if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
+        run: python3 tests/safari.py boot
       - name: Safari de iOS en simulador de iPhone
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.ref_name != 'qa/safari-mac' }}
         run: python3 tests/safari.py iphone
