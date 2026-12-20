@@ -1,0 +1,34 @@
+name: Primera visita en Safari privado de iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: ['qa/ios-private-*']
+
+permissions:
+  contents: read
+
+jobs:
+  private:
+    if: github.event.repository.private == false
+    runs-on: macos-15-intel
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests
+      - name: Arrancar iPhone sin visitar el dominio
+        run: python3 tests/safari.py boot
+      - name: Preparar el reconocimiento local de la barra de Safari
+        run: swiftc tests/recognize-safari.swift -o "$RUNNER_TEMP/recognize"
+      - name: Comprobar la primera visita privada a ayacxph.com
+        run: python3 -u tests/iphone-private.py
+      - name: Guardar las capturas del simulador desechable
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: safari-privado
+          path: ${{ runner.temp }}/safari/*.png
+          retention-days: 1
+          if-no-files-found: ignore
