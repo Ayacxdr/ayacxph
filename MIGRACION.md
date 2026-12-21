@@ -58,15 +58,25 @@ Para comparar tiempos, alternar visitas sin caché desde la misma red de Ecuador
 
 Las páginas indexables son `https://ayacxph.com/` y `https://ayacxph.com/credits`. Los fragmentos apuntan a secciones de la portada y no se incluyen como páginas independientes en el sitemap. El paquete se genera con las rutas originales del manifiesto y los datos de autor y descripción de cada fotografía del catálogo. La página estática de servicios se conserva para el alojamiento de respaldo.
 
-En Cloudflare, las cuatro reglas específicas se identifican por `ayacx_seo_vision`, `ayacx_seo_servicios`, `ayacx_seo_inicio` y `ayacx_seo_creditos`. Cada entrada de [scripts/redirects.json](scripts/redirects.json) representa una regla. La clave es el destino que se añade a `https://ayacxph.com`. Comparar `lower(http.request.uri.path)` con las rutas de la lista únicamente en los hosts `ayacxph.com` y `www.ayacxph.com`. Usar 301 y preservar la consulta. Por ejemplo, `http://www.ayacxph.com/sobre-mi?ref=qr` debe ir directamente a `https://ayacxph.com/?ref=qr#vision`.
+Cada entrada de [scripts/redirects.json](scripts/redirects.json) representa una regla de Cloudflare. La clave es el destino que se añade a `https://ayacxph.com`. Comparar `lower(http.request.uri.path)` con las rutas de la lista únicamente en los hosts `ayacxph.com` y `www.ayacxph.com`. Usar 301 y preservar la consulta. Por ejemplo, `http://www.ayacxph.com/sobre-mi?ref=qr` debe ir directamente a `https://ayacxph.com/?ref=qr#vision`.
+
+Las reglas `ayacx_seo_portafolio` y `ayacx_seo_contacto` dirigen las rutas antiguas con y sin barra final a `/#portafolio` y `/#contacto`. Solo coinciden con las rutas enumeradas. El envío del formulario a `/api/contacto` queda fuera de estas reglas. Para revertir este cambio, desactivar únicamente esas dos reglas y retirar las dos entradas correspondientes del archivo de comprobación. Conservar `ayacx_seo_vision`, `ayacx_seo_servicios`, `ayacx_seo_inicio`, `ayacx_seo_creditos` y la regla general.
 
 Mantener al final la regla general. La expresión `(http.host eq "www.ayacxph.com") or (http.host eq "ayacxph.com" and not ssl)` redirige a `concat("https://ayacxph.com", http.request.uri.path)` con 301 y conservación de la consulta.
 
-GitHub Actions comprueba los destinos al finalizar el despliegue. La publicación del Worker deja intactas las reglas de zona. Para cambiar rutas, actualizar tanto la zona como el archivo de comprobación. Para revertir esta intervención, inhabilitar solo las cuatro reglas específicas, conservar la general y restaurar el paquete anterior. El comando siguiente comprueba las redirecciones públicas desde la raíz del repositorio sin cambiar la configuración.
+GitHub Actions comprueba los destinos al finalizar el despliegue. La publicación del Worker deja intactas las reglas de zona. Para cambiar rutas, actualizar tanto la zona como el archivo de comprobación. El comando siguiente comprueba las redirecciones públicas desde la raíz del repositorio sin cambiar la configuración.
 
 ```sh
 python -c "import sys; sys.path.insert(0, 'scripts'); import seo; seo.check_redirects()"
 ```
+
+## IndexNow
+
+El Worker estático `ayacxph-indexnow` sirve exclusivamente el archivo de verificación en la ruta exacta `ayacxph.com/<clave>.txt`. Esta ruta tiene prioridad sobre `ayacxph.com/*`. Mantener deshabilitados workers.dev y las URL de vista previa. El archivo es público en el dominio y se administra aparte del repositorio y del despliegue principal.
+
+Para comprobarlo, consultar IndexNow en GSC Wizard para `sc-domain:ayacxph.com`. La URL del archivo debe devolver HTTP 200 y texto plano con la clave exacta, sin etiquetas ni salto de línea. Al solicitar el rastreo, enviar solo las URL canónicas modificadas. Una respuesta 202 deja pendiente la validación. Una respuesta 200 confirma la aceptación, sin garantizar la indexación.
+
+Si se cambia la clave, publicar el nuevo archivo y su ruta exacta antes de retirar la anterior. Para desactivar IndexNow, dejar de enviar URL, desvincular la clave en GSC Wizard y retirar solo la ruta y el Worker de verificación. Conservar el Worker `ayacxph`, su ruta general y el DNS.
 
 ## Envío de consultas
 

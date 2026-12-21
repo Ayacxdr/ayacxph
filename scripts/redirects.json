@@ -1,6 +1,8 @@
 {
   "/#vision": ["/sobre-mi", "/sobre-mi/", "/sobre-mi.html", "/sobre-mi.html/", "/sobre-mi/index", "/sobre-mi/index.html"],
   "/#servicios": ["/servicios", "/servicios/", "/servicios.html", "/servicios.html/", "/servicios/index", "/servicios/index.html"],
+  "/#portafolio": ["/portafolio", "/portafolio/"],
+  "/#contacto": ["/contacto", "/contacto/"],
   "/": ["/index", "/index/", "/index.html", "/index.html/", "/index.htm"],
   "/credits": ["/credits/", "/credits.html", "/credits.html/", "/credits/index", "/credits/index.html"]
 }
