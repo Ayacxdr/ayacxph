@@ -70,8 +70,16 @@ test('el correo incluye prioridad, logo AY local, contenido accesible y respuest
   assert.equal(image.disposition,'inline');
   assert.equal(image.type,'image/png');
   assert.ok(mail.html.includes('src="cid:'+image.contentId+'"'));
-  assert.deepEqual(Buffer.from(image.content,'base64'),readFileSync(new URL('../dist/favicon.png',import.meta.url)));
+  assert.ok(image.content instanceof Uint8Array, 'El adjunto debe contener los bytes del PNG');
+  assert.deepEqual(Buffer.from(image.content),readFileSync(new URL('../dist/favicon.png',import.meta.url)));
   assert.notEqual(compose(sample).subject,mail.subject);
+});
+
+test('cada entrega recibe bytes PNG independientes incluso si el proveedor transfiere el adjunto',()=>{
+  const first=compose(sample).attachments[0].content;
+  structuredClone(first,{transfer:[first.buffer]});
+  const next=compose(sample).attachments[0].content;
+  assert.equal(Buffer.from(next).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
 });
 
 test('los campos del visitante no se interpretan como HTML, enlaces inyectados ni cabeceras',()=>{

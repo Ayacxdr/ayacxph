@@ -1,4 +1,8 @@
-import logo from './logo.js';
+import logoBase64 from './logo.js';
+
+// The Workers binding sent a string as literal text in the PNG MIME part.
+// Decode the bundled asset once and give each send its own binary payload.
+const logo = Uint8Array.from(atob(logoBase64), c => c.charCodeAt(0));
 
 const entities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'};
 const escape = text => text.replace(/[&<>"']/g, c => entities[c]);
@@ -69,6 +73,6 @@ export function compose(data) {
       'Formulario de ayacxph.com · '+date+' (Quito, Ecuador)',
     ].join('\n'),
     html:layout(data,date,ref),
-    attachments:[{filename:'ayacx-ph.png', type:'image/png', disposition:'inline', contentId:logoId, content:logo}],
+    attachments:[{filename:'ayacx-ph.png', type:'image/png', disposition:'inline', contentId:logoId, content:logo.slice()}],
   };
 }
