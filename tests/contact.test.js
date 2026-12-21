@@ -1,6 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import worker from '../worker/contact.js';
+import {compose} from '../worker/notification.js';
 import {templates, validate} from '../dist/inquiry.js';
 
 const origin='https://ayacxph.com';
@@ -55,13 +57,45 @@ test('el proveedor debe aceptar el envío',async()=>{
     assert.deepEqual(await res.json(),{sent:false});
   }
 });
+test('el correo incluye prioridad, logo AY local, contenido accesible y respuesta al visitante',()=>{
+  const mail=compose(sample);
+  assert.deepEqual(mail.from,{name:'AYACX PH',email:'contacto@avisos.ayacxph.com'});
+  assert.equal(mail.headers['X-Priority'],'1');
+  assert.ok(!('Importance' in mail.headers));
+  assert.ok(mail.html.includes('mailto:'+sample.email));
+  assert.ok(mail.text.includes(sample.subject) && mail.html.includes(sample.subject));
+  assert.match(mail.text,/Sin indicar/);
+  assert.doesNotMatch(mail.html,/tel:|<img[^>]+src="https?:/);
+  const [image]=mail.attachments;
+  assert.equal(image.disposition,'inline');
+  assert.equal(image.type,'image/png');
+  assert.ok(mail.html.includes('src="cid:'+image.contentId+'"'));
+  assert.deepEqual(Buffer.from(image.content,'base64'),readFileSync(new URL('../dist/favicon.png',import.meta.url)));
+  assert.notEqual(compose(sample).subject,mail.subject);
+});
+
+test('los campos del visitante no se interpretan como HTML, enlaces inyectados ni cabeceras',()=>{
+  const {data}=validate({...sample,name:'Ana & <Luis>',email:"o'neil+foto@example.org",
+    message:'Primera línea\r\n<img src=x onerror="x">',phone:'+593 99 123 4567',subject:'<a href="x">ver</a>'});
+  const mail=compose(data);
+  assert.match(mail.html,/Ana &amp; &lt;Luis&gt;/);
+  assert.match(mail.html,/Primera línea<br>&lt;img/);
+  assert.match(mail.html,/href="tel:\+593991234567"/);
+  assert.match(mail.html,/mailto:o'neil%2Bfoto@example\.org/);
+  assert.ok(mail.html.includes('&lt;a href=&quot;x&quot;&gt;'));
+  assert.ok(!mail.subject.includes(data.subject));
+  assert.ok(mail.text.includes(data.message));
+  assert.equal(mail.replyTo,data.email);
+});
+
 test('el destino es fijo y un reintento usa el recibo anterior',async()=>{
   let sent=0;
   const mail={...env,EMAIL:{send:async data=>{
     sent++;
     assert.equal(data.to,'ayacx75@gmail.com');
     assert.equal(data.replyTo,sample.email);
-    assert.equal(data.subject,'Nueva solicitud de fotografía | AYACX PH');
+    assert.match(data.subject,/^Nueva solicitud de fotografía \| AYACX PH · Evento #[A-F0-9]{8}$/);
+    assert.ok(data.html.includes(sample.message));
     assert.ok(data.text.includes(sample.message));
     return {messageId:'local-only'};
   }}};

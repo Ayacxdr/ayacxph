@@ -1045,6 +1045,7 @@
           setTimeout(finish, 160);
         };
         $('inquiry-close').addEventListener('click', closeInquiry);
+        $('inquiry-done').addEventListener('click', closeInquiry);
         dialog.addEventListener('cancel', event => { event.preventDefault(); closeInquiry(); });
         dialog.addEventListener('click', event => { if (event.target === dialog) closeInquiry(); });
         let form;

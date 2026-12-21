@@ -1,7 +1,8 @@
 // cf's directory build writes the assets-only Build Output v1. Attach only
-// the two native ESM modules in the Worker bundle, outside the public assets.
+// the contact modules in the Worker bundle, outside the public assets.
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import logo from '../worker/logo.js';
 
 const base = '.cloudflare/output/v1/workers/default';
 const config = join(base,'worker.config.json');
@@ -15,8 +16,11 @@ await mkdir(bundle,{recursive:true});
 const source = await readFile('worker/contact.js','utf8');
 await writeFile(join(bundle,'index.js'),source.replace('../dist/inquiry.js','./inquiry.js'));
 await copyFile('dist/inquiry.js',join(bundle,'inquiry.js'));
+await copyFile('worker/notification.js',join(bundle,'notification.js'));
+await writeFile(join(bundle,'logo.js'),`export default ${JSON.stringify(logo)};\n`);
 worker.manifest = {type:'complete',mainModule:'index.js',modules:{
   'index.js':{type:'esm'}, 'inquiry.js':{type:'esm'},
+  'notification.js':{type:'esm'}, 'logo.js':{type:'esm'},
 }};
 worker.assets.runWorkerFirst = ['/api/contacto'];
 worker.env = {

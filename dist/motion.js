@@ -35,28 +35,33 @@
     });
     reduced.addEventListener?.('change', syncMotion);
 
-    // Content remains available if intersection observers are unsupported.
+    // Re-arm only after a full exit. The previous edge also tells us which way
+    // to reveal the element when it returns, without a scroll event handler.
     const revealObserver = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
+          const element = entry.target;
+          if (!active || !element.isConnected) return;
+          if (!entry.isIntersecting) {
+            element.classList.toggle('from-above', entry.boundingClientRect.bottom <= 0);
+          }
+          element.classList.toggle('is-visible', entry.isIntersecting);
         });
-      }, { threshold: 0.07, rootMargin: '0px 0px -18px 0px' })
+      }, { rootMargin: '8px 0px' })
       : null;
 
     const reveal = () => {
       // Release offscreen covers when a filter or series replaces the gallery.
       revealObserver?.disconnect();
-      document.querySelectorAll('.reveal, .photo-open:not(.strip-lap *), .album-cover, .service-content').forEach(element => {
-        if (element.classList.contains('is-visible')) return;
+      document.querySelectorAll('.hero-copy, .reveal, .photo-open:not(.strip-lap *), .album-cover, .service-content').forEach(element => {
         if (!active || !revealObserver) element.classList.add('is-visible');
         else revealObserver.observe(element);
       });
     };
     motionListeners.push(reveal);
+    document.querySelector('.hero-copy')?.classList.add('is-visible');
     document.addEventListener('gallery:render', reveal);
+    window.addEventListener('pageshow', event => { if (event.persisted) reveal(); });
 
     const tiltElements = [];
     document.querySelectorAll('[data-tilt]').forEach(element => {
@@ -94,7 +99,6 @@
     motionListeners.push(enabled => { if (!enabled) tiltElements.forEach(reset => reset()); });
 
     syncMotion();
-    reveal();
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

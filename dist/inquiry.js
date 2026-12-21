@@ -50,6 +50,9 @@ export function setup(dialog) {
   const form = dialog.querySelector('form');
   const status = form.querySelector('[role=status]');
   const submit = form.querySelector('[type=submit]');
+  const done = form.querySelector('#inquiry-done');
+  const title = form.querySelector('#inquiry-title');
+  const initialTitle = title.textContent;
   const fields = form.querySelectorAll('input,textarea,select');
   const {session,subject,message} = form.elements;
   const review = form.querySelector('#inquiry-review');
@@ -106,6 +109,9 @@ export function setup(dialog) {
 
   function reviewing(data) {
     prepared = data;
+    form.dataset.stage = data ? 'review' : 'write';
+    title.textContent = initialTitle;
+    done.hidden = true;
     for (const field of fields) field.disabled = !!data;
     form.querySelector('.template-actions').hidden = !!data;
     review.hidden = !data;
@@ -140,6 +146,7 @@ export function setup(dialog) {
     if (!event.isTrusted || !dialog.open || dialog.classList.contains('closing') ||
         review.hidden || !prepared || pending || sent) return;
     pending = confirm.disabled = edit.disabled = true;
+    form.dataset.stage = 'sending';
     confirm.textContent = 'Enviando…';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 18000);
@@ -155,9 +162,13 @@ export function setup(dialog) {
       revisions.clear();
       selected = prepared = null;
       review.hidden = true;
+      form.dataset.stage = 'sent';
+      title.textContent = 'Mensaje enviado';
+      done.hidden = false;
       status.textContent = '¡Gracias por escribirme! Me pondré en contacto contigo pronto.';
     } catch {
       reviewing(null);
+      form.dataset.stage = 'error';
       status.textContent = 'No se pudo enviar tu mensaje. Por favor, inténtalo nuevamente. También puedes escribirme a ayacx75@gmail.com.';
     } finally {
       clearTimeout(timer);

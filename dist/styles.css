@@ -278,7 +278,21 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 #inquiry::backdrop { background: #030405bd; backdrop-filter: blur(10px); }
 #inquiry-form { padding: clamp(22px, 4vw, 40px); }
 #inquiry-close { position: absolute; right: 14px; top: 14px; font: 300 1.7rem/1 var(--font); }
-#inquiry .eyebrow { margin: 3px 0 22px; }
+#inquiry .eyebrow { display: flex; align-items: center; gap: 11px; margin: 3px 0 22px; }
+#inquiry .mail-receipt, #inquiry-form[data-stage=sent] :is(.inquiry-grid,.mail-mark) { display: none; }
+#inquiry-form[data-stage=sent] { text-align: center; padding-block: clamp(36px, 7vh, 60px); }
+#inquiry-form[data-stage=sent] .mail-receipt { display: block; margin: 26px auto; }
+.mail-receipt circle { stroke: #aeb4bf; }
+#inquiry-form[data-stage=sent] .eyebrow { justify-content: center; margin-inline: 24px; }
+#inquiry-form[data-stage=sent] h2 { padding: 0; margin-bottom: 14px; }
+#inquiry-form[data-stage=sent] .inquiry-end { flex-direction: column; align-items: center; margin-top: 0; }
+#inquiry-form[data-stage=sent] #inquiry-status { max-width: 34ch; font-size: 1rem; }
+#inquiry-done { padding-inline: 40px; margin-top: 8px; }
+#inquiry-form[data-stage=sending] #inquiry-confirm { opacity: 1; cursor: wait; gap: 8px; }
+#inquiry-form[data-stage=sending] #inquiry-confirm::before {
+  content: ''; width: 13px; height: 13px;
+  border: 2px solid #14151940; border-top-color: #141519; border-radius: 50%;
+}
 #inquiry-title { font-size: clamp(2rem, 7vw, 3.25rem); margin-bottom: 24px; }
 .inquiry-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
 .inquiry-grid .wide { grid-column: 1/-1; }
@@ -327,10 +341,28 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   .inquiry-end { flex-direction: column; align-items: stretch; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion=on] #inquiry[open] { animation: inquiry-in .3s var(--ease); }
-  [data-motion=on] #inquiry.closing { animation: inquiry-in .16s ease-in reverse both; }
+  [data-motion=on] #email-link:active { scale: .96; }
+  [data-motion=on] #email-link svg { transition: transform .28s var(--ease); }
+  [data-motion=on] #email-link:is(:hover,:focus-visible) svg { transform: translate(2px,-2px) rotate(-12deg); }
+  [data-motion=on] #inquiry[open]:not(.closing) { animation: inquiry-in .36s var(--ease); }
+  [data-motion=on] #inquiry[open]::backdrop { animation: mail-dim .28s ease-out; }
+  [data-motion=on] #inquiry.closing { animation: inquiry-out .16s ease-in both; }
+  [data-motion=on] #inquiry[open] .mail-mark { animation: mail-arrive .55s var(--ease) both; }
+  [data-motion=on] #inquiry[open] #inquiry-review { animation: inquiry-in .26s var(--ease); }
+  [data-motion=on] #inquiry-form[data-stage=sending] #inquiry-confirm::before { animation: mail-turn .82s linear infinite; }
+  [data-motion=on] #inquiry-form[data-stage=sending] .mail-mark { animation: mail-float 1.4s ease-in-out infinite alternate; }
+  [data-motion=on] #inquiry-form[data-stage=sent] { animation: inquiry-in .35s var(--ease); }
+  [data-motion=on] .mail-receipt > * { stroke-dasharray: 1; animation: mail-draw .54s var(--ease) both; }
+  [data-motion=on] .mail-receipt path { animation-delay: .22s; }
+  [data-motion=on] #inquiry-form[data-stage=sent] :is(h2,.inquiry-end) { animation: inquiry-in .48s .16s var(--ease) backwards; }
 }
-@keyframes inquiry-in { from { opacity: 0; transform: translateY(12px) scale(.985); } }
+@keyframes inquiry-in { from { opacity: 0; transform: translateY(16px) scale(.975); } }
+@keyframes inquiry-out { to { opacity: 0; transform: translateY(10px) scale(.985); } }
+@keyframes mail-dim { from { opacity: 0; } }
+@keyframes mail-arrive { from { opacity: 0; transform: translate(-16px,10px) rotate(-20deg); } }
+@keyframes mail-float { to { transform: translate(3px,-3px) rotate(-12deg); } }
+@keyframes mail-turn { to { transform: rotate(1turn); } }
+@keyframes mail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .oni {
   position: absolute;
   width: 50%;

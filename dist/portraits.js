@@ -415,7 +415,11 @@ export async function mount(button) {
   if('ResizeObserver' in window)new ResizeObserver(sync).observe(button);
   else window.addEventListener('resize',sync);
   if('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry])=>{
+    new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
+      // Leaving the frame starts a new reveal next time. Opening a dialog or
+      // switching tabs only pauses the existing scene and its current pose.
+      if(!entry.isIntersecting && visible && moving()) t=0;
       visible=entry.isIntersecting && (t>0 || entry.intersectionRatio>=.13);
       if(!visible) reset();
       sync();

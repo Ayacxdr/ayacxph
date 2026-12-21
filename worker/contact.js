@@ -1,8 +1,6 @@
 import { validate } from '../dist/inquiry.js';
+import { compose } from './notification.js';
 
-const recipient = 'ayacx75@gmail.com';
-const sender = 'contacto@avisos.ayacxph.com';
-const subject = 'Nueva solicitud de fotografía | AYACX PH';
 const response = status => Response.json({sent:status===200}, {
   status, headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'},
 });
@@ -23,25 +21,6 @@ async function read(request) {
     length += value.length;
   }
   return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)));
-}
-
-function compose(data) {
-  const date = new Intl.DateTimeFormat('es-EC',{
-    dateStyle:'long', timeStyle:'short', timeZone:'America/Guayaquil',
-  }).format(new Date());
-  return {
-    to: recipient, from: sender, replyTo:data.email, subject,
-    text: [
-      'Cliente: '+data.name,
-      'Correo: '+data.email,
-      'Teléfono: '+(data.phone || 'Sin indicar'),
-      'Tipo de sesión: '+data.session,
-      'Asunto: '+data.subject,
-      'Fecha de recepción: '+date+' (Quito)',
-      'Procedencia: formulario de contacto de AYACX PH',
-      '', 'Mensaje:', data.message,
-    ].join('\n'),
-  };
 }
 
 // Short-lived, local edge receipts contain only a success bit. Personal data

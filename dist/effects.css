@@ -21,7 +21,8 @@
 .effects-dormant *, .effects-dormant *::before, .effects-dormant *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js-motion [data-motion="on"] .title-line > span { animation: title-rise .76s var(--ease) backwards; }
+  .from-above { --enter-y: -14px; --title-y: -105%; --frame-edge: inset(100% 0 0 0); }
+  .js-motion [data-motion="on"] .hero-copy.is-visible .title-line > span { animation: title-rise .76s var(--ease) backwards; }
   .js-motion [data-motion="on"] .title-line:nth-child(2) > span { animation-delay: .075s; }
   .js-motion [data-motion="on"] .title-line:nth-child(3) > span { animation-delay: .15s; }
   [data-motion="on"] .motion-bars i { animation: equalize 1.4s ease-in-out infinite alternate; }
@@ -41,15 +42,15 @@
   .js-motion [data-motion="on"] .archive--index .album-cover.is-visible { animation: rise .28s var(--ease) backwards; }
   [data-motion="on"] .nav-links.is-open { animation: menu-open .35s var(--ease); }
 }
-@keyframes title-rise { from { transform: translateY(105%); } }
+@keyframes title-rise { from { transform: translateY(var(--title-y,105%)); } }
 @keyframes equalize { from { transform: scaleY(.38); } to { transform: scaleY(1.15); } }
 @keyframes silver-drift {
   from { transform: scale(1.06) translateX(-2%); }
   to { transform: scale(1.09) translateX(2%); }
 }
-@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+@keyframes rise { from { opacity: 0; translate: 0 var(--enter-y,14px); } }
 @keyframes expose {
-  from { clip-path: inset(0 0 100% 0); opacity: .3; translate: 0 14px; }
+  from { clip-path: var(--frame-edge,inset(0 0 100% 0)); opacity: .3; translate: 0 var(--enter-y,14px); }
   to { clip-path: inset(0); opacity: 1; translate: 0 0; }
 }
 @keyframes menu-open { from { clip-path: inset(0 0 100% 0 round 18px); opacity: .4; } }
