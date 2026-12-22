@@ -17,10 +17,11 @@ const source = await readFile('worker/contact.js','utf8');
 await writeFile(join(bundle,'index.js'),source.replace('../dist/inquiry.js','./inquiry.js'));
 await copyFile('dist/inquiry.js',join(bundle,'inquiry.js'));
 await copyFile('worker/notification.js',join(bundle,'notification.js'));
+await copyFile('worker/mail-frame.js',join(bundle,'mail-frame.js'));
 await writeFile(join(bundle,'logo.js'),`export default ${JSON.stringify(logo)};\n`);
 worker.manifest = {type:'complete',mainModule:'index.js',modules:{
   'index.js':{type:'esm'}, 'inquiry.js':{type:'esm'},
-  'notification.js':{type:'esm'}, 'logo.js':{type:'esm'},
+  'notification.js':{type:'esm'}, 'mail-frame.js':{type:'esm'}, 'logo.js':{type:'esm'},
 }};
 worker.assets.runWorkerFirst = ['/api/contacto'];
 worker.env = {

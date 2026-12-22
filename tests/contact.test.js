@@ -3,9 +3,36 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import worker from '../worker/contact.js';
 import {compose} from '../worker/notification.js';
+import {eml, html, preview, text} from '../scripts/reply-template.mjs';
+import {logoId} from '../worker/mail-frame.js';
 import {templates, validate} from '../dist/inquiry.js';
 
 const origin='https://ayacxph.com';
+
+test('la plantilla conservará el logo AY y un solo enlace directo al portafolio',()=>{
+  assert.deepEqual([...html.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[origin+'/#portafolio']);
+  assert.deepEqual([...html.matchAll(/src="([^"]+)"/g)].map(m=>m[1]),['cid:'+logoId]);
+  for(const content of [html,text]){
+    assert.ok(content.includes('Anthony Yaguana') && content.includes('AYACX PH'));
+    assert.ok(content.includes('¿Qué te gustaría que cuenten las fotos?'));
+    assert.doesNotMatch(content,/ayacx75@|mailto:|tel:|<script|<form|<iframe/i);
+  }
+  assert.match(preview(),/src="data:image\/png;base64,iVBOR/);
+  assert.doesNotMatch(preview(), /src="cid:/);
+});
+
+test('el archivo de respaldo es un borrador sin destinatarios y con las dos versiones del mensaje',()=>{
+  const raw=eml();
+  assert.match(raw,/^X-Unsent: 1\r\n/);
+  assert.doesNotMatch(raw,/^(?:To|Cc|Bcc|From|Reply-To):/im);
+  assert.ok(raw.includes('Content-ID: <'+logoId+'>'));
+  const blocks=[...raw.matchAll(/Content-Transfer-Encoding: base64\r\n\r\n([A-Za-z0-9+/=\r\n]+)\r\n--/g)];
+  assert.equal(blocks.length,3);
+  const [plain,body,logo]=blocks.map(m=>Buffer.from(m[1],'base64'));
+  assert.equal(plain.toString().replaceAll('\r',''),text);
+  assert.equal(body.toString().replaceAll('\r',''),html);
+  assert.deepEqual(logo,readFileSync(new URL('../dist/favicon.png',import.meta.url)));
+});
 const sample={name:'Prueba local',email:'foto@example.com',phone:'',session:'Evento',
   subject:'Una sesión de fotos',message:'Cuéntame más sobre tu trabajo.',website:''};
 const receipts=new Map();

@@ -88,6 +88,12 @@ Tras generar los recursos, `scripts/package-contact.mjs` incorpora el Worker, la
 
 El correo incluye texto plano, HTML y una copia de `dist/favicon.png` incrustada mediante CID. Las cabeceras `X-Priority` y `X-MSMail-Priority` solicitan prioridad alta. Para marcar siempre estas consultas como importantes en Gmail, configura un filtro por el remitente exacto `contacto@avisos.ayacxph.com` y mantén activa la protección contra spam. La foto del remitente se gestiona por separado en Contactos de Google.
 
+#### Plantilla para responder desde Gmail
+
+El aviso del formulario y la plantilla de respuesta comparten la presentación de `worker/mail-frame.js`. Para exportar una copia en una carpeta nueva, ejecuta `node scripts/reply-template.mjs ../Plantilla-AY`. El archivo EML contiene el borrador sin destinatarios, el texto alternativo y la imagen incrustada. El HTML sirve para previsualizarlo sin conexión. El exportador no envía correos ni publica archivos en el sitio.
+
+En Gmail de escritorio, activa Plantillas en Configuración → Avanzadas. Abre el borrador de referencia, selecciona Más opciones → Plantillas → Guardar borrador como plantilla → Guardar como plantilla nueva. Inserta la plantilla desde la conversación del cliente y revisa el asunto, el destinatario y el texto antes de enviar. Este proceso es independiente de los borradores de Apps Script.
+
 Ejecutar `node --test tests/contact.test.js` para las pruebas aisladas. Un GET a `/api/contacto` debe devolver 405. Para confirmar la entrega real, usar el diálogo publicado con un mensaje de prueba autorizado y comprobar la recepción y el encabezado Reply-To en la bandeja de destino. Si falta una verificación o el proveedor rechaza el mensaje, no se muestra el estado de éxito.
 
 ## Reversión
