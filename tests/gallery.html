@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Prueba de la galería de Ayacx Ph</title>
+<style>
+  body { margin: 0; font: 14px system-ui; color: white; background: #202124 }
+  output { display: block; white-space: pre-wrap; padding: 8px }
+  iframe { display: block; border: 0; transform-origin: top left }
+</style>
+<output>Probando portadas, navegación y visor…</output>
+<iframe title="Portafolio en prueba" width="646" height="860"></iframe>
+<script type="module">
+  // Serve the repository on localhost and open /tests/gallery.html. No external requests.
+  const frame = document.querySelector('iframe');
+  const report = document.querySelector('output');
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const results = [];
+  const wait = async (condition, label) => {
+    for (let n = 0; n < 150; n++) {
+      if (condition()) return;
+      await pause(60);
+    }
+    throw Error(label);
+  };
+  function check(ok, label) {
+    if (!ok) throw Error(label);
+  }
+  async function run(width) {
+    frame.width = width;
+    frame.style.transform = 'scale(' + Math.min(1, innerWidth / width, (innerHeight - 100) / frame.height) + ')';
+    await new Promise(resolve => {
+      frame.onload = resolve;
+      frame.src = '../dist/index.html?test=' + width + '#eventos';
+    });
+    const w = frame.contentWindow;
+    const q = selector => w.document.querySelector(selector);
+    const all = selector => Array.from(w.document.querySelectorAll(selector));
+    const click = selector => q(selector).click();
+    const rect = el => el.getBoundingClientRect();
+    const visible = el => {
+      const image = el.querySelector('img');
+      return image.complete && image.naturalWidth > 0 && [el, image.parentElement, image].every(part => {
+        const style = w.getComputedStyle(part);
+        return Number(style.opacity) > .95 && style.visibility === 'visible'
+          && style.clipPath === 'none' && rect(part).width > 0;
+      });
+    };
+    const align = () => q('#retratos').scrollIntoView({block:'start', behavior:'instant'});
+    await wait(() => q('.album-cover'), 'Faltan portadas');
+    align();
+    await pause(1000);
+    const list = q('.album-list');
+    const covers = all('.album-cover');
+    const title = el => el.querySelector('.album-title').textContent;
+    check(new Set(covers.map(title)).size === 5 && covers.length === 5, 'Series duplicadas o ausentes');
+    check(title(covers[0]) === 'Miradas del Aula', 'Primera portada incorrecta');
+    check(w.document.documentElement.scrollWidth <= width + 1, 'Desbordamiento horizontal');
+    const inView = () => covers.filter(el => rect(el).right > rect(list).left + 10 && rect(el).left < rect(list).right - 10);
+    const seen = new Set();
+    async function inspect() {
+      await pause(1050);
+      for (const el of inView()) {
+        await wait(() => visible(el), 'Portada en negro: ' + title(el));
+        seen.add(title(el));
+      }
+    }
+    await inspect();
+    check(inView().includes(covers[0]), 'Miradas del Aula fuera de la vista inicial');
+    for (const button of all('.archive-controls button').reverse()) {
+      for (let i = 0; !button.disabled && i < covers.length; i++) {
+        const before = list.scrollLeft;
+        button.click();
+        await inspect();
+        check(Math.abs(list.scrollLeft - before) > 1, 'El carrusel no avanza');
+      }
+    }
+    check(seen.size === covers.length, 'Faltan series al recorrer el carrusel');
+    check(list.scrollLeft <= 1, 'No vuelve a la primera portada');
+    click('.index-toggle');
+    await pause(400);
+    click('.index-toggle');
+    await inspect();
+    check(!all('.album-cover img').some(img => /\.(jpe?g|png)$/i.test(img.currentSrc)), 'Se descargó un original para una portada');
+    covers[0].click();
+    await wait(() => q('.series-title'), 'No abre la serie');
+    check(all('.series-grid button').length === 17, 'Cantidad de fotos incorrecta');
+    const photos = all('.series-grid button');
+    for (const item of photos) {
+      if (rect(item).bottom > w.innerHeight || rect(item).top < 70) item.scrollIntoView({block:'center',behavior:'instant'});
+      await wait(() => visible(item), 'Foto invisible: ' + item.getAttribute('aria-label'));
+    }
+    check(new Set(photos.map(el => el.querySelector('img').currentSrc)).size === 17, 'Tomas repetidas');
+    photos[16].click();
+    const counter = () => q('#lightbox-counter').textContent;
+    await wait(() => q('#lightbox').open && counter() === '17 / 17', 'Última foto');
+    click('#lightbox-next');
+    await wait(() => counter() === '1 / 17', 'Vuelta al inicio');
+    for (let i = 0; i < 5; i++) click('#lightbox-next');
+    click('#lightbox-prev');
+    await wait(() => counter() === '5 / 17' && q('#lightbox-original').href.endsWith('DSC06769.jpg'), 'Avance rápido');
+    click('#lightbox-close');
+    await wait(() => !q('dialog[open]'), 'Cierre del visor');
+    click('.series-back');
+    await wait(() => q('.album-cover'), 'Regreso a las series');
+    click('[data-filter="filmes"]');
+    check(q('.films-collection'), 'En movimiento');
+    click('[data-filter="retrato"]');
+    check(all('.album-cover').length === 19, 'Retratos');
+    click('[data-filter="evento"]');
+    await wait(() => visible(q('.album-cover')), 'Regreso a Eventos');
+    check(!w.jsErrors?.length, (w.jsErrors || []).join(', '));
+  }
+  for (const width of [646, 390, 1366]) {
+    try { await run(width); results.push({width,ok:true}); }
+    catch (error) { results.push({width,ok:false,error:String(error)}); }
+    report.textContent = results.map(r => r.width + ' px · ' + (r.error || 'Correcto')).join('\n');
+    if (parent !== window) parent.postMessage(results, location.origin);
+  }
+  document.title = results.every(r => r.ok) ? 'Galería verificada' : 'Revisar galería';
+</script>
+</html>

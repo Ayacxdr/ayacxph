@@ -196,14 +196,8 @@
       image.decoding = 'async';
       if (!early) image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
       const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
-      if (first) {
-        const original = safeOriginalUrl(photo.originalSrc);
-        const widest = parseInt(photo.srcset.trim().split(/\s+/).at(-1), 10);
-        const sources = original && dimensions?.width > widest
-          ? photo.srcset + ', ' + original + ' ' + dimensions.width + 'w'
-          : photo.srcset;
-        cardVariants.set(image, { sources, first });
-      }
+      // A high-DPI cover must not request a full camera original before opening the viewer.
+      if (first) cardVariants.set(image, { sources: photo.srcset, first });
       image.addEventListener('load', () => {
         if (!image.isConnected) return;
         loadedCards.set(photo, image.currentSrc);
@@ -226,8 +220,16 @@
         if (cardVariants.delete(image)) {
           observer?.unobserve(image);
           cardSizes?.unobserve(image);
+          const failed = image.currentSrc;
           image.removeAttribute('srcset');
-          image.src = safeOriginalUrl(photo.originalSrc) || photo.src;
+          if (new URL(first, document.baseURI).href !== failed) {
+            image.src = first;
+            return;
+          }
+        }
+        const fallback = safeOriginalUrl(photo.originalSrc);
+        if (fallback && image.src !== fallback) {
+          image.src = fallback;
           return;
         }
         frame.classList.add('image-unavailable');
@@ -298,6 +300,8 @@
       const [hash, key] = window.location.hash.split('/');
       currentFilter = filterForHash(hash) || 'retrato';
       selectedSeries = collections[currentFilter]?.find(group => seriesKey(group) === key) || null;
+      // Stale bookmarks should land on the current archive, with a usable URL.
+      if (key && filterForHash(hash) && !selectedSeries) updateFilterHash();
     }
 
     function changeSeries(group, replace = false) {

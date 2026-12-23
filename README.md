@@ -6,7 +6,7 @@ Portafolio fotográfico personal con una dirección visual monocromática: negro
 
 - Portada con Saturno, estrellas y el monograma AY. Las piezas tridimensionales flotan, giran y responden al puntero.
 - Destellos y trayectorias discretas acompañan la portada. Las tarjetas responden al puntero sin ampliar ni recortar las fotografías.
-- Galería con 114 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 35 fotografías de eventos en 5 series.
+- Galería con 117 fotografías originales de Ayacx Ph. La galería reúne 79 retratos en 19 series y 38 fotografías de eventos en 5 series.
 - El monograma AY de la cabecera está en `dist/assets/ayacx-ay.svg`. Si cambia, exporta el mismo diseño a `dist/favicon.png` (192 × 192) y `dist/favicon.ico` (16, 32 y 48 px), y actualiza la copia de compatibilidad `dist/assets/favicon.svg`. Mantén las URL estables para los buscadores.
 - La tira de la portada toma su selección de `highlights` en `config.js`. Al generar las vistas, el HTML recibe instrucciones de precarga para las tres primeras fotos y, en escritorio, para el resto. Si cambias las proporciones o los puntos de corte de la tira en `portfolio.css`, actualiza también `strip_preloads` en el generador. Se desplaza en bucle, admite arrastre y pausa con el puntero, el tacto, el teclado y el control de movimiento. Cada imagen abre su serie.
 - **Al azar** abre una fotografía de la categoría activa. Las vistas se solicitan al acercarse a la pantalla y se eligen según el encuadre y la densidad de píxeles.
@@ -69,17 +69,17 @@ Las miniaturas se presentan en escala de grises con un degradado oscuro. Al pasa
 
 ## Colección de eventos
 
-**Eventos** reúne 35 fotografías en cinco series. **Brindis** abre con las dos bebidas de la serie original, continúa con *Margarita · luz y forma* y cierra con tres momentos del brindis en la mesa. **Gastronomía** agrupa las tres tomas de los bocados con chimichurri. **Miradas del aula** reúne los retratos escolares y termina con las dos fotografías de parejas de estudiantes.
+**Eventos** reúne 38 fotografías en cinco series. **[Miradas del Aula](https://ayacxph.com/#eventos/miradas-del-aula)** abre la colección con el saludo de `DSC06735.jpg` en portada. Las 17 tomas agrupan los retratos de cada estudiante y terminan con dos fotografías navideñas en pareja. **Brindis** abre con las dos bebidas de la serie original, continúa con *Margarita · luz y forma* y cierra con tres momentos del brindis en la mesa. **Gastronomía** agrupa las tres tomas de los bocados con chimichurri.
 
 | Serie | Fotografías |
 | --- | ---: |
+| Miradas del Aula | 17 |
 | Voces de un encuentro | 9 |
 | Piedra y rojo | 3 |
 | Brindis | 6 |
 | Gastronomía | 3 |
-| Miradas del aula | 14 |
 
-El orden de `eventSeries` y de las fotos dentro de cada serie determina el recorrido del visor. Los 20 archivos nuevos conservan los JPEG y PNG recibidos. Las tarjetas de Retratos y Eventos usan vistas WebP sin pérdida en `vistas/`. Al abrir una tarjeta, el visor solicita directamente el JPEG o PNG de `originalSrc`. **Ver original** abre ese mismo archivo. La precarga de tomas vecinas se limita según la conexión y las dimensiones de las imágenes.
+El orden de `eventSeries` determina el recorrido de las portadas. Dentro de cada serie, la galería y el visor siguen el orden de `photos`. Las tarjetas usan vistas WebP sin pérdida en `vistas/`. El visor y **Ver original** acceden al JPEG o PNG de `originalSrc`.
 
 ## En movimiento
 
@@ -215,7 +215,7 @@ Consulta [el procedimiento de prueba, publicación y vuelta a GitHub Pages](MIGR
 
 ## Comprobaciones de contenido
 
-El manifiesto registra las dimensiones, el tamaño y la huella SHA-256 de cada uno de los 114 originales. El empaquetado de GitHub Pages comprueba la huella de cada archivo antes de publicarlo.
+El manifiesto registra las dimensiones, el tamaño y la huella SHA-256 de cada uno de los 117 originales. El empaquetado de GitHub Pages comprueba la huella de cada archivo antes de publicarlo.
 
 Las 52 fotos recuperadas de las sesiones están en `dist/originales/`. El visor local las abre desde esa carpeta. En producción, Pages sirve las vistas previas y los 22 JPEG de 10 MiB o más para que también se abran como fotografías en su propia pestaña. Los otros 30 JPEG se sirven desde el mismo commit del repositorio. El campo `url` del manifiesto público indica dónde se abre cada original recuperado.
 

@@ -2,7 +2,7 @@
 
 ## Fotografías de Ayacx Ph
 
-El portafolio publica **114 fotografías de Ayacx Ph**. Retratos reúne 79 fotografías en 19 series y Eventos reúne 35 en cinco series. El manifiesto identifica cada original con sus dimensiones y su huella SHA-256.
+El portafolio incluye **117 fotografías de Ayacx Ph**. Retratos reúne 79 fotografías en 19 series y Eventos reúne 38 en cinco series. El manifiesto identifica cada original con sus dimensiones y su huella SHA-256.
 
 ### Incorporación de Eventos y originales de Retratos
 
@@ -10,7 +10,7 @@ El portafolio publica **114 fotografías de Ayacx Ph**. Retratos reúne 79 fotog
 | --- | --- |
 | Brindis | Las dos bebidas que abrían la serie van seguidas de `Margarita.jpg` y tres fotografías de la mesa, recibidas como `1 (1).jpg`, `9.jpg` y `11.jpg`. |
 | Gastronomía | `Chimichurri 3.png`, `Chimichurri 2.png` y `Chimichurri.png`. |
-| Miradas del aula | 14 retratos escolares, de `DSC06694.jpg` a `DSC07746.jpg`. |
+| Miradas del Aula | 17 fotografías escolares, de `DSC06694.jpg` a `DSC07746.jpg`, con `DSC06735.jpg` en portada. |
 | Piedra y calma | Cinco originales en alta resolución en `assets/retratos/originales/`, en el orden de la serie. |
 
 Las tarjetas de la galería usan miniaturas WebP. El visor y el enlace **Ver original** abren el mismo archivo JPEG o PNG registrado en el manifiesto.

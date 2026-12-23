@@ -1,7 +1,7 @@
 {
-  "count": 114,
+  "count": 117,
   "portraits": 79,
-  "events": 35,
+  "events": 38,
   "originals_unchanged": true,
   "files": [
     {
@@ -1142,6 +1142,36 @@
       "dimensions": [
         6048,
         4160
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06696.jpg",
+      "original_name": "DSC06696.jpg",
+      "sha256": "412c1793afd72098b19c34eba4cc92b8c2f0d97018caea1dcafcbc4146c68039",
+      "bytes": 19106248,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06737.jpg",
+      "original_name": "DSC06737.jpg",
+      "sha256": "7a1b01d712c7117ad28020c3a7bb97e3c8630918b691fa50348006b586043f21",
+      "bytes": 14420483,
+      "dimensions": [
+        7008,
+        4672
+      ]
+    },
+    {
+      "path": "assets/eventos/miradas-del-aula/DSC06735.jpg",
+      "original_name": "DSC06735.jpg",
+      "sha256": "60060fe12ac8d79cc91500a36c2a53ee5d6441521b0ea925dd8acae0bfa132fe",
+      "bytes": 10517296,
+      "dimensions": [
+        4563,
+        5757
       ]
     }
   ]
