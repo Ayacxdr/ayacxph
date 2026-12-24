@@ -108,6 +108,24 @@
     check(all('.album-cover').length === 19, 'Retratos');
     click('[data-filter="evento"]');
     await wait(() => visible(q('.album-cover')), 'Regreso a Eventos');
+
+    // Break only the selected candidate. Check that a temporary fallback
+    // doesn't permanently disconnect this image from responsive sizing.
+    const cover = q('.album-cover');
+    const image = cover.querySelector('img');
+    const sources = image.srcset;
+    image.srcset = 'data:image/webp;base64,AAAA 1x';
+    await wait(() => !image.srcset && visible(cover), 'Respaldo de portada');
+    w.dispatchEvent(new w.Event('online'));
+    await wait(() => image.srcset === sources && visible(cover), 'Recuperación de portada');
+    cover.click();
+    click('.series-grid button');
+    await wait(() => q('#lightbox').open, 'Reabrir visor');
+    w.location.hash = '#plan-memoria';
+    await wait(() => !q('dialog[open]') && !w.document.body.classList.contains('modal-open'),
+      'El visor bloquea otra sección');
+    await wait(() => q('#plan-memoria').open && rect(q('#plan-memoria')).width > 0,
+      'Enlace a un plan oculto');
     check(!w.jsErrors?.length, (w.jsErrors || []).join(', '));
   }
   for (const width of [646, 390, 1366]) {

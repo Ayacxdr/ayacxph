@@ -58,6 +58,9 @@
     let openingPhoto = false;
     const loadedCards = new WeakMap();
     const cardVariants = new WeakMap();
+    // A failed request can be retried on reconnect or after leaving the viewport.
+    // Never loop on a broken URL while the card stays in view.
+    const waitingForExit = new WeakSet();
     function sizeCard(image, box = image.getBoundingClientRect()) {
       const fromHeight = box.height * Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
       if (!(fromHeight > 0 && box.width > 0)) return;
@@ -80,7 +83,11 @@
     };
     const observeCards = options => 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => {
       for (const { target, isIntersecting, boundingClientRect: box } of entries) {
-        if (!isIntersecting) continue;
+        if (!isIntersecting) {
+          waitingForExit.delete(target);
+          continue;
+        }
+        if (waitingForExit.has(target)) continue;
         observer.unobserve(target);
         const visible = box.top < innerHeight && box.left < innerWidth && box.bottom > 0 && box.right > 0;
         target.fetchPriority = visible ? 'auto' : 'low';
@@ -91,6 +98,13 @@
     // On phones 90px already provides four seconds of automatic travel.
     // Avoid fetching the fifth frame while the first three are still in view.
     const stripCards = observeCards({ root: $('contact-strip'), rootMargin: '0px 90px' });
+    window.addEventListener('online', () => {
+      for (const image of document.images) {
+        if (!waitingForExit.delete(image)) continue;
+        cardVariants.get(image)?.observer?.unobserve(image);
+        loadCard(image);
+      }
+    });
     const preparedPreviews = new Map();
     const preparedPhotos = new Map();
     const canHover = matchMedia('(hover: hover) and (pointer: fine)');
@@ -197,9 +211,13 @@
       if (!early) image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
       const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
       // A high-DPI cover must not request a full camera original before opening the viewer.
-      if (first) cardVariants.set(image, { sources: photo.srcset, first });
+      if (first) cardVariants.set(image, { sources: photo.srcset, first, observer });
       image.addEventListener('load', () => {
         if (!image.isConnected) return;
+        if (frame.classList.contains('image-unavailable')) {
+          frame.classList.remove('image-unavailable');
+          image.alt = photo.alt;
+        }
         loadedCards.set(photo, image.currentSrc);
       });
       if (!first) image.src = photo.src;
@@ -217,8 +235,10 @@
         image.height = dimensions.height;
       }
       const onError = () => {
-        if (cardVariants.delete(image)) {
-          observer?.unobserve(image);
+        if (!image.isConnected) return;
+        if (first && image.srcset) {
+          waitingForExit.add(image);
+          observer?.observe(image);
           cardSizes?.unobserve(image);
           const failed = image.currentSrc;
           image.removeAttribute('srcset');
@@ -514,14 +534,18 @@
       return section;
     }
 
+    function dismissViewer() {
+      if (openingPhoto) clearViewerSelection();
+      if (lightbox?.open) lightbox.close();
+    }
+
     function renderGallery(announce = false) {
       for (const image of gallery.querySelectorAll('img')) {
         visibleCards?.unobserve(image);
         cardSizes?.unobserve(image);
       }
       archiveSizeObserver?.disconnect();
-      if (openingPhoto) clearViewerSelection();
-      if (lightbox?.open) lightbox.close();
+      dismissViewer();
       syncFilterButtons();
       const groups = collections[currentFilter] || [];
       let content;
@@ -560,7 +584,12 @@
 
     window.addEventListener('hashchange', () => {
       const hash = window.location.hash.split('/')[0];
-      if (hash !== '#portafolio' && !filterForHash(hash)) return;
+      dismissViewer();
+      if (hash !== '#portafolio' && !filterForHash(hash)) {
+        const plan = revealLinkedService();
+        plan?.scrollIntoView({ block: 'start' });
+        return;
+      }
       const previous = selectedSeries;
       if (hash === '#portafolio' && !previous) {
         scrollToCollection();
@@ -1118,11 +1147,16 @@
       }
     }
 
-    const initialPlan = $(location.hash.slice(1));
-    const initialService = serviceButtons.find(button => $(button.getAttribute('aria-controls')).contains(initialPlan));
-    chooseService(initialService || serviceButtons[0]);
-    if (initialService) pickService($(initialService.getAttribute('aria-controls')));
-    if (initialPlan instanceof HTMLDetailsElement) initialPlan.open = true;
+    function revealLinkedService() {
+      const plan = $(location.hash.slice(1));
+      const service = serviceButtons.find(button => $(button.getAttribute('aria-controls')).contains(plan));
+      if (!service) return;
+      chooseService(service);
+      pickService($(service.getAttribute('aria-controls')));
+      if (plan instanceof HTMLDetailsElement) plan.open = true;
+      return plan;
+    }
+    if (!revealLinkedService()) chooseService(serviceButtons[0]);
     readCollection();
     renderGallery();
     if (filterForHash(window.location.hash.split('/')[0])) scrollToCollection();
