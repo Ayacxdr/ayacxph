@@ -13,6 +13,13 @@
   window.addEventListener('unhandledrejection', e=>result.errors.push(String(e.reason)));
   const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
   const intro = result.intro = {frames:0, starts:0, ends:0, reversals:0, fontSwaps:0};
+  const reveals = result.reveals = {starts:0, unloaded:0, flashes:0};
+  document.addEventListener('animationstart', e => {
+    if (e.animationName !== 'expose') return;
+    const image=e.target.matches('img') ? e.target : e.target.querySelector('img');
+    reveals.starts++;
+    if (!image?.naturalWidth) reveals.unloaded++;
+  });
   let measuring = true, last;
   for (const [event,key] of [['animationstart','starts'],['animationend','ends']]) {
     document.addEventListener(event,e=>{
@@ -63,6 +70,25 @@
     const state={filter,width:innerWidth,returns:0,cancels:0};
     result.rails.push(state);
     const heading=$('#retratos');
+    const previous=new WeakMap();
+    let frame;
+    function sampleFrames() {
+      const bounds=list.getBoundingClientRect();
+      for (const el of [heading,...cards]) {
+        const r=el.getBoundingClientRect();
+        if (r.bottom<=0 || r.top>=innerHeight ||
+            (el!==heading && (r.left>=bounds.right || r.right<=bounds.left))) {
+          previous.delete(el);
+          continue;
+        }
+        const part=el===heading ? el : el.querySelector('.album-frame');
+        const opacity=+getComputedStyle(part).opacity;
+        if (previous.get(el)-opacity>.35) reveals.flashes++;
+        previous.set(el,opacity);
+      }
+      frame=requestAnimationFrame(sampleFrames);
+    }
+    sampleFrames();
     const interrupted=e=>{if(e.animationName==='rise') state.cancels++;};
     heading.addEventListener('animationcancel',interrupted);
     await wait(ready,filter+' primera página');
@@ -89,6 +115,7 @@
     }
     await wait(ready,filter+' portadas al volver');
     await wait(()=>+getComputedStyle(heading).opacity===1,filter+' título al volver');
+    cancelAnimationFrame(frame);
     heading.removeEventListener('animationcancel',interrupted);
     state.visible=visible().length;
     if(state.cancels) throw Error(filter+' revelado interrumpido');
@@ -122,6 +149,8 @@
       await wait(()=>!$('dialog[open]'),'Cerrar foto');
       result.rails=[];
       for(const category of ['retrato','evento']) await checkCovers(category);
+      if (reveals.unloaded || reveals.flashes ||
+          (document.body.dataset.motion==='on' && !reveals.starts)) throw Error('Revelado de fotografías');
       $('#service-filters button:nth-child(2)').click();
       $('#contacto').scrollIntoView({behavior:'instant'});
       if ($('#contact-topics') || !decodeURIComponent($('#contact-link').href).includes('cobertura de un evento'))

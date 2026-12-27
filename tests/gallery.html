@@ -86,6 +86,27 @@
       await inspect();
       list.scrollLeft = 0;
       await inspect();
+      // Simulate a future photo whose request finishes after the entire
+      // normal entrance would have elapsed. Use a real, cached photo.
+      const pending = w.document.createElement('button');
+      pending.className = 'photo-open';
+      pending.style.height = '120px';
+      const late = w.document.createElement('img');
+      pending.append(late);
+      list.parentElement.before(pending);
+      w.document.dispatchEvent(new w.Event('gallery:render'));
+      pending.scrollIntoView({block:'center',behavior:'instant'});
+      await pause(800);
+      check(!pending.classList.contains('is-visible') && w.getComputedStyle(late).opacity === '0',
+        'El efecto empezó sin fotografía');
+      let starts = 0;
+      late.addEventListener('animationstart', e => { if (e.animationName === 'expose') starts++; });
+      late.src = covers[0].querySelector('img').currentSrc;
+      await wait(() => starts === 1 && visible(pending), 'La foto tardía no reveló su imagen');
+      pending.remove();
+      w.document.dispatchEvent(new w.Event('gallery:render'));
+      align();
+      await inspect();
     }
     for (const button of all('.archive-controls button').reverse()) {
       for (let i = 0; !button.disabled && i < covers.length; i++) {

@@ -67,7 +67,7 @@
   <link rel="icon" href="./favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./favicon.png">
   <link rel="stylesheet" href="./styles.css?v=18">
-  <link rel="stylesheet" href="./effects.css?v=16">
+  <link rel="stylesheet" href="./effects.css?v=17">
   <link rel="stylesheet" href="./photo-glass.css?v=5">
   <link rel="stylesheet" href="./services.css?v=4">
   <link rel="stylesheet" href="./orbital-hero.css?v=4">
@@ -76,7 +76,7 @@
   <script src="./config.js?v=12" defer></script>
   <script src="./app.js?v=25" defer></script>
   <script src="./filmstrip.js?v=1" defer></script>
-  <script src="./motion.js?v=6" defer></script>
+  <script src="./motion.js?v=7" defer></script>
   <script src="./effects.js?v=11" defer></script>
   <script src="./orbital-hero.js?v=5" defer></script>
 </head>
@@ -96,7 +96,13 @@
       }
       // Section headings must not paint at full opacity before the observer starts.
       root.add('motion-starting');
-      setTimeout(() => root.remove('motion-starting'), 2500);
+      setTimeout(() => {
+        if (!root.contains('motion-starting')) return;
+        // If the deferred bundle stalls, start the same entrance here. Keep
+        // its state so the observer can take over without replaying it.
+        document.querySelectorAll('.reveal,.service-content').forEach(el => el.classList.add('is-visible'));
+        root.remove('motion-starting');
+      }, 2500);
     }
   </script>
   <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
