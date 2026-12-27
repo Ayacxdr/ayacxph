@@ -61,11 +61,12 @@
     // A failed request can be retried on reconnect or after leaving the viewport.
     // Never loop on a broken URL while the card stays in view.
     const waitingForExit = new WeakSet();
+    const coverSize = (box, fromHeight) => Math.ceil(Math.max(box.width, fromHeight)) + 'px';
     function sizeCard(image, box = image.getBoundingClientRect()) {
       const fromHeight = box.height * Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
       if (!(fromHeight > 0 && box.width > 0)) return;
       const fit = getComputedStyle(image).objectFit;
-      const sizes = Math.ceil(fit === 'cover' ? Math.max(box.width, fromHeight) : Math.min(box.width, fromHeight)) + 'px';
+      const sizes = fit === 'cover' ? coverSize(box, fromHeight) : Math.ceil(Math.min(box.width, fromHeight)) + 'px';
       if (image.sizes !== sizes) image.sizes = sizes;
     }
     const cardSizes = 'ResizeObserver' in window ? new ResizeObserver(entries => {
@@ -305,6 +306,7 @@
 
     // Covers are editorial choices. New series always get a cover from their own photos.
     const covers = config.covers || {};
+    const coverFor = group => group.photos.find(item => item.id === covers[group.id]) || group.photos[0];
     const collections = {};
     for (const category of Object.keys(labels)) {
       collections[category] = groupPhotos(publishedPhotos.filter(photo => photo.category === category), category);
@@ -315,6 +317,7 @@
     let showIndex = false;
     let returnIndex = 0;
     let archiveSizeObserver;
+    let archiveApproach;
 
     function readCollection() {
       const [hash, key] = window.location.hash.split('/');
@@ -370,7 +373,7 @@
       const list = node('div', 'album-list');
       list.id = 'album-list';
       const items = groups.map((group, index) => {
-        const photo = group.photos.find(item => item.id === covers[group.id]) || group.photos[0];
+        const photo = coverFor(group);
         const cover = node('button', 'album-cover');
         cover.type = 'button';
         cover.setAttribute('aria-label', 'Abrir serie ' + group.title + ', ' + photoCount(group.photos.length));
@@ -390,12 +393,63 @@
         return cover;
       });
 
-      const step = () => items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : list.clientWidth;
+      const step = () => items.length > 1 ? items[1].getBoundingClientRect().left - items[0].getBoundingClientRect().left : list.clientWidth;
+      // Count whole cards only. The glimpse of another card on phones is not a page.
+      const pageSize = () => 1 + Math.floor((list.clientWidth - items[0].getBoundingClientRect().width + 1) / step());
+      const visibleCount = () => Math.ceil((list.clientWidth - 1) / step());
+      const end = () => list.scrollWidth - list.clientWidth;
+      const firstAt = left => left >= end() - 1 ? Math.max(0, items.length - pageSize()) : Math.round(left / step());
+      let destination = null;
+      let nearby = false;
+      const connection = networkHints();
+      const anticipate = !connection.saveData && !['slow-2g', '2g'].includes(connection.effectiveType);
+      // Load from the rail's stable geometry, independent of animated clipping
+      // and of support for IntersectionObserver.scrollMargin in nested scrollers.
+      const preparePage = start => {
+        const visible = visibleCount();
+        const extra = anticipate ? pageSize() : 0;
+        for (let i = Math.max(0, start - extra); i < Math.min(items.length, start + visible + extra); i++) {
+          const image = items[i].querySelector('img');
+          if (waitingForExit.has(image) || !cardVariants.has(image)) continue;
+          const onPage = i >= start && i < start + visible;
+          if (onPage || !image.srcset) image.fetchPriority = onPage ? 'auto' : 'low';
+          if (image.srcset) continue;
+          visibleCards?.unobserve(image);
+          loadCard(image);
+        }
+      };
+      const approach = () => {
+        if (nearby || showIndex || !list.isConnected || !list.clientWidth) return;
+        nearby = true;
+        archiveApproach?.disconnect();
+        preparePage(firstAt(list.scrollLeft));
+        if (!anticipate) return;
+        // Warm only the first visible covers of the other tab at their actual
+        // responsive sizes. The full camera files remain exclusive to the viewer.
+        const box = items[0].querySelector('.album-frame').getBoundingClientRect();
+        const count = visibleCount();
+        for (const category of Object.keys(collections)) {
+          if (category === currentFilter) continue;
+          for (const group of collections[category].slice(0, count)) {
+            const photo = coverFor(group);
+            if (!photo.srcset || !imageDimensions(photo)) continue;
+            const hint = new Image();
+            hint.fetchPriority = 'low';
+            hint.sizes = coverSize(box, box.height * photo.width / photo.height);
+            hint.srcset = photo.srcset;
+          }
+        }
+      };
       const pageBy = direction => {
-        const stride = step();
-        const perPage = Math.max(1, Math.round(list.clientWidth / stride));
-        const start = Math.round(list.scrollLeft / stride);
-        list.scrollTo({ left: (start + direction * perPage) * stride, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
+        // A second click during native smooth scroll starts at the requested
+        // page, not at the intermediate pixel reached by the last frame.
+        const size = pageSize();
+        const start = firstAt(destination ?? list.scrollLeft);
+        const target = Math.max(0, Math.min(items.length - size, start + direction * size));
+        destination = target === items.length - size ? end() : items[target].offsetLeft;
+        preparePage(target);
+        list.scrollTo({ left: destination, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
+        syncControls();
       };
       const previous = seriesControl('Series anteriores', 'left', () => pageBy(-1));
       const next = seriesControl('Series siguientes', 'right', () => pageBy(1));
@@ -403,29 +457,47 @@
       controls.append(previous, next);
       const syncControls = () => {
         if (showIndex || !list.clientWidth) return;
-        const end = list.scrollWidth - list.clientWidth;
-        previous.disabled = list.scrollLeft <= 1;
-        next.disabled = list.scrollLeft >= end - 1;
-        controls.hidden = end <= 1;
+        if (destination !== null && Math.abs(list.scrollLeft - destination) <= 1) destination = null;
+        const left = destination ?? list.scrollLeft;
+        previous.disabled = left <= 1;
+        next.disabled = left >= end() - 1;
+        controls.hidden = end() <= 1;
       };
       const setView = () => {
+        destination = null;
         archive.classList.toggle('archive--index', showIndex);
         toggle.textContent = showIndex ? 'Portadas' : 'Índice';
         controls.hidden = showIndex;
         requestAnimationFrame(() => {
           if (!list.isConnected || showIndex) return;
-          list.scrollLeft = items[returnIndex]?.offsetLeft || 0;
+          if (destination === null) list.scrollLeft = items[returnIndex]?.offsetLeft || 0;
           syncControls();
+          if (nearby) preparePage(firstAt(list.scrollLeft));
+          else if (archiveApproach) archiveApproach.observe(list);
+          else approach();
         });
       };
       toggle.addEventListener('click', () => {
-        if (!showIndex) returnIndex = Math.round(list.scrollLeft / step());
+        if (!showIndex) returnIndex = firstAt(destination ?? list.scrollLeft);
         showIndex = !showIndex;
         setView();
       });
       list.addEventListener('scroll', syncControls, { passive: true });
+      const usePosition = () => {
+        destination = null;
+        syncControls();
+      };
+      for (const type of ['pointerdown', 'wheel', 'keydown']) list.addEventListener(type, usePosition, { passive: true });
+      list.addEventListener('scrollend', () => {
+        if (nearby && !showIndex && list.isConnected) preparePage(firstAt(list.scrollLeft));
+      });
+      if ('IntersectionObserver' in window) {
+        archiveApproach = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) approach();
+        }, { rootMargin: '480px 0px' });
+      }
       if ('ResizeObserver' in window) {
-        archiveSizeObserver = new ResizeObserver(syncControls);
+        archiveSizeObserver = new ResizeObserver(usePosition);
         archiveSizeObserver.observe(list);
       }
       toolbar.append(count, shuffle, toggle, controls);
@@ -545,6 +617,7 @@
         cardSizes?.unobserve(image);
       }
       archiveSizeObserver?.disconnect();
+      archiveApproach?.disconnect();
       dismissViewer();
       syncFilterButtons();
       const groups = collections[currentFilter] || [];

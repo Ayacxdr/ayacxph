@@ -37,15 +37,32 @@
 
     // Re-arm only after a full exit. The previous edge also tells us which way
     // to reveal the element when it returns, without a scroll event handler.
+    const leaving = new WeakMap();
+    const rearm = (element, entry) => {
+      element.classList.toggle('from-above', entry.boundingClientRect.bottom <= 0);
+      element.classList.remove('is-visible');
+    };
     const revealObserver = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
         entries.forEach(entry => {
           const element = entry.target;
           if (!active || !element.isConnected) return;
-          if (!entry.isIntersecting) {
-            element.classList.toggle('from-above', entry.boundingClientRect.bottom <= 0);
+          leaving.delete(element);
+          if (entry.isIntersecting) {
+            element.classList.add('is-visible');
+            return;
           }
-          element.classList.toggle('is-visible', entry.isIntersecting);
+          // A quick return must not restart a partially revealed frame at 100% clip.
+          const frame = element.matches('.album-cover.is-visible,.photo-open.is-visible') && element.firstElementChild;
+          const reveal = frame && frame.getAnimations?.().find(a => a.animationName === 'expose');
+          if (!reveal) return rearm(element, entry);
+          leaving.set(element, entry);
+          const finish = () => {
+            if (leaving.get(element) !== entry) return;
+            leaving.delete(element);
+            if (active && element.isConnected) rearm(element, entry);
+          };
+          reveal.finished.then(finish, finish);
         });
       }, { rootMargin: '8px 0px' })
       : null;
