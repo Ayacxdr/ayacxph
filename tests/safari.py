@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -66,6 +67,8 @@ class Fixture(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path.split("?")[0] == "/config.js":
+            time.sleep(1)  # Allow a first paint before the deferred scripts arrive.
         if self.path == "/cover-ready":
             if mode == "iphone":
                 # The privacy suggestion is outside the DOM. Capture only this fresh simulator.

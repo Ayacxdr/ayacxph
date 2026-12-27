@@ -11,6 +11,77 @@
   };
   window.addEventListener('error', e=>result.errors.push(e.message || e.target.tagName), true);
   window.addEventListener('unhandledrejection', e=>result.errors.push(String(e.reason)));
+  const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
+  const intro = result.intro = {frames:0, starts:0, ends:0, reversals:0};
+  let measuring = true, last;
+  for (const [event,key] of [['animationstart','starts'],['animationend','ends']]) {
+    document.addEventListener(event,e=>{
+      if (measuring && e.animationName==='title-rise') intro[key]++;
+    });
+  }
+  // Start in the head, before the deferred gallery scripts can run.
+  requestAnimationFrame(function sample() {
+    if (!measuring) return;
+    const lines=Array.from(document.querySelectorAll('#hero-title .title-line > span'));
+    if (lines.length===3) {
+      const shifts=lines.map(el=>el.getBoundingClientRect().top-el.parentElement.getBoundingClientRect().top);
+      if (last && shifts.some((v,i)=>v>last[i]+8)) intro.reversals++;
+      last=shifts;
+      intro.frames++;
+    }
+    requestAnimationFrame(sample);
+  });
+
+  async function checkCovers(filter) {
+    $(`[data-filter="${filter}"]`).click();
+    const list=$('.album-list'), cards=Array.from(list.children);
+    const [back,next]=document.querySelectorAll('.archive-controls button');
+    const jump=id=>$(id).scrollIntoView({behavior:'instant',block:'start'});
+    jump('#retratos');
+    await wait(()=>back.disabled && !next.disabled,filter+' controles');
+    const size=innerWidth<=640 ? 1 : innerWidth<=950 ? 2 : 3;
+    const end=list.scrollWidth-list.clientWidth;
+    const visible=()=>{
+      const bounds=list.getBoundingClientRect();
+      return cards.filter(card=>{
+        const r=card.getBoundingClientRect();
+        return Math.min(r.right,bounds.right)-Math.max(r.left,bounds.left)>6;
+      });
+    };
+    const ready=()=>{
+      const active=visible();
+      return active.length>=size && active.every(card=>{
+        const frame=card.querySelector('.album-frame'), img=frame.querySelector('img');
+        const rect=frame.getBoundingClientRect(), css=getComputedStyle(frame);
+        return card.classList.contains('is-visible') && rect.top<innerHeight && rect.bottom>0 &&
+          css.clipPath==='none' && +css.opacity===1 && img.complete && img.naturalWidth>0 &&
+          getComputedStyle(img).visibility==='visible';
+      });
+    };
+    const state={filter,width:innerWidth,returns:0,cancels:0};
+    result.rails.push(state);
+    await wait(ready,filter+' primera página');
+    next.click();
+    await pause(55);
+    next.click();
+    const target=Math.min(size*2,cards.length-size);
+    const at=i=>Math.abs(list.scrollLeft-(i===cards.length-size ? end : cards[i].offsetLeft))<=3;
+    await wait(()=>at(target) && ready(),filter+' avance rápido');
+    state.forward=target;
+    back.click();
+    await wait(()=>at(Math.max(0,target-size)) && ready(),filter+' retroceso');
+    list.addEventListener('animationcancel',e=>{if(e.animationName==='expose') state.cancels++;});
+    for(let i=0;i<6;i++) {
+      jump('#servicios');
+      await pause(100);
+      jump('#retratos');
+      await pause(90);
+      state.returns++;
+    }
+    await wait(ready,filter+' portadas al volver');
+    state.visible=visible().length;
+    if(state.cancels) throw Error(filter+' revelado interrumpido');
+  }
   document.addEventListener('DOMContentLoaded', async () => {
     try {
       await wait(()=>$('#orbital-art')?.dataset.renderer, 'Portada');
@@ -28,6 +99,9 @@
       }
       if (document.documentElement.scrollWidth>innerWidth+1) throw Error('Ancho de portada');
       await wait(()=>$('#contact-strip .photo-open img')?.naturalWidth,'Cinta');
+      await wait(()=>intro.frames && (document.body.dataset.motion==='off' || intro.ends>=3),'Entrada del título');
+      measuring=false;
+      if (intro.reversals || intro.starts!==intro.ends) throw Error('Parpadeo del título');
       await fetch('/cover-ready');
       $('#contact-strip .photo-open').click();
       await wait(()=>$('#lightbox-image')?.naturalWidth,'Original');
@@ -35,6 +109,8 @@
       await wait(()=>$('#orbital-art').dataset.animated==='false','Pausa bajo la galería');
       $('#lightbox-close').click();
       await wait(()=>!$('dialog[open]'),'Cerrar foto');
+      result.rails=[];
+      for(const category of ['retrato','evento']) await checkCovers(category);
       $('#service-filters button:nth-child(2)').click();
       $('#contacto').scrollIntoView({behavior:'instant'});
       await wait(()=>['webgl','poster'].includes($('#oni').dataset.renderer),'Oni');
