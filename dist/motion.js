@@ -91,7 +91,11 @@
     };
     const revealObserver = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
-        for (const entry of entries) {
+        // A quick round trip can deliver both edges in one callback. Replaying
+        // the stale exit first would rewind an already visible photo or title.
+        const latest = new Map();
+        for (const entry of entries) latest.set(entry.target, entry);
+        for (const entry of latest.values()) {
           if (!active || !entry.target.isConnected) continue;
           if (entry.isIntersecting) enter(entry.target);
           else leave(entry.target, entry);

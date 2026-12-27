@@ -88,7 +88,7 @@
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => {
-        visible = entries[0].isIntersecting;
+        visible = entries.at(-1).isIntersecting;
         sync();
       }, { threshold:0, rootMargin:'60px' }).observe(art);
     }

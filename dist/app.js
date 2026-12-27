@@ -401,6 +401,7 @@
       const end = () => list.scrollWidth - list.clientWidth;
       const firstAt = left => left >= end() - 1 ? Math.max(0, items.length - pageSize()) : Math.round(left / step());
       let destination = null;
+      let pendingMove = false;
       let nearby = false;
       const connection = networkHints();
       const anticipate = !connection.saveData && !['slow-2g', '2g'].includes(connection.effectiveType);
@@ -443,6 +444,24 @@
           }
         }
       };
+      const move = () => {
+        pendingMove = false;
+        list.scrollTo({ left: destination, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
+        syncControls();
+      };
+      const ready = start => items.slice(start, start + pageSize()).some(card => {
+        const image = card.querySelector('img');
+        return (image.complete && image.naturalWidth > 0) || image.parentElement.classList.contains('image-unavailable');
+      });
+      // A load may finish after approach or scrollend skipped the lookahead.
+      // Resume it once the visible photos are ready, never during a queued move.
+      const settled = () => {
+        if (showIndex || !list.isConnected) return;
+        if (pendingMove && destination !== null && ready(firstAt(destination))) move();
+        else if (nearby && anticipate && destination === null) preparePage(firstAt(list.scrollLeft));
+      };
+      list.addEventListener('load', settled, true);
+      list.addEventListener('error', () => requestAnimationFrame(settled), true);
       const pageBy = direction => {
         // A second click during native smooth scroll starts at the requested
         // page, not at the intermediate pixel reached by the last frame.
@@ -451,7 +470,10 @@
         const target = Math.max(0, Math.min(items.length - size, start + direction * size));
         destination = target === items.length - size ? end() : items[target].offsetLeft;
         preparePage(target);
-        list.scrollTo({ left: destination, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
+        // Keep a photo in view until the destination has a photo or an error.
+        // Every tap still counts, and only the latest destination can resume.
+        if (ready(target) || !ready(firstAt(list.scrollLeft))) return move();
+        pendingMove = true;
         syncControls();
       };
       const previous = seriesControl('Series anteriores', 'left', () => pageBy(-1));
@@ -460,13 +482,17 @@
       controls.append(previous, next);
       const syncControls = () => {
         if (showIndex || !list.clientWidth) return;
-        if (destination !== null && Math.abs(list.scrollLeft - destination) <= 1) destination = null;
+        if (destination !== null && Math.abs(list.scrollLeft - destination) <= 1) {
+          pendingMove = false;
+          destination = null;
+        }
         const left = destination ?? list.scrollLeft;
         previous.disabled = left <= 1;
         next.disabled = left >= end() - 1;
         controls.hidden = end() <= 1;
       };
       const setView = () => {
+        pendingMove = false;
         destination = null;
         archive.classList.toggle('archive--index', showIndex);
         toggle.textContent = showIndex ? 'Portadas' : 'Índice';
@@ -487,10 +513,26 @@
       });
       list.addEventListener('scroll', syncControls, { passive: true });
       const usePosition = () => {
+        pendingMove = false;
         destination = null;
         syncControls();
       };
-      for (const type of ['pointerdown', 'wheel', 'keydown']) list.addEventListener(type, usePosition, { passive: true });
+      // A vertical page gesture can begin on a cover. Only hand a queued
+      // move over to the finger when it actually drags the rail sideways.
+      let touchStart;
+      list.addEventListener('pointerdown', e => {
+        if (pendingMove && e.pointerType === 'touch') touchStart = { x: e.clientX, y: e.clientY };
+        else usePosition();
+      }, { passive: true });
+      list.addEventListener('touchmove', e => {
+        if (!pendingMove || !touchStart || e.touches.length !== 1) return;
+        const point = e.touches[0];
+        if (Math.abs(point.clientX - touchStart.x) > Math.abs(point.clientY - touchStart.y)) usePosition();
+      }, { passive: true });
+      list.addEventListener('keydown', usePosition);
+      list.addEventListener('wheel', e => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) usePosition();
+      }, { passive: true });
       list.addEventListener('scrollend', () => {
         if (nearby && !showIndex && list.isConnected) preparePage(firstAt(list.scrollLeft));
       });
@@ -1091,8 +1133,8 @@
         .then(module => module.mount(scene))
         .catch(() => { scene.dataset.renderer = 'poster'; });
       if ('IntersectionObserver' in window) {
-        const nearby = new IntersectionObserver(([entry]) => {
-          if (!entry.isIntersecting) return;
+        const nearby = new IntersectionObserver(entries => {
+          if (!entries.at(-1).isIntersecting) return;
           nearby.disconnect();
           prepare();
         }, { rootMargin: '540px' });

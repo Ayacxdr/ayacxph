@@ -107,6 +107,36 @@
       w.document.dispatchEvent(new w.Event('gallery:render'));
       align();
       await inspect();
+
+      // Hold both destination covers until after a native slide would end.
+      // The first tap can advance to the warm page, the second must not
+      // scroll past the last loaded photo while the final page is empty.
+      const delayed = covers.slice(-2).map(card => {
+        const original = card.querySelector('img');
+        const replacement = w.document.createElement('img');
+        original.replaceWith(replacement);
+        return { original, replacement };
+      });
+      const [back, next] = all('.archive-controls button');
+      next.click();
+      next.click();
+      await pause(500);
+      // A vertical gesture starting on this rail must not discard the tap.
+      list.dispatchEvent(new w.PointerEvent('pointerdown', {pointerType:'touch',clientX:110,clientY:310}));
+      leave();
+      await pause(100);
+      align();
+      await pause(1450);
+      check(inView().some(visible), 'Avance rápido a una página en negro');
+      check(next.disabled && !back.disabled, 'Se perdió el destino mientras cargaba');
+      for (const {replacement} of delayed) replacement.src = late.currentSrc || late.src;
+      await wait(() => Math.abs(list.scrollLeft - (list.scrollWidth - list.clientWidth)) < 2 &&
+        inView().every(visible), 'No avanzó al llegar las fotos del último destino');
+      back.click();
+      back.click();
+      await wait(() => list.scrollLeft <= 1, 'No volvió después del avance pendiente');
+      for (const {original, replacement} of delayed) replacement.replaceWith(original);
+      await inspect();
     }
     for (const button of all('.archive-controls button').reverse()) {
       for (let i = 0; !button.disabled && i < covers.length; i++) {

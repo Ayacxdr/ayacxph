@@ -28,8 +28,8 @@
       studio.hidden = false;
       document.addEventListener('visibilitychange', updateClock);
       if (onscreen) updateClock();
-      else new IntersectionObserver(([entry]) => {
-        onscreen = entry.isIntersecting;
+      else new IntersectionObserver(entries => {
+        onscreen = entries.at(-1).isIntersecting;
         updateClock();
       }).observe(studio);
     }

@@ -125,8 +125,8 @@
     state.observe(viewer, { attributes: true, attributeFilter: ['open'] });
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
+      new IntersectionObserver(entries => {
+        visible = entries.at(-1).isIntersecting;
         sync();
       }).observe(strip);
       // A caption on a partially visible frame would be cut off at the edge.
