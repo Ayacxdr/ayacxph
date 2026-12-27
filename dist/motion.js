@@ -41,11 +41,13 @@
     // A horizontal swipe moves one continuous surface. Keep the loaded
     // neighbours exposed while the rail is on screen. In the vertical
     // index each row still enters the viewport independently.
-    const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *), .archive--index .album-cover, .archive:not(.archive--index) .album-list, .service-content';
+    const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *, .vision-pair *), .vision-pair, .archive--index .album-cover, .archive:not(.archive--index) .album-list, .service-content';
     const observed = new Map();
     const waiting = new WeakSet();
     const leaving = new WeakMap();
-    const lead = 48;
+    // The sticky header already gives incoming content a head start at the
+    // top. Extra space there can keep Mi visión active even at the footer.
+    const bottomLead = 48;
     const enter = element => {
       if (element.classList.contains('is-visible')) return;
       if (element.matches('.album-cover,.photo-open')) {
@@ -90,7 +92,7 @@
         leaving.delete(target);
         if (!active || !target.isConnected) return;
         const box = target.getBoundingClientRect();
-        if (box.height && box.bottom >= -lead && box.top <= innerHeight + lead) return;
+        if (box.height && box.bottom >= 0 && box.top <= innerHeight + bottomLead) return;
         rearm();
       }, 220);
       leaving.set(target, timer);
@@ -108,7 +110,7 @@
           if (entry.isIntersecting) elements.forEach(enter);
           else leave(entry, elements);
         }
-      }, { rootMargin: lead + 'px 0px' })
+      }, { rootMargin: '0px 0px ' + bottomLead + 'px' })
       : null;
 
     const reveal = () => {
@@ -123,7 +125,10 @@
       }
       document.querySelectorAll(targets).forEach(target => {
         if (observed.has(target)) return;
-        const elements = target.matches('.album-list') ? Array.from(target.children) : [target];
+        // Keep the staggered portraits on one scroll boundary. Each image
+        // still waits for its own source before starting the reveal.
+        const elements = target.matches('.vision-pair') ? Array.from(target.querySelectorAll('.photo-open'))
+          : target.matches('.album-list') ? Array.from(target.children) : [target];
         if (!active || !revealObserver) elements.forEach(el => el.classList.add('is-visible'));
         else {
           observed.set(target, elements);

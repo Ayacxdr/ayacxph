@@ -55,6 +55,19 @@
     check(new Set(covers.map(title)).size === 5 && covers.length === 5, 'Series duplicadas o ausentes');
     check(title(covers[0]) === 'Miradas del Aula', 'Primera portada incorrecta');
     check(w.document.documentElement.scrollWidth <= width + 1, 'Desbordamiento horizontal');
+    for (const group of all('.service-group')) {
+      const plans = Array.from(group.querySelectorAll('details'));
+      for (const plan of plans) {
+        const link = plan.querySelector('.service-button');
+        const message = new URL(link.href).searchParams.get('text');
+        check(plan.open && plan.querySelector('.plan-body p').textContent.trim() &&
+          message.includes(plan.querySelector('.plan-name').textContent), 'Consulta incompleta en ' + plan.id);
+      }
+      plans[0].open = false;
+      check(plans.slice(1).every(plan => plan.open), 'Se ocultaron otras consultas');
+      plans[0].open = true;
+      check(plans.every(plan => plan.open), 'Solo se puede abrir un plan');
+    }
     const inView = () => covers.filter(el => rect(el).right > rect(list).left + 10 && rect(el).left < rect(list).right - 10);
     const seen = new Set();
     async function inspect() {
@@ -260,6 +273,23 @@
       w.history.back();
       await wait(() => w.location.hash === '#plan-memoria' &&
         q('#menu-toggle').getAttribute('aria-expanded') === 'false', 'Menú superpuesto al regresar');
+    }
+    if (width === 390) {
+      // At this height the pair clears the screen by less than 48px at the footer.
+      const pair = q('.vision-pair');
+      const photos = all('.vision-pair .photo-open');
+      check(photos.length === 2, 'Faltan fotos en Mi visión');
+      for (const origin of ['#retratos', 'footer']) {
+        q(origin).scrollIntoView({behavior:'instant'});
+        await wait(() => photos.every(el => !el.classList.contains('is-visible')) ||
+          w.document.body.dataset.motion === 'off', 'No se preparó el regreso a Mi visión');
+        pair.scrollIntoView({block:'center', behavior:'instant'});
+        await wait(() => photos.every(visible), 'Foto oculta en Mi visión');
+        if (w.document.body.dataset.motion === 'on') {
+          const delays = photos.map(el => parseFloat(w.getComputedStyle(el.querySelector('img')).animationDelay));
+          check(origin === 'footer' ? delays[1] < delays[0] : delays[0] < delays[1], 'Orden del revelado en Mi visión');
+        }
+      }
     }
     check(!w.jsErrors?.length, (w.jsErrors || []).join(', '));
   }

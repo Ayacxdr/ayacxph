@@ -67,7 +67,7 @@
   <link rel="icon" href="./favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./favicon.png">
   <link rel="stylesheet" href="./styles.css?v=18">
-  <link rel="stylesheet" href="./effects.css?v=18">
+  <link rel="stylesheet" href="./effects.css?v=19">
   <link rel="stylesheet" href="./photo-glass.css?v=5">
   <link rel="stylesheet" href="./services.css?v=4">
   <link rel="stylesheet" href="./orbital-hero.css?v=4">
@@ -76,7 +76,7 @@
   <script src="./config.js?v=12" defer></script>
   <script src="./app.js?v=27" defer></script>
   <script src="./filmstrip.js?v=2" defer></script>
-  <script src="./motion.js?v=9" defer></script>
+  <script src="./motion.js?v=10" defer></script>
   <script src="./effects.js?v=12" defer></script>
   <script src="./orbital-hero.js?v=6" defer></script>
 </head>
@@ -190,7 +190,7 @@
         <div class="service-photo" data-photo="retrato-dsc04987"></div>
         <div class="service-content">
           <div class="service-plans">
-            <details class="service-card" id="plan-esencia" name="planes-retratos" open>
+            <details class="service-card" id="plan-esencia" open>
               <summary>
                 <span class="plan-info"><span class="plan-name">Esencia</span><span class="service-delivery"><strong>7</strong> fotos editadas</span></span>
                 <span class="service-price">$80</span>
@@ -201,7 +201,7 @@
                 <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20me%20interesa%20la%20sesi%C3%B3n%20Esencia%3A%207%20fotos%20por%20%2480.%20Quisiera%20consultar%20disponibilidad." target="_blank" rel="noopener noreferrer" aria-label="Consultar sesión Esencia por WhatsApp">Consultar sesión <span class="arrow arrow-up" aria-hidden="true"></span></a>
               </div>
             </details>
-            <details class="service-card" id="plan-presencia" name="planes-retratos">
+            <details class="service-card" id="plan-presencia" open>
               <summary>
                 <span class="plan-info"><span class="plan-name">Presencia</span><span class="service-delivery"><strong>13</strong> fotos editadas</span></span>
                 <span class="service-price">$150</span>
@@ -212,7 +212,7 @@
                 <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20me%20interesa%20la%20sesi%C3%B3n%20Presencia%3A%2013%20fotos%20por%20%24150.%20Quisiera%20consultar%20disponibilidad." target="_blank" rel="noopener noreferrer" aria-label="Consultar sesión Presencia por WhatsApp">Consultar sesión <span class="arrow arrow-up" aria-hidden="true"></span></a>
               </div>
             </details>
-            <details class="service-card" id="plan-editorial" name="planes-retratos">
+            <details class="service-card" id="plan-editorial" open>
               <summary>
                 <span class="plan-info"><span class="plan-name">Editorial</span><span class="service-delivery"><strong>20</strong> fotos editadas</span></span>
                 <span class="service-price">$200</span>
@@ -231,7 +231,7 @@
         <div class="service-photo" data-photo="evento-margarita"></div>
         <div class="service-content">
           <div class="service-plans">
-            <details class="service-card" id="plan-encuentro" name="planes-eventos" open>
+            <details class="service-card" id="plan-encuentro" open>
               <summary>
                 <span class="plan-info"><span class="plan-name">Encuentro</span><span class="service-delivery">Aprox. <strong>50</strong> fotos editadas · hasta 2 h</span></span>
                 <span class="service-price"><small>Desde</small> $250</span>
@@ -242,7 +242,7 @@
                 <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20quisiera%20cotizar%20un%20evento%20con%20el%20plan%20Encuentro%3A%20hasta%202%20horas%2C%20desde%20%24250.%20Mi%20fecha%20y%20ubicaci%C3%B3n%20son%3A" target="_blank" rel="noopener noreferrer" aria-label="Cotizar evento Encuentro por WhatsApp">Cotizar evento <span class="arrow arrow-up" aria-hidden="true"></span></a>
               </div>
             </details>
-            <details class="service-card" id="plan-relato" name="planes-eventos">
+            <details class="service-card" id="plan-relato" open>
               <summary>
                 <span class="plan-info"><span class="plan-name">Relato</span><span class="service-delivery">Aprox. <strong>100</strong> fotos editadas · hasta 4 h</span></span>
                 <span class="service-price"><small>Desde</small> $320</span>
@@ -253,7 +253,7 @@
                 <a class="service-button" href="https://wa.me/593939666272?text=Hola%20Ayacx%20Ph%2C%20quisiera%20cotizar%20un%20evento%20con%20el%20plan%20Relato%3A%20hasta%204%20horas%2C%20desde%20%24320.%20Mi%20fecha%20y%20ubicaci%C3%B3n%20son%3A" target="_blank" rel="noopener noreferrer" aria-label="Cotizar evento Relato por WhatsApp">Cotizar evento <span class="arrow arrow-up" aria-hidden="true"></span></a>
               </div>
             </details>
-            <details class="service-card" id="plan-memoria" name="planes-eventos">
+            <details class="service-card" id="plan-memoria" open>
               <summary>
                 <span class="plan-info"><span class="plan-name">Memoria</span><span class="service-delivery">Aprox. <strong>150</strong> fotos editadas · hasta 6 h</span></span>
                 <span class="service-price"><small>Desde</small> $400</span>
@@ -276,9 +276,10 @@
       <div class="vision-copy reveal">
         <p class="eyebrow">Mi visión</p>
         <h2 id="vision-title">La luz cambia.<br><span class="muted-heading">La mirada permanece.</span></h2>
-        <p>Soy <strong>Anthony Yaguana</strong>, fotógrafo quiteño de 21 años. Desde 2020, la cámara es mi forma de contar lo que veo y lo que siento.</p>
-        <p>Me fijo en la luz que entra por una ventana, en la risa entre dos poses, en las manos que se buscan en medio de una celebración. A veces la historia empieza justo cuando te olvidas de la cámara.</p>
-        <p>Vivo en Quito y preparo cada sesión contigo. Elegimos el lugar, pensamos en la luz y encontramos tu ritmo. Quiero que cada serie tenga su propia voz y que, al volver a esas fotos años después, recuerdes cómo se sentía estar ahí.</p>
+        <p>Soy <strong>Anthony Yaguana</strong>, fotógrafo quiteño de 21 años. Desde 2020 he encontrado en la fotografía una manera de expresar mi creatividad, explorar nuevas perspectivas y contar historias a través de imágenes.</p>
+        <p>Mi estilo combina la naturalidad con una estética editorial, cuidando cada detalle de la composición, la iluminación y el color. Me gusta experimentar, salir de lo convencional y encontrar el equilibrio entre lo espontáneo y lo cuidadosamente planificado.</p>
+        <p>Detrás de <strong>Ayacx Ph</strong> está mi interés por crear fotografías con identidad propia. Cada proyecto comienza conociendo a la persona, sus ideas y aquello que quiere transmitir. Me gusta trabajar en conjunto, generar confianza y crear un ambiente donde puedas sentirte cómodo frente a la cámara.</p>
+        <p>Desde Quito, Ecuador, continúo desarrollando mi estilo y perfeccionando mi técnica, con la intención de ofrecer una experiencia personalizada y un resultado que refleje tanto tu esencia como mi visión artística.</p>
         <div class="studio-time" hidden>
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
             <g class="day"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
