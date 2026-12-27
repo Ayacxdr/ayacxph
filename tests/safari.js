@@ -72,8 +72,9 @@
     await wait(()=>at(Math.max(0,target-size)) && ready(),filter+' retroceso');
     list.addEventListener('animationcancel',e=>{if(e.animationName==='expose') state.cancels++;});
     for(let i=0;i<6;i++) {
-      jump('#servicios');
+      jump('#vision');
       await pause(100);
+      if(list.getBoundingClientRect().bottom>=-8) throw Error(filter+' sigue en pantalla');
       jump('#retratos');
       await pause(90);
       state.returns++;
