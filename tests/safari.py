@@ -70,6 +70,8 @@ class Fixture(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split("?")[0] == "/config.js":
             time.sleep(1)  # Allow a first paint before the deferred scripts arrive.
+        if self.path.endswith("/space-grotesk-latin.woff2"):
+            time.sleep(0.6)  # Reproduce a late display font on a cold visit.
         if self.path == "/cover-ready":
             if mode == "iphone":
                 # The privacy suggestion is outside the DOM. Capture only this fresh simulator.

@@ -12,7 +12,7 @@
   window.addEventListener('error', e=>result.errors.push(e.message || e.target.tagName), true);
   window.addEventListener('unhandledrejection', e=>result.errors.push(String(e.reason)));
   const pause = ms => new Promise(resolve=>setTimeout(resolve,ms));
-  const intro = result.intro = {frames:0, starts:0, ends:0, reversals:0};
+  const intro = result.intro = {frames:0, starts:0, ends:0, reversals:0, fontSwaps:0};
   let measuring = true, last;
   for (const [event,key] of [['animationstart','starts'],['animationend','ends']]) {
     document.addEventListener(event,e=>{
@@ -23,7 +23,9 @@
   requestAnimationFrame(function sample() {
     if (!measuring) return;
     const lines=Array.from(document.querySelectorAll('#hero-title .title-line > span'));
-    if (lines.length===3) {
+    if (lines.length===3 && getComputedStyle(lines[0]).visibility==='visible') {
+      if (document.body.dataset.motion==='on' && matchMedia('(prefers-reduced-motion: no-preference)').matches &&
+          !document.fonts.check('600 1em "Space Grotesk"')) intro.fontSwaps++;
       const shifts=lines.map(el=>el.getBoundingClientRect().top-el.parentElement.getBoundingClientRect().top);
       if (last && shifts.some((v,i)=>v>last[i]+8)) intro.reversals++;
       last=shifts;
@@ -60,6 +62,9 @@
     };
     const state={filter,width:innerWidth,returns:0,cancels:0};
     result.rails.push(state);
+    const heading=$('#retratos');
+    const interrupted=e=>{if(e.animationName==='rise') state.cancels++;};
+    heading.addEventListener('animationcancel',interrupted);
     await wait(ready,filter+' primera página');
     next.click();
     await pause(55);
@@ -83,6 +88,8 @@
       state.returns++;
     }
     await wait(ready,filter+' portadas al volver');
+    await wait(()=>+getComputedStyle(heading).opacity===1,filter+' título al volver');
+    heading.removeEventListener('animationcancel',interrupted);
     state.visible=visible().length;
     if(state.cancels) throw Error(filter+' revelado interrumpido');
   }
@@ -105,7 +112,7 @@
       await wait(()=>$('#contact-strip .photo-open img')?.naturalWidth,'Cinta');
       await wait(()=>intro.frames && (document.body.dataset.motion==='off' || intro.ends>=3),'Entrada del título');
       measuring=false;
-      if (intro.reversals || intro.starts!==intro.ends) throw Error('Parpadeo del título');
+      if (intro.reversals || intro.fontSwaps || intro.starts!==intro.ends) throw Error('Parpadeo del título');
       await fetch('/cover-ready');
       $('#contact-strip .photo-open').click();
       await wait(()=>$('#lightbox-image')?.naturalWidth,'Original');
@@ -117,6 +124,9 @@
       for(const category of ['retrato','evento']) await checkCovers(category);
       $('#service-filters button:nth-child(2)').click();
       $('#contacto').scrollIntoView({behavior:'instant'});
+      if ($('#contact-topics') || !decodeURIComponent($('#contact-link').href).includes('cobertura de un evento'))
+        throw Error('Acciones de contacto');
+      await wait(()=>+getComputedStyle($('.contact-copy')).opacity===1,'Título de contacto');
       await wait(()=>['webgl','poster'].includes($('#oni').dataset.renderer),'Oni');
       result.contact=$('#oni').dataset.renderer;
       $('#email-link').click();

@@ -726,10 +726,19 @@
     let selection;
     const pickService = group => {
       const topic = group.id === 'planes-eventos' ? 'Evento' : 'Retrato';
+      if (selection?.topic === topic) return;
       selection = {topic};
-      // Keep both contact channels in sync with the last explicit choice.
-      const choice = [...document.querySelectorAll('#contact-topics button')].find(b=>b.textContent===topic);
-      if (choice && choice.getAttribute('aria-pressed')!=='true') choice.click();
+      // Services still prefill both contact channels directly.
+      const event = topic === 'Evento';
+      const message = encodeURIComponent('Hola Anthony, ' + (event
+        ? 'quisiera cotizar la cobertura de un evento. ¿Podemos hablar de la fecha y el lugar?'
+        : 'me gustaría reservar una sesión de retrato. ¿Qué fechas tienes disponibles?'));
+      if (contactLink && hasWhatsApp) contactLink.href = chat + '?text=' + message;
+      else if (contactLink && hasEmail) {
+        const subject = encodeURIComponent('Consulta de fotografía · ' + topic);
+        contactLink.href = mailto + '?subject=' + subject + '&body=' + message;
+      }
+      oni?.dispatchEvent(new CustomEvent('scene:light', { detail: event ? 2 : 1 }));
     };
     function chooseService(selected) {
       for (const button of serviceButtons) {
@@ -1199,21 +1208,6 @@
       if (!hasWhatsApp) {
         contactLink.textContent = 'Escríbeme';
         contactLink.removeAttribute('target');
-      }
-      const topics = $('contact-topics');
-      if (topics) {
-        const choices = [...topics.querySelectorAll('button[data-message]')];
-        choices.forEach((choice, index) => choice.addEventListener('click', () => {
-          const selected = choice.getAttribute('aria-pressed') !== 'true';
-          selection = {topic: selected ? choice.textContent : 'Otra idea'};
-          for (const item of choices) item.setAttribute('aria-pressed', String(selected && choice === item));
-          const message = encodeURIComponent('Hola Anthony, ' + choice.dataset.message);
-          const subject = encodeURIComponent('Consulta de fotografía · ' + choice.textContent);
-          if (hasWhatsApp) contactLink.href = chat + (selected ? '?text=' + message : '');
-          if (!hasWhatsApp && hasEmail) contactLink.href = mailto + (selected ? '?subject=' + subject + '&body=' + message : '');
-          oni?.dispatchEvent(new CustomEvent('scene:light', { detail: selected ? index + 1 : 0 }));
-        }));
-        topics.hidden = false;
       }
     } else if (contactLink && typeof contact.instagram === 'string' && contact.instagram.trim()) {
       const value = contact.instagram.trim();

@@ -5,6 +5,7 @@
 
   const start = () => {
     document.documentElement.classList.add('js-motion');
+    document.documentElement.classList.remove('motion-starting');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const button = document.getElementById('motion-toggle');
@@ -52,17 +53,19 @@
             element.classList.add('is-visible');
             return;
           }
-          // A quick return must not restart a partially revealed frame at 100% clip.
-          const frame = element.matches('.album-cover.is-visible,.photo-open.is-visible') && element.firstElementChild;
-          const reveal = frame && frame.getAnimations?.().find(a => a.animationName === 'expose');
-          if (!reveal) return rearm(element, entry);
+          // Finish an entrance across a quick exit/return instead of rewinding it.
+          const frame = element.matches('.album-cover,.photo-open') ? element.firstElementChild : element;
+          const subtree = element.matches('.hero-copy,.contact-copy');
+          const running = frame?.getAnimations?.({ subtree }).filter(a =>
+            ['expose', 'rise', 'title-rise', 'focus-in', 'enter-actions'].includes(a.animationName));
+          if (!running?.length) return rearm(element, entry);
           leaving.set(element, entry);
           const finish = () => {
             if (leaving.get(element) !== entry) return;
             leaving.delete(element);
             if (active && element.isConnected) rearm(element, entry);
           };
-          reveal.finished.then(finish, finish);
+          Promise.allSettled(running.map(animation => animation.finished)).then(finish);
         });
       }, { rootMargin: '8px 0px' })
       : null;

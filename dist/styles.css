@@ -249,19 +249,7 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
 .contact .eyebrow { display: flex; align-items: center; gap: 14px; }
 .contact h2 { font-size: clamp(3.6rem, 8.15vw, 8rem); letter-spacing: -.075em; }
 .contact-lead { max-width: 40ch; margin-top: 20px; color: #c2c6cd; font-size: clamp(1rem, 1.25vw, 1.17rem); }
-.contact-topics, .contact-actions { display: flex; align-items: center; flex-wrap: wrap; }
-.contact-topics { gap: 8px; margin-top: 30px; }
-.contact-topics button {
-  border: 1px solid #ffffff42;
-  border-radius: 2em;
-  font-size: .91rem;
-  min-height: 44px;
-  padding: 8px 20px;
-  transition: color .25s, background .25s, border-color .25s;
-}
-.contact-topics button:hover { border-color: #fff9; }
-.contact-topics button[aria-pressed=true] { background: #e6e8ed; color: var(--bg); }
-.contact-actions { gap: 14px; margin-top: 28px; }
+.contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .email-link { gap: 12px; background: #0c0e12aa; color: var(--white); box-shadow: inset 0 0 0 1px #ffffff52; }
 .email-link:hover { background: #ffffff12; box-shadow: inset 0 0 0 1px #ffffff99; }
 #inquiry {
@@ -414,13 +402,11 @@ h2 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 500; line-height: 1.02; let
   .contact-copy { width: 100%; text-align: center; }
   .contact h2 { font-size: clamp(2.85rem, 14.2vw, 5rem); }
   .contact-lead { margin: 16px auto 0; max-width: 33ch; }
-  .contact .eyebrow, .contact-topics { justify-content: center; }
+  .contact .eyebrow { justify-content: center; }
   .contact .eyebrow { font-size: .68rem; margin-bottom: 14px; }
   .contact .line-mark { display: none; }
   .contact-actions { margin-top: 20px; align-items: center; gap: 12px; }
   .contact-actions .button { width: min(100%, 280px); }
-  .contact-topics { margin-top: 24px; gap: 6px; }
-  .contact-topics button { padding-inline: clamp(11px, 4vw, 18px); font-size: .86rem; }
   .contact-glow { background: linear-gradient(var(--bg), #08090b77 15%, #08090bef 54%, var(--bg)); }
 }
 .site-footer { display: flex; gap: 30px; align-items: center; padding: 36px 0; }

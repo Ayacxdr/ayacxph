@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/space-grotesk-latin.woff2" crossorigin>
   <!-- strip:start -->
   <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="./vistas/v1-efc0d542bf3f130de81e/119.webp 119w, ./vistas/v1-efc0d542bf3f130de81e/168.webp 168w, ./vistas/v1-efc0d542bf3f130de81e/179.webp 179w, ./vistas/v1-efc0d542bf3f130de81e/208.webp 208w, ./vistas/v1-efc0d542bf3f130de81e/238.webp 238w, ./vistas/v1-efc0d542bf3f130de81e/264.webp 264w, ./vistas/v1-efc0d542bf3f130de81e/320.webp 320w, ./vistas/v1-efc0d542bf3f130de81e/360.webp 360w, ./vistas/v1-efc0d542bf3f130de81e/448.webp 448w, ./vistas/v1-efc0d542bf3f130de81e/476.webp 476w, ./vistas/v1-efc0d542bf3f130de81e/528.webp 528w, ./vistas/v1-efc0d542bf3f130de81e/568.webp 568w, ./vistas/v1-efc0d542bf3f130de81e/664.webp 664w, ./vistas/v1-efc0d542bf3f130de81e/720.webp 720w, ./vistas/v1-efc0d542bf3f130de81e/900.webp 900w, ./vistas/v1-efc0d542bf3f130de81e/1152.webp 1152w, ./vistas/v1-efc0d542bf3f130de81e/1728.webp 1728w" imagesizes="(max-width: 640px) max(calc((1020px - 7 * clamp(4px, .5vw, 9px)) * 0.1199041), calc(145px * 0.6666667)), (max-width: 950px) max(calc((1200px - 7 * clamp(4px, .5vw, 9px)) * 0.1199041), calc(160px * 0.6666667)), max(calc((100vw - 7 * clamp(4px, .5vw, 9px)) * 0.1199041), calc(clamp(160px, 15.4vw, 270px) * 0.6666667))">
   <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="./vistas/v1-88ad90f84563081d13d5/119.webp 119w, ./vistas/v1-88ad90f84563081d13d5/168.webp 168w, ./vistas/v1-88ad90f84563081d13d5/179.webp 179w, ./vistas/v1-88ad90f84563081d13d5/208.webp 208w, ./vistas/v1-88ad90f84563081d13d5/238.webp 238w, ./vistas/v1-88ad90f84563081d13d5/264.webp 264w, ./vistas/v1-88ad90f84563081d13d5/320.webp 320w, ./vistas/v1-88ad90f84563081d13d5/360.webp 360w, ./vistas/v1-88ad90f84563081d13d5/448.webp 448w, ./vistas/v1-88ad90f84563081d13d5/476.webp 476w, ./vistas/v1-88ad90f84563081d13d5/528.webp 528w, ./vistas/v1-88ad90f84563081d13d5/568.webp 568w, ./vistas/v1-88ad90f84563081d13d5/664.webp 664w, ./vistas/v1-88ad90f84563081d13d5/720.webp 720w, ./vistas/v1-88ad90f84563081d13d5/900.webp 900w, ./vistas/v1-88ad90f84563081d13d5/1152.webp 1152w, ./vistas/v1-88ad90f84563081d13d5/1728.webp 1728w" imagesizes="(max-width: 640px) max(calc((1020px - 7 * clamp(4px, .5vw, 9px)) * 0.1199041), calc(145px * 0.6735048)), (max-width: 950px) max(calc((1200px - 7 * clamp(4px, .5vw, 9px)) * 0.1199041), calc(160px * 0.6735048)), max(calc((100vw - 7 * clamp(4px, .5vw, 9px)) * 0.1199041), calc(clamp(160px, 15.4vw, 270px) * 0.6735048))">
@@ -65,17 +66,17 @@
   </script>
   <link rel="icon" href="./favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./favicon.png">
-  <link rel="stylesheet" href="./styles.css?v=17">
-  <link rel="stylesheet" href="./effects.css?v=15">
+  <link rel="stylesheet" href="./styles.css?v=18">
+  <link rel="stylesheet" href="./effects.css?v=16">
   <link rel="stylesheet" href="./photo-glass.css?v=5">
   <link rel="stylesheet" href="./services.css?v=4">
   <link rel="stylesheet" href="./orbital-hero.css?v=4">
   <link rel="stylesheet" href="./films.css">
   <link rel="stylesheet" href="./portfolio.css?v=4">
   <script src="./config.js?v=12" defer></script>
-  <script src="./app.js?v=24" defer></script>
+  <script src="./app.js?v=25" defer></script>
   <script src="./filmstrip.js?v=1" defer></script>
-  <script src="./motion.js?v=5" defer></script>
+  <script src="./motion.js?v=6" defer></script>
   <script src="./effects.js?v=11" defer></script>
   <script src="./orbital-hero.js?v=5" defer></script>
 </head>
@@ -83,6 +84,20 @@
   <script>
     // Respect paused motion before the title's first paint, even on a slow connection.
     try { if (localStorage.getItem('ayacx-motion') === 'off') document.body.dataset.motion = 'off'; } catch {}
+    if (document.body.dataset.motion === 'on' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const root = document.documentElement.classList;
+      // Reserve the first frame until the display face is ready. Fail open on a stalled request.
+      if (document.fonts?.load) {
+        const face = document.fonts.load('600 1em "Space Grotesk"');
+        root.add('title-pending');
+        const ready = () => root.remove('title-pending');
+        const limit = setTimeout(ready, 1600);
+        face.then(ready, ready).then(() => clearTimeout(limit));
+      }
+      // Section headings must not paint at full opacity before the observer starts.
+      root.add('motion-starting');
+      setTimeout(() => root.remove('motion-starting'), 2500);
+    }
   </script>
   <a class="skip-link" href="#portafolio">Saltar al portafolio</a>
   <div class="ambient" aria-hidden="true"></div>
@@ -281,11 +296,6 @@
           <p class="eyebrow"><span class="line-mark" aria-hidden="true"></span>Contacto · Quito, Ecuador</p>
           <h2 id="contact-title">¿Hablamos<span class="muted-heading">?</span></h2>
           <p class="contact-lead">Cuéntame qué tienes en mente. Juntos elegimos el lugar, la luz y el momento.</p>
-          <div class="contact-topics" id="contact-topics" role="group" aria-label="Personalizar la consulta por WhatsApp y correo" hidden>
-            <button type="button" aria-pressed="false" data-message="me gustaría reservar una sesión de retrato. ¿Qué fechas tienes disponibles?">Retrato</button>
-            <button type="button" aria-pressed="false" data-message="quisiera cotizar la cobertura de un evento. ¿Podemos hablar de la fecha y el lugar?">Evento</button>
-            <button type="button" aria-pressed="false" data-message="tengo una idea para un proyecto y me gustaría contártela.">Otra idea</button>
-          </div>
           <div class="contact-actions">
             <a id="contact-link" class="button button-light" href="https://wa.me/593939666272" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp <span class="arrow arrow-up" aria-hidden="true"></span></a>
             <button type="button" id="email-link" class="button email-link" aria-haspopup="dialog" aria-controls="inquiry" data-module="./inquiry.js?v=3" hidden>
