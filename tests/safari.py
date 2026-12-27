@@ -13,12 +13,13 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+connected = threading.Event()
 done = threading.Event()
 result = {}
 
 
-def command(*args):
-    return subprocess.check_output(args, text=True, timeout=180).strip()
+def command(*args, timeout=180):
+    return subprocess.check_output(args, text=True, timeout=timeout).strip()
 
 
 def start_phone():
@@ -73,7 +74,8 @@ class Fixture(SimpleHTTPRequestHandler):
             if mode == "iphone":
                 # The privacy suggestion is outside the DOM. Capture only this fresh simulator.
                 try:
-                    command("xcrun", "simctl", "io", phone, "screenshot", os.path.join(os.environ["RUNNER_TEMP"], "safari-cover.png"))
+                    command("xcrun", "simctl", "io", phone, "screenshot",
+                            os.path.join(os.environ["RUNNER_TEMP"], "safari-cover.png"), timeout=25)
                 except subprocess.SubprocessError:
                     print("Captura del simulador no disponible.", flush=True)
             self.send_response(204)
@@ -81,6 +83,7 @@ class Fixture(SimpleHTTPRequestHandler):
             return
         if self.path != "/":
             return super().do_GET()
+        connected.set()
         print("Safari conectado", self.headers.get("User-Agent"), flush=True)
         page = (ROOT / "dist/index.html").read_text(encoding="utf8")
         test = (ROOT / "tests/safari.js").read_text(encoding="utf8")
@@ -116,7 +119,8 @@ if __name__ == "__main__":
         threading.Thread(target=server.serve_forever, daemon=True).start()
         if mode == "iphone":
             for attempt in range(3):
-                if done.is_set():
+                # Never open a second tab over an active animation/scroll test.
+                if done.is_set() or connected.is_set():
                     break
                 try:
                     command("xcrun", "simctl", "openurl", phone, url)
