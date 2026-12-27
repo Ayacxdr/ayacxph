@@ -143,6 +143,32 @@ def sequence(prefix):
     return cover, banner
 
 
+def scroll_roundtrip():
+    # Use Safari's own page scrolling in the same cold private tab, before reload.
+    # Record both directions and check the rendered page, not just key delivery.
+    for method, down, up in (("space", "key code 49", "key code 49 using shift down"),
+                             ("page", "key code 121", "key code 116")):
+        away = []
+        for step in range(1, 4):
+            keyboard(down)
+            time.sleep(2)
+            away.append(observe(f"{method}-down-{step}"))
+            if "servicios" in away[-1] and not is_cover(away[-1]):
+                break
+        for step in range(len(away)):
+            keyboard(up)
+            time.sleep(2)
+        back = observe(f"{method}-return")
+        if not is_cover(back):
+            raise RuntimeError("No volvió a la portada tras subir")
+        if any(not is_cover(t) and any(word in t for word in
+               ("portafolio", "series", "fotos", "servicios", "sesión", "retratos", "índice"))
+               for t in away):
+            print("Desplazamiento privado de ida y vuelta confirmado", method)
+            return
+    raise RuntimeError("No se confirmó la salida de la portada")
+
+
 def test():
     simulator("bootstatus", PHONE, "-b", timeout=540, stdout=subprocess.DEVNULL)
     run("open", "-a", "Simulator", "--args", "-CurrentDeviceUDID", PHONE)
@@ -176,6 +202,7 @@ def test():
     cover, banner = sequence("first")
     if not cover:
         raise RuntimeError("No se reconoce el portafolio en Safari")
+    scroll_roundtrip()
     keyboard('keystroke "r" using command down')
     reloaded, again = sequence("reload")
     keyboard('keystroke "t" using command down')
