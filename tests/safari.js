@@ -74,9 +74,12 @@
     for(let i=0;i<6;i++) {
       jump('#vision');
       await pause(100);
-      if(list.getBoundingClientRect().bottom>=-8) throw Error(filter+' sigue en pantalla');
+      // Mobile Safari can commit a scroll after the timer, especially at low frame rates.
+      await wait(()=>list.getBoundingClientRect().bottom < -8,filter+' sigue en pantalla');
       jump('#retratos');
       await pause(90);
+      await wait(()=>list.getBoundingClientRect().top>=0 && list.getBoundingClientRect().top<innerHeight,
+        filter+' no volvió a pantalla');
       state.returns++;
     }
     await wait(ready,filter+' portadas al volver');
