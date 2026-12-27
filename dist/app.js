@@ -95,7 +95,8 @@
         loadCard(target, box);
       }
     }, options) : null;
-    const visibleCards = observeCards({ rootMargin: '195px 0px', scrollMargin: '0px 130px' });
+    // The rail schedules its own horizontal lookahead in preparePage.
+    const visibleCards = observeCards({ rootMargin: '195px 0px' });
     // On phones 90px already provides four seconds of automatic travel.
     // Avoid fetching the fifth frame while the first three are still in view.
     const stripCards = observeCards({ root: $('contact-strip'), rootMargin: '0px 90px' });
@@ -407,7 +408,9 @@
       // and of support for IntersectionObserver.scrollMargin in nested scrollers.
       const preparePage = start => {
         const visible = visibleCount();
-        const extra = anticipate ? pageSize() : 0;
+        // Don't queue another page of speculative downloads on each rapid tap.
+        const busy = destination !== null || items.slice(start, start + visible).some(card => !card.querySelector('img').complete);
+        const extra = anticipate && !busy ? pageSize() : 0;
         for (let i = Math.max(0, start - extra); i < Math.min(items.length, start + visible + extra); i++) {
           const image = items[i].querySelector('img');
           if (waitingForExit.has(image) || !cardVariants.has(image)) continue;

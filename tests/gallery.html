@@ -134,6 +134,8 @@
     await wait(() => prev.disabled && !next.disabled, 'Controles de Retratos');
     next.click();
     next.click();
+    const beyond = pageSize * 2 + (width <= 640 ? 2 : pageSize);
+    check(!portraits.children[beyond].querySelector('img').srcset, 'Precarga fuera del destino durante el doble avance');
     await wait(() => Math.abs(portraits.scrollLeft - target(2)) < 2, 'Se perdió el segundo avance');
     await wait(() => visible(portraits.children[pageSize * 2]), 'Portada tras doble avance');
     prev.click();
