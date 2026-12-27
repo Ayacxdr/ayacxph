@@ -582,9 +582,16 @@
       });
     });
 
-    window.addEventListener('hashchange', () => {
+    window.addEventListener('hashchange', function syncSection() {
+      // An open dialog suppresses the header's scroll offset until it closes.
+      const inquiry = $('inquiry');
+      if (inquiry?.open) {
+        inquiry.addEventListener('close', syncSection, { once: true });
+        return;
+      }
       const hash = window.location.hash.split('/')[0];
       dismissViewer();
+      if (menuToggle?.getAttribute('aria-expanded') === 'true') setMenu(false);
       if (hash !== '#portafolio' && !filterForHash(hash)) {
         const plan = revealLinkedService();
         plan?.scrollIntoView({ block: 'start' });
@@ -1079,6 +1086,9 @@
         };
         $('inquiry-close').addEventListener('click', closeInquiry);
         $('inquiry-done').addEventListener('click', closeInquiry);
+        window.addEventListener('hashchange', () => {
+          if (dialog.open) closeInquiry();
+        });
         dialog.addEventListener('cancel', event => { event.preventDefault(); closeInquiry(); });
         dialog.addEventListener('click', event => { if (event.target === dialog) closeInquiry(); });
         let form;

@@ -126,6 +126,33 @@
       'El visor bloquea otra sección');
     await wait(() => q('#plan-memoria').open && rect(q('#plan-memoria')).width > 0,
       'Enlace a un plan oculto');
+    // Browser history changes the section without clicking the dialog or menu.
+    click('.nav-contact');
+    await wait(() => w.location.hash === '#contacto', 'Navegación a Contacto');
+    await pause(350);
+    click('#email-link');
+    const draft = q('#inquiry textarea');
+    await wait(() => q('#inquiry').open && !draft.disabled && draft.value, 'Plantilla de contacto');
+    draft.value = 'Borrador de prueba';
+    draft.dispatchEvent(new w.Event('input', {bubbles:true}));
+    w.history.back();
+    await wait(() => w.location.hash === '#plan-memoria' && !q('#inquiry').open &&
+      w.getComputedStyle(w.document.body).overflowY !== 'hidden', 'El formulario bloquea el regreso');
+    await wait(() => rect(q('#plan-memoria')).top >= rect(q('.site-header')).bottom - 1 &&
+      rect(q('#plan-memoria')).top < w.innerHeight, 'El plan queda detrás de la cabecera');
+    click('.nav-contact');
+    await pause(350);
+    click('#email-link');
+    check(q('#inquiry').open && draft.value === 'Borrador de prueba', 'Borrador perdido al volver');
+    click('#inquiry-close');
+    await wait(() => !q('#inquiry').open, 'Cierre del formulario');
+    if (rect(q('#menu-toggle')).width) {
+      click('#menu-toggle');
+      check(q('#menu-toggle').getAttribute('aria-expanded') === 'true', 'Apertura del menú');
+      w.history.back();
+      await wait(() => w.location.hash === '#plan-memoria' &&
+        q('#menu-toggle').getAttribute('aria-expanded') === 'false', 'Menú superpuesto al regresar');
+    }
     check(!w.jsErrors?.length, (w.jsErrors || []).join(', '));
   }
   for (const width of [646, 390, 1366]) {
