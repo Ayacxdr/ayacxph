@@ -153,7 +153,7 @@
   filter: grayscale(1);
   transition: filter .55s;
 }
-.photo-open::before, .album-frame::before, .noscript-gallery a::before {
+.photo-open::before, .album-frame::before, .noscript-gallery a::before, .photo-outgoing::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -162,6 +162,27 @@
   background: linear-gradient(transparent 55%, #0007);
   transition: opacity .35s;
 }
+/* Share the incoming frame's exact grid area without affecting layout. */
+.album-cover { position: relative; }
+.photo-outgoing {
+  position: absolute;
+  grid-area: 1 / 1 / 2 / -1;
+  inset: 0;
+  z-index: 2;
+  border-radius: 4px;
+  overflow: hidden;
+  background-size: cover;
+  pointer-events: none;
+  opacity: 0;
+}
+.service-photo .photo-outgoing { border-radius: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="on"] .photo-outgoing { animation: photo-out .62s ease-in-out var(--delay,0ms) backwards; }
+  /* Keep the previous thumbnail until its replacement can actually paint. */
+  .album-cover:not(.is-visible) .album-frame:not(.image-unavailable) ~ .photo-outgoing,
+  .photo-open:not(.is-visible,.image-unavailable) + .photo-outgoing { animation-play-state: paused; }
+}
+@keyframes photo-out { from { opacity: 1; } }
 .photo-overlay {
   display: grid;
   place-items: center;

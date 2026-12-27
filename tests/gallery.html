@@ -66,6 +66,22 @@
     }
     await inspect();
     check(inView().includes(covers[0]), 'Miradas del Aula fuera de la vista inicial');
+    if (width === 390 && w.document.body.dataset.motion === 'on') {
+      // A short vertical reversal and a swipe back to a cached neighbour
+      // must not replay the full clipping mask over an already exposed photo.
+      const top = rect(list).top + w.scrollY;
+      w.scrollTo({top: top - w.innerHeight - 21, behavior: 'instant'});
+      await pause(120);
+      align();
+      await pause(60);
+      check(visible(covers[0]), 'Parpadeo al invertir el desplazamiento vertical');
+      list.scrollLeft = covers[1].offsetLeft;
+      await wait(() => !inView().includes(covers[0]), 'No se desplazó la portada');
+      await pause(440);
+      list.scrollLeft = 0;
+      await pause(60);
+      check(visible(covers[0]), 'Se ocultó la portada al deslizar de regreso');
+    }
     if (width === 646 && w.document.body.dataset.motion === 'on') {
       // These are the two covers shown after returning one page from the end.
       list.scrollLeft = covers[1].offsetLeft;
@@ -193,6 +209,12 @@
     prev.click();
     await wait(() => portraits.scrollLeft <= 1, 'Se perdió el segundo retroceso');
     click('[data-filter="evento"]');
+    if (w.document.body.dataset.motion === 'on') {
+      const layer = q('.photo-outgoing');
+      check(layer && Math.abs(rect(layer).height - rect(q('.album-frame')).height) < 1,
+        'Falta la transición entre las dos portadas');
+      await wait(() => !q('.photo-outgoing'), 'Una portada anterior quedó superpuesta');
+    }
     await wait(() => visible(q('.album-cover')), 'Regreso a Eventos');
 
     // Break only the selected candidate. Check that a temporary fallback

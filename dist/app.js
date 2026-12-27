@@ -508,8 +508,10 @@
       };
       toggle.addEventListener('click', () => {
         if (!showIndex) returnIndex = firstAt(destination ?? list.scrollLeft);
+        list.querySelectorAll('.photo-outgoing').forEach(layer => layer.remove());
         showIndex = !showIndex;
         setView();
+        document.dispatchEvent(new CustomEvent('gallery:render'));
       });
       list.addEventListener('scroll', syncControls, { passive: true });
       const usePosition = () => {
@@ -656,6 +658,39 @@
       if (lightbox?.open) lightbox.close();
     }
 
+    // A tab swap replaces the controls before the new reveal can paint.
+    // Fade just the outgoing pixels, never a second set of links or images.
+    function blendPhotos(previous, next) {
+      if (document.body.dataset.motion !== 'on' || !previous.length || !next.length) return;
+      const bounds = previous[0].parentElement.getBoundingClientRect();
+      let slot = 0;
+      for (const old of previous) {
+        const box = old.getBoundingClientRect();
+        if (slot >= next.length || box.left >= bounds.right) break;
+        if (!box.width || box.bottom <= 0 || box.top >= innerHeight || box.left < bounds.left - 1) continue;
+        const target = next[slot++];
+        if (old === target) continue;
+        target.querySelector('.photo-outgoing')?.remove();
+        const image = old.querySelector('img');
+        const fading = old.querySelector('.photo-outgoing');
+        const layer = node('span', 'photo-outgoing');
+        layer.setAttribute('aria-hidden', 'true');
+        if (fading && Number(getComputedStyle(fading).opacity) > .5) {
+          layer.style.cssText = fading.style.cssText;
+        } else {
+          if (!image?.naturalWidth || !image.currentSrc) continue;
+          const style = getComputedStyle(image);
+          layer.style.backgroundImage = 'url(' + JSON.stringify(image.currentSrc) + ')';
+          layer.style.backgroundPosition = style.objectPosition;
+          layer.style.filter = style.filter;
+        }
+        const clear = () => layer.remove();
+        layer.addEventListener('animationend', clear);
+        layer.addEventListener('animationcancel', clear);
+        target.append(layer);
+      }
+    }
+
     function renderGallery(announce = false) {
       for (const image of gallery.querySelectorAll('img')) {
         visibleCards?.unobserve(image);
@@ -681,6 +716,9 @@
       } else {
         content = node('p', 'gallery-empty', 'Todavía no hay fotografías en esta categoría.');
         status = content.textContent;
+      }
+      if (content.matches('.archive:not(.archive--index)')) {
+        blendPhotos(gallery.querySelectorAll('.archive:not(.archive--index) .album-cover'), content.querySelectorAll('.album-cover'));
       }
       gallery.replaceChildren(content);
       if (announce) setText('gallery-status', status);
@@ -783,6 +821,8 @@
       oni?.dispatchEvent(new CustomEvent('scene:light', { detail: event ? 2 : 1 }));
     };
     function chooseService(selected) {
+      blendPhotos(document.querySelectorAll('.service-group:not([hidden]) .service-photo'),
+        $(selected.getAttribute('aria-controls')).querySelectorAll('.service-photo'));
       for (const button of serviceButtons) {
         const active = button === selected;
         button.setAttribute('aria-pressed', String(active));

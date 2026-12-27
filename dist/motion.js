@@ -38,12 +38,15 @@
 
     // Observe stable controls, never the clipped pixels. A photograph needs
     // both an intersection and a loaded source, in either order.
-    const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *), .album-cover, .service-content';
-    const observed = new Set();
+    // A horizontal swipe moves one continuous surface. Keep the loaded
+    // neighbours exposed while the rail is on screen. In the vertical
+    // index each row still enters the viewport independently.
+    const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *), .archive--index .album-cover, .archive:not(.archive--index) .album-list, .service-content';
+    const observed = new Map();
     const waiting = new WeakSet();
     const leaving = new WeakMap();
+    const lead = 48;
     const enter = element => {
-      leaving.delete(element);
       if (element.classList.contains('is-visible')) return;
       if (element.matches('.album-cover,.photo-open')) {
         const image = element.querySelector('img');
@@ -61,33 +64,36 @@
       if (active && waiting.has(control) && control.isConnected) enter(control);
     }, true);
 
-    const leave = (element, entry) => {
-      waiting.delete(element);
+    const cancelExit = target => {
+      clearTimeout(leaving.get(target));
+      leaving.delete(target);
+    };
+    const leave = (entry, elements) => {
+      const target = entry.target;
+      for (const element of elements) waiting.delete(element);
       const rearm = () => {
-        element.classList.toggle('from-above', entry.boundingClientRect.bottom <= 0);
-        element.classList.remove('is-visible');
+        for (const element of elements) {
+          element.classList.toggle('from-above', entry.boundingClientRect.bottom <= 0);
+          element.classList.remove('is-visible');
+        }
       };
-      if (!element.classList.contains('is-visible')) return rearm();
-      const frame = element.matches('.album-cover,.photo-open') ? element.firstElementChild : element;
-      const subtree = element.matches('.hero-copy,.contact-copy,.section-break');
-      const running = frame?.getAnimations?.({ subtree }).filter(a =>
-        ['expose', 'rise', 'title-rise', 'focus-in', 'enter-actions', 'extend-rule', 'glint-in'].includes(a.animationName)
-          && a.playState !== 'finished');
-      if (!running?.length) return rearm();
-      // A return during the entrance invalidates this exit. The promise can
-      // settle before Safari delivers the next intersection, so check the
-      // current bounds as well as the observation that scheduled it.
-      leaving.set(element, entry);
-      Promise.allSettled(running.map(a => a.finished)).then(() => {
-        if (leaving.get(element) !== entry) return;
-        leaving.delete(element);
-        if (!active || !element.isConnected) return;
-        const box = element.getBoundingClientRect();
-        const rail = element.closest('.album-list')?.getBoundingClientRect();
-        if (box.bottom > 0 && box.top < innerHeight && box.right > (rail?.left ?? 0)
-            && box.left < (rail?.right ?? innerWidth)) return;
+      if (!elements.some(el => el.classList.contains('is-visible'))) return rearm();
+      // Let a short scroll reversal or a mobile toolbar resize settle before
+      // resetting anything. Never interrupt an entrance already in progress.
+      const timer = setTimeout(async () => {
+        // In WebKit playState can already say "finished" one frame before
+        // the promise settles. Removing the class then fires animationcancel.
+        const entrances = target.getAnimations?.({ subtree: true }).filter(a =>
+          ['expose', 'rise', 'title-rise', 'focus-in', 'enter-actions', 'extend-rule', 'glint-in'].includes(a.animationName));
+        if (entrances?.length) await Promise.allSettled(entrances.map(a => a.finished));
+        if (leaving.get(target) !== timer) return;
+        leaving.delete(target);
+        if (!active || !target.isConnected) return;
+        const box = target.getBoundingClientRect();
+        if (box.height && box.bottom >= -lead && box.top <= innerHeight + lead) return;
         rearm();
-      });
+      }, 220);
+      leaving.set(target, timer);
     };
     const revealObserver = 'IntersectionObserver' in window
       ? new IntersectionObserver(entries => {
@@ -96,28 +102,32 @@
         const latest = new Map();
         for (const entry of entries) latest.set(entry.target, entry);
         for (const entry of latest.values()) {
-          if (!active || !entry.target.isConnected) continue;
-          if (entry.isIntersecting) enter(entry.target);
-          else leave(entry.target, entry);
+          const elements = observed.get(entry.target);
+          if (!active || !elements || !entry.target.isConnected) continue;
+          cancelExit(entry.target);
+          if (entry.isIntersecting) elements.forEach(enter);
+          else leave(entry, elements);
         }
-      }, { rootMargin: '8px 0px' })
+      }, { rootMargin: lead + 'px 0px' })
       : null;
 
     const reveal = () => {
       // Changing a filter replaces only the gallery. Keep the rest of the
       // page observed continuously, including headings in mid-transition.
-      for (const element of observed) {
-        if (active && element.isConnected) continue;
-        revealObserver.unobserve(element);
-        observed.delete(element);
-        waiting.delete(element);
-        leaving.delete(element);
+      for (const [target, elements] of observed) {
+        if (active && target.isConnected && target.matches(targets)) continue;
+        revealObserver.unobserve(target);
+        observed.delete(target);
+        elements.forEach(el => waiting.delete(el));
+        cancelExit(target);
       }
-      document.querySelectorAll(targets).forEach(element => {
-        if (!active || !revealObserver) element.classList.add('is-visible');
-        else if (!observed.has(element)) {
-          observed.add(element);
-          revealObserver.observe(element);
+      document.querySelectorAll(targets).forEach(target => {
+        if (observed.has(target)) return;
+        const elements = target.matches('.album-list') ? Array.from(target.children) : [target];
+        if (!active || !revealObserver) elements.forEach(el => el.classList.add('is-visible'));
+        else {
+          observed.set(target, elements);
+          revealObserver.observe(target);
         }
       });
     };
