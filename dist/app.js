@@ -409,6 +409,8 @@
       // Count whole cards only. The glimpse of another card on phones is not a page.
       const pageSize = () => 1 + Math.floor((list.clientWidth - items[0].getBoundingClientRect().width + 1) / step());
       const visibleCount = () => Math.ceil((list.clientWidth - 1) / step());
+      // The partial neighbour is on the left at the last snap point.
+      const visibleStart = (start, count) => Math.max(0, Math.min(start, items.length - count));
       const end = () => list.scrollWidth - list.clientWidth;
       const firstAt = left => left >= end() - 1 ? Math.max(0, items.length - pageSize()) : Math.round(left / step());
       let destination = null;
@@ -420,6 +422,7 @@
       // and of support for IntersectionObserver.scrollMargin in nested scrollers.
       const preparePage = start => {
         const visible = visibleCount();
+        start = visibleStart(start, visible);
         // Don't queue another page of speculative downloads on each rapid tap.
         const busy = destination !== null || items.slice(start, start + visible).some(card => !card.querySelector('img').complete);
         const extra = anticipate && !busy ? pageSize() : 0;
@@ -460,10 +463,14 @@
         list.scrollTo({ left: destination, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
         syncControls();
       };
-      const ready = start => items.slice(start, start + pageSize()).every(card => {
-        const image = card.querySelector('img');
-        return image.classList.contains('is-ready') || image.parentElement.classList.contains('image-unavailable');
-      });
+      const ready = start => {
+        const count = visibleCount();
+        const first = visibleStart(start, count);
+        return items.slice(first, first + count).every(card => {
+          const image = card.querySelector('img');
+          return image.classList.contains('is-ready') || image.parentElement.classList.contains('image-unavailable');
+        });
+      };
       // A load may finish after approach or scrollend skipped the lookahead.
       // Resume it once the visible photos are ready, never during a queued move.
       const settled = () => {
@@ -1003,6 +1010,13 @@
       let quality = 0;
       quickPreview?.removeAttribute('src');
       quickPreview = null;
+      // Reversing before the requested photo arrived should never downgrade
+      // the original that is still visible to a smaller preview.
+      if (displayedPhoto === photo && $('lightbox-image')) {
+        $('lightbox-retry').hidden = true;
+        setText('lightbox-status', '');
+        return;
+      }
 
       // Keep the previous photo and its caption together until the new selection can be painted.
       const present = (image, rank) => {

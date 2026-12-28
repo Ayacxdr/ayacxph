@@ -82,7 +82,7 @@
     if (width === 390 && w.document.body.dataset.motion === 'on') {
       // A double tap may arrive before even the first photo has loaded.
       // Keep its slot visible until the requested cover can take over.
-      const cold = covers.slice(0, 3).map(card => {
+      const cold = covers.slice(0, 4).map(card => {
         const image = card.querySelector('img');
         const pending = w.document.createElement('img');
         image.replaceWith(pending);
@@ -96,6 +96,10 @@
       await pause(550);
       check(list.scrollLeft <= 1, 'Se desplazó a un destino vacío durante la carga inicial');
       cold[2].pending.src = cold[0].pending.src;
+      await wait(() => cold[2].pending.naturalWidth, 'No llegó la portada solicitada');
+      await pause(400);
+      check(list.scrollLeft <= 1, 'Quedó un hueco en la porción visible de la siguiente portada');
+      cold[3].pending.src = cold[0].pending.src;
       await wait(() => Math.abs(list.scrollLeft - covers[2].offsetLeft) < 2, 'Se perdió el doble toque inicial');
       for (const {image, pending} of cold) pending.replaceWith(image);
       prev.click();
