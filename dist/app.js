@@ -919,9 +919,11 @@
       if (content.matches('.archive')) content.dispatchEvent(new Event('archive:mount'));
       // Already decoded cards must start their normal reveal on this paint,
       // not spend a blank frame waiting for the first observer callback.
-      if (prepared) {
-        for (const image of content.querySelectorAll('img.is-ready')) {
-          image.closest('.album-cover,.photo-open').classList.add('is-visible');
+      if (prepared && selectedSeries) {
+        for (const image of content.querySelectorAll('.series-row:first-child img.is-ready')) {
+          const card = image.closest('.photo-open');
+          const bounds = card.getBoundingClientRect();
+          if (bounds.bottom > 0 && bounds.top < innerHeight) card.classList.add('is-visible');
         }
       }
       if (announce) setText('gallery-status', status);

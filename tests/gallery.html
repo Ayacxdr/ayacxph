@@ -75,6 +75,13 @@
     }
     const inView = () => covers.filter(el => rect(el).right > rect(list).left + 10 && rect(el).left < rect(list).right - 10);
     const seen = new Set();
+    const entrances = [];
+    list.addEventListener('animationstart', event => {
+      if (event.animationName !== 'expose') return;
+      const card = event.target.closest('.album-cover');
+      entrances.push({card, inRail: rect(card).right > rect(list).left && rect(card).left < rect(list).right,
+        loaded: card.querySelector('img').classList.contains('is-ready')});
+    });
     async function inspect() {
       await pause(1050);
       for (const el of inView()) {
@@ -84,6 +91,10 @@
     }
     await inspect();
     check(inView().includes(covers[0]), 'Miradas del Aula fuera de la vista inicial');
+    if (w.document.body.dataset.motion === 'on') {
+      check(!covers.some(card => !inView().includes(card) && card.classList.contains('is-visible')),
+        'La precarga consumió un revelado fuera del carrusel');
+    }
     if (width === 390 && w.document.body.dataset.motion === 'on') {
       // A double tap may arrive before even the first photo has loaded.
       // Keep its slot visible until the requested cover can take over.
@@ -111,8 +122,7 @@
       prev.click();
       await wait(() => list.scrollLeft <= 1, 'No regresó a la primera serie');
       await inspect();
-      // A short vertical reversal and a swipe back to a cached neighbour
-      // must not replay the full clipping mask over an already exposed photo.
+      // A short vertical reversal keeps the current picture intact.
       const top = rect(list).top + w.scrollY;
       w.scrollTo({top: top - w.innerHeight - 21, behavior: 'instant'});
       await pause(120);
@@ -124,7 +134,25 @@
       await pause(440);
       list.scrollLeft = 0;
       await pause(60);
-      check(visible(covers[0]), 'Se ocultó la portada al deslizar de regreso');
+      // A fully departed cover re-enters from the left with a painted edge.
+      const returning = covers[0].querySelector('.album-frame');
+      const effect = returning.getAnimations().find(a => a.animationName === 'expose');
+      check(visible(covers[0]) || (effect && returning.querySelector('img').naturalWidth &&
+        w.getComputedStyle(returning).opacity === '1' && !w.getComputedStyle(returning).clipPath.includes('100%')),
+        'Se ocultó la portada al deslizar de regreso');
+      await wait(() => visible(covers[0]), 'No terminó la cortinilla al volver');
+      // Resuming motion must not hide the current shot or spend the next
+      // entrance on the narrow preview at the right edge of the rail.
+      click('#motion-toggle');
+      click('#motion-toggle');
+      entrances.length = 0;
+      await pause(100);
+      check(visible(covers[0]) && !entrances.length, 'Parpadeo al reactivar movimiento');
+      next.click();
+      await wait(() => entrances.some(e => e.card === covers[1]), 'No se reanudó el revelado de la portada contigua');
+      await inspect();
+      prev.click();
+      await inspect();
     }
     if (width === 646 && w.document.body.dataset.motion === 'on') {
       // These are the two covers shown after returning one page from the end.
@@ -201,9 +229,19 @@
     for (const button of all('.archive-controls button').reverse()) {
       for (let i = 0; !button.disabled && i < covers.length; i++) {
         const before = list.scrollLeft;
+        const previous = inView();
+        entrances.length = 0;
         button.click();
         await inspect();
         check(Math.abs(list.scrollLeft - before) > 1, 'El carrusel no avanza');
+        if (w.document.body.dataset.motion === 'on') {
+          check(entrances.every(entry => entry.inRail && entry.loaded), 'Revelado fuera del carrusel o antes de cargar');
+          for (const card of inView()) {
+            if (rect(card).width > rect(list).right - rect(card).left + 1 || rect(card).left < rect(list).left - 1) continue;
+            const count = entrances.filter(entry => entry.card === card).length;
+            check(count <= 1 && (previous.includes(card) || count === 1), 'Revelado inconsistente en ' + title(card));
+          }
+        }
       }
     }
     check(seen.size === covers.length, 'Faltan series al recorrer el carrusel');

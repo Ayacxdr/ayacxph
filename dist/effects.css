@@ -50,9 +50,17 @@
   .vision-pair > :last-child .photo-open.from-above { --delay: 0ms; }
   /* Keep the observed button and its label visible. Clipping the button itself
      can make IntersectionObserver cancel and restart the delayed reveal. */
-  .js-motion [data-motion="on"] .photo-open.is-visible:not(.strip-lap *) > img,
-  .js-motion [data-motion="on"] .archive:not(.archive--index) .album-cover.is-visible .album-frame {
+  .js-motion [data-motion="on"] .photo-open.is-visible:not(.strip-lap *,.is-still) > img,
+  .js-motion [data-motion="on"] .archive:not(.archive--index) .album-cover.is-visible:not(.is-peek,.is-still) .album-frame {
     animation: expose var(--reveal-duration,.62s) var(--reveal-ease) var(--delay,0ms) backwards;
+  }
+  /* The scroll already staggers the incoming covers. Keep the visible
+     edge opaque and stationary while the curtain follows the movement. */
+  .album-cover.slide-in .album-frame {
+    --delay: 0ms;
+    --frame-edge: var(--slide-edge);
+    --exposure-start: 1;
+    --exposure-y: 0px;
   }
   .js-motion [data-motion="on"] .archive--index .album-cover.is-visible .album-frame { animation: rise .28s var(--reveal-ease) backwards; }
   /* Under a dissolve the destination must already fill the entire frame.
@@ -63,7 +71,8 @@
     --exposure-y: 0px;
   }
   @media (pointer: coarse) {
-    .photo-open, .album-cover { --exposure-edge: none; --exposure-rest: none; }
+    .photo-open:not(.series-grid *) { --exposure-edge: none; --exposure-rest: none; }
+    .series-grid, .album-list { --reveal-duration: .48s; --enter-y: 6px; }
   }
   [data-motion="on"] .nav-links.is-open { animation: menu-open .35s var(--ease); }
 }

@@ -38,9 +38,8 @@
 
     // Observe stable controls, never the clipped pixels. A photograph needs
     // both an intersection and a loaded source, in either order.
-    // A horizontal swipe moves one continuous surface. Keep the loaded
-    // neighbours exposed while the rail is on screen. In the vertical
-    // index each row still enters the viewport independently.
+    // The rail has two boundaries: the page and its own scrolling window.
+    // Image preparation is independent of both.
     const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *, .vision-pair *), .vision-pair, .archive--index .album-cover, .archive:not(.archive--index) .album-list, .service-content';
     const observed = new Map();
     const waiting = new WeakSet();
@@ -60,9 +59,63 @@
       waiting.delete(element);
       element.classList.add('is-visible');
     };
+    const galleryTargets = '.album-list,.series-grid .photo-open';
+    const header = document.querySelector('.site-header');
+    let rail;
+    let lastLeft = 0;
+    let onRail = new Set();
+    const resetCover = card => {
+      waiting.delete(card);
+      card.classList.remove('is-visible', 'is-peek', 'is-still', 'slide-in');
+      card.style.removeProperty('--slide-edge');
+    };
+    const syncRail = () => {
+      if (!active || !rail?.isConnected) return;
+      const bounds = rail.getBoundingClientRect();
+      if (!bounds.width || bounds.top >= innerHeight || bounds.bottom <= 0) return;
+      // Measure unanimated buttons once. Visit only the current window and
+      // its previous occupants, even with hundreds of series in the archive.
+      const cards = rail.children;
+      const first = cards[0].getBoundingClientRect();
+      const step = cards.length > 1 ? cards[1].getBoundingClientRect().left - first.left : first.width;
+      if (step <= 0 || !first.width) return;
+      const left = bounds.left - first.left;
+      const delta = left - lastLeft;
+      lastLeft = left;
+      const next = new Set();
+      // On phones a slice of the next cover is part of the resting layout.
+      // Leave that slice painted. Reveal only the unseen part as it slides in.
+      const peek = bounds.width < 2 * first.width ? Math.max(0, bounds.width - step) : 0;
+      for (let i = Math.max(0, Math.floor(left / step)); i < cards.length; i++) {
+        const x = i * step - left;
+        if (x >= bounds.width) break;
+        const width = Math.min(x + first.width, bounds.width) - Math.max(0, x);
+        if (width <= 0) continue;
+        const card = cards[i];
+        next.add(card);
+        const partial = card.classList.contains('is-peek');
+        if (onRail.has(card) && !partial && card.classList.contains('is-visible')) continue;
+        if (peek && width <= peek + 1 && (x > 0 || !delta || partial)) {
+          card.classList.add('is-peek');
+        } else if (partial || delta) {
+          const right = partial ? x >= 0 : delta > 0;
+          // Keep a substantial leading edge even on a one-frame jump.
+          const hidden = Math.min(58, 100 - 100 * peek / first.width);
+          card.style.setProperty('--slide-edge', right ? 'inset(0 ' + hidden + '% 0 0)' : 'inset(0 0 0 ' + hidden + '%)');
+          card.classList.add('slide-in');
+          card.classList.remove('is-peek', 'is-still');
+        }
+        enter(card);
+      }
+      for (const card of onRail) if (!next.has(card)) resetCover(card);
+      onRail = next;
+    };
     document.addEventListener('photo:ready', event => {
       const control = event.target.closest('.album-cover,.photo-open');
-      if (active && waiting.has(control) && control.isConnected) enter(control);
+      if (!active || !control?.isConnected) return;
+      if (control.parentElement === rail) {
+        if (waiting.has(control)) syncRail();
+      } else if (waiting.has(control)) enter(control);
     });
 
     const cancelExit = target => {
@@ -73,9 +126,11 @@
       const target = entry.target;
       for (const element of elements) waiting.delete(element);
       const rearm = () => {
+        if (target === rail) onRail.clear();
         for (const element of elements) {
-          element.classList.toggle('from-above', entry.boundingClientRect.bottom <= 0);
-          element.classList.remove('is-visible');
+          element.classList.toggle('from-above', entry.boundingClientRect.bottom <= (entry.rootBounds?.top || 0));
+          if (target === rail) resetCover(element);
+          else element.classList.remove('is-visible', 'is-still');
         }
       };
       if (!elements.some(el => el.classList.contains('is-visible'))) return rearm();
@@ -91,33 +146,46 @@
         leaving.delete(target);
         if (!active || !target.isConnected) return;
         const box = target.getBoundingClientRect();
-        if (box.height && box.bottom >= 0 && box.top <= innerHeight + bottomLead) return;
+        if (box.height && box.bottom >= (entry.rootBounds?.top || 0) &&
+            box.top <= innerHeight + (target.matches(galleryTargets) ? 0 : bottomLead)) return;
         rearm();
       }, 220);
       leaving.set(target, timer);
     };
+    const observeEntries = entries => {
+      // A quick round trip can deliver both edges in one callback. Replaying
+      // the stale exit first would rewind an already visible photo or title.
+      const latest = new Map();
+      for (const entry of entries) latest.set(entry.target, entry);
+      for (const entry of latest.values()) {
+        const elements = observed.get(entry.target);
+        if (!active || !elements || !entry.target.isConnected) continue;
+        cancelExit(entry.target);
+        if (!entry.isIntersecting) leave(entry, elements);
+        else if (entry.target === rail) syncRail();
+        else elements.forEach(enter);
+      }
+    };
     const revealObserver = 'IntersectionObserver' in window
-      ? new IntersectionObserver(entries => {
-        // A quick round trip can deliver both edges in one callback. Replaying
-        // the stale exit first would rewind an already visible photo or title.
-        const latest = new Map();
-        for (const entry of entries) latest.set(entry.target, entry);
-        for (const entry of latest.values()) {
-          const elements = observed.get(entry.target);
-          if (!active || !elements || !entry.target.isConnected) continue;
-          cancelExit(entry.target);
-          if (entry.isIntersecting) elements.forEach(enter);
-          else leave(entry, elements);
-        }
-      }, { rootMargin: '0px 0px ' + bottomLead + 'px' })
-      : null;
+      ? new IntersectionObserver(observeEntries, { rootMargin: '0px 0px ' + bottomLead + 'px' }) : null;
+    const galleryObserver = revealObserver && new IntersectionObserver(observeEntries, {
+      rootMargin: '-' + (header?.offsetHeight || 0) + 'px 0px -1px'
+    });
+    const observerFor = target => target.matches(galleryTargets) ? galleryObserver : revealObserver;
 
     const reveal = () => {
       // Changing a filter replaces only the gallery. Keep the rest of the
       // page observed continuously, including headings in mid-transition.
       for (const [target, elements] of observed) {
         if (active && target.isConnected && target.matches(targets)) continue;
-        revealObserver.unobserve(target);
+        observerFor(target).unobserve(target);
+        if (target === rail) {
+          rail.removeEventListener('scroll', syncRail);
+          window.removeEventListener('resize', syncRail);
+          elements.forEach(resetCover);
+          onRail.clear();
+          rail = null;
+        }
         observed.delete(target);
         elements.forEach(el => waiting.delete(el));
         cancelExit(target);
@@ -128,10 +196,24 @@
         // still waits for its own source before starting the reveal.
         const elements = target.matches('.vision-pair') ? Array.from(target.querySelectorAll('.photo-open'))
           : target.matches('.album-list') ? Array.from(target.children) : [target];
-        if (!active || !revealObserver) elements.forEach(el => el.classList.add('is-visible'));
-        else {
+        if (!active || !revealObserver) {
+          for (const el of elements) {
+            el.classList.add('is-visible');
+            if (target.matches(galleryTargets)) el.classList.add('is-still');
+          }
+        } else {
           observed.set(target, elements);
-          revealObserver.observe(target);
+          observerFor(target).observe(target);
+          if (target.matches('.album-list')) {
+            rail = target;
+            lastLeft = rail.scrollLeft;
+            rail.addEventListener('scroll', syncRail, { passive: true });
+            window.addEventListener('resize', syncRail);
+            syncRail();
+            // Paused motion shows all loaded images. Re-arm only the ones
+            // outside this window, keeping even a partial preview in place.
+            for (const card of elements) if (!onRail.has(card)) resetCover(card);
+          }
         }
       });
     };

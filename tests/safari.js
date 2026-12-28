@@ -93,6 +93,13 @@
     const interrupted=e=>{if(e.animationName==='rise') state.cancels++;};
     heading.addEventListener('animationcancel',interrupted);
     await wait(ready,filter+' primera página');
+    const animated = document.body.dataset.motion === 'on';
+    const starts = [];
+    list.addEventListener('animationstart', event=>{
+      if(event.animationName==='expose') starts.push(cards.indexOf(event.target.closest('.album-cover')));
+    });
+    if(animated && cards.some(card=>!visible().includes(card) && card.classList.contains('is-visible')))
+      throw Error(filter+' portada animada durante la precarga');
     next.click();
     await pause(55);
     next.click();
@@ -100,8 +107,12 @@
     const at=i=>Math.abs(list.scrollLeft-(i===cards.length-size ? end : cards[i].offsetLeft))<=3;
     await wait(()=>at(target) && ready(),filter+' avance rápido');
     state.forward=target;
+    state.entered=starts.splice(0);
+    if(animated && !state.entered.includes(target+size-1)) throw Error(filter+' falta el revelado de entrada');
     back.click();
     await wait(()=>at(Math.max(0,target-size)) && ready(),filter+' retroceso');
+    state.returned=starts.splice(0);
+    if(animated && !state.returned.includes(Math.max(0,target-size))) throw Error(filter+' falta el revelado de regreso');
     list.addEventListener('animationcancel',e=>{if(e.animationName==='expose') state.cancels++;});
     for(let i=0;i<6;i++) {
       jump('#vision');
