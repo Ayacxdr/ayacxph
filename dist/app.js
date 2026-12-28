@@ -199,6 +199,17 @@
       });
     }
 
+    // One readiness signal for the rail and the scroll reveal, including
+    // cards added after startup. Loading can precede a drawable frame.
+    document.addEventListener('load', async ({ target: image }) => {
+      if (image.tagName !== 'IMG' || !image.matches('.album-frame img, .photo-open:not(.strip-lap *) > img')) return;
+      const source = image.currentSrc;
+      try { await image.decode(); } catch { /* A usable native image can still paint. */ }
+      if (!image.isConnected || image.currentSrc !== source || !image.naturalWidth) return;
+      image.classList.add('is-ready');
+      image.dispatchEvent(new Event('photo:ready', { bubbles: true }));
+    }, true);
+
     // Reuse early images only for the matching shot and only in the first lap.
     const earlyStrip = new Map(Array.from(document.querySelectorAll('#contact-strip img[srcset]'),
       image => [image.srcset, image]));
@@ -449,9 +460,9 @@
         list.scrollTo({ left: destination, behavior: document.body.dataset.motion === 'on' ? 'smooth' : 'instant' });
         syncControls();
       };
-      const ready = start => items.slice(start, start + pageSize()).some(card => {
+      const ready = start => items.slice(start, start + pageSize()).every(card => {
         const image = card.querySelector('img');
-        return (image.complete && image.naturalWidth > 0) || image.parentElement.classList.contains('image-unavailable');
+        return image.classList.contains('is-ready') || image.parentElement.classList.contains('image-unavailable');
       });
       // A load may finish after approach or scrollend skipped the lookahead.
       // Resume it once the visible photos are ready, never during a queued move.
@@ -460,7 +471,7 @@
         if (pendingMove && destination !== null && ready(firstAt(destination))) move();
         else if (nearby && anticipate && destination === null) preparePage(firstAt(list.scrollLeft));
       };
-      list.addEventListener('load', settled, true);
+      list.addEventListener('photo:ready', settled);
       list.addEventListener('error', () => requestAnimationFrame(settled), true);
       const pageBy = direction => {
         // A second click during native smooth scroll starts at the requested
@@ -677,11 +688,11 @@
       if (lightbox?.open) lightbox.close();
     }
 
-    // A tab swap replaces the controls before the new reveal can paint.
+    // A gallery swap replaces the controls before the new reveal can paint.
     // Fade just the outgoing pixels, never a second set of links or images.
     function blendPhotos(previous, next) {
       if (document.body.dataset.motion !== 'on' || !previous.length || !next.length) return;
-      const bounds = previous[0].parentElement.getBoundingClientRect();
+      const bounds = (previous[0].closest('.series-grid') || previous[0].parentElement).getBoundingClientRect();
       let slot = 0;
       for (const old of previous) {
         const box = old.getBoundingClientRect();
@@ -697,7 +708,7 @@
         if (fading && Number(getComputedStyle(fading).opacity) > .5) {
           layer.style.cssText = fading.style.cssText;
         } else {
-          if (!image?.naturalWidth || !image.currentSrc) continue;
+          if (!image?.classList.contains('is-ready') || !image.currentSrc) continue;
           const style = getComputedStyle(image);
           layer.style.backgroundImage = 'url(' + JSON.stringify(image.currentSrc) + ')';
           layer.style.backgroundPosition = style.objectPosition;
@@ -736,8 +747,18 @@
         content = node('p', 'gallery-empty', 'Todavía no hay fotografías en esta categoría.');
         status = content.textContent;
       }
-      if (content.matches('.archive:not(.archive--index)')) {
-        blendPhotos(gallery.querySelectorAll('.archive:not(.archive--index) .album-cover'), content.querySelectorAll('.album-cover'));
+      const oldGrid = gallery.querySelector('.series-grid');
+      const covers = '.archive:not(.archive--index) .album-cover';
+      if (selectedSeries) {
+        // Carry the chosen cover, or the visible row when changing series.
+        // Never retain the rest of a long gallery in the new document.
+        const chosen = gallery.querySelectorAll(covers)[groups.indexOf(selectedSeries)];
+        const previous = oldGrid ? oldGrid.querySelectorAll('.photo-open') : chosen ? [chosen] : [];
+        blendPhotos(previous, content.querySelectorAll('.series-row:first-child .photo-open'));
+      } else if (content.matches('.archive:not(.archive--index)')) {
+        const incoming = content.querySelectorAll('.album-cover');
+        if (oldGrid) blendPhotos(oldGrid.querySelectorAll('.photo-open'), [incoming[returnIndex] || incoming[0]]);
+        else blendPhotos(gallery.querySelectorAll(covers), incoming);
       }
       gallery.replaceChildren(content);
       if (announce) setText('gallery-status', status);
@@ -884,8 +905,7 @@
       image.draggable = false;
       image.fetchPriority = priority;
       image.src = url;
-      // Already rendered card resources typically complete synchronously.
-      const entry = { image, ready: cache === preparedPreviews && image.complete && image.naturalWidth > 0 };
+      const entry = { image, ready: false };
       entry.decoded = image.decode().then(() => {
         entry.ready = true;
         return true;
@@ -941,6 +961,34 @@
       });
     }
 
+    let displayedPhoto;
+    let viewerFade;
+    let quickPreview;
+    // Keep one decoded surface above the new photograph. Its original
+    // dimensions stay independent of the next shot's orientation.
+    function swapViewerImage(media, image, photo) {
+      const previous = media.querySelector('img:not(.viewer-outgoing)');
+      if (previous === image) return;
+      if (previous && displayedPhoto !== photo && document.body.dataset.motion === 'on') {
+        previous.removeAttribute('id');
+        previous.setAttribute('aria-hidden', 'true');
+        previous.style.cssText = media.style.cssText;
+        previous.classList.add('viewer-outgoing');
+        const fade = previous.getAnimations?.().find(a => a.animationName === 'photo-out');
+        const clear = () => {
+          previous.remove();
+          previous.classList.remove('viewer-outgoing');
+          previous.removeAttribute('aria-hidden');
+          previous.removeAttribute('style');
+          viewerFade = null;
+        };
+        if (fade) viewerFade = fade.finished.then(clear, clear);
+        else clear();
+      } else previous?.remove();
+      media.prepend(image);
+      displayedPhoto = photo;
+    }
+
     async function paintLightbox() {
       const photo = lightboxPhotos[activePhotoIndex];
       if (!photo) return;
@@ -953,6 +1001,8 @@
       const media = $('lightbox-media');
       const isCurrent = () => selection === viewerSelection && (openingPhoto || lightbox.open);
       let quality = 0;
+      quickPreview?.removeAttribute('src');
+      quickPreview = null;
 
       // Keep the previous photo and its caption together until the new selection can be painted.
       const present = (image, rank) => {
@@ -966,15 +1016,14 @@
         const full = rank === Infinity;
         $('photo-quality').classList.toggle('original', full);
         setText('photo-quality', full ? 'Original en pantalla' : 'Vista previa');
+        if (image) {
+          swapViewerImage(media, image, photo);
+          image.id = full ? 'lightbox-image' : 'lightbox-preview';
+        }
         const width = photo.width || image?.naturalWidth || 600;
         const height = photo.height || image?.naturalHeight || 400;
         media.style.setProperty('--photo-aspect', String(width / height));
         media.style.setProperty('--photo-width', `${width}px`);
-        media.querySelector('img')?.remove();
-        if (image) {
-          image.id = rank === Infinity ? 'lightbox-image' : 'lightbox-preview';
-          media.prepend(image);
-        }
         if (openingPhoto) {
           openingPhoto = false;
           lightbox.showModal();
@@ -983,12 +1032,18 @@
         }
       };
 
-      const original = originalUrl && prepareImage(preparedPhotos, photo, originalUrl, 'high');
       const previews = [];
+      const neighbor = preparedPreviews.get(photo);
+      const preview = !preparedPhotos.get(photo)?.ready && preparePreview(photo, 'high');
+      // Fetch the fitted preview immediately, but avoid starting a full
+      // camera file for every intermediate tap during a dissolve.
+      if (viewerFade) {
+        await viewerFade;
+        if (!isCurrent()) return;
+      }
+      const original = originalUrl && prepareImage(preparedPhotos, photo, originalUrl, 'high');
       if (!original?.ready) {
-        const neighbor = preparedPreviews.get(photo);
         if (neighbor?.ready) present(neighbor.image, neighbor.image.naturalWidth);
-        const preview = preparePreview(photo, 'high');
         const small = photo.srcset?.split(',').find(item => item.trim().endsWith(' 360w'));
         const quickUrl = loadedCards.get(photo) || neighbor?.image.src || small?.trim().split(/\s+/)[0];
         const quickHref = quickUrl && new URL(quickUrl, document.baseURI).href;
@@ -998,8 +1053,11 @@
           quick.draggable = false;
           quick.fetchPriority = 'high';
           quick.src = quickUrl;
-          if (quick.complete && quick.naturalWidth) present(quick, quick.naturalWidth);
-          else previews.push(quick.decode().then(() => present(quick, quick.naturalWidth), () => {}));
+          quickPreview = quick;
+          previews.push(quick.decode().then(() => {
+            if (quickPreview === quick) quickPreview = null;
+            present(quick, quick.naturalWidth);
+          }, () => {}));
         }
         if (preview?.ready) {
           present(preview.image, preview.image.naturalWidth);
@@ -1019,8 +1077,8 @@
       }
       if (!quality) await Promise.all(previews);
       if (!isCurrent()) return;
-      if (!quality) present(null, 1);
-      setText('photo-quality', 'Original no disponible');
+      if (!quality && !displayedPhoto) present(null, 1);
+      if (quality) setText('photo-quality', 'Original no disponible');
       setText('lightbox-status', originalUrl ? 'No se pudo cargar el original de esta fotografía.' : 'El original de esta fotografía no está disponible.');
       $('lightbox-retry').hidden = !originalUrl;
     }
@@ -1119,7 +1177,10 @@
       openingPhoto = false;
       keepPrepared(preparedPhotos, []);
       keepPrepared(preparedPreviews, []);
-      $('lightbox-media')?.querySelector('img')?.remove();
+      quickPreview?.removeAttribute('src');
+      quickPreview = null;
+      displayedPhoto = null;
+      $('lightbox-media')?.querySelectorAll('img').forEach(image => image.remove());
       lightboxPhotos = [];
     }
     lightbox?.addEventListener('close', () => {

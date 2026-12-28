@@ -183,10 +183,12 @@
   opacity: 0;
 }
 .service-photo .photo-outgoing { border-radius: 3px; }
+.series-grid .photo-outgoing { border-radius: inherit; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-motion="on"] .photo-outgoing { animation: photo-out .62s ease-in-out var(--delay,0ms) backwards; }
+  [data-motion="on"] .photo-outgoing { animation: photo-out .62s cubic-bezier(.38,.04,.22,1) var(--delay,0ms) backwards; }
   /* Keep the previous thumbnail until its replacement can actually paint. */
   .album-cover:not(.is-visible) .album-frame:not(.image-unavailable) ~ .photo-outgoing,
+  .photo-open:not(.is-visible,.image-unavailable) > .photo-outgoing,
   .photo-open:not(.is-visible,.image-unavailable) + .photo-outgoing { animation-play-state: paused; }
 }
 @keyframes photo-out { from { opacity: 1; } }

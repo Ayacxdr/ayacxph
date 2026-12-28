@@ -52,7 +52,7 @@
       if (element.classList.contains('is-visible')) return;
       if (element.matches('.album-cover,.photo-open')) {
         const image = element.querySelector('img');
-        if (image && !(image.complete && image.naturalWidth)) {
+        if (image && !image.classList.contains('is-ready')) {
           waiting.add(element);
           return;
         }
@@ -60,11 +60,10 @@
       waiting.delete(element);
       element.classList.add('is-visible');
     };
-    document.addEventListener('load', event => {
-      if (event.target.tagName !== 'IMG') return;
+    document.addEventListener('photo:ready', event => {
       const control = event.target.closest('.album-cover,.photo-open');
       if (active && waiting.has(control) && control.isConnected) enter(control);
-    }, true);
+    });
 
     const cancelExit = target => {
       clearTimeout(leaving.get(target));

@@ -21,7 +21,7 @@
 .effects-dormant *, .effects-dormant *::before, .effects-dormant *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .from-above { --enter-y: -14px; --title-y: -105%; --frame-edge: inset(100% 0 0 0); }
+  .from-above { --enter-y: -10px; --title-y: -105%; --frame-edge: inset(100% 0 0 0); }
   :where(html:not(.title-pending)) [data-motion="on"] .hero-copy.is-visible .title-line > span { animation: title-rise .76s var(--ease) backwards; }
   .title-pending [data-motion="on"] .title-line > span,
   .js-motion [data-motion="on"] .hero-copy:not(.is-visible) .title-line > span { visibility: hidden; }
@@ -40,10 +40,10 @@
   .js-motion [data-motion="on"] .photo-open:not(.strip-lap *,.is-visible) > img { opacity: 0; }
   /* A moving plan must not pull its hash destination under the sticky header. */
   [data-motion="on"] .service-content:has(.service-card:target) { overflow-anchor: none; }
-  [data-motion="on"] { --reveal-ease: cubic-bezier(.28,.36,.24,1); }
+  [data-motion="on"] { --reveal-ease: cubic-bezier(.24,.46,.22,1); }
   [data-motion="on"] :is(.reveal,.service-content).is-visible,
   [data-motion="on"] .service-card[open] .plan-body,
-  [data-motion="on"] .portrait-series-header { animation: rise .52s var(--reveal-ease) backwards; }
+  [data-motion="on"] .portrait-series-header { animation: rise .56s var(--reveal-ease) backwards; }
   /* The lower portrait leads when scrolling back up. */
   .vision-pair { --reveal-duration: .76s; }
   .vision-pair > :first-child .photo-open.from-above { --delay: 95ms; }
@@ -55,6 +55,16 @@
     animation: expose var(--reveal-duration,.62s) var(--reveal-ease) var(--delay,0ms) backwards;
   }
   .js-motion [data-motion="on"] .archive--index .album-cover.is-visible .album-frame { animation: rise .28s var(--reveal-ease) backwards; }
+  /* Under a dissolve the destination must already fill the entire frame.
+     Removing the temporary layer must not start a second entrance. */
+  :is(.album-cover,.service-photo,.photo-open):has(> .photo-outgoing) {
+    --exposure-start: 1;
+    --exposure-edge: inset(0);
+    --exposure-y: 0px;
+  }
+  @media (pointer: coarse) {
+    .photo-open, .album-cover { --exposure-edge: none; --exposure-rest: none; }
+  }
   [data-motion="on"] .nav-links.is-open { animation: menu-open .35s var(--ease); }
 }
 @keyframes title-rise { from { transform: translateY(var(--title-y,105%)); } }
@@ -63,10 +73,10 @@
   from { transform: scale(1.06) translateX(-2%); }
   to { transform: scale(1.09) translateX(2%); }
 }
-@keyframes rise { from { opacity: 0; translate: 0 var(--enter-y,14px); } }
+@keyframes rise { from { opacity: 0; translate: 0 var(--enter-y,10px); } }
 @keyframes expose {
-  from { clip-path: var(--frame-edge,inset(0 0 100% 0)); opacity: .3; translate: 0 var(--enter-y,14px); }
-  to { clip-path: inset(0); opacity: 1; translate: 0 0; }
+  from { clip-path: var(--exposure-edge,var(--frame-edge,inset(0 0 100% 0))); opacity: var(--exposure-start,.3); translate: 0 var(--exposure-y,var(--enter-y,10px)); }
+  to { clip-path: var(--exposure-rest,inset(0)); opacity: 1; translate: 0 0; }
 }
 @keyframes menu-open { from { clip-path: inset(0 0 100% 0 round 18px); opacity: .4; } }
 @media (max-width: 640px) {

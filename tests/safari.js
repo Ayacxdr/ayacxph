@@ -145,6 +145,36 @@
       await wait(()=>$('#lightbox-image')?.naturalWidth,'Original');
       if ($('#lightbox-image').src!==$('#lightbox-original').href) throw Error('Foto distinta');
       await wait(()=>$('#orbital-art').dataset.animated==='false','Pausa bajo la galería');
+      const first=$('#lightbox-image').src;
+      const viewer=result.viewer={frames:0,blank:0,layers:0,fades:0};
+      const countFade=e=>{if(e.target.matches('.viewer-outgoing')) viewer.fades++;};
+      const media=$('#lightbox-media');
+      media.addEventListener('animationstart',countFade);
+      let sampleId,lastFrame;
+      const intervals=[];
+      function sampleViewer(now) {
+        if(lastFrame) intervals.push(now-lastFrame);
+        lastFrame=now;
+        const photos=Array.from(media.querySelectorAll('img'));
+        viewer.frames++;
+        viewer.layers=Math.max(viewer.layers,photos.length);
+        if(!photos.some(img=>img.naturalWidth && img.clientWidth && +getComputedStyle(img).opacity===1)) viewer.blank++;
+        sampleId=requestAnimationFrame(sampleViewer);
+      }
+      sampleViewer();
+      $('#lightbox-next').click();
+      await wait(()=>$('#lightbox-original').href!==first,'Cambio de fotografía');
+      for (const dir of ['next','prev','prev']) {
+        $('#lightbox-'+dir).click();
+        await pause(45);
+      }
+      await wait(()=>$('#lightbox-image')?.src===first && !$('.viewer-outgoing'),'Regreso al original');
+      cancelAnimationFrame(sampleId);
+      intervals.sort((a,b)=>a-b);
+      viewer.medianMs=Math.round(intervals[Math.floor(intervals.length/2)]);
+      viewer.p95Ms=Math.round(intervals[Math.floor(intervals.length*.95)]);
+      media.removeEventListener('animationstart',countFade);
+      if(viewer.blank || viewer.layers>2 || (document.body.dataset.motion==='on' && !viewer.fades)) throw Error('Fundido del visor');
       $('#lightbox-close').click();
       await wait(()=>!$('dialog[open]'),'Cerrar foto');
       result.rails=[];

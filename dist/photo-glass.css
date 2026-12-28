@@ -119,12 +119,14 @@
   max-height: var(--viewer-photo-height);
   padding: 0 var(--viewer-side-space);
 }
+.lightbox-media, .lightbox-media > img.viewer-outgoing {
+  width: min(var(--photo-width), var(--viewer-photo-width), calc(var(--viewer-photo-height) * var(--photo-aspect)));
+  aspect-ratio: var(--photo-aspect);
+}
 .lightbox-media {
   position: relative;
   display: grid;
   place-items: center;
-  width: min(var(--photo-width), var(--viewer-photo-width), calc(var(--viewer-photo-height) * var(--photo-aspect)));
-  aspect-ratio: var(--photo-aspect);
   background: #121417;
   border-radius: 2px;
 }
@@ -142,11 +144,20 @@
   border-radius: 2px;
   box-shadow: 0 10px 32px rgb(0 0 0 / .2);
 }
+.lightbox-media > img.viewer-outgoing {
+  inset: auto;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+  opacity: 0;
+  animation: photo-out .28s cubic-bezier(.32,0,.2,1) backwards;
+}
+.lightbox-top, .lightbox-bottom { z-index: 1; }
 .lightbox-feedback {
   text-align: center;
   font-size: .875rem;
 }
-#lightbox-preview ~ .lightbox-feedback:has(#lightbox-status:not(:empty)) {
+.lightbox-media > img ~ .lightbox-feedback:has(#lightbox-status:not(:empty)) {
   position: absolute;
   bottom: .75rem;
   max-width: calc(100% - 1.5rem);
