@@ -43,6 +43,7 @@
 
   async function checkCovers(filter) {
     $(`[data-filter="${filter}"]`).click();
+    await wait(()=>!$('#gallery[aria-busy]') && $('.album-list'), filter+' portadas');
     const list=$('.album-list'), cards=Array.from(list.children);
     const [back,next]=document.querySelectorAll('.archive-controls button');
     const jump=id=>$(id).scrollIntoView({behavior:'instant',block:'start'});
@@ -124,6 +125,7 @@
     const {photos, portraitSeries} = window.AYACX_CONFIG;
     const series = result.series = [];
     $('[data-filter="retrato"]').click();
+    await wait(()=>!$('#gallery[aria-busy]') && $('.album-list'),'Volver a Retratos');
     $('.album-cover').click();
     const at = id => location.hash === '#retratos/'+id && !$('#gallery[aria-busy]');
     const advance = n => {

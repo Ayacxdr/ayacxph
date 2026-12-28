@@ -253,6 +253,7 @@
     prev.click();
     await wait(() => portraits.scrollLeft <= 1, 'Se perdió el segundo retroceso');
     click('[data-filter="evento"]');
+    await wait(() => !q('#gallery[aria-busy]') && q('[data-filter="evento"].is-active'), 'Cambiar a Eventos');
     if (w.document.body.dataset.motion === 'on') {
       check(!q('.album-cover .photo-outgoing'), 'Hay una foto de Retratos sobre Eventos');
       await wait(() => q('.album-frame').getAnimations().some(a => a.animationName === 'expose'),
