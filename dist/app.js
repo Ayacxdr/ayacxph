@@ -58,9 +58,22 @@
     let openingPhoto = false;
     const loadedCards = new WeakMap();
     const cardVariants = new WeakMap();
-    // A failed request can be retried on reconnect or after leaving the viewport.
-    // Never loop on a broken URL while the card stays in view.
+    // A failed responsive candidate gets one automatic retry per visit.
     const waitingForExit = new WeakSet();
+    function releaseCards(root) {
+      for (const image of root.querySelectorAll('img')) {
+        const card = cardVariants.get(image);
+        if (!card) continue;
+        clearTimeout(card.timer);
+        card.observer?.unobserve(image);
+        cardSizes?.unobserve(image);
+        cardVariants.delete(image);
+        if (!image.complete) {
+          image.removeAttribute('srcset');
+          image.removeAttribute('src');
+        }
+      }
+    }
     const coverSize = (box, fromHeight) => Math.ceil(Math.max(box.width, fromHeight)) + 'px';
     function sizeCard(image, box = image.getBoundingClientRect()) {
       const fromHeight = box.height * Number(image.getAttribute('width')) / Number(image.getAttribute('height'));
@@ -76,16 +89,20 @@
     // from the real frame size and screen density, before setting the fallback.
     const loadCard = (image, box) => {
       const variants = cardVariants.get(image);
-      if (!variants || !image.isConnected || image.srcset) return;
+      if (!variants || !variants.sources || image.srcset || !image.isConnected) return;
       sizeCard(image, box);
       cardSizes?.observe(image);
+      variants.watch();
       image.srcset = variants.sources;
       image.src = variants.first;
     };
     const observeCards = options => 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => {
       for (const { target, isIntersecting, boundingClientRect: box } of entries) {
         if (!isIntersecting) {
-          waitingForExit.delete(target);
+          if (waitingForExit.delete(target)) {
+            const card = cardVariants.get(target);
+            if (card) card.retried = false;
+          }
           continue;
         }
         if (waitingForExit.has(target)) continue;
@@ -100,13 +117,16 @@
     // On phones 90px already provides four seconds of automatic travel.
     // Avoid fetching the fifth frame while the first three are still in view.
     const stripCards = observeCards({ root: $('contact-strip'), rootMargin: '0px 90px' });
-    window.addEventListener('online', () => {
+    const recoverCards = () => {
       for (const image of document.images) {
-        if (!waitingForExit.delete(image)) continue;
-        cardVariants.get(image)?.observer?.unobserve(image);
-        loadCard(image);
+        const card = cardVariants.get(image);
+        if (!card?.loaded) continue;
+        if (waitingForExit.has(image)) card.retry();
+        else if (image.complete && image.naturalWidth && !image.classList.contains('is-ready')) card.loaded();
       }
-    });
+    };
+    window.addEventListener('online', recoverCards);
+    window.addEventListener('pageshow', event => { if (event.persisted) recoverCards(); });
     const preparedPreviews = new Map();
     const preparedPhotos = new Map();
     const canHover = matchMedia('(hover: hover) and (pointer: fine)');
@@ -199,15 +219,32 @@
       });
     }
 
-    // One readiness signal for the rail and the scroll reveal, including
-    // cards added after startup. Loading can precede a drawable frame.
-    document.addEventListener('load', async ({ target: image }) => {
-      if (image.tagName !== 'IMG' || !image.matches('.album-frame img, .photo-open:not(.strip-lap *) > img')) return;
+    function signalReady(image, card) {
       const source = image.currentSrc;
-      try { await image.decode(); } catch { /* A usable native image can still paint. */ }
-      if (!image.isConnected || image.currentSrc !== source || !image.naturalWidth) return;
-      image.classList.add('is-ready');
-      image.dispatchEvent(new Event('photo:ready', { bubbles: true }));
+      if (card.ready === source) return;
+      // A decode may stall or resolve after the candidate has changed.
+      // Only a successfully loaded, still current image can be revealed.
+      const finish = () => {
+        if (cardVariants.get(image) !== card || image.currentSrc !== source ||
+            !image.complete || !image.naturalWidth || card.ready === source) return;
+        clearTimeout(card.timer);
+        card.ready = source;
+        image.classList.add('is-ready');
+        image.dispatchEvent(new Event('photo:ready', { bubbles: true }));
+        if (waitingForExit.has(image) && !card.retried) card.timer = setTimeout(card.retry, 1800);
+      };
+      card.timer = setTimeout(finish, 1200);
+      if (image.decode) image.decode().then(finish, finish);
+      else finish();
+    }
+
+    // Also support native cards added after startup without a catalogue entry.
+    document.addEventListener('load', ({target: image}) => {
+      if (image.tagName !== 'IMG' || !image.matches('.album-frame img, .photo-open:not(.strip-lap *) > img')) return;
+      const card = cardVariants.get(image) || {};
+      if (card.photo) return;
+      cardVariants.set(image, card);
+      signalReady(image, card);
     }, true);
 
     // Reuse early images only for the matching shot and only in the first lap.
@@ -224,19 +261,66 @@
       if (!early) image.sizes = 'auto, (max-width: 640px) calc(100vw - 40px), (max-width: 900px) 48vw, 640px';
       const first = photo.srcset?.split(',')[0].trim().split(/\s+/)[0];
       // A high-DPI cover must not request a full camera original before opening the viewer.
-      if (first) cardVariants.set(image, { sources: photo.srcset, first, observer });
-      image.addEventListener('load', () => {
-        if (!image.isConnected) return;
-        if (frame.classList.contains('image-unavailable')) {
-          frame.classList.remove('image-unavailable');
-          image.alt = photo.alt;
-        }
+      const card = { photo, sources: photo.srcset, first, observer };
+      cardVariants.set(image, card);
+      const current = () => cardVariants.get(image) === card;
+      // Listen on the image itself. The next row may decode before it joins
+      // the live gallery. Never let a late completion revive a discarded row.
+      card.loaded = () => {
+        if (!current() || !image.complete || !image.naturalWidth) return;
+        clearTimeout(card.timer);
+        frame.classList.remove('image-unavailable');
+        image.alt = photo.alt;
         loadedCards.set(photo, image.currentSrc);
-      });
+        if (!inStrip) signalReady(image, card);
+      };
+      card.retry = () => {
+        if (!current() || !image.isConnected || !waitingForExit.has(image)) return;
+        const rect = image.getBoundingClientRect();
+        if (!rect.width || rect.bottom < -195 || rect.top > innerHeight + 195) return;
+        card.retried = true;
+        waitingForExit.delete(image);
+        observer?.unobserve(image);
+        loadCard(image, rect);
+      };
+      const onError = () => {
+        if (!current() || (image.complete && image.naturalWidth)) return;
+        clearTimeout(card.timer);
+        card.ready = null;
+        if (first && image.srcset) {
+          waitingForExit.add(image);
+          observer?.observe(image);
+          cardSizes?.unobserve(image);
+          const failed = image.currentSrc;
+          // Stay within this shot's variants. A mobile grid must never
+          // escalate a transient failure to a multi-megapixel original.
+          const backup = photo.srcset.split(',').map(s => s.trim().split(/\s+/)[0])
+            .find(url => new URL(url, document.baseURI).href !== failed);
+          image.removeAttribute('srcset');
+          if (backup) {
+            card.watch();
+            image.src = backup;
+            return;
+          }
+        }
+        frame.classList.add('image-unavailable');
+        image.alt = `${photo.title}: no se pudo cargar la imagen`;
+        image.dispatchEvent(new Event('photo:failed', { bubbles: true }));
+        if (first && !card.retried) card.timer = setTimeout(card.retry, 1800);
+      };
+      card.watch = () => {
+        clearTimeout(card.timer);
+        card.timer = setTimeout(() => {
+          if (image.complete && image.naturalWidth) card.loaded();
+          else onError();
+        }, 12000);
+      };
+      image.addEventListener('load', card.loaded);
+      image.addEventListener('error', onError);
       if (!first) image.src = photo.src;
       else if (early) {
         cardSizes?.observe(image);
-        if (image.complete && image.naturalWidth) loadedCards.set(photo, image.currentSrc);
+        if (image.complete && image.naturalWidth) card.loaded();
         const { sources } = cardVariants.get(image);
         if (image.srcset !== sources) image.srcset = sources;
       } else if (observer) observer.observe(image);
@@ -247,28 +331,6 @@
         image.width = dimensions.width;
         image.height = dimensions.height;
       }
-      const onError = () => {
-        if (!image.isConnected) return;
-        if (first && image.srcset) {
-          waitingForExit.add(image);
-          observer?.observe(image);
-          cardSizes?.unobserve(image);
-          const failed = image.currentSrc;
-          image.removeAttribute('srcset');
-          if (new URL(first, document.baseURI).href !== failed) {
-            image.src = first;
-            return;
-          }
-        }
-        const fallback = safeOriginalUrl(photo.originalSrc);
-        if (fallback && image.src !== fallback) {
-          image.src = fallback;
-          return;
-        }
-        frame.classList.add('image-unavailable');
-        image.alt = `${photo.title}: no se pudo cargar la imagen`;
-      };
-      image.addEventListener('error', onError);
       if (early && image.complete && !image.naturalWidth) onError();
       return image;
     }
@@ -326,6 +388,7 @@
     const seriesKey = group => group.id === null ? '~' : encodeURIComponent(group.id).replaceAll('~', '%7E');
     const photoCount = count => count === 1 ? '1 foto' : count + ' fotos';
     let selectedSeries = null;
+    let pendingSeries = null;
     let showIndex = false;
     let returnIndex = 0;
     let archiveSizeObserver;
@@ -339,7 +402,72 @@
       if (key && filterForHash(hash) && !selectedSeries) updateFilterHash();
     }
 
-    function changeSeries(group, replace = false) {
+    function cancelSeries() {
+      if (!pendingSeries) return;
+      clearTimeout(pendingSeries.timer);
+      pendingSeries.fade?.cancel();
+      if (pendingSeries.content) releaseCards(pendingSeries.content);
+      pendingSeries = null;
+      gallery.removeAttribute('aria-busy');
+    }
+
+    // Keep the current heading, counter and photographs together while the
+    // next row loads. A rapid sequence of taps advances the requested index,
+    // without mounting intermediate series or starting all their downloads.
+    function requestSeries(group, replace = false) {
+      cancelSeries();
+      if (group === selectedSeries) return;
+      const request = pendingSeries = { group };
+      gallery.setAttribute('aria-busy', 'true');
+      request.timer = setTimeout(() => {
+        const content = request.content = createPhotoSeries(group, collections[currentFilter].indexOf(group));
+        const grid = content.querySelector('.series-grid');
+        const row = [...grid.firstElementChild.querySelectorAll('img')];
+        // Measure at the actual responsive width in one synchronous pass.
+        // No duplicate titles, controls or hidden gallery in the live page.
+        const measure = node('div', 'series-measure');
+        measure.style.width = gallery.clientWidth + 'px';
+        measure.append(grid);
+        gallery.append(measure);
+        for (const image of row) {
+          visibleCards?.unobserve(image);
+          image.loading = 'eager';
+          loadCard(image);
+        }
+        content.querySelector('.series-footer').before(grid);
+        measure.remove();
+        const commit = () => {
+          if (pendingSeries !== request) return;
+          const bounds = gallery.getBoundingClientRect();
+          if (bounds.bottom < 0 || bounds.top > innerHeight) return cancelSeries();
+          clearTimeout(request.timer);
+          request.fade?.cancel();
+          pendingSeries = null;
+          gallery.removeAttribute('aria-busy');
+          changeSeries(group, replace, content);
+        };
+        const ready = () => {
+          if (pendingSeries !== request || !row.every(image => image.classList.contains('is-ready') ||
+              image.parentElement.classList.contains('image-unavailable'))) return;
+          content.removeEventListener('photo:ready', ready);
+          content.removeEventListener('photo:failed', ready);
+          // Dissolve the outgoing series in its own context. Its pixels
+          // must never become a background on an unrelated photograph.
+          if (selectedSeries && document.body.dataset.motion === 'on' && gallery.animate) {
+            request.fade = gallery.animate([{opacity: 1}, {opacity: .55}],
+              {duration: 150, easing: 'ease-in', fill: 'forwards'});
+            request.timer = setTimeout(commit, 450);
+            request.fade.finished.then(commit, commit);
+          } else commit();
+        };
+        content.addEventListener('photo:ready', ready);
+        content.addEventListener('photo:failed', ready);
+        ready();
+      }, 55);
+    }
+    window.addEventListener('pagehide', cancelSeries);
+
+    function changeSeries(group, replace = false, prepared) {
       const groups = collections[currentFilter];
       returnIndex = groups.indexOf(group || selectedSeries);
       if (group && !selectedSeries) updateFilterHash();
@@ -350,7 +478,7 @@
         if (replace || !group) history.replaceState(history.state, '', url);
         else history.pushState(null, '', url);
       } catch { /* The in-page controls also work in embedded previews. */ }
-      renderGallery(true);
+      renderGallery(true, prepared);
       const focus = gallery.querySelector('.series-title') || gallery.querySelectorAll('.album-cover')[returnIndex];
       focus?.focus({ preventScroll: true });
       // The gallery is replaced in place. Avoid scrolling through unrelated
@@ -400,7 +528,7 @@
         arrow.setAttribute('aria-hidden', 'true');
         cover.append(frame, copy, arrow);
         cover.style.setProperty('--delay', (index % 3) * 65 + 'ms');
-        cover.addEventListener('click', () => changeSeries(group));
+        cover.addEventListener('click', () => requestSeries(group));
         list.append(cover);
         return cover;
       });
@@ -428,7 +556,7 @@
         const extra = anticipate && !busy ? pageSize() : 0;
         for (let i = Math.max(0, start - extra); i < Math.min(items.length, start + visible + extra); i++) {
           const image = items[i].querySelector('img');
-          if (waitingForExit.has(image) || !cardVariants.has(image)) continue;
+          if (waitingForExit.has(image) || !cardVariants.get(image)?.sources) continue;
           const onPage = i >= start && i < start + visible;
           if (onPage || !image.srcset) image.fetchPriority = onPage ? 'auto' : 'low';
           if (image.srcset) continue;
@@ -479,8 +607,10 @@
         else if (nearby && anticipate && destination === null) preparePage(firstAt(list.scrollLeft));
       };
       list.addEventListener('photo:ready', settled);
+      list.addEventListener('photo:failed', settled);
       list.addEventListener('error', () => requestAnimationFrame(settled), true);
       const pageBy = direction => {
+        cancelSeries();
         // A second click during native smooth scroll starts at the requested
         // page, not at the intermediate pixel reached by the last frame.
         const size = pageSize();
@@ -544,6 +674,7 @@
         });
       };
       toggle.addEventListener('click', () => {
+        cancelSeries();
         if (!showIndex) returnIndex = firstAt(destination ?? list.scrollLeft);
         list.querySelectorAll('.photo-outgoing').forEach(layer => layer.remove());
         showIndex = !showIndex;
@@ -581,7 +712,12 @@
         }, { rootMargin: '480px 0px' });
       }
       if ('ResizeObserver' in window) {
-        archiveSizeObserver = new ResizeObserver(usePosition);
+        let width;
+        archiveSizeObserver = new ResizeObserver(() => {
+          if (width !== undefined && width !== list.clientWidth) usePosition();
+          else syncControls();
+          width = list.clientWidth;
+        });
         archiveSizeObserver.observe(list);
       }
       toolbar.append(count, shuffle, toggle, controls);
@@ -600,7 +736,10 @@
       back.addEventListener('click', () => changeSeries(null));
       const toolbar = node('div', 'archive-bar');
       toolbar.append(back);
-      const move = offset => changeSeries(groups[(groupIndex + offset + groups.length) % groups.length], true);
+      const move = offset => {
+        const start = pendingSeries ? groups.indexOf(pendingSeries.group) : groupIndex;
+        requestSeries(groups[(start + offset + groups.length) % groups.length], true);
+      };
       if (groups.length > 1) {
         toolbar.append(node('span', 'series-position', (groupIndex + 1) + ' / ' + groups.length),
           seriesControl('Serie anterior', 'left', () => move(-1)),
@@ -697,19 +836,23 @@
 
     // A gallery swap replaces the controls before the new reveal can paint.
     // Fade just the outgoing pixels, never a second set of links or images.
-    function blendPhotos(previous, next) {
+    function blendPhotos(previous, next, sameShot = false) {
       if (document.body.dataset.motion !== 'on' || !previous.length || !next.length) return;
       const bounds = (previous[0].closest('.series-grid') || previous[0].parentElement).getBoundingClientRect();
-      let slot = 0;
+      const targets = new Map();
+      if (sameShot) {
+        for (const frame of next) targets.set(cardVariants.get(frame.querySelector('img'))?.photo, frame);
+      }
       for (const old of previous) {
         const box = old.getBoundingClientRect();
-        if (slot >= next.length || box.left >= bounds.right) break;
+        if (box.left >= bounds.right) break;
         if (!box.width || box.bottom <= 0 || box.top >= innerHeight || box.left < bounds.left - 1) continue;
-        const target = next[slot++];
-        if (old === target) continue;
-        target.querySelector('.photo-outgoing')?.remove();
         const image = old.querySelector('img');
-        const fading = old.querySelector('.photo-outgoing');
+        const shot = cardVariants.get(image)?.photo;
+        const target = sameShot ? shot && targets.get(shot) : next[0];
+        if (!target || old === target) continue;
+        target.querySelector('.photo-outgoing')?.remove();
+        const fading = !sameShot && old.querySelector('.photo-outgoing');
         const layer = node('span', 'photo-outgoing');
         layer.setAttribute('aria-hidden', 'true');
         if (fading && Number(getComputedStyle(fading).opacity) > .5) {
@@ -728,11 +871,8 @@
       }
     }
 
-    function renderGallery(announce = false) {
-      for (const image of gallery.querySelectorAll('img')) {
-        visibleCards?.unobserve(image);
-        cardSizes?.unobserve(image);
-      }
+    function renderGallery(announce = false, prepared) {
+      cancelSeries();
       archiveSizeObserver?.disconnect();
       archiveApproach?.disconnect();
       dismissViewer();
@@ -744,7 +884,7 @@
         content = createFilmsCollection();
         status = 'En movimiento. Próximamente.';
       } else if (selectedSeries) {
-        content = createPhotoSeries(selectedSeries, groups.indexOf(selectedSeries));
+        content = prepared || createPhotoSeries(selectedSeries, groups.indexOf(selectedSeries));
         status = selectedSeries.title + ', ' + photoCount(selectedSeries.photos.length);
       } else if (groups.length) {
         const total = groups.reduce((sum, group) => sum + group.photos.length, 0);
@@ -754,19 +894,9 @@
         content = node('p', 'gallery-empty', 'Todavía no hay fotografías en esta categoría.');
         status = content.textContent;
       }
-      const oldGrid = gallery.querySelector('.series-grid');
-      const covers = '.archive:not(.archive--index) .album-cover';
-      if (selectedSeries) {
-        // Carry the chosen cover, or the visible row when changing series.
-        // Never retain the rest of a long gallery in the new document.
-        const chosen = gallery.querySelectorAll(covers)[groups.indexOf(selectedSeries)];
-        const previous = oldGrid ? oldGrid.querySelectorAll('.photo-open') : chosen ? [chosen] : [];
-        blendPhotos(previous, content.querySelectorAll('.series-row:first-child .photo-open'));
-      } else if (content.matches('.archive:not(.archive--index)')) {
-        const incoming = content.querySelectorAll('.album-cover');
-        if (oldGrid) blendPhotos(oldGrid.querySelectorAll('.photo-open'), [incoming[returnIndex] || incoming[0]]);
-        else blendPhotos(gallery.querySelectorAll(covers), incoming);
-      }
+      const frames = '.archive:not(.archive--index) .album-cover, .series-row:first-child .photo-open';
+      blendPhotos(gallery.querySelectorAll(frames), content.querySelectorAll(frames), true);
+      releaseCards(gallery);
       gallery.replaceChildren(content);
       if (announce) setText('gallery-status', status);
       document.dispatchEvent(new CustomEvent('gallery:render'));
@@ -775,6 +905,7 @@
     filters.forEach(button => {
       button.addEventListener('click', () => {
         const category = button.dataset.filter;
+        cancelSeries();
         if (category === currentFilter && !selectedSeries) return;
         currentFilter = category;
         selectedSeries = null;
@@ -786,6 +917,7 @@
     });
 
     window.addEventListener('hashchange', function syncSection() {
+      cancelSeries();
       // An open dialog suppresses the header's scroll offset until it closes.
       const inquiry = $('inquiry');
       if (inquiry?.open) {
@@ -1169,6 +1301,7 @@
 
     function openPhoto(seriesPhotos, index, trigger) {
       if (!lightbox) return;
+      cancelSeries();
       lightboxPhotos = seriesPhotos;
       activePhotoIndex = index;
       lightboxFocus = trigger || document.activeElement;

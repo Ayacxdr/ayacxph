@@ -55,12 +55,13 @@
   background: linear-gradient(currentColor 0 0) 0 0/6px 6px space;
 }
 /* Rapid taps on iOS should stay on the buttons instead of selecting nearby text. */
-.archive-controls, .index-toggle {
+.archive-controls, .portrait-series .archive-bar, .index-toggle {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
 }
-.archive-controls .arrow { pointer-events: none; }
+.series-control { touch-action: manipulation; }
+.series-control .arrow { pointer-events: none; }
 .series-control {
   display: grid;
   place-items: center;
@@ -241,6 +242,7 @@
 .series-title { font: 500 clamp(1.7rem,3vw,2.8rem)/1.14 var(--display); letter-spacing: -.05em; outline: none; }
 .series-description { grid-column: 1 / -1; color: var(--muted); }
 .series-grid, .series-row { display: grid; gap: clamp(10px, 1.25vw, 20px); }
+.series-measure { position: fixed; inset: 0 auto auto 0; visibility: hidden; height: 0; overflow: hidden; }
 .series-row { align-items: start; }
 .series-row:has(> :only-child) { width: min(100%, 600px); margin-inline: auto; }
 .series-footer { justify-content: space-between; margin-top: 20px; }

@@ -120,6 +120,36 @@
     state.visible=visible().length;
     if(state.cancels) throw Error(filter+' revelado interrumpido');
   }
+  async function checkSeries() {
+    const {photos, portraitSeries} = window.AYACX_CONFIG;
+    const series = result.series = [];
+    $('[data-filter="retrato"]').click();
+    $('.album-cover').click();
+    const at = id => location.hash === '#retratos/'+id && !$('#gallery[aria-busy]');
+    const advance = n => {
+      for(let i=0; i<Math.abs(n); i++) document.querySelectorAll('.archive-bar .series-control')[n<0?0:1].click();
+    };
+    await wait(()=>at(portraitSeries[0].id),'Abrir retratos');
+    for (const [steps,id] of [[1,'complicidad'],[4,'umbral'],[1,'contraste-blanco'],[1,'pasillo-claro'],[-1,'contraste-blanco']]) {
+      advance(steps);
+      await wait(()=>at(id),'Cambio a '+id);
+      const shots=photos.filter(f=>f.category==='retrato' && f.series===id);
+      const index=portraitSeries.findIndex(s=>s.id===id);
+      const images=Array.from(document.querySelectorAll('.series-grid img'));
+      if ($('#series-title').textContent!==portraitSeries[index].title ||
+          $('.series-position').textContent!==(index+1)+' / '+portraitSeries.length ||
+          images.length!==shots.length || $('.series-grid .photo-outgoing')) throw Error('Serie cruzada '+id);
+      for(const [i,img] of images.entries()) {
+        const urls=shots[i].srcset.split(',').map(s=>new URL(s.trim().split(' ')[0],location.href).href);
+        img.parentElement.scrollIntoView({behavior:'instant',block:'center'});
+        await wait(()=>img.complete && img.naturalWidth && urls.includes(img.currentSrc) &&
+          +getComputedStyle(img).opacity===1 && getComputedStyle(img).clipPath==='none',id+' foto '+i);
+      }
+      series.push(id);
+    }
+    $('.series-back').click();
+    await wait(()=>$('.album-cover'),'Salir de la serie');
+  }
   document.addEventListener('DOMContentLoaded', async () => {
     try {
       await wait(()=>$('#orbital-art')?.dataset.renderer, 'Portada');
@@ -179,6 +209,14 @@
       await wait(()=>!$('dialog[open]'),'Cerrar foto');
       result.rails=[];
       for(const category of ['retrato','evento']) await checkCovers(category);
+      await checkSeries();
+      for(const plan of document.querySelectorAll('.service-card')) {
+        const price=plan.querySelector('.service-price');
+        if(plan.open || getComputedStyle(price).visibility!=='hidden') throw Error('Precio abierto '+plan.id);
+        plan.querySelector('summary').click();
+        if(!plan.open || getComputedStyle(price).visibility!=='visible') throw Error('Precio oculto '+plan.id);
+        plan.open=false;
+      }
       if (reveals.unloaded || reveals.flashes ||
           (document.body.dataset.motion==='on' && !reveals.starts)) throw Error('Revelado de fotografías');
       $('#service-filters button:nth-child(2)').click();

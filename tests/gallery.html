@@ -58,15 +58,20 @@
     for (const group of all('.service-group')) {
       const plans = Array.from(group.querySelectorAll('details'));
       for (const plan of plans) {
+        check(!plan.open && w.getComputedStyle(plan.querySelector('.service-price')).visibility === 'hidden',
+          'Precio visible antes de abrir ' + plan.id);
+        plan.querySelector('summary').click();
         const link = plan.querySelector('.service-button');
         const message = new URL(link.href).searchParams.get('text');
-        check(plan.open && plan.querySelector('.plan-body p').textContent.trim() &&
+        check(plan.open && w.getComputedStyle(plan.querySelector('.service-price')).visibility === 'visible' &&
+          plan.querySelector('.plan-body p').textContent.trim() &&
           message.includes(plan.querySelector('.plan-name').textContent), 'Consulta incompleta en ' + plan.id);
       }
       plans[0].open = false;
       check(plans.slice(1).every(plan => plan.open), 'Se ocultaron otras consultas');
       plans[0].open = true;
       check(plans.every(plan => plan.open), 'Solo se puede abrir un plan');
+      plans.forEach(plan => { plan.open = false; });
     }
     const inView = () => covers.filter(el => rect(el).right > rect(list).left + 10 && rect(el).left < rect(list).right - 10);
     const seen = new Set();
@@ -249,10 +254,9 @@
     await wait(() => portraits.scrollLeft <= 1, 'Se perdió el segundo retroceso');
     click('[data-filter="evento"]');
     if (w.document.body.dataset.motion === 'on') {
-      const layer = q('.photo-outgoing');
-      check(layer && Math.abs(rect(layer).height - rect(q('.album-frame')).height) < 1,
-        'Falta la transición entre las dos portadas');
-      await wait(() => !q('.photo-outgoing'), 'Una portada anterior quedó superpuesta');
+      check(!q('.album-cover .photo-outgoing'), 'Hay una foto de Retratos sobre Eventos');
+      await wait(() => q('.album-frame').getAnimations().some(a => a.animationName === 'expose'),
+        'Falta la transición de entrada de la portada');
     }
     await wait(() => visible(q('.album-cover')), 'Regreso a Eventos');
 
@@ -266,6 +270,7 @@
     w.dispatchEvent(new w.Event('online'));
     await wait(() => image.srcset === sources && visible(cover), 'Recuperación de portada');
     cover.click();
+    await wait(() => q('.series-grid button'), 'La primera fila no terminó de cargar');
     click('.series-grid button');
     await wait(() => q('#lightbox').open, 'Reabrir visor');
     w.location.hash = '#plan-memoria';
