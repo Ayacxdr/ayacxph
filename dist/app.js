@@ -295,27 +295,32 @@
           // Stay within this shot's variants. A mobile grid must never
           // escalate a transient failure to a multi-megapixel original.
           const target = parseInt(image.sizes, 10) * (devicePixelRatio || 1);
-          const alternatives = photo.srcset.split(',').map(s => s.trim().split(/\s+/))
-            .filter(([url]) => new URL(url, document.baseURI).href !== failed);
-          const [backup] = alternatives.find(([, width]) => parseInt(width, 10) >= target) || alternatives.at(-1) || [];
-          image.removeAttribute('srcset');
+          const candidates = photo.srcset.split(',').map(s => s.trim().split(/\s+/));
+          const fit = list => list.find(([, width]) => parseInt(width, 10) >= target) || list.at(-1);
+          // Chromium can leave currentSrc empty until the download finishes.
+          // Selecting the pending URL again would join the same stalled request.
+          const pending = !image.complete || !failed ? fit(candidates) : null;
+          const [backup] = fit(candidates.filter(item => item !== pending &&
+            new URL(item[0], document.baseURI).href !== failed)) || [];
           if (backup) {
-            card.watch();
+            card.watch(12000);
             image.src = backup;
+            image.removeAttribute('srcset');
             return;
           }
+          image.removeAttribute('srcset');
         }
         frame.classList.add('image-unavailable');
         image.alt = `${photo.title}: no se pudo cargar la imagen`;
         image.dispatchEvent(new Event('photo:failed', { bubbles: true }));
         if (first && !card.retried) card.timer = setTimeout(card.retry, 1800);
       };
-      card.watch = () => {
+      card.watch = (timeout = 6000) => {
         clearTimeout(card.timer);
         card.timer = setTimeout(() => {
           if (image.complete && image.naturalWidth) card.loaded();
           else onError();
-        }, 12000);
+        }, timeout);
       };
       image.addEventListener('load', card.loaded);
       image.addEventListener('error', onError);
