@@ -80,6 +80,28 @@
     await inspect();
     check(inView().includes(covers[0]), 'Miradas del Aula fuera de la vista inicial');
     if (width === 390 && w.document.body.dataset.motion === 'on') {
+      // A double tap may arrive before even the first photo has loaded.
+      // Keep its slot visible until the requested cover can take over.
+      const cold = covers.slice(0, 3).map(card => {
+        const image = card.querySelector('img');
+        const pending = w.document.createElement('img');
+        image.replaceWith(pending);
+        return {image, pending};
+      });
+      const [prev, next] = all('.archive-controls button');
+      next.click();
+      next.click();
+      cold[0].pending.src = cold[0].image.currentSrc;
+      await wait(() => cold[0].pending.naturalWidth, 'No llegó la primera portada');
+      await pause(550);
+      check(list.scrollLeft <= 1, 'Se desplazó a un destino vacío durante la carga inicial');
+      cold[2].pending.src = cold[0].pending.src;
+      await wait(() => Math.abs(list.scrollLeft - covers[2].offsetLeft) < 2, 'Se perdió el doble toque inicial');
+      for (const {image, pending} of cold) pending.replaceWith(image);
+      prev.click();
+      prev.click();
+      await wait(() => list.scrollLeft <= 1, 'No regresó a la primera serie');
+      await inspect();
       // A short vertical reversal and a swipe back to a cached neighbour
       // must not replay the full clipping mask over an already exposed photo.
       const top = rect(list).top + w.scrollY;

@@ -470,9 +470,9 @@
         const target = Math.max(0, Math.min(items.length - size, start + direction * size));
         destination = target === items.length - size ? end() : items[target].offsetLeft;
         preparePage(target);
-        // Keep a photo in view until the destination has a photo or an error.
-        // Every tap still counts, and only the latest destination can resume.
-        if (ready(target) || !ready(firstAt(list.scrollLeft))) return move();
+        // Even during the first download, don't slide the incoming photo
+        // out of view early. Only the latest requested page may resume.
+        if (ready(target)) return move();
         pendingMove = true;
         syncControls();
       };
@@ -480,6 +480,25 @@
       const next = seriesControl('Series siguientes', 'right', () => pageBy(1));
       const controls = node('div', 'archive-controls');
       controls.append(previous, next);
+      // Safari can consume the second tap to select the neighbouring index
+      // label. Handle stationary taps once, leaving scroll and pinch native.
+      let arrowTouch;
+      controls.addEventListener('touchstart', event => {
+        arrowTouch = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      controls.addEventListener('touchcancel', () => { arrowTouch = null; });
+      controls.addEventListener('touchend', event => {
+        const start = arrowTouch;
+        arrowTouch = null;
+        if (!start || !event.cancelable || event.defaultPrevented || event.touches.length) return;
+        const button = event.target.closest('button');
+        const end = event.changedTouches[0];
+        if (!button || button.disabled || start.identifier !== end.identifier) return;
+        if (Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) > 9) return;
+        if (!button.contains(document.elementFromPoint(end.clientX, end.clientY))) return;
+        event.preventDefault();
+        button.click();
+      }, { passive: false });
       const syncControls = () => {
         if (showIndex || !list.clientWidth) return;
         if (destination !== null && Math.abs(list.scrollLeft - destination) <= 1) {
