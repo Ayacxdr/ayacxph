@@ -349,6 +349,18 @@
       const pair = q('.vision-pair');
       const photos = all('.vision-pair .photo-open');
       check(photos.length === 2, 'Faltan fotos en Mi visión');
+      if (w.document.body.dataset.motion === 'on') {
+        // Pause between the two staggered portraits. Preparing both images
+        // must not consume the second entrance below the viewport.
+        align();
+        await wait(() => photos.every(el => !el.classList.contains('is-visible')), 'No se reinició Mi visión');
+        w.scrollTo({top: w.scrollY + rect(pair).top - w.innerHeight + 8, behavior:'instant'});
+        await wait(() => visible(photos[0]), 'No se reveló el primer retrato');
+        check(rect(photos[1]).top > w.innerHeight && !photos[1].classList.contains('is-visible'),
+          'Revelado anticipado del segundo retrato');
+        w.scrollBy({top: 100, behavior:'instant'});
+        await wait(() => photos.every(visible), 'No se completó la entrada escalonada');
+      }
       for (const origin of ['#retratos', 'footer']) {
         q(origin).scrollIntoView({behavior:'instant'});
         await wait(() => photos.every(el => !el.classList.contains('is-visible')) ||

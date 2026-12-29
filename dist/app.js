@@ -1443,20 +1443,30 @@
     }
     const readingProgress = document.querySelector('.reading-progress');
     let navigationFrame = 0;
+    let activeSection;
+    let sectionTops;
+    let pageHeight;
     const syncSectionNavigation = () => {
       navigationFrame = 0;
-      const readingLine = Math.min(180, window.innerHeight * 0.25);
-      let current = sectionNavigation[0];
-      sectionNavigation.forEach((entry) => {
-        const top = entry.section.getBoundingClientRect().top;
-        if (top <= readingLine) current = entry;
-      });
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
-      if (distance > 0 && scrollY >= distance - 2) {
-        current = sectionNavigation.at(-1);
+      const y = window.scrollY;
+      const height = window.innerHeight;
+      // The section boxes stay put while their children animate. Re-measure
+      // document coordinates on layout changes, not on every touch-scroll frame.
+      if (!sectionTops || !sectionSizes) {
+        sectionTops = sectionNavigation.map(({ section }) => section.getBoundingClientRect().top + y);
+        pageHeight = document.documentElement.scrollHeight;
       }
-      const progress = distance > 0 ? Math.max(0, Math.min(1, scrollY / distance)) : 0;
+      const readingLine = y + Math.min(180, height * 0.25);
+      const distance = pageHeight - height;
+      let index = sectionTops.length - 1;
+      if (distance <= 0 || y < distance - 2) {
+        while (index > 0 && sectionTops[index] > readingLine) index--;
+      }
+      const progress = distance > 0 ? Math.max(0, Math.min(1, y / distance)) : 0;
       readingProgress.style.transform = 'scaleX(' + progress + ')';
+      const current = sectionNavigation[index];
+      if (current === activeSection) return;
+      activeSection = current;
       sectionNavigation.forEach((entry) => {
         const selected = entry === current;
         entry.link.classList.toggle('nav-active', selected);
@@ -1467,11 +1477,18 @@
     const scheduleSectionNavigation = () => {
       if (!navigationFrame) navigationFrame = requestAnimationFrame(syncSectionNavigation);
     };
+    const refreshSections = () => {
+      sectionTops = null;
+      scheduleSectionNavigation();
+    };
+    const sectionSizes = 'ResizeObserver' in window ? new ResizeObserver(refreshSections) : null;
+    sectionSizes?.observe(document.body);
+    sectionNavigation.forEach(({ section }) => sectionSizes?.observe(section));
     window.addEventListener('scroll', scheduleSectionNavigation, { passive: true });
-    window.addEventListener('resize', scheduleSectionNavigation, { passive: true });
-    window.addEventListener('hashchange', scheduleSectionNavigation);
-    document.addEventListener('gallery:render', scheduleSectionNavigation);
-    if ('ResizeObserver' in window) new ResizeObserver(scheduleSectionNavigation).observe(document.body);
+    window.addEventListener('resize', refreshSections, { passive: true });
+    window.addEventListener('hashchange', refreshSections);
+    window.addEventListener('pageshow', refreshSections);
+    document.addEventListener('gallery:render', refreshSections);
     scheduleSectionNavigation();
     document.addEventListener('click', (event) => {
       if (menuToggle?.getAttribute('aria-expanded') === 'true' && !navLinks?.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);

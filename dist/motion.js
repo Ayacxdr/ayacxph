@@ -40,13 +40,10 @@
     // both an intersection and a loaded source, in either order.
     // The rail has two boundaries: the page and its own scrolling window.
     // Image preparation is independent of both.
-    const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *, .vision-pair *), .vision-pair, .archive--index .album-cover, .archive:not(.archive--index) .album-list, .service-content';
+    const targets = '.hero-copy, .reveal, .photo-open:not(.strip-lap *), .archive--index .album-cover, .archive:not(.archive--index) .album-list, .service-content';
     const observed = new Map();
     const waiting = new WeakSet();
     const leaving = new WeakMap();
-    // The sticky header already gives incoming content a head start at the
-    // top. Extra space there can keep Mi visión active even at the footer.
-    const bottomLead = 48;
     const enter = element => {
       if (element.classList.contains('is-visible')) return;
       if (element.matches('.album-cover,.photo-open')) {
@@ -61,6 +58,7 @@
     };
     const galleryTargets = '.album-list,.series-grid .photo-open';
     const header = document.querySelector('.site-header');
+    let headerHeight = header?.offsetHeight || 0;
     let rail;
     let lastLeft = 0;
     let onRail = new Set();
@@ -72,7 +70,7 @@
     const syncRail = () => {
       if (!active || !rail?.isConnected) return;
       const bounds = rail.getBoundingClientRect();
-      if (!bounds.width || bounds.top >= innerHeight || bounds.bottom <= 0) return;
+      if (!bounds.width || bounds.top >= innerHeight || bounds.bottom < headerHeight) return;
       // Measure unanimated buttons once. Visit only the current window and
       // its previous occupants, even with hundreds of series in the archive.
       const cards = rail.children;
@@ -146,8 +144,7 @@
         leaving.delete(target);
         if (!active || !target.isConnected) return;
         const box = target.getBoundingClientRect();
-        if (box.height && box.bottom >= (entry.rootBounds?.top || 0) &&
-            box.top <= innerHeight + (target.matches(galleryTargets) ? 0 : bottomLead)) return;
+        if (box.height && box.bottom >= headerHeight && box.top <= innerHeight - 1) return;
         rearm();
       }, 220);
       leaving.set(target, timer);
@@ -166,19 +163,31 @@
         else elements.forEach(enter);
       }
     };
-    const revealObserver = 'IntersectionObserver' in window
-      ? new IntersectionObserver(observeEntries, { rootMargin: '0px 0px ' + bottomLead + 'px' }) : null;
-    const galleryObserver = revealObserver && new IntersectionObserver(observeEntries, {
-      rootMargin: '-' + (header?.offsetHeight || 0) + 'px 0px -1px'
+    // Preloading has its own margin in app.js. Keep the entrance for the
+    // first visible pixel, even when the reader pauses just before a section.
+    const createObserver = () => new IntersectionObserver(observeEntries, {
+      rootMargin: '-' + headerHeight + 'px 0px -1px'
     });
-    const observerFor = target => target.matches(galleryTargets) ? galleryObserver : revealObserver;
+    let revealObserver = 'IntersectionObserver' in window ? createObserver() : null;
+    if (revealObserver && header && 'ResizeObserver' in window) {
+      // Rotation can change the sticky header height. Only its actual height
+      // matters, not every viewport resize from a collapsing browser toolbar.
+      new ResizeObserver(() => {
+        const height = header.offsetHeight;
+        if (height === headerHeight) return;
+        headerHeight = height;
+        revealObserver.disconnect();
+        revealObserver = createObserver();
+        for (const target of observed.keys()) revealObserver.observe(target);
+      }).observe(header);
+    }
 
     const reveal = () => {
       // Changing a filter replaces only the gallery. Keep the rest of the
       // page observed continuously, including headings in mid-transition.
       for (const [target, elements] of observed) {
         if (active && target.isConnected && target.matches(targets)) continue;
-        observerFor(target).unobserve(target);
+        revealObserver.unobserve(target);
         if (target === rail) {
           rail.removeEventListener('scroll', syncRail);
           window.removeEventListener('resize', syncRail);
@@ -192,10 +201,9 @@
       }
       document.querySelectorAll(targets).forEach(target => {
         if (observed.has(target)) return;
-        // Keep the staggered portraits on one scroll boundary. Each image
-        // still waits for its own source before starting the reveal.
-        const elements = target.matches('.vision-pair') ? Array.from(target.querySelectorAll('.photo-open'))
-          : target.matches('.album-list') ? Array.from(target.children) : [target];
+        // The staggered portraits keep their CSS delays, but the lower one
+        // must not spend its entrance while only its neighbour is in view.
+        const elements = target.matches('.album-list') ? Array.from(target.children) : [target];
         if (!active || !revealObserver) {
           for (const el of elements) {
             el.classList.add('is-visible');
@@ -203,7 +211,7 @@
           }
         } else {
           observed.set(target, elements);
-          observerFor(target).observe(target);
+          revealObserver.observe(target);
           if (target.matches('.album-list')) {
             rail = target;
             lastLeft = rail.scrollLeft;
