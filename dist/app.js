@@ -1442,19 +1442,32 @@
       } else prepare();
     }
     const readingProgress = document.querySelector('.reading-progress');
+    const visionIndex = sectionNavigation.findIndex(({ section }) => section.id === 'vision');
+    const siteHeader = document.querySelector('.site-header');
+    let visionAnchor;
     let navigationFrame = 0;
     let activeSection;
     let sectionTops;
     let pageHeight;
     const syncSectionNavigation = () => {
       navigationFrame = 0;
-      const y = window.scrollY;
+      let y = window.scrollY;
       const height = window.innerHeight;
       // The section boxes stay put while their children animate. Re-measure
       // document coordinates on layout changes, not on every touch-scroll frame.
       if (!sectionTops || !sectionSizes) {
         sectionTops = sectionNavigation.map(({ section }) => section.getBoundingClientRect().top + y);
         pageHeight = document.documentElement.scrollHeight;
+        // Keep an aligned anchor in place through rotation or late font layout.
+        // As soon as the reader scrolls away, leave their position alone.
+        if (visionIndex >= 0 && siteHeader) {
+          const target = sectionTops[visionIndex] - siteHeader.offsetHeight;
+          if (visionAnchor !== undefined && Math.abs(y - visionAnchor) < 1 && Math.abs(y - target) >= 1) {
+            window.scrollTo({ top: target, behavior: 'instant' });
+            y = window.scrollY;
+          }
+          visionAnchor = target;
+        }
       }
       const readingLine = y + Math.min(180, height * 0.25);
       const distance = pageHeight - height;

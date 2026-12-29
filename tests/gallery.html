@@ -373,6 +373,22 @@
         }
       }
     }
+    if (width === 1366) {
+      const height = frame.height;
+      frame.height = 950;
+      click('#nav-links [href="#vision"]');
+      const centered = () => {
+        const header = rect(q('.site-header')).bottom;
+        const copy = rect(q('.vision-copy'));
+        const above = copy.top - header;
+        const below = w.innerHeight - copy.bottom;
+        return Math.abs(rect(q('#vision')).top - header) < 1 && below > 0 && Math.abs(above - below) < 2;
+      };
+      await wait(centered, 'Mi visión no está centrada debajo del menú');
+      frame.height = 1024;
+      await wait(() => w.innerHeight === 1024 && centered(), 'Se desplazó Mi visión al cambiar la altura');
+      frame.height = height;
+    }
     check(!w.jsErrors?.length, (w.jsErrors || []).join(', '));
   }
   for (const width of [646, 390, 600, 1366]) {
